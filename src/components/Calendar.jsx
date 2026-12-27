@@ -1,0 +1,79 @@
+import { useMemo, useState } from 'react'
+import { turniPerGiorno, toISO, oggiISO } from '../turni.js'
+
+const GIORNI_SETTIMANA = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
+
+export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
+  const [meseVisible, setMeseVisible] = useState(() => dataISO.slice(0, 7))
+
+  const celle = useMemo(() => {
+    const [anno, mese] = meseVisible.split('-').map(Number)
+    const primo = new Date(anno, mese - 1, 1)
+    const ultimo = new Date(anno, mese, 0)
+    const offset = (primo.getDay() + 6) % 7 // lunedì = 0
+    const lista = []
+    for (let i = 0; i < offset; i++) lista.push(null)
+    for (let d = 1; d <= ultimo.getDate(); d++) {
+      const iso = toISO(new Date(anno, mese - 1, d))
+      lista.push({ iso, giorno: d, n: turniPerGiorno(dataset, ambitoId, iso).length })
+    }
+    return lista
+  }, [dataset, ambitoId, meseVisible])
+
+  function spostaMese(delta) {
+    const [anno, mese] = meseVisible.split('-').map(Number)
+    const d = new Date(anno, mese - 1 + delta, 1)
+    setMeseVisible(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+  }
+
+  const etichettaMese = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' })
+    .format(new Date(`${meseVisible}-01T12:00:00`))
+  const oggi = oggiISO()
+
+  return (
+    <section aria-labelledby="calendario-titolo" className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="calendario-titolo" className="text-lg font-semibold">Calendario dei turni</h2>
+        <div className="flex items-center gap-1">
+          <button type="button" onClick={() => spostaMese(-1)} aria-label="Mese precedente"
+            className="min-h-[44px] min-w-[44px] rounded-lg border border-gray-300 text-lg hover:bg-gray-50">‹</button>
+          <span className="min-w-[9rem] text-center text-sm font-semibold capitalize">{etichettaMese}</span>
+          <button type="button" onClick={() => spostaMese(1)} aria-label="Mese successivo"
+            className="min-h-[44px] min-w-[44px] rounded-lg border border-gray-300 text-lg hover:bg-gray-50">›</button>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-gray-600" aria-hidden="true">
+        {GIORNI_SETTIMANA.map((g) => <div key={g}>{g}</div>)}
+      </div>
+      <div className="mt-1 grid grid-cols-7 gap-1" role="group" aria-label={`Giorni di ${etichettaMese}`}>
+        {celle.map((c, i) => c === null ? <div key={`v${i}`} /> : (
+          <button
+            key={c.iso}
+            type="button"
+            onClick={() => setDataISO(c.iso)}
+            aria-pressed={c.iso === dataISO}
+            aria-label={`${c.giorno}: ${c.n === 0 ? 'nessun dato strutturato' : `${c.n} turni`}`}
+            className={`flex min-h-[44px] flex-col items-center justify-center rounded-lg border text-sm ${
+              c.iso === dataISO
+                ? 'border-brand-700 bg-brand-700 font-bold text-white'
+                : c.iso === oggi
+                  ? 'border-brand-500 bg-brand-50 font-semibold'
+                  : 'border-gray-200 hover:bg-gray-50'
+            }`}
+          >
+            <span>{c.giorno}</span>
+            {c.n > 0 ? (
+              <span className={`mt-0.5 h-1.5 w-1.5 rounded-full ${c.iso === dataISO ? 'bg-white' : 'bg-brand-600'}`} aria-hidden="true" />
+            ) : (
+              <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-gray-200" aria-hidden="true" />
+            )}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-gray-600">
+        Il punto verde indica i giorni con dati strutturati. Seleziona un giorno per vedere le farmacie.
+      </p>
+    </section>
+  )
+}

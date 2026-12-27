@@ -1,0 +1,251 @@
+# Report di estrazione dati
+
+Data generazione: 2026-12-27
+
+Record strutturati totali: **3768**
+
+## Copertura per ambito
+
+| Ambito | Stato | Record | Fonti PDF |
+|---|---|---|---|
+| Assisi · Bastia Umbra · Bettona · Cannara | strutturato | 59 | 2 |
+| Bevagna | strutturato | 123 | 2 |
+| Cascia · Monteleone di Spoleto | strutturato | 2 | 2 |
+| Cerreto di Spoleto · Scheggino · Sellano | strutturato | 549 | 2 |
+| Città di Castello — farmacie urbane | solo_pdf | 0 | 2 |
+| Città di Castello — zona sud | solo_pdf | 0 | 2 |
+| Città di Castello — zona nord | solo_pdf | 0 | 2 |
+| Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | solo_pdf | 0 | 2 |
+| Foligno | strutturato | 124 | 2 |
+| San Terenziano · Gualdo Cattaneo · Bastardo · Giano | strutturato | 53 | 2 |
+| Gualdo Tadino | strutturato | 730 | 2 |
+| Gubbio | solo_pdf | 0 | 2 |
+| Media Valle del Tevere | strutturato | 41 | 2 |
+| Montefalco · Madonna della Stella | strutturato | 123 | 2 |
+| Norcia | strutturato | 106 | 2 |
+| Nocera Umbra · Valtopina | strutturato | 106 | 2 |
+| Perugia · Corciano · Deruta · Torgiano | strutturato | 428 | 17 |
+| Spello | strutturato | 123 | 2 |
+| Spoleto | strutturato | 70 | 2 |
+| Terni | strutturato | 180 | 2 |
+| Orvieto | strutturato | 106 | 2 |
+| Porano | strutturato | 7 | 2 |
+| Narni | strutturato | 65 | 2 |
+| Amelia | strutturato | 64 | 2 |
+| Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 63 | 2 |
+| Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco | strutturato | 66 | 2 |
+| Baschi · Guardea · Civitella del Lago · Montecchio · Morre | strutturato | 54 | 2 |
+| Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina | strutturato | 65 | 2 |
+| Fabro Scalo · Ficulle · Montegabbione · Monteleone d'Orvieto · Parrano | strutturato | 63 | 2 |
+| Collescipoli · Stroncone · Vasciano | strutturato | 116 | 2 |
+| Allerona · Castelgiorgio · Castelviscardo | strutturato | 55 | 2 |
+| Calvi dell'Umbria · Otricoli | strutturato | 24 | 2 |
+| Fornole · Nera Montoro | solo_pdf | 0 | 2 |
+| Trasimeno | strutturato | 81 | 2 |
+| Trevi | strutturato | 122 | 2 |
+| Umbertide | solo_pdf | 0 | 2 |
+
+## Dettaglio per file
+
+| File | Ambito (fonte) | Periodo | Parser | Record | Righe saltate |
+|---|---|---|---|---|---|
+| 02 | BEVAGNA | 2026 | festivo_annuale | 62 | 0 |
+| 03 | BEVAGNA | 2027 | festivo_annuale | 61 | 0 |
+| 26 | MONTEFALCO - MADONNA DELLA STELLA | 2026 | festivo_annuale | 62 | 0 |
+| 27 | MONTEFALCO - MADONNA DELLA STELLA | 2027 | festivo_annuale | 61 | 0 |
+| 49 | SPELLO | 2026 | festivo_annuale | 62 | 0 |
+| 50 | SPELLO | 2027 | festivo_annuale | 61 | 0 |
+| 83 | TREVI | 2026 | festivo_annuale | 62 | 0 |
+| 84 | TREVI | 2027 | festivo_annuale | 60 | 1 |
+| 28 | NORCIA | 2026 | settimanale | 53 | 3 |
+| 29 | NORCIA | 2027 | settimanale | 53 | 3 |
+| 30 | NOCERA - VALTOPINA | 2026 | settimanale | 53 | 1 |
+| 31 | NOCERA - VALTOPINA | 2027 | settimanale | 53 | 1 |
+| 16 | FOLIGNO | Dicembre 2026 | mensile_giornaliero | 62 | 0 |
+| 17 | FOLIGNO | Gennaio 2027 | mensile_giornaliero | 62 | 0 |
+| 51 | SPOLETO | Dicembre 2026 | mensile_giornaliero | 34 | 0 |
+| 52 | SPOLETO | Gennaio 2027 | mensile_giornaliero | 36 | 0 |
+| 20 | GUALDO TADINO | 2026 | griglia_diurno_notturno | 730 | 0 |
+| 06 | CERRETO - SCHEGGINO - SELLANO | II semestre 2026 | griglia_localita | 184 | 0 |
+| 07 | CERRETO - SCHEGGINO - SELLANO | 2027 | griglia_localita | 365 | 0 |
+| 18 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2026 - I semestre 2027 | data_localita | 53 | 0 |
+| 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
+| 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
+| 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
+| 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
+| 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
+| 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
+| 58 | TERNI | PORANO FINO AL 31/12/2027 | terni_rurale | 7 | 0 |
+| 60 | TERNI | NARNI FINO AL 31/12/2027 | terni_rurale | 65 | 1 |
+| 62 | TERNI | AMELIA FINO A DICEMBRE 2027 | terni_rurale | 64 | 2 |
+| 64 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027 | terni_rurale | 63 | 4 |
+| 66 | TERNI | ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027 | terni_rurale | 66 | 4 |
+| 68 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
+| 70 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027 | terni_rurale | 65 | 4 |
+| 72 | TERNI | FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027 | terni_rurale | 63 | 2 |
+| 74 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2027 | terni_rurale | 116 | 0 |
+| 76 | TERNI | ALLERONA - CASTELGIORGIO - CASTELVISCARDO FINO AL 31/12/2027 | terni_rurale | 55 | 5 |
+| 78 | TERNI | CALVI DELL'UMBRIA E OTRICOLI FINO AL 31/12/2027 | terni_rurale | 24 | 0 |
+| 00 | ASSISI - BASTIA UMBRA - BETTONA - CANNARA | Dicembre 2026 | distretto | 27 | 4 |
+| 01 | ASSISI - BASTIA UMBRA - BETTONA - CANNARA | Gennaio 2027 | distretto | 32 | 5 |
+| 24 | MEDIA VALLE DEL TEVERE | Dicembre 2026 | distretto | 25 | 1 |
+| 25 | MEDIA VALLE DEL TEVERE | Gennaio 2027 | distretto | 16 | 2 |
+| 81 | TRASIMENO | Dicembre 2026 | distretto | 41 | 4 |
+| 82 | TRASIMENO | Gennaio 2027 | distretto | 40 | 5 |
+| 32 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 19/12/2026 | distretto | 53 | 0 |
+| 33 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 20/12/2026 | distretto | 17 | 0 |
+| 34 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 25/12/2026 | distretto | 17 | 0 |
+| 35 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 26/12/2026 | distretto | 17 | 0 |
+| 36 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 27/12/2026 | distretto | 17 | 0 |
+| 37 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 01/01/2027 | distretto | 17 | 0 |
+| 38 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 02/01/2027 | distretto | 53 | 0 |
+| 39 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 03/01/2027 | distretto | 17 | 0 |
+| 40 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 06/01/2027 | distretto | 17 | 0 |
+| 41 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 09/01/2027 | distretto | 54 | 0 |
+| 42 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 10/01/2027 | distretto | 16 | 1 |
+| 43 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 16/01/2027 | distretto | 54 | 0 |
+| 44 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 17/01/2027 | distretto | 16 | 1 |
+| 45 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 23/01/2027 | distretto | 55 | 0 |
+| 46 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 24/01/2027 | distretto | 18 | 0 |
+| 47 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 30/01/2027 | distretto | 53 | 0 |
+| 48 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 31/01/2027 | distretto | 17 | 0 |
+
+## Righe non parsate (da revisionare)
+
+### File 84 — TREVI / 2027
+
+- `Domenica 03 Gennaio FARMACIA TREVI DOTT.SSA ELISABETTA CALICCHIO`
+
+### File 28 — NORCIA / 2026
+
+- `NORCIA`
+- `LA FARMACIA DI PRECI È TENUTA AD OSSERVARE IL SOLO TURNO DI REPERIBILITÀ DIURNA TUTTI I GIORNI`
+- `FERIALI TRANNE IL MERCOLEDÌ (DATO CHE IL MERCOLEDÌ POMERIGGIO È CHIUSA)`
+
+### File 29 — NORCIA / 2027
+
+- `NORCIA`
+- `LA FARMACIA DI PRECI È TENUTA AD OSSERVARE IL SOLO TURNO DI REPERIBILITÀ DIURNA TUTTI I GIORNI`
+- `FERIALI TRANNE IL MERCOLEDÌ (DATO CHE IL MERCOLEDÌ POMERIGGIO È CHIUSA)`
+
+### File 30 — NOCERA - VALTOPINA / 2026
+
+- `NOCERA UMBRA – VALTOPINA`
+
+### File 31 — NOCERA - VALTOPINA / 2027
+
+- `NOCERA UMBRA – VALTOPINA`
+
+### File 55 — TERNI / ORVIETO FINO AL 31/12/2026
+
+- `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
+- `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
+- `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
+
+### File 56 — TERNI / ORVIETO FINO AL 31/12/2027
+
+- `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
+- `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
+- `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
+
+### File 60 — TERNI / NARNI FINO AL 31/12/2027
+
+- `DALLE 8.30 DELLA FESTA INFRASETTIMANALE ALLE 8.30 DEL GIORNO SUCCESSIVO`
+
+### File 62 — TERNI / AMELIA FINO A DICEMBRE 2027
+
+- `DA SABATO ORE 8.30 AL SABATO SUCCESSIVO ORE 8.30`
+- `*QUANDO NON DIVERSAMENTE INDICATO`
+
+### File 64 — TERNI / ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027
+
+- `DELL’AQUILA, CASTELTODINO, MONTECASTRILLI, SANGEMINI`
+- `FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20:`
+- `ACQUASPARTA, AVIGLIANO UMBRO, CASTEL DELL’AQUILA, SANGEMINI E CASTELTODINO`
+- `DAL 1° GENNAIO AL 31 DICEMBRE`
+
+### File 66 — TERNI / ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027
+
+- `MARMORE, MONTEFRANCO, PAPIGNO, PIEDILUCO`
+- `DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20.`
+- `FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20):`
+- `ARRONE, COLLESTATTE, FERENTILLO, MONTEFRANCO, PIEDILUCO, MARMORE, PAPIGNO`
+
+### File 68 — TERNI / BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027
+
+- `POMERIDIANA DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20, LA DOMENICA, IL`
+- `FARMACIE APERTE IL SABATO POMERIGGIO (FERIALE) DALLE ORE 16 ALLE ORE 20:`
+- `BASCHI, GUARDEA, MONTECCHIO, MORRE`
+
+### File 70 — TERNI / ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027
+
+- `LUGNANO IN TEVERINA, PENNA IN TEVERINA`
+- `DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20.`
+- `FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20:`
+- `ATTIGLIANO, GIOVE e PENNA IN TEVERINA`
+
+### File 72 — TERNI / FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027
+
+- `MONTEGABBIONE, MONTELEONE D’ORVIETO, PARRANO`
+- `DA SABATO ORE 20 AL SABATO SUCCESSIVO ORE 20`
+
+### File 76 — TERNI / ALLERONA - CASTELGIORGIO - CASTELVISCARDO FINO AL 31/12/2027
+
+- `ALLERONA, CASTELGIORGIO, CASTELVISCARDO,`
+- `DA SABATO ORE 13 AL SABATO SUCCESSIVO ORE 13`
+- `ALLERONA SCALO GIOVEDÌ MATTINA`
+- `CASTEL GIORGIO GIOVEDÌ POMERIGGIO`
+- `CASTELVISCARDO MERCOLEDÌ POMERIGGIO`
+
+### File 00 — ASSISI - BASTIA UMBRA - BETTONA - CANNARA / Dicembre 2026
+
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+
+### File 01 — ASSISI - BASTIA UMBRA - BETTONA - CANNARA / Gennaio 2027
+
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+- `DALLE ORE 13 ALLE ORE 16 E DALLE ORE 20 ALLE ORE 09`
+
+### File 24 — MEDIA VALLE DEL TEVERE / Dicembre 2026
+
+- `FARMACIA COMUNALE LE FORNACI DEL DR. LATTANZI 9.00-13.00 *** 16.00-20.00 VIA FRATELLI BRIZIARELLI 17-AMMETO-MARSCIANO075/8749453`
+
+### File 25 — MEDIA VALLE DEL TEVERE / Gennaio 2027
+
+- `FARMACIA BOZZA DR. LUCIANO 9.00-13.00 *** 16.00-20.00 VIA V. EMANUELE 1/D - S. VALENTINO - MARSCIANO075/8784124`
+- `FARMACIA COMUNALE LE FORNACI DEL DR. LATTANZI 9.00-13.00 *** 16.00-20.00 VIA FRATELLI BRIZIARELLI 17-AMMETO-MARSCIANO075/8749453`
+
+### File 81 — TRASIMENO / Dicembre 2026
+
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+
+### File 82 — TRASIMENO / Gennaio 2027
+
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+- `DEL GIORNO CHE PRECEDE LA FESTA ALLE ORE 09.00 DEL GIORNO CHE PRECEDE LA DOMENICA SUCCESSIVA`
+
+### File 42 — PERUGIA - CORCIANO - DERUTA - TORGIANO / 10/01/2027
+
+- `LA TORRE SRL VIA DELL'UNITA' D'ITALIA, 5 - PONTENUOVO DI TORGIANO075-5459605`
+
+### File 44 — PERUGIA - CORCIANO - DERUTA - TORGIANO / 17/01/2027
+
+- `CORNELI SNC VIA DELLA PARIGLIA N.30/34 - SAN MARTINO IN CAMPO075-609595`
+
+## Validazione
+
+- Ogni record con giorno della settimana esplicito e validato contro il calendario reale: nessun errore residuo.
+- Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) e verificata la copertura di ogni giorno del periodo.
+- I PDF scannerizzati (OCR non affidabile) non sono stati convertiti in dati strutturati: gli ambiti interessati sono marked `solo_pdf` e rimandano al documento ufficiale.

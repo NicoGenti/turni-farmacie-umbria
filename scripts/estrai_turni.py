@@ -1,0 +1,541 @@
+#!/usr/bin/env python3
+"""Estrae i turni delle farmacie dai PDF di Federfarma Umbria in JSON strutturato.
+
+Ogni record con data e giorno della settimana viene validato contro il
+calendario reale. Le righe non parsate finiscono nel report per revisione.
+"""
+import json, re, os, datetime as dt
+from itertools import combinations
+
+import os
+WORK = os.environ.get('TURNI_WORK', '/tmp/turni')
+
+BASE = 'https://www.umbria.federfarma.it'
+LINKS = json.load(open(f'{WORK}/links_full.json'))
+OUT_TURN = []
+OUT_NOTE = {}
+REPORT = []
+ERRORI = []
+
+GIORNI = {'lunedì':0,'lunedi':0,'martedì':1,'martedi':1,'mercoledì':2,'mercoledi':2,
+          'giovedì':3,'giovedi':3,'venerdì':4,'venerdi':4,'sabato':5,'domenica':6}
+GIORNI_BREVI = {'lun':0,'mar':1,'mer':2,'gio':3,'ven':4,'sab':5,'dom':6}
+MESI = {'gennaio':1,'febbraio':2,'marzo':3,'aprile':4,'maggio':5,'giugno':6,
+        'luglio':7,'agosto':8,'settembre':9,'ottobre':10,'novembre':11,'dicembre':12}
+MESI_PAT = r'(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)'
+GIORNI_PAT = r'(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)'
+TELEFONO = re.compile(r'\b(0\d{1,3}[\s\-/]?\d{4,8})\b')
+
+def norm(s):
+    return re.sub(r'\s+', ' ', s).strip()
+
+def low_norm(s):
+    return norm(s).lower().replace('í', 'ì')
+
+def txt(i):
+    p = f'{WORK}/txt2/{i:02d}.txt'
+    if not os.path.exists(p):
+        p = f'{WORK}/txt/{i:02d}.txt'
+    return open(p).read()
+
+def url(i):
+    return BASE + LINKS[i]['url']
+
+def add(ambito, inizio, fine, tipo, farmacie, orario='', note='', fonte=None,
+        fine_inclusiva=False, check_weekday=None):
+    if isinstance(inizio, dt.date): inizio = inizio.isoformat()
+    if isinstance(fine, dt.date): fine = fine.isoformat()
+    entry = {'ambito': ambito, 'inizio': inizio, 'fine': fine, 'tipo': tipo,
+             'orario': orario, 'farmacie': farmacie, 'note': note,
+             'fonte': fonte, 'fineInclusiva': fine_inclusiva}
+    if check_weekday is not None:
+        d = dt.date.fromisoformat(inizio)
+        if d.weekday() != check_weekday:
+            entry['ErroreValidazione'] = f"weekday atteso {check_weekday}, reale {d.weekday()}"
+            ERRORI.append(entry)
+            return entry
+    OUT_TURN.append(entry)
+    return entry
+
+def note(ambito, text):
+    text = norm(text)
+    if not text: return
+    OUT_NOTE.setdefault(ambito, [])
+    if text not in OUT_NOTE[ambito]:
+        OUT_NOTE[ambito].append(text)
+
+def report(i, parser, n_ok, skipped):
+    REPORT.append({'file': i, 'ambito': LINKS[i]['comune_guess'], 'periodo': LINKS[i]['text'],
+                   'parser': parser, 'record': n_ok, 'righeSaltate': skipped})
+
+def split_farmacia_riga(raw_line):
+    line = raw_line.strip()
+    m = list(TELEFONO.finditer(line))
+    if not m:
+        return None
+    tel = m[-1].group(1)
+    rest = line[:m[-1].start()].strip()
+    parts = [p.strip() for p in re.split(r'\s{2,}', rest) if p.strip()]
+    if not parts:
+        return None
+    nome = parts[0]
+    indirizzo_parti = []
+    for p in parts[1:]:
+        if re.fullmatch(r'[\d.,\s\-*]+', p) and '-' in p:
+            continue  # orario della riga, gia' cubierto dal contesto
+        if p.upper().startswith(('IL FESTIVO', 'ORARIO', 'FESTIVO')):
+            continue
+        indirizzo_parti.append(p)
+    return {'nome': norm(nome), 'indirizzo': norm(' '.join(indirizzo_parti)), 'telefono': tel}
+
+# ---------------------------------------------------------------------------
+def parse_festivo_annuale(i, ambito, orario):
+    n0 = len(OUT_TURN); skipped = []
+    for raw in txt(i).splitlines():
+        line = norm(raw); low = low_norm(raw)
+        if not line: continue
+        m = re.match(r'^([a-zàèéìòù]+)\s+(\d{1,2})\s+([a-zàèéìòù]+)\s+(\d{4})\s+(.+)$', low)
+        if m and m.group(1) in GIORNI and m.group(3) in MESI:
+            wd, day, mon, year, _ = m.groups()
+            nome = norm(raw)[m.end(4):].strip()
+            d = dt.date(int(year), MESI[mon], int(day))
+            add(ambito, d, d, 'festivo', [{'nome': nome}], orario=orario,
+                fonte=url(i), fine_inclusiva=True, check_weekday=GIORNI[wd])
+        elif re.search(r'[A-Za-z]', line) and not any(k in line.upper() for k in
+                ('FARMACIE DI', 'ORARIO GIORNO', 'TURNI', 'APP:', 'SCARICA')):
+            skipped.append(line)
+    report(i, 'festivo_annuale', len(OUT_TURN)-n0, skipped[:8])
+
+# ---------------------------------------------------------------------------
+def parse_settimanale(i, ambito, tipo='settimanale', orario=''):
+    """Norcia / Nocera: DAL ... AL ... NOME, con note a piè di pagina."""
+    n0 = len(OUT_TURN); skipped = []
+    for raw in txt(i).splitlines():
+        line = norm(raw)
+        m = re.match(r'^DAL\s+(\d{2}/\d{2}/\d{4})\s+AL\s+(\d{2}/\d{2}/\d{4})\s*:?\s*(.+)$', line)
+        if m:
+            d1 = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
+            d2 = dt.datetime.strptime(m.group(2), '%d/%m/%Y').date()
+            add(ambito, d1, d2, tipo, [{'nome': norm(m.group(3))}], orario=orario, fonte=url(i))
+        elif line and re.search(r'[A-Za-z]{3}', line):
+            skipped.append(line)
+            if any(k in low_norm(line) for k in ('reperibil', 'orario', 'servizio', 'aperta', 'turno')):
+                note(ambito, line)
+    report(i, 'settimanale', len(OUT_TURN)-n0, skipped[:10])
+
+# ---------------------------------------------------------------------------
+def parse_mensile_giornaliero(i, ambito, mese, anno, notturno=True):
+    """Foligno / Spoleto: righe giornaliere con colonne separate da 2+ spazi."""
+    n0 = len(OUT_TURN); skipped = []
+    for raw in txt(i).splitlines():
+        line = norm(raw)
+        m = re.match(r'^(\d{1,2})\s+([A-ZÀÈÉÌÒÙa-zàèéìòù]+)\s+', raw.strip())
+        if not m: continue
+        day, wd = m.group(1), m.group(2)
+        if low_norm(wd) not in GIORNI: continue
+        try:
+            d = dt.date(anno, mese, int(day))
+        except ValueError:
+            continue
+        if d.weekday() != GIORNI[low_norm(wd)]:
+            skipped.append('WEEKDAY-MISMATCH: ' + line); continue
+        resto = raw.strip()[m.end():]
+        campi = [c.strip() for c in re.split(r'\s{2,}', resto) if c.strip()]
+        if not campi: continue
+        # campo telefono separato?
+        if len(campi) >= 2 and TELEFONO.fullmatch(campi[1].replace(' ', '')):
+            diurno = {'nome': norm(campi[0]), 'telefono': campi[1]}
+            altri = campi[2:]
+        else:
+            diurno = split_farmacia_riga(campi[0]) or {'nome': norm(campi[0])}
+            altri = campi[1:]
+        add(ambito, d, d, 'diurno', [diurno], orario='09:00-09:00 (continuato)',
+            fonte=url(i), fine_inclusiva=True)
+        if altri:
+            secondo = split_farmacia_riga(altri[0]) or {'nome': norm(altri[0])}
+            tipo2 = 'notturno' if notturno else 'supporto'
+            orario2 = '20:00-09:00' if notturno else 'sabato pomeriggio'
+            add(ambito, d, d, tipo2, [secondo], orario=orario2,
+                fonte=url(i), fine_inclusiva=True)
+    report(i, 'mensile_giornaliero', len(OUT_TURN)-n0, skipped[:8])
+
+# ---------------------------------------------------------------------------
+def assegna_mesi(groups, day, anno, mesi):
+    """Assegna i gruppi (giorno-settimana + nomi) ai mesi usando il calendario.
+    Ritorna lista di (mese, group) oppure None se ambigua/impossibile."""
+    n = len(groups)
+    solutions = []
+    for idxs in combinations(range(len(mesi)), n):
+        ok = True
+        for g, mi in zip(groups, idxs):
+            m2 = re.match(r'^(\d{1,2})\s+(lun|mar|mer|gio|ven|sab|dom)(?=\s|[A-ZÀÈÉÌÒÙ])', g, re.I)
+            if not m2: ok = False; break
+            try:
+                d = dt.date(anno, MESI[mesi[mi]], int(m2.group(1)))
+            except ValueError:
+                ok = False; break
+            if d.weekday() != GIORNI_BREVI[m2.group(2).lower()]:
+                ok = False; break
+        if ok:
+            solutions.append(idxs)
+    if len(solutions) == 1:
+        return list(zip([mesi[k] for k in solutions[0]], groups))
+    return None
+
+def parse_griglia(i, ambito, anno, mesi_bande, modalita):
+    """modalita: 'diurno_notturno' (Gualdo Tadino) oppure 'localita' (Cerreto)."""
+    n0 = len(OUT_TURN); skipped = []
+    banda = -1
+    for raw in txt(i).splitlines():
+        line = norm(raw); low = low_norm(raw)
+        if not re.match(r'^\d{1,2}\s', line):
+            for bi, banda_mesi in enumerate(mesi_bande):
+                if any(re.search(r'\b'+m+r'\b', low) for m in banda_mesi):
+                    banda = bi
+            continue
+        if banda < 0: continue
+        mesi = mesi_bande[banda]
+        # gruppi: numero + weekday (anche attaccato alla locality, es. "gioSCHEGGINO")
+        matches = list(re.finditer(r'(\d{1,2})\s+(lun|mar|mer|gio|ven|sab|dom)(?=\s|[A-ZÀÈÉÌÒÙ])', line, re.I))
+        if not matches: continue
+        groups = []
+        for k, m in enumerate(matches):
+            end = matches[k+1].start() if k+1 < len(matches) else len(line)
+            groups.append(line[m.start():end].strip())
+        day = int(matches[0].group(1))
+        if any(int(re.match(r'^(\d{1,2})', g).group(1)) != day for g in groups):
+            skipped.append('GIORNI-MISTI: ' + line[:120]); continue
+        assegnazione = assegna_mesi(groups, day, anno, mesi)
+        if assegnazione is None:
+            skipped.append('MESE-AMBIGUO: ' + line[:120]); continue
+        for mese_nome, g in assegnazione:
+            m2 = re.match(r'^(\d{1,2})\s+(lun|mar|mer|gio|ven|sab|dom)\s*(.+)$', g, re.I)
+            day2, wd, nomi = m2.groups()
+            d = dt.date(anno, MESI[mese_nome], int(day2))
+            if modalita == 'diurno_notturno':
+                tokens = norm(nomi).split()
+                if len(tokens) != 2:
+                    skipped.append('NOMI-AMBIGUI: ' + g); continue
+                add(ambito, d, d, 'diurno', [{'nome': tokens[0].upper()}], fonte=url(i), fine_inclusiva=True)
+                add(ambito, d, d, 'notturno', [{'nome': tokens[1].upper()}], fonte=url(i), fine_inclusiva=True)
+            else:
+                loc = norm(nomi).title()
+                add(ambito, d, d, 'reperibilita', [{'nome': 'Farmacia di ' + loc}],
+                    note='Locale di turno: ' + loc, fonte=url(i), fine_inclusiva=True)
+    # validazione di copertura: ogni giorno dei mesi della banda deve essere presente
+    for banda_mesi in mesi_bande:
+        for mese_nome in banda_mesi:
+            mese = MESI[mese_nome]
+            if mese == 12:
+                d = dt.date(anno, 12, 31); fine_mese = d
+                d = dt.date(anno, mese, 1)
+            else:
+                d = dt.date(anno, mese, 1)
+                fine_mese = dt.date(anno, mese + 1, 1) - dt.timedelta(days=1)
+            while d <= fine_mese:
+                presenti = [t for t in OUT_TURN[n0:] if t['inizio'] == d.isoformat()]
+                if not presenti:
+                    skipped.append('COPERTURA-MANCANTE: ' + d.isoformat())
+                d += dt.timedelta(days=1)
+    report(i, 'griglia_' + modalita, len(OUT_TURN)-n0, skipped[:14])
+
+# ---------------------------------------------------------------------------
+def parse_data_localita(i, ambito, tipo='festivo', orario='09:00-13:00 e 16:00-20:00'):
+    n0 = len(OUT_TURN)
+    for raw in txt(i).splitlines():
+        m = re.match(r'^(\d{2}/\d{2}/\d{4})\s+([A-ZÀÈÉÌÒÙ\' ]+?)(?:\s{2,}(.+))?$', raw.strip())
+        if m:
+            d = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
+            nome = norm(m.group(2))
+            fest = norm(m.group(3)) if m.group(3) else ''
+            if len(nome) < 3: continue
+            add(ambito, d, d, tipo, [{'nome': 'Farmacia di ' + nome.title()}],
+                orario=orario, note=('Festività: ' + fest) if fest else '',
+                fonte=url(i), fine_inclusiva=True)
+    report(i, 'data_localita', len(OUT_TURN)-n0, [])
+
+# ---------------------------------------------------------------------------
+def parse_terni_rurale(i, ambito, due_colonne=False):
+    """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
+    n0 = len(OUT_TURN); skipped = []
+    sezione = 'settimanale'
+    orario_sezione = ''
+    for raw in txt(i).splitlines():
+        line = norm(raw); low = low_norm(raw)
+        if not line: continue
+        if any(k in low for k in ('azienda unità', 'dipartimento assistenza', 'turni delle farmacie',
+                                   'gennaio 20', 'da sabato ore 9')):
+            continue
+        if 'diurni da luned' in low:
+            sezione = 'diurni'; continue
+        if low.startswith('sabato') and 'dalle' in low:
+            sezione = 'sabato'; continue
+        if low == 'sabato':
+            sezione = 'sabato'; continue
+        if 'domeniche e feste infrasettimanali' in low:
+            sezione = 'feste'; orario_sezione = '09:00-20:00'; continue
+        if low == 'domenica' or low.startswith('domenica '):
+            sezione = 'domenica'; orario_sezione = '09:00-20:00'; continue
+        if 'feste infrasettimanali' in low:
+            sezione = 'feste'; orario_sezione = '09:00-20:00'; continue
+        if 'servizio notturno' in low or 'reperibilità notturna' in low:
+            sezione = 'notturno'; orario_sezione = '20:00-09:00'; continue
+        if 'da luned' in low and 'ore' in low:
+            sezione = 'notturno'; orario_sezione = norm(raw); continue
+        # date singole "IL 01/01/2027 PALLOTTA"
+        m = re.match(r'^IL\s+(\d{2}/\d{2}/\d{4})\s+(.+)$', line)
+        if m:
+            d = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
+            add(ambito, d, d, 'festivo', [{'nome': norm(m.group(2))}],
+                orario=orario_sezione, fonte=url(i), fine_inclusiva=True)
+            continue
+        # range settimanali (sulla riga grezza per preservare le colonne)
+        m = re.match(r'^DAL\s+(\d{2}/\d{2}/\d{4})\s+AL\s+(\d{2}/\d{2}/\d{4})\s*:?\s*(.+)$', raw.strip())
+        if m:
+            d1 = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
+            d2 = dt.datetime.strptime(m.group(2), '%d/%m/%Y').date()
+            parti = [p.strip() for p in re.split(r'\s{2,}', m.group(3)) if p.strip()]
+            tipo = {'domenica':'festivo','feste':'festivo','notturno':'notturno'}.get(sezione, 'settimanale')
+            if due_colonne and len(parti) >= 2:
+                farmacie = [{'nome': norm(parti[0]), 'ruolo': 'turno'},
+                            {'nome': norm(' '.join(parti[1:])), 'ruolo': 'appoggio'}]
+            else:
+                farmacie = [{'nome': norm(' '.join(parti))}] if parti else []
+            add(ambito, d1, d2, tipo, farmacie,
+                orario=orario_sezione or ('09:00-09:00 (da sabato a sabato)' if tipo=='settimanale' else ''),
+                fonte=url(i))
+            continue
+        # liste di rotazione senza date -> note
+        if sezione in ('diurni', 'sabato') and re.search(r'[A-Za-z]{3}', line):
+            note(ambito, f"Rotazione {sezione}: {line}")
+        elif re.search(r'[A-Za-z]{4}', line) and len(line) > 25:
+            if any(k in low for k in ('farmacia', 'servizio', 'reperibil', 'orari', 'assicurato',
+                                      'chiusura', 'ferie', 'aperta', 'turno')):
+                note(ambito, line)
+            else:
+                skipped.append(line)
+    report(i, 'terni_rurale', len(OUT_TURN)-n0, skipped[:10])
+
+# ---------------------------------------------------------------------------
+def parse_terni_urbane(i, ambito):
+    n0 = len(OUT_TURN)
+    sezione = None
+    for raw in txt(i).splitlines():
+        line = norm(raw); low = low_norm(raw)
+        if 'domeniche e feste infrasettimanali' in low:
+            sezione = 'feste'; continue
+        if 'servizio notturno' in low or 'servizio nuiturno' in low:
+            sezione = 'notturno'; continue
+        if 'diurni da luned' in low:
+            sezione = 'diurni'; continue
+        if 'sabato pomeriggio' in low:
+            sezione = 'sabato'; continue
+        if sezione == 'feste':
+            m = re.match(r'^(\d{2}/\d{2}/\d{4})(\*)?\s+(.+)$', line)
+            if m:
+                d = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
+                parti = [p.strip() for p in re.split(r'\s{2,}', raw.strip()) if p.strip()]
+                parti = [p for p in parti if not re.match(r'^\d{2}/\d{2}/\d{4}', p)]
+                farmacie = []
+                if len(parti) >= 1: farmacie.append({'nome': norm(parti[0]), 'ruolo': 'turno'})
+                if len(parti) >= 2: farmacie.append({'nome': norm(parti[1]), 'ruolo': 'appoggio'})
+                add(ambito, d, d, 'festivo', farmacie, orario='09:00-20:00',
+                    note='Festività infrasettimanale' if m.group(2) else '',
+                    fonte=url(i), fine_inclusiva=True)
+                continue
+        if sezione == 'notturno':
+            m = re.match(r'^DAL\s+(\d{2}/\d{2}/\d{4})\s+AL\s+(\d{2}/\d{2}/\d{4})\s+(.+)$', line)
+            if m:
+                d1 = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
+                d2 = dt.datetime.strptime(m.group(2), '%d/%m/%Y').date()
+                add(ambito, d1, d2, 'notturno', [{'nome': norm(m.group(3))}],
+                    orario='20:00-09:00 (di lunedì)', fonte=url(i))
+                continue
+        if sezione in ('diurni', 'sabato') and line and not line.startswith(('AZIENDA','DIPARTIMENTO')):
+            if re.search(r'[A-Za-z]{3}', line) and not re.match(r'^\d{2}/\d{2}/\d{4}', line):
+                note(ambito, f"Rotazione {sezione}: {line}")
+    report(i, 'terni_urbane', len(OUT_TURN)-n0, [])
+
+# ---------------------------------------------------------------------------
+def parse_cascia(i, ambito):
+    n0 = len(OUT_TURN)
+    for raw in txt(i).splitlines():
+        line = norm(raw)
+        m = re.match(r'^DAL\s+(\d{2}/\d{2}/\d{4})\s+AL\s+(\d{2}/\d{2}/\d{4})\s*:?\s*(.+)$', line)
+        if m:
+            d1 = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
+            d2 = dt.datetime.strptime(m.group(2), '%d/%m/%Y').date()
+            add(ambito, d1, d2, 'reperibilita', [{'nome': norm(m.group(3))}],
+                orario='Reperibilità diurna e notturna; domeniche e festività aperta 09:30-13:00',
+                fonte=url(i), fine_inclusiva=True)
+        elif 'reperibilità' in low_norm(line) or 'sempre aperta' in low_norm(line):
+            note(ambito, line)
+    report(i, 'cascia', len(OUT_TURN)-n0, [])
+
+# ---------------------------------------------------------------------------
+def parse_date_header(line, anno_base, periodo):
+    """periodo: 'dic' (file di dicembre) oppure 'gen' (file di gennaio)."""
+    low = low_norm(line)
+    def anno_per(mese):
+        if periodo == 'dic':
+            return anno_base + 1 if mese == 1 else anno_base
+        else:
+            return anno_base - 1 if mese == 12 else anno_base
+    m = re.match(rf"^dal\s+(\d{{1,2}})°?\s+al\s+(\d{{1,2}})\s+{MESI_PAT}\b", low)
+    if m:
+        d1, d2, mon = int(m.group(1)), int(m.group(2)), MESI[m.group(3)]
+        return ('range', dt.date(anno_per(mon), mon, d1), dt.date(anno_per(mon), mon, d2), True)
+    m = re.match(rf"^da\s+{GIORNI_PAT}?\s*(\d{{1,2}})?\s*{MESI_PAT}?\s*a\s+{GIORNI_PAT}?\s*(\d{{1,2}})\s+{MESI_PAT}", low)
+    if m and m.group(3) and m.group(6):
+        d1, mon1 = int(m.group(2)), MESI[m.group(3)]
+        d2, mon2 = int(m.group(5)), MESI[m.group(6)]
+        return ('range', dt.date(anno_per(mon1), mon1, d1), dt.date(anno_per(mon2), mon2, d2), True)
+    m = re.match(rf"^da\s+{GIORNI_PAT}\s+(\d{{1,2}})\s+a\s+{GIORNI_PAT}\s+(\d{{1,2}})\s+{MESI_PAT}", low)
+    if m:
+        d1, d2, mon = int(m.group(2)), int(m.group(4)), MESI[m.group(5)]
+        return ('range', dt.date(anno_per(mon), mon, d1), dt.date(anno_per(mon), mon, d2), False)
+    if re.search(MESI_PAT, low) and re.search(GIORNI_PAT, low):
+        # ogni data appartiene al mese che la SEGUE nell'header
+        tokens = re.findall(rf"{GIORNI_PAT}'?\s+(\d{{1,2}})|{MESI_PAT}", low)
+        pending = []
+        date_list = []
+        for wd_str, day, mon_str in tokens:
+            if mon_str:
+                mon = MESI[mon_str]
+                for w, dy in pending:
+                    try:
+                        date_list.append((dt.date(anno_per(mon), mon, int(dy)), GIORNI.get(w)))
+                    except ValueError:
+                        pass
+                pending = []
+            elif wd_str:
+                pending.append((wd_str, day))
+        if date_list:
+            return ('date', date_list)
+    return None
+
+def parse_distretto(i, ambito, anno_base, periodo):
+    n0 = len(OUT_TURN); skipped = []
+    ctx_date = None
+    ctx_servizio = None
+    for raw in txt(i).splitlines():
+        line = norm(raw); low = low_norm(raw)
+        if not line: continue
+        if any(k in low for k in ('decisione amministrativa', 'regolamentazione dei turni',
+                                  "scarica l'app", 'app: "turni', 'situato', 'situate nei',
+                                  'situate nel', 'guardia medica', 'emergen')) or low.startswith('tel'):
+            continue
+        is_header_servizio = any(k in low for k in ('sono aperte', 'servizio', 'orario apertura',
+                                                     'reperibilit'))
+        farm = None if is_header_servizio else split_farmacia_riga(raw)
+        if farm and ctx_date is not None:
+            tipo, orario = ctx_servizio if ctx_servizio else ('festivo', '09:00-13:00 e 16:00-20:00')
+            if ctx_date[0] == 'range':
+                _, d1, d2, incl = ctx_date
+                add(ambito, d1, d2, tipo, [farm], orario=orario, fonte=url(i), fine_inclusiva=incl)
+            else:
+                for d, wd in ctx_date[1]:
+                    add(ambito, d, d, tipo, [farm], orario=orario, fonte=url(i),
+                        fine_inclusiva=True, check_weekday=wd)
+            continue
+        parsed = parse_date_header(line, anno_base, periodo)
+        if parsed:
+            ctx_date = parsed
+            ctx_servizio = None
+            continue
+        if 'reperibilit' in low:
+            ctx_servizio = ('reperibilita', '13:00-16:00 e 20:00-09:00'); continue
+        if 'servizio' in low and 'tutti i giorni' in low:
+            # servizio esteso a tutto il mese del documento
+            mese = 12 if periodo == 'dic' else 1
+            inizio_mese = dt.date(anno_base, mese, 1)
+            fine_mese = (dt.date(anno_base + (1 if mese == 12 else 0), (mese % 12) + 1, 1)
+                         - dt.timedelta(days=1))
+            ctx_date = ('range', inizio_mese, fine_mese, True)
+        if 'servizio notturno' in low:
+            ctx_servizio = ('notturno', '20:00-09:00')
+            if ctx_date is None:
+                mese = 12 if periodo == 'dic' else 1
+                ctx_date = ('range', dt.date(anno_base,mese,1),
+                            (dt.date(anno_base + (1 if mese==12 else 0), (mese % 12) + 1, 1)
+                             - dt.timedelta(days=1)), True)
+            continue
+        if 'diurno continuato' in low:
+            ctx_servizio = ('diurno_continuato', '13:00-16:00'); continue
+        if 'servizio' in low and '13' in low and '16' in low and '20' in low and '24' in low:
+            ctx_servizio = ('diurno_notturno', '13:00-16:00 e 20:00-24:00'); continue
+        if 'servizio' in low and '13' in low and '16' in low:
+            ctx_servizio = ('diurno_continuato', '13:00-16:00'); continue
+        if 'sono aperte' in low or 'orario apertura' in low:
+            ctx_servizio = ('festivo', '09:00-13:00 e 16:00-20:00'); continue
+        if re.search(r'[A-Za-z]{4}', line):
+            skipped.append(line)
+    report(i, 'distretto', len(OUT_TURN)-n0, skipped[:12])
+
+# ---------------------------------------------------------------------------
+def main():
+    for i, amb in [(2,'bevagna'),(3,'bevagna'),(26,'montefalco'),(27,'montefalco'),
+                   (49,'spello'),(50,'spello'),(83,'trevi'),(84,'trevi')]:
+        parse_festivo_annuale(i, amb, '09:00-13:00')
+    for i, amb in [(28,'norcia'),(29,'norcia'),(30,'nocera-valtopina'),(31,'nocera-valtopina')]:
+        parse_settimanale(i, amb)
+    parse_mensile_giornaliero(16, 'foligno', 12, 2026, notturno=True)
+    parse_mensile_giornaliero(17, 'foligno', 1, 2027, notturno=True)
+    parse_mensile_giornaliero(51, 'spoleto', 12, 2026, notturno=False)
+    parse_mensile_giornaliero(52, 'spoleto', 1, 2027, notturno=False)
+    parse_griglia(20, 'gualdo-tadino', 2026,
+        [['gennaio','febbraio','marzo','aprile','maggio','giugno'],
+         ['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'diurno_notturno')
+    parse_griglia(6, 'cerreto-scheggino-sellano', 2026,
+        [['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'localita')
+    parse_griglia(7, 'cerreto-scheggino-sellano', 2027,
+        [['gennaio','febbraio','marzo','aprile','maggio','giugno'],
+         ['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'localita')
+    parse_data_localita(18, 'san-terenziano-et-altri')
+    parse_cascia(4, 'cascia-monteleone')
+    parse_cascia(5, 'cascia-monteleone')
+    parse_terni_urbane(53, 'terni')
+    parse_terni_urbane(54, 'terni')
+    parse_terni_rurale(55, 'orvieto', due_colonne=True)
+    parse_terni_rurale(56, 'orvieto', due_colonne=True)
+    for i, amb in [(58,'porano'),(60,'narni'),(62,'amelia'),(64,'acquasparta-et-altri'),
+                   (66,'arrone-et-altri'),(68,'baschi-et-altri'),(70,'alviano-et-altri'),
+                   (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
+                   (78,'calvi-otricoli')]:
+        parse_terni_rurale(i, amb)
+    parse_distretto(0, 'assisi-et-altri', 2026, 'dic')
+    parse_distretto(1, 'assisi-et-altri', 2027, 'gen')
+    parse_distretto(24, 'media-valle-del-tevere', 2026, 'dic')
+    parse_distretto(25, 'media-valle-del-tevere', 2027, 'gen')
+    parse_distretto(81, 'trasimeno', 2026, 'dic')
+    parse_distretto(82, 'trasimeno', 2027, 'gen')
+    for k in range(32, 49):
+        if k <= 36:
+            parse_distretto(k, 'perugia-et-altri', 2026, 'dic')
+        else:
+            parse_distretto(k, 'perugia-et-altri', 2027, 'gen')
+
+    # deduplicazione: stesso ambito/periodo/tipo/orario/farmacie (nomi normalizzati)
+    seen = set()
+    deduped = []
+    for t in OUT_TURN:
+        key = (t['ambito'], t['inizio'], t['fine'], t['tipo'], t['orario'],
+               tuple(sorted(re.sub(r'[^a-z0-9]', '', f['nome'].lower()) for f in t['farmacie'])))
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(t)
+    print(f"Deduplicazione: {len(OUT_TURN)} -> {len(deduped)}")
+    OUT_TURN.clear()
+    OUT_TURN.extend(deduped)
+
+    json.dump(OUT_TURN, open(f'{WORK}/turni_raw.json','w'), indent=1, ensure_ascii=False)
+    json.dump(OUT_NOTE, open(f'{WORK}/note_raw.json','w'), indent=1, ensure_ascii=False)
+    json.dump(REPORT, open(f'{WORK}/report_raw.json','w'), indent=1, ensure_ascii=False)
+    json.dump(ERRORI, open(f'{WORK}/errori_raw.json','w'), indent=1, ensure_ascii=False)
+    print(f"Record totali: {len(OUT_TURN)}  |  Errori di validazione: {len(ERRORI)}")
+    for r in REPORT:
+        print(f"  file {r['file']:02d} [{r['parser']:22s}] record={r['record']:4d} saltate={len(r['righeSaltate'])}")
+
+if __name__ == '__main__':
+    main()
