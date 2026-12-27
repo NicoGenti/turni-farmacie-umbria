@@ -39,7 +39,11 @@ def txt(i):
     return open(p).read()
 
 def url(i):
-    return BASE + LINKS[i]['url']
+    path = LINKS[i]['url']
+    if not (path.startswith('/') and not path.startswith('//')
+            and '\\' not in path and '@' not in path):
+        raise ValueError(f'URL fonte non relativo, rifiutato: {path!r}')
+    return BASE + path
 
 def add(ambito, inizio, fine, tipo, farmacie, orario='', note='', fonte=None,
         fine_inclusiva=False, check_weekday=None):

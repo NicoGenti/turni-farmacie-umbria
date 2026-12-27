@@ -121,7 +121,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
           id="data"
           type="date"
           value={dataISO}
-          onChange={(e) => setDataISO(e.target.value)}
+          onChange={(e) => { if (e.target.value) setDataISO(e.target.value) }}
           className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base sm:w-auto"
         />
       </fieldset>

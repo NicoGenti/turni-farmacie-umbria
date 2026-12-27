@@ -14,6 +14,11 @@ BASE = 'https://www.umbria.federfarma.it'
 PAGINA = BASE + '/Home/Servizi-al-cittadino/Turni-farmacie.aspx'
 WORK = os.environ.get('TURNI_WORK', '/tmp/turni')
 
+def path_relativo(href):
+    """Solo path relativi semplici: BASE + href deve restare sullo stesso host.
+    Rifiuta scheme assoluti, userinfo (@), protocol-relative (//) e backslash."""
+    return href.startswith('/') and not href.startswith('//') and '\\' not in href and '@' not in href
+
 def main():
     os.makedirs(f'{WORK}/pdfs', exist_ok=True)
     os.makedirs(f'{WORK}/txt2', exist_ok=True)
@@ -25,7 +30,7 @@ def main():
     links = []
     for a in soup.find_all('a', href=True):
         href = a['href']
-        if 'getattachment' in href and 'Turni-farmacie' in href:
+        if 'getattachment' in href and 'Turni-farmacie' in href and path_relativo(href):
             comune = None
             el = a
             for _ in range(6):

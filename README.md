@@ -27,6 +27,7 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 ## Stack
 
 React 18 + Vite 5 + Tailwind CSS 3. Dataset statico in `data/turni.json` (importato nel bundle).
+Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessuna richiesta a servizi esterni a runtime.
 
 ## Avvio
 
