@@ -11,6 +11,9 @@ LINKS = json.load(open(f'{WORK}/links_full.json'))
 TURNI = json.load(open(f'{WORK}/turni_raw.json'))
 NOTE = json.load(open(f'{WORK}/note_raw.json'))
 REPORT = json.load(open(f'{WORK}/report_raw.json'))
+for r in REPORT:
+    if r['file'] in (85, 86):
+        r['ambito'] = 'UMBERTIDE'
 
 
 from fonti_util import url_fonte
@@ -19,8 +22,9 @@ def url(i):
     return url_fonte(BASE, LINKS[i]['url'])
 
 def fonte(i, strutturato):
+    comune = 'UMBERTIDE' if i in (85, 86) else LINKS[i]['comune_guess']
     return {'etichetta': LINKS[i]['text'], 'url': url(i), 'strutturato': strutturato,
-            'comune': LINKS[i]['comune_guess']}
+            'comune': comune}
 
 # id, nome, comuni (solo se espliciti nella fonte), provincia, fonti (indice, strutturato)
 AMBITI = [
@@ -71,7 +75,7 @@ AMBITI = [
     ('fornole-nera-montoro', 'Fornole · Nera Montoro', ['Fornole','Nera Montoro'], 'TR', [(79,0),(80,0)]),
     ('trasimeno', 'Trasimeno', [], 'PG', [(81,1),(82,1)]),
     ('trevi', 'Trevi', ['Trevi'], 'PG', [(83,1),(84,1)]),
-    ('umbertide', 'Umbertide', ['Umbertide'], 'PG', [(85,0),(86,0)]),
+    ('umbertide', 'Umbertide', ['Umbertide'], 'PG', [(85,1),(86,1)]),
 ]
 
 ambiti_out = []
@@ -175,6 +179,24 @@ lines.append('I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fasci
              'validazione contro calendario e festività (inclusa Pasqua) e controllo di continuità '
              'della rotazione. Il dato verificato è committato in scripts/dati_ocr/ e consumato da '
              'estrai_turni.py.\n')
+lines.append('\n### Umbertide — verifica OCR 2026–2027\n')
+lines.append('- **730 giorni, 1.460 record** (730 diurni + 730 notturni), con diurno e notturno '
+             'coincidenti in ogni riga del PDF. 708 giorni concordanti tra OCR integrale e OCR '
+             'dei blocchi mensili; i conflitti dell\'11/01/2026 (COMUNALE 2), 03/03/2026 '
+             '(COMUNALE 1) e 01/11/2026 (COMUNALE 2), insieme alle 19 code di dicembre lette '
+             'da un solo canale, sono confermati da OCR del blocco e zoom 3x.\n')
+lines.append('- Rotazione settimanale lunedì-domenica `COMUNALE 2 → BURELLI → COMUNALE 1`. '
+             'Le 16 deviazioni confermate da almeno due letture sono: 2026-01-01 COMUNALE 2; '
+             '2026-01-06 COMUNALE 1; 2026-05-01 COMUNALE 1; 2026-06-02 BURELLI; '
+             '2026-08-15 COMUNALE 2; 2026-12-08 BURELLI; 2026-12-25 COMUNALE 2; '
+             '2027-01-01 BURELLI; 2027-01-06 COMUNALE 2; 2027-03-29 COMUNALE 1; '
+             '2027-05-01 BURELLI; 2027-06-02 COMUNALE 2; 2027-09-08 COMUNALE 1; '
+             '2027-11-01 COMUNALE 2; 2027-12-08 COMUNALE 1; 2027-12-25 BURELLI. '
+             'Tutte cadono in festività, incluse Pasquetta 2027, Ognissanti e la festa locale '
+             'della Madonna della Reggia (08/09).\n')
+lines.append('- Normalizzazione tipografica documentata: l\'08/12/2027 la cella NOTTURNO '
+             'stampa `COMUNALE1` senza spazio, normalizzata a `COMUNALE 1` nel vocabolario '
+             'chiuso. Nessuna data è stata corretta e nessuna farmacia è stata interpolata.\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))

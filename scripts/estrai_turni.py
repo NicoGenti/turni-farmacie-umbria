@@ -550,6 +550,43 @@ def parse_gubbio_ocr():
     print(f'  OCR Gubbio: {len(righe)} giorni, rotture rotazione confermate: {len(rotture)}, '
           f'avvisi: {len(avvisi)}')
 
+UMBERTIDE_VOCABOLARIO = ['COMUNALE 1', 'COMUNALE 2', 'BURELLI']
+UMBERTIDE_ROTAZIONE = ['COMUNALE 2', 'BURELLI', 'COMUNALE 1']
+
+def parse_umbertide_ocr():
+    """File 85 (2026) e 86 (2027): turni quotidiani di Umbertide."""
+    from verifica_ocr import carica_csv, valida
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'umbertide.csv')
+    righe = carica_csv(percorso)
+    errori, rotture, avvisi = valida(
+        righe, UMBERTIDE_VOCABOLARIO, festivi_locali=('09-08',),
+        rotazione=UMBERTIDE_ROTAZIONE, diurno_quotidiano=True,
+        rotazione_settimanale=True)
+    if errori:
+        raise SystemExit('Validazione OCR Umbertide fallita:\n' + '\n'.join(errori))
+    note('umbertide',
+         'PDF scannerizzato vettorizzato senza text layer: 730 giorni con diurno e notturno '
+         'quotidiani coincidenti, estratti con OCR assistito a canali indipendenti. 708 giorni '
+         'concordanti tra OCR integrale e blocchi mensili; i conflitti dell\'11/01/2026, '
+         '03/03/2026 e 01/11/2026 e le 19 code di dicembre lette da un solo canale sono stati '
+         'confermati con OCR del blocco e zoom 3x. Rotazione settimanale lunedì-domenica '
+         'COMUNALE 2 → BURELLI → COMUNALE 1: 16 deviazioni, tutte in festività (incluse '
+         'Pasquetta, Ognissanti e Madonna della Reggia 08/09) e confermate da almeno due '
+         'letture. L\'08/12/2027 il NOTTURNO stampa "COMUNALE1" senza spazio: normalizzazione '
+         'tipografica a "COMUNALE 1", senza cambiare farmacia.')
+    for r in righe:
+        i = 85 if r['data'].year == 2026 else 86
+        iso = r['data'].isoformat()
+        add('umbertide', iso, iso, 'diurno',
+            [{'nome': r['diurno']}], note='', fonte=url(i), fine_inclusiva=True)
+        add('umbertide', iso, iso, 'notturno',
+            [{'nome': r['notturno']}], note='', fonte=url(i), fine_inclusiva=True)
+    report(85, 'umbertide_ocr', sum(2 for r in righe if r['data'].year == 2026), [])
+    report(86, 'umbertide_ocr', sum(2 for r in righe if r['data'].year == 2027), [])
+    print(f'  OCR Umbertide: {len(righe)} giorni, {2 * len(righe)} record, '
+          f'rotture rotazione confermate: {len(rotture)}, avvisi: {len(avvisi)}')
+
 # ---------------------------------------------------------------------------
 def main():
     for i, amb in [(2,'bevagna'),(3,'bevagna'),(26,'montefalco'),(27,'montefalco'),
@@ -593,6 +630,7 @@ def main():
         else:
             parse_distretto(k, 'perugia-et-altri', 2027, 'gen')
     parse_gubbio_ocr()
+    parse_umbertide_ocr()
 
     # deduplicazione: stesso ambito/periodo/tipo/orario/farmacie (nomi normalizzati)
     seen = set()

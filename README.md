@@ -54,7 +54,7 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 
 | File | Contenuto |
 |---|---|
-| `data/turni.json` | Dataset: 36 ambiti, ~3.800 turni strutturati, fonti PDF, note |
+| `data/turni.json` | Dataset: 36 ambiti, ~6.100 turni strutturati, fonti PDF, note |
 | `data/report.md` | Report di estrazione: copertura per ambito, righe non parsate, validazioni, correzioni di refusi delle fonti |
 | `scripts/` | Pipeline riproducibile di download ed estrazione dai PDF |
 
@@ -68,7 +68,7 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 4. Deduplicazione dei record identici provenienti da PDF sovrapposti.
 
 **26 PDF sono scansioni** il cui OCR produce errori sui nomi delle farmacie: per quei documenti
-(i 7 ambiti `solo_pdf` e le fonti 2026 di alcuni ambiti parziali) l'app mostra il link al PDF
+(i 5 ambiti `solo_pdf` e le fonti 2026 di alcuni ambiti parziali) l'app mostra il link al PDF
 invece di dati non affidabili. Dettagli in `data/report.md`.
 
 > **Disclaimer**: i dati sono estratti automaticamente dai PDF ufficiali. Prima della pubblicazione

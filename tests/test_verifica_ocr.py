@@ -165,6 +165,34 @@ class TestGubbioStaging(unittest.TestCase):
         self.assertEqual(sum(1 for r in righe if r['diurno']), 124)
 
 
+class TestUmbertideStaging(unittest.TestCase):
+    VOCAB = ['COMUNALE 1', 'COMUNALE 2', 'BURELLI']
+    ROTAZIONE = ['COMUNALE 2', 'BURELLI', 'COMUNALE 1']
+    DEVIAZIONI = {
+        '2026-01-01', '2026-01-06', '2026-05-01', '2026-06-02',
+        '2026-08-15', '2026-12-08', '2026-12-25', '2027-01-01',
+        '2027-01-06', '2027-03-29', '2027-05-01', '2027-06-02',
+        '2027-09-08', '2027-11-01', '2027-12-08', '2027-12-25',
+    }
+
+    def test_csv_umbertide_valido(self):
+        righe = carica_csv(str(ROOT / 'scripts' / 'dati_ocr' / 'umbertide.csv'))
+        self.assertEqual(len(righe), 730)
+        self.assertEqual(righe[0]['data'], dt.date(2026, 1, 1))
+        self.assertEqual(righe[-1]['data'], dt.date(2027, 12, 31))
+        errori, rotture, avvisi = valida(
+            righe, self.VOCAB, festivi_locali=('09-08',), rotazione=self.ROTAZIONE,
+            diurno_quotidiano=True, rotazione_settimanale=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        self.assertEqual({r.split(':')[0] for r in rotture}, self.DEVIAZIONI)
+        for iso in self.DEVIAZIONI:
+            self.assertTrue(festivo(dt.date.fromisoformat(iso), festivi_locali=('09-08',)), iso)
+        self.assertEqual(sum(1 for r in righe if r['diurno']), 730)
+        self.assertEqual(sum(1 for r in righe if r['notturno']), 730)
+        self.assertTrue(all(r['diurno'] == r['notturno'] for r in righe))
+
+
 class TestGubbioDataset(unittest.TestCase):
     """Il dataset finale deve contenere i turni strutturati di Gubbio,
     con un notturno per ogni giorno e diurni solo nei festivi."""
@@ -192,6 +220,46 @@ class TestGubbioDataset(unittest.TestCase):
             self.assertEqual(t['inizio'], t['fine'])
         nomi = {f['nome'] for t in turni for f in t['farmacie']}
         self.assertTrue(nomi <= set(TestGubbioStaging.VOCAB))
+
+
+class TestUmbertideDataset(unittest.TestCase):
+    def test_copertura_umbertide(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'umbertide')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 1460)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertEqual([f['comune'] for f in ambito['fonti']], ['UMBERTIDE', 'UMBERTIDE'])
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'umbertide']
+        self.assertEqual(len(turni), 1460)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'diurno'), 730)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'notturno'), 730)
+        per_giorno = {}
+        for t in turni:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertEqual(len(t['farmacie']), 1)
+            per_giorno.setdefault(t['inizio'], {})[t['tipo']] = t['farmacie'][0]['nome']
+        self.assertEqual(len(per_giorno), 730)
+        for anno in (2026, 2027):
+            d = dt.date(anno, 1, 1)
+            while d.year == anno:
+                giorni = per_giorno[d.isoformat()]
+                self.assertEqual(set(giorni), {'diurno', 'notturno'}, d)
+                self.assertEqual(giorni['diurno'], giorni['notturno'], d)
+                d += dt.timedelta(days=1)
+        nomi = {f['nome'] for t in turni for f in t['farmacie']}
+        self.assertTrue(nomi <= set(TestUmbertideStaging.VOCAB))
+        attesi = {
+            '2026-01-11': 'COMUNALE 2',
+            '2026-03-03': 'COMUNALE 1',
+            '2026-11-01': 'COMUNALE 2',
+            '2027-12-08': 'COMUNALE 1',
+            '2027-12-25': 'BURELLI',
+        }
+        for iso, nome in attesi.items():
+            self.assertEqual(per_giorno[iso]['notturno'], nome, iso)
 
 
 if __name__ == '__main__':
