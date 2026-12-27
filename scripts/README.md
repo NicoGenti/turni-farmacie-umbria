@@ -29,10 +29,79 @@ python3 scripts/assembla_dataset.py
   con giorno della settimana esplicito contro il calendario reale. Le griglie mensili vengono
   inoltre controllate per la copertura completa dei giorni.
 - I PDF scannerizzati (individuati in `scarica_fonti.py` con meno di 200 caratteri di testo)
-  non vengono convertiti: l'OCR disponibile produce errori sui nomi delle farmacie.
-  Per digitalizzarli serve un OCR di qualità con verifica umana; i record prodotti andranno
-  comunque validati contro il PDF prima della pubblicazione.
+  si convertono solo con il flusso «OCR assistito» descritto sotto: OCR grezzo non pubblicabile,
+  ogni cella deve superare vocabolario chiuso, doppia lettura e validazioni di `verifica_ocr.py`.
+  Gli ambiti non ancora estratti restano `solo_pdf` e rimandano al PDF ufficiale.
 - Le righe non parsate sono elencate in `data/report.md` per la revisione manuale.
 - I range con inizio successivo alla fine vengono scartati e segnalati; i refusi dei PDF sorgenti
   corretti solo quando la sequenza del documento li rende inequivocabili sono elencati in
   `data/report.md` («Correzioni applicate a refusi dei PDF sorgenti») e nella nota del record.
+
+## OCR assistito per i PDF scannerizzati
+
+Alcuni PDF di Federfarma sono scansioni prive di text layer. Quelli della famiglia
+«ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica, Città di Castello) sono
+scansioni **vettorizzate e ruotate di 90°**: niente testo, niente immagini, solo
+migliaia di tracciati che disegnano i glifi. L'OCR diretto su questi file produce
+nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
+
+### Flusso (per ciascun ambito)
+
+1. **Render e rotazione**: `pymupdf` a 300 dpi, rotazione di 90° per riportare la
+   tabella in orientamento di lettura.
+2. **Canale A — OCR integrale**: OCR dell'intera pagina ruotata; 12 blocchi mensili
+   con colonne giorno/giorno-settimana/DIURNO/NOTTURNO.
+3. **Canale B — OCR per blocco**: OCR dei singoli blocchi mensili ritagliati
+   (attenzione: l'ultimo mese di ogni fascia, giugno e dicembre, occupa un
+   "settimo slot" più a destra della pagina, oltre la griglia dei primi cinque).
+4. **Vocabolario chiuso**: i nomi delle farmacie dell'ambito si censiscono
+   prima (elenco farmacie del comune) e ogni cella deve mapparvi; niente
+   trascrizioni libere.
+5. **Validazione** con `verifica_ocr.py`: weekday contro calendario reale,
+   diurno presente esattamente nei festivi (Pasqua inclusa; festività locali
+   con `--festivi-locali`, es. Sant'Ubaldo 16/5 per Gubbio), un notturno per
+   ogni giorno, continuità della rotazione ciclica.
+6. **Conflitti tra canali**: risolti con zoom mirati sulla singola cella; una
+   cella entra nel dataset solo con conferma di almeno due letture indipendenti
+   o con validazioni automatiche unanimi.
+7. **Staging committato**: il dato verificato finisce in `scripts/dati_ocr/<ambito>.csv`
+   (`data,diurno,notturno`) e viene consumato dal parser dedicato in `estrai_turni.py`,
+   che ri-esegue la validazione a ogni run (fallisce in caso di errore).
+
+```bash
+# esempio: validazione del CSV di Gubbio
+python3 scripts/verifica_ocr.py scripts/dati_ocr/gubbio.csv \
+    --vocabolario LUCONI CECCARELLI PIEROTTI "COMUNALE GUBBIO" "DEL CENTRO" \
+    --festivi-locali 05-16 --eccezioni-diurno 2027-10-04 \
+    --rotazione LUCONI CECCARELLI PIEROTTI "COMUNALE GUBBIO" "DEL CENTRO"
+```
+
+Le **rotture della rotazione** segnalate dal validatore non sono errori: il PDF
+interrompe la rotazione in coincidenza dei festivi (la farmacia del festivo copre
+giorno e notte, o un turno viene saltato). Vanno pubblicate solo se confermate da
+almeno due canali; quelle di Gubbio 2026–2027 sono elencate in `data/report.md`.
+
+### Stato degli ambiti `solo_pdf` (verifica 2026–2027)
+
+| Ambito | PDF | Struttura | Note per l'estrazione |
+|---|---|---|---|
+| Gubbio | 2 | vettorizzato ruotato, fam. ALL. A 12/70 | **estratto** (2026+2027), vocabolario 5 farmacie |
+| Umbertide | 2 | vettorizzato ruotato, stesso template | DIURNO e NOTTURNO entrambi quotidiani; vocabolario ~3 farmacie (COMUNALE 1/2, BURELLI) |
+| Fascia Appenninica | 2 | vettorizzato ruotato, fam. ALL. A 11/70 | blocchi settimanali; vocabolario ~4 farmacie da censire (nomi parzialmente illeggibili in OCR grezzo) |
+| Città di Castello (3 zone) | 6 | vettorizzati ruotati, stessa famiglia grafica | da verificare blocco per blocco |
+| Fornole · Nera Montoro | 2 | 2026: scan raster puro; 2027: raster con header testuale | flusso OCR classico su immagine, non vettorizzato |
+
+Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in
+`scripts/dati_ocr/`, aggiungere il parser in `estrai_turni.py`, mettere le fonti
+a `strutturato` in `assembla_dataset.py` e aggiungere i test come in
+`tests/test_verifica_ocr.py` (la copertura dei giorni e la coerenza dei festivi
+sono già coperte dai test generali).
+
+### Perché non si pubblica l'OCR grezzo
+
+Lo stesso nome esce storpiato in modo diverso a ogni lettura («CECCARELLI» →
+DEEGARELLI/SECOARELLI/DECCARELLI), i giorni della settimana vengono confusi e
+l'OCR può slittare le righe di uno. Per uno strumento che dice quale farmacia è
+aperta, un dato sbagliato è peggio di un dato mancante: per questo ogni cella
+passa dal vocabolario chiuso e dalla doppia lettura, e le celle non confermate
+non entrano nel dataset.

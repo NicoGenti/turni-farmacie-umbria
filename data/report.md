@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-27
 
-Record strutturati totali: **3768**
+Record strutturati totali: **4622**
 
 ## Copertura per ambito
 
@@ -19,7 +19,7 @@ Record strutturati totali: **3768**
 | Foligno | strutturato | 124 | 2 |
 | San Terenziano · Gualdo Cattaneo · Bastardo · Giano | strutturato | 53 | 2 |
 | Gualdo Tadino | strutturato | 730 | 2 |
-| Gubbio | solo_pdf | 0 | 2 |
+| Gubbio | strutturato | 854 | 2 |
 | Media Valle del Tevere | strutturato | 41 | 2 |
 | Montefalco · Madonna della Stella | strutturato | 123 | 2 |
 | Norcia | strutturato | 106 | 2 |
@@ -109,6 +109,8 @@ Record strutturati totali: **3768**
 | 46 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 24/01/2027 | distretto | 18 | 0 |
 | 47 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 30/01/2027 | distretto | 53 | 0 |
 | 48 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 31/01/2027 | distretto | 17 | 0 |
+| 22 | GUBBIO | 2026 | gubbio_ocr | 365 | 0 |
+| 23 | GUBBIO | 2027 | gubbio_ocr | 365 | 0 |
 
 ## Righe non parsate (da revisionare)
 
@@ -262,4 +264,9 @@ Nessuno.
 - Ogni record con giorno della settimana esplicito è validato contro il calendario reale; errori residuali: **0** (dettaglio sopra).
 - Ogni range è controllato: i record con inizio successivo alla fine vengono scartati e segnalati, non emessi silenziosamente.
 - Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) è verificata la copertura di ogni giorno del periodo.
-- I PDF scannerizzati (OCR non affidabile) non sono stati convertiti in dati strutturati: gli ambiti interessati sono contrassegnati `solo_pdf` e rimandano al documento ufficiale.
+- I PDF scannerizzati senza text layer vengono estratti con OCR assistito a canali indipendenti (vedi «OCR assistito» in scripts/README.md): il dato viene pubblicato solo se supera le validazioni di scripts/verifica_ocr.py; ogni deviazione dalla rotazione è confermata da almeno due letture indipendenti e tracciata al PDF ufficiale. Gli ambiti non ancora estratti restano contrassegnati `solo_pdf` e rimandano al documento ufficiale.
+
+
+## OCR assistito (PDF scannerizzati)
+
+I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica, Città di Castello) sono scansioni vettorizzate ruotate di 90° senza text layer. Il flusso di estrazione, riproducibile e documentato in scripts/README.md, usa: OCR integrale della pagina ruotata a 300 dpi come primo canale, OCR dei singoli blocchi mensili come secondo canale, vocabolario chiuso delle farmacie dell'ambito, validazione contro calendario e festività (inclusa Pasqua) e controllo di continuità della rotazione. Il dato verificato è committato in scripts/dati_ocr/ e consumato da estrai_turni.py.

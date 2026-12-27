@@ -39,7 +39,7 @@ AMBITI = [
     ('san-terenziano-et-altri', 'San Terenziano · Gualdo Cattaneo · Bastardo · Giano',
      ['San Terenziano','Gualdo Cattaneo','Bastardo','Giano dell\'Umbria'], 'PG', [(18,1),(19,0)]),
     ('gualdo-tadino', 'Gualdo Tadino', ['Gualdo Tadino'], 'PG', [(20,1),(21,0)]),
-    ('gubbio', 'Gubbio', ['Gubbio'], 'PG', [(22,0),(23,0)]),
+    ('gubbio', 'Gubbio', ['Gubbio'], 'PG', [(22,1),(23,1)]),
     ('media-valle-del-tevere', 'Media Valle del Tevere', [], 'PG', [(24,1),(25,1)]),
     ('montefalco', 'Montefalco · Madonna della Stella', ['Montefalco','Madonna della Stella'], 'PG', [(26,1),(27,1)]),
     ('norcia', 'Norcia', ['Norcia'], 'PG', [(28,1),(29,1)]),
@@ -161,8 +161,20 @@ lines.append('- Ogni range è controllato: i record con inizio successivo alla f
              'e segnalati, non emessi silenziosamente.')
 lines.append('- Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) è verificata la copertura '
              'di ogni giorno del periodo.')
-lines.append('- I PDF scannerizzati (OCR non affidabile) non sono stati convertiti in dati strutturati: '
-             'gli ambiti interessati sono contrassegnati `solo_pdf` e rimandano al documento ufficiale.\n')
+lines.append('- I PDF scannerizzati senza text layer vengono estratti con OCR assistito a canali '
+             'indipendenti (vedi «OCR assistito» in scripts/README.md): il dato viene pubblicato '
+             'solo se supera le validazioni di scripts/verifica_ocr.py; ogni deviazione dalla '
+             'rotazione è confermata da almeno due letture indipendenti e tracciata al PDF ufficiale. '
+             'Gli ambiti non ancora estratti restano contrassegnati `solo_pdf` e rimandano al documento ufficiale.\n')
+lines.append('\n## OCR assistito (PDF scannerizzati)\n')
+lines.append('I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica, '
+             'Città di Castello) sono scansioni vettorizzate ruotate di 90° senza text layer. '
+             'Il flusso di estrazione, riproducibile e documentato in scripts/README.md, usa: '
+             'OCR integrale della pagina ruotata a 300 dpi come primo canale, OCR dei singoli '
+             'blocchi mensili come secondo canale, vocabolario chiuso delle farmacie dell\'ambito, '
+             'validazione contro calendario e festività (inclusa Pasqua) e controllo di continuità '
+             'della rotazione. Il dato verificato è committato in scripts/dati_ocr/ e consumato da '
+             'estrai_turni.py.\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))
