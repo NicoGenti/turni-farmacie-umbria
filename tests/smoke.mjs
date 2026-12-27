@@ -67,9 +67,9 @@ try {
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoGubbio = await page.locator('main').innerText()
-  check('Gubbio 27/12/2026: turno notturno CECCARELLI', corpoGubbio.includes('CECCARELLI'))
-  check('Gubbio 27/12/2026: diurno festivo CECCARELLI',
-    corpoGubbio.match(/CECCARELLI/g)?.length >= 2)
+  check('Gubbio 27/12/2026: turno notturno Ceccarelli', corpoGubbio.includes('Ceccarelli'))
+  check('Gubbio 27/12/2026: diurno festivo Ceccarelli',
+    corpoGubbio.match(/Ceccarelli/g)?.length >= 2)
 
   // Ambito ancora solo PDF: messaggio onesto + link al PDF
   await page.selectOption('#ambito', 'umbertide')
