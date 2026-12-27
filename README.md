@@ -35,15 +35,27 @@ Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessun
 npm install
 npm run dev        # sviluppo
 npm run build      # build di produzione in dist/
+
+npm test           # test unitari/di regressione e di sicurezza (node:test, zero dipendenze)
+npm run test:py    # test di sicurezza della pipeline Python (unittest, solo stdlib)
 npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright install chromium)
 ```
+
+## Test
+
+| File | Cosa copre |
+|---|---|
+| `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), integrità del dataset, formattazione date (inclusi input invalidi), copertura annuale |
+| `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, fonti solo su host ufficiale, nessuna risorsa remota in `index.html`, scan dei segreti e di prompt injection |
+| `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
+| `tests/smoke.mjs` | Rendering mobile/desktop, flussi di ricerca, stato `solo_pdf`, calendario, data vuota, zero richieste esterne, zero errori JS, link del DOM sicuri |
 
 ## Dati
 
 | File | Contenuto |
 |---|---|
 | `data/turni.json` | Dataset: 36 ambiti, ~3.800 turni strutturati, fonti PDF, note |
-| `data/report.md` | Report di estrazione: copertura per ambito, righe non parsate, validazioni |
+| `data/report.md` | Report di estrazione: copertura per ambito, righe non parsate, validazioni, correzioni di refusi delle fonti |
 | `scripts/` | Pipeline riproducibile di download ed estrazione dai PDF |
 
 ### Come sono stati prodotti i dati

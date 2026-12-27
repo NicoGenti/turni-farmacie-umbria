@@ -2,7 +2,7 @@
  "meta": {
   "generatoIl": "2026-12-27",
   "fonte": "https://www.umbria.federfarma.it/Home/Servizi-al-cittadino/Turni-farmacie.aspx",
-  "descrizione": "Turni delle farmacie in Umbria estratti dai PDF ufficiali di Federfarma Umbria. I record strutturati sono stati validati automaticamente contro il calendario; per gli ambiti marked solo_pdf consultare il PDF ufficiale.",
+  "descrizione": "Turni delle farmacie in Umbria estratti dai PDF ufficiali di Federfarma Umbria. I record strutturati sono stati validati automaticamente contro il calendario; per gli ambiti contrassegnati solo_pdf consultare il PDF ufficiale.",
   "disclaimer": "Dati estratti automaticamente dai PDF ufficiali: prima della pubblicazione verificare i record contro le fonti. In caso di dubbio fa sempre fede il PDF ufficiale."
  },
  "ambiti": [
@@ -19832,7 +19832,7 @@
   {
    "ambito": "collescipoli-et-altri",
    "inizio": "2027-12-27",
-   "fine": "2027-01-03",
+   "fine": "2028-01-03",
    "tipo": "notturno",
    "orario": "20:00-09:00",
    "farmacie": [
@@ -19840,7 +19840,7 @@
      "nome": "STRONCONE"
     }
    ],
-   "note": "",
+   "note": "Fine corretta da refuso del PDF sorgente (dettagli in data/report.md).",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
    "fineInclusiva": false
   },
@@ -37245,7 +37245,7 @@
   {
    "ambito": "narni",
    "inizio": "2027-12-20",
-   "fine": "2027-01-27",
+   "fine": "2027-12-27",
    "tipo": "notturno",
    "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
    "farmacie": [
@@ -37253,7 +37253,7 @@
      "nome": "PALLOTTA"
     }
    ],
-   "note": "",
+   "note": "Fine corretta da refuso del PDF sorgente (dettagli in data/report.md).",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
   },

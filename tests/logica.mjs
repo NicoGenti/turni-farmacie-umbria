@@ -1,0 +1,128 @@
+// Test unitari e di regressione sulla logica dei turni e sul dataset.
+// Uso: npm test  (node --test, nessuna dipendenza aggiuntiva)
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  turniPerGiorno, raggruppaPerTipo, titleCase, mapsUrl, telUrl,
+  formattaData, toISO, oggiISO, TIPI,
+} from '../src/turni.js'
+import dataset from '../data/turni.json' with { type: 'json' }
+
+const ambiti = new Map(dataset.ambiti.map((a) => [a.id, a]))
+
+test('Foligno 27/12/2026: diurno LA PACIANA e notturno BARTOLI', () => {
+  const turni = turniPerGiorno(dataset, 'foligno', '2026-12-27')
+  assert.equal(turni.length, 2)
+  assert.ok(turni.some((t) => t.tipo === 'diurno' && t.farmacie[0].nome.includes('LA PACIANA')))
+  assert.ok(turni.some((t) => t.tipo === 'notturno' && t.farmacie[0].nome.includes('BARTOLI')))
+})
+
+test('range settimanali: inizio incluso, fine esclusa (proprietà su tutto il dataset)', () => {
+  for (const t of dataset.turni) {
+    if (t.fineInclusiva) continue
+    const allInizio = turniPerGiorno(dataset, t.ambito, t.inizio)
+    assert.ok(allInizio.includes(t), `record non trovato all'inizio: ${t.ambito} ${t.inizio}`)
+    if (t.fine > t.inizio) {
+      const allaFine = turniPerGiorno(dataset, t.ambito, t.fine)
+      assert.ok(!allaFine.includes(t), `record presente alla fine esclusa: ${t.ambito} ${t.fine}`)
+    }
+  }
+})
+
+test('range con fine inclusiva: il giorno di fine è coperto', () => {
+  for (const t of dataset.turni) {
+    if (!t.fineInclusiva) continue
+    const allaFine = turniPerGiorno(dataset, t.ambito, t.fine)
+    assert.ok(allaFine.includes(t), `record non trovato alla fine inclusiva: ${t.ambito} ${t.fine}`)
+  }
+})
+
+test('festivo annuale: solo i giorni indicati (Bevagna)', () => {
+  assert.equal(turniPerGiorno(dataset, 'bevagna', '2026-01-03').length, 0) // sabato
+  assert.equal(turniPerGiorno(dataset, 'bevagna', '2026-01-04').length, 1) // domenica
+})
+
+test('ambito solo_pdf: nessun record ma fonti PDF presenti', () => {
+  for (const a of dataset.ambiti.filter((x) => x.stato === 'solo_pdf')) {
+    assert.equal(turniPerGiorno(dataset, a.id, '2026-12-27').length, 0, a.id)
+    assert.ok(a.fonti.length > 0, a.id)
+    assert.ok(a.fonti.every((f) => !f.strutturato), a.id)
+  }
+})
+
+test('Terni: festivo con farmacia in turno e in appoggio', () => {
+  const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
+  assert.equal(turni.length, 1)
+  assert.equal(turni[0].farmacie.length, 2)
+  assert.equal(turni[0].farmacie[0].ruolo, 'turno')
+  assert.equal(turni[0].farmacie[1].ruolo, 'appoggio')
+})
+
+test('Gualdo Tadino: copertura di tutti i 365 giorni del 2026', () => {
+  let coperti = 0
+  for (let m = 0; m < 12; m++) {
+    for (let d = 1; d <= 31; d++) {
+      const data = new Date(2026, m, d)
+      if (data.getMonth() !== m) continue
+      if (turniPerGiorno(dataset, 'gualdo-tadino', toISO(data)).length > 0) coperti++
+    }
+  }
+  assert.equal(coperti, 365)
+})
+
+test('refusi dei PDF sorgenti corretti e documentati (regressione)', () => {
+  const collescipoli = turniPerGiorno(dataset, 'collescipoli-et-altri', '2028-01-02')
+  assert.ok(collescipoli.some((t) => t.tipo === 'notturno' && t.fine === '2028-01-03'
+    && t.farmacie[0].nome === 'STRONCONE' && t.note.includes('refuso')))
+  const narni = turniPerGiorno(dataset, 'narni', '2027-12-26')
+  assert.ok(narni.some((t) => t.tipo === 'notturno' && t.fine === '2027-12-27'
+    && t.farmacie[0].nome === 'PALLOTTA'))
+})
+
+test('integrità dataset: ambiti, date, farmacie e fonti', () => {
+  for (const t of dataset.turni) {
+    assert.ok(ambiti.has(t.ambito), `ambito sconosciuto: ${t.ambito}`)
+    assert.match(t.inizio, /^\d{4}-\d{2}-\d{2}$/)
+    assert.match(t.fine, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(t.inizio <= t.fine, `range invertito: ${t.ambito} ${t.inizio} > ${t.fine}`)
+    assert.ok(t.farmacie.length > 0, 'turno senza farmacie')
+    assert.ok(!('ErroreValidazione' in t), 'record con errore di validazione residuo')
+    assert.ok(t.fonte.startsWith('https://www.umbria.federfarma.it/'), `fonte inattesa: ${t.fonte}`)
+  }
+})
+
+test('raggruppaPerTipo rispetta l\'ordine di presentazione', () => {
+  const turni = turniPerGiorno(dataset, 'foligno', '2026-12-27')
+  const gruppi = raggruppaPerTipo(turni)
+  const ordini = gruppi.map(([tipo]) => TIPI[tipo].ordine)
+  assert.deepEqual(ordini, [...ordini].sort((a, b) => a - b))
+})
+
+test('formattaData: date valide in italiano', () => {
+  assert.equal(formattaData('2026-12-27'), 'domenica 27 dicembre 2026')
+  assert.equal(formattaData('2028-02-29'), 'martedì 29 febbraio 2028') // bisestile
+})
+
+test('formattaData: input vuoti o invalid non lanciano eccezioni (regressione)', () => {
+  for (const input of ['', 'abc', '2026-99-99', '2026-02-30', '2026-13-01', '2026-1-1', null, undefined]) {
+    assert.doesNotThrow(() => formattaData(input), `input: ${input}`)
+    assert.equal(formattaData(input), '', `input: ${input}`)
+  }
+})
+
+test('titleCase: nomi propri e acronimi', () => {
+  assert.equal(titleCase('FARMACIA ROSSI'), 'Farmacia Rossi')
+  assert.equal(titleCase('FARMACIA BARTOLI SRL'), 'Farmacia Bartoli SRL')
+  assert.equal(titleCase('COMUNALE N.5 MADONNA ALTA'), 'Comunale N.5 Madonna Alta')
+})
+
+test('toISO e oggiISO producono date ISO locali', () => {
+  assert.equal(toISO(new Date(2026, 11, 27)), '2026-12-27')
+  assert.match(oggiISO(), /^\d{4}-\d{2}-\d{2}$/)
+})
+
+test('TIPI: solo chiavi ASCII e ordine univoco', () => {
+  const ordini = Object.values(TIPI).map((t) => t.ordine)
+  assert.equal(new Set(ordini).size, ordini.length)
+  for (const k of Object.keys(TIPI)) assert.match(k, /^[\x00-\x7F]+$/)
+})

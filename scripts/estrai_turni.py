@@ -38,12 +38,35 @@ def txt(i):
         p = f'{WORK}/txt/{i:02d}.txt'
     return open(p).read()
 
+from fonti_util import url_fonte
+
 def url(i):
-    path = LINKS[i]['url']
-    if not (path.startswith('/') and not path.startswith('//')
-            and '\\' not in path and '@' not in path):
-        raise ValueError(f'URL fonte non relativo, rifiutato: {path!r}')
-    return BASE + path
+    return url_fonte(BASE, LINKS[i]['url'])
+
+# Refusi dei PDF sorgenti corretti in estrazione, documentati in data/report.md.
+# Chiave: (file, inizio ISO, fine ISO errata) -> (fine corretta, motivazione).
+# Le correzioni sono ammesse solo quando la sequenza settimanale del documento
+# le rende inequivocabili; in caso di dubbio il record viene scartato, non corretto.
+CORREZIONI_FONTE = {
+    (74, '2027-12-27', '2027-01-03'): ('2028-01-03',
+        'PDF sorgente riporta AL 03/01/2027 invece di 03/01/2028: la riga precedente '
+        'termina AL 27/12/2027 e la sezione parallela dello stesso documento riporta '
+        'AL 03/01/2028 per la stessa settimana.'),
+    (60, '2027-12-20', '2027-01-27'): ('2027-12-27',
+        'PDF sorgente riporta AL 27/01/2027 invece di 27/12/2027: la riga successiva '
+        'inizia DAL 27/12/2027, in sequenza settimanale continua.'),
+}
+CORREZIONI_APPLICATE = []
+
+def correggi_range(i, d1, d2):
+    chiave = (i, d1.isoformat(), d2.isoformat())
+    if chiave in CORREZIONI_FONTE:
+        nuova_fine, motivo = CORREZIONI_FONTE[chiave]
+        CORREZIONI_APPLICATE.append({'file': i, 'inizio': d1.isoformat(),
+                                     'fineErrata': d2.isoformat(), 'fineCorretta': nuova_fine,
+                                     'motivo': motivo})
+        return dt.date.fromisoformat(nuova_fine), 'Fine corretta da refuso del PDF sorgente (dettagli in data/report.md).'
+    return d2, ''
 
 def add(ambito, inizio, fine, tipo, farmacie, orario='', note='', fonte=None,
         fine_inclusiva=False, check_weekday=None):
@@ -52,6 +75,10 @@ def add(ambito, inizio, fine, tipo, farmacie, orario='', note='', fonte=None,
     entry = {'ambito': ambito, 'inizio': inizio, 'fine': fine, 'tipo': tipo,
              'orario': orario, 'farmacie': farmacie, 'note': note,
              'fonte': fonte, 'fineInclusiva': fine_inclusiva}
+    if fine < inizio:
+        entry['ErroreValidazione'] = 'range invertito (inizio > fine): record scartato'
+        ERRORI.append(entry)
+        return entry
     if check_weekday is not None:
         d = dt.date.fromisoformat(inizio)
         if d.weekday() != check_weekday:
@@ -298,6 +325,7 @@ def parse_terni_rurale(i, ambito, due_colonne=False):
         if m:
             d1 = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
             d2 = dt.datetime.strptime(m.group(2), '%d/%m/%Y').date()
+            d2, nota_correzione = correggi_range(i, d1, d2)
             parti = [p.strip() for p in re.split(r'\s{2,}', m.group(3)) if p.strip()]
             tipo = {'domenica':'festivo','feste':'festivo','notturno':'notturno'}.get(sezione, 'settimanale')
             if due_colonne and len(parti) >= 2:
@@ -307,7 +335,7 @@ def parse_terni_rurale(i, ambito, due_colonne=False):
                 farmacie = [{'nome': norm(' '.join(parti))}] if parti else []
             add(ambito, d1, d2, tipo, farmacie,
                 orario=orario_sezione or ('09:00-09:00 (da sabato a sabato)' if tipo=='settimanale' else ''),
-                fonte=url(i))
+                note=nota_correzione, fonte=url(i))
             continue
         # liste di rotazione senza date -> note
         if sezione in ('diurni', 'sabato') and re.search(r'[A-Za-z]{3}', line):
@@ -537,6 +565,7 @@ def main():
     json.dump(OUT_NOTE, open(f'{WORK}/note_raw.json','w'), indent=1, ensure_ascii=False)
     json.dump(REPORT, open(f'{WORK}/report_raw.json','w'), indent=1, ensure_ascii=False)
     json.dump(ERRORI, open(f'{WORK}/errori_raw.json','w'), indent=1, ensure_ascii=False)
+    json.dump(CORREZIONI_APPLICATE, open(f'{WORK}/correzioni.json','w'), indent=1, ensure_ascii=False)
     print(f"Record totali: {len(OUT_TURN)}  |  Errori di validazione: {len(ERRORI)}")
     for r in REPORT:
         print(f"  file {r['file']:02d} [{r['parser']:22s}] record={r['record']:4d} saltate={len(r['righeSaltate'])}")

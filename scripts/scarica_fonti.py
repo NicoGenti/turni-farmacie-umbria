@@ -14,10 +14,7 @@ BASE = 'https://www.umbria.federfarma.it'
 PAGINA = BASE + '/Home/Servizi-al-cittadino/Turni-farmacie.aspx'
 WORK = os.environ.get('TURNI_WORK', '/tmp/turni')
 
-def path_relativo(href):
-    """Solo path relativi semplici: BASE + href deve restare sullo stesso host.
-    Rifiuta scheme assoluti, userinfo (@), protocol-relative (//) e backslash."""
-    return href.startswith('/') and not href.startswith('//') and '\\' not in href and '@' not in href
+from fonti_util import path_relativo, url_fonte
 
 def main():
     os.makedirs(f'{WORK}/pdfs', exist_ok=True)
@@ -49,7 +46,7 @@ def main():
     def scarica(i_l):
         i, l = i_l
         fname = f'{WORK}/pdfs/{i:02d}.pdf'
-        subprocess.run(['curl', '-s', '--max-time', '90', '-L', BASE + l['url'], '-o', fname],
+        subprocess.run(['curl', '-s', '--max-time', '90', '-L', url_fonte(BASE, l['url']), '-o', fname],
                        capture_output=True)
         return i
 

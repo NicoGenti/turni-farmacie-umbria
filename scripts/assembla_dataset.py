@@ -13,12 +13,10 @@ NOTE = json.load(open(f'{WORK}/note_raw.json'))
 REPORT = json.load(open(f'{WORK}/report_raw.json'))
 
 
+from fonti_util import url_fonte
+
 def url(i):
-    path = LINKS[i]['url']
-    if not (path.startswith('/') and not path.startswith('//')
-            and '\\' not in path and '@' not in path):
-        raise ValueError(f'URL fonte non relativo, rifiutato: {path!r}')
-    return BASE + path
+    return url_fonte(BASE, LINKS[i]['url'])
 
 def fonte(i, strutturato):
     return {'etichetta': LINKS[i]['text'], 'url': url(i), 'strutturato': strutturato,
@@ -103,7 +101,7 @@ dataset = {
         'fonte': BASE + '/Home/Servizi-al-cittadino/Turni-farmacie.aspx',
         'descrizione': 'Turni delle farmacie in Umbria estratti dai PDF ufficiali di Federfarma Umbria. '
                        'I record strutturati sono stati validati automaticamente contro il calendario; '
-                       'per gli ambiti marked solo_pdf consultare il PDF ufficiale.',
+                       'per gli ambiti contrassegnati solo_pdf consultare il PDF ufficiale.',
         'disclaimer': 'Dati estratti automaticamente dai PDF ufficiali: prima della pubblicazione '
                       'verificare i record contro le fonti. In caso di dubbio fa sempre fede il PDF ufficiale.',
     },
@@ -138,13 +136,33 @@ for r in REPORT:
         for s in r['righeSaltate']:
             lines.append(f"- `{s}`")
         lines.append('')
+CORREZIONI = json.load(open(f'{WORK}/correzioni.json')) if os.path.exists(f'{WORK}/correzioni.json') else []
+ERRORI = json.load(open(f'{WORK}/errori_raw.json')) if os.path.exists(f'{WORK}/errori_raw.json') else []
+lines.append('\n## Correzioni applicate a refusi dei PDF sorgenti\n')
+if CORREZIONI:
+    for c in CORREZIONI:
+        lines.append(f"- File {c['file']:02d}: `{c['inizio']} → {c['fineErrata']}` corretto in "
+                     f"`{c['inizio']} → {c['fineCorretta']}`. {c['motivo']}")
+    lines.append('\nLe correzioni sono segnalate anche nella nota del record in `data/turni.json`; '
+                 'verificarle sul PDF ufficiale prima della pubblicazione.\n')
+else:
+    lines.append('Nessuna.\n')
+lines.append('\n## Errori di validazione residuali (record scartati)\n')
+if ERRORI:
+    for e in ERRORI:
+        lines.append(f"- {e['ambito']} {e['inizio']} → {e['fine']}: {e['ErroreValidazione']}")
+    lines.append('')
+else:
+    lines.append('Nessuno.\n')
 lines.append('## Validazione\n')
-lines.append('- Ogni record con giorno della settimana esplicito e validato contro il calendario reale: '
-             'nessun errore residuo.')
-lines.append('- Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) e verificata la copertura '
+lines.append('- Ogni record con giorno della settimana esplicito è validato contro il calendario reale; '
+             f'errori residuali: **{len(ERRORI)}** (dettaglio sopra).')
+lines.append('- Ogni range è controllato: i record con inizio successivo alla fine vengono scartati '
+             'e segnalati, non emessi silenziosamente.')
+lines.append('- Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) è verificata la copertura '
              'di ogni giorno del periodo.')
 lines.append('- I PDF scannerizzati (OCR non affidabile) non sono stati convertiti in dati strutturati: '
-             'gli ambiti interessati sono marked `solo_pdf` e rimandano al documento ufficiale.\n')
+             'gli ambiti interessati sono contrassegnati `solo_pdf` e rimandano al documento ufficiale.\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))
