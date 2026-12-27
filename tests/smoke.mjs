@@ -2,23 +2,29 @@
 // Uso: npm run build && node tests/smoke.mjs
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
+import { openSync, readFileSync } from 'node:fs'
 
 const PORTA = 4173
 const BASE = `http://127.0.0.1:${PORTA}`
+const LOG_SERVER = '/tmp/vite-preview.log'
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORTA), '--strictPort'], {
-  stdio: 'ignore',
+// Bind esplicito su IPv4 di loopback: 'localhost' puo' risolversi in ::1 sulla CI
+const logFd = openSync(LOG_SERVER, 'w')
+const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORTA), '--strictPort'], {
+  stdio: ['ignore', logFd, logFd],
 })
 
 async function attendiServer() {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 60; i++) {
     try {
       const r = await fetch(BASE)
       if (r.ok) return
     } catch {}
-    await new Promise((r) => setTimeout(r, 250))
+    await new Promise((r) => setTimeout(r, 500))
   }
-  throw new Error('Server di anteprima non avviato')
+  let log = ''
+  try { log = readFileSync(LOG_SERVER, 'utf8') } catch {}
+  throw new Error(`Server di anteprima non avviato.\nLog vite preview:\n${log}`)
 }
 
 let falliti = 0
