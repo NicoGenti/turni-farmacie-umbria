@@ -80,6 +80,16 @@ class TestValida(unittest.TestCase):
         self.assertFalse(errori)
         self.assertFalse(avvisi)
 
+    def test_diurno_quotidiano_richiede_ogni_giorno_e_consente_feriali(self):
+        righe = [riga('2026-01-01', diurno='FARMACIA A'),
+                 riga('2026-01-02', diurno='FARMACIA A'),
+                 riga('2026-01-03', diurno='')]
+        errori, _, avvisi = valida(righe, self.VOCAB, diurno_quotidiano=True)
+        self.assertEqual(len(errori), 1)
+        self.assertIn('2026-01-03', errori[0])
+        self.assertIn('diurno mancante', errori[0])
+        self.assertFalse(avvisi)
+
     def test_giorni_mancanti(self):
         righe = [riga('2026-01-01', diurno='FARMACIA A'),
                  riga('2026-01-05', notturno='FARMACIA B')]
@@ -103,6 +113,34 @@ class TestValida(unittest.TestCase):
         errori, rotture, _ = valida(righe, self.VOCAB, rotazione=self.ROTAZIONE)
         self.assertFalse(errori)
         self.assertFalse(rotture)
+
+    def test_rotazione_settimanale_non_propaga_eccezioni(self):
+        righe = []
+        for i in range(14):
+            d = dt.date(2026, 1, 5) + dt.timedelta(days=i)
+            notturno = 'FARMACIA A' if i < 7 else 'FARMACIA B'
+            if d == dt.date(2026, 1, 6):
+                notturno = 'FARMACIA B'
+            righe.append(riga(d.isoformat(), diurno=notturno, notturno=notturno))
+        errori, rotture, avvisi = valida(
+            righe, self.VOCAB, rotazione=self.ROTAZIONE,
+            diurno_quotidiano=True, rotazione_settimanale=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        self.assertEqual(len(rotture), 1)
+        self.assertIn('2026-01-06', rotture[0])
+        self.assertIn('base settimanale FARMACIA A', rotture[0])
+
+    def test_rotazione_settimanale_ambigua_e_bloccante(self):
+        righe = []
+        for i in range(6):
+            d = dt.date(2026, 1, 5) + dt.timedelta(days=i)
+            notturno = 'FARMACIA A' if i < 3 else 'FARMACIA B'
+            righe.append(riga(d.isoformat(), diurno=notturno, notturno=notturno))
+        errori, _, _ = valida(
+            righe, self.VOCAB, rotazione=self.ROTAZIONE,
+            diurno_quotidiano=True, rotazione_settimanale=True)
+        self.assertTrue(any('ambigua' in e for e in errori))
 
 
 class TestGubbioStaging(unittest.TestCase):
