@@ -587,6 +587,52 @@ def parse_umbertide_ocr():
     print(f'  OCR Umbertide: {len(righe)} giorni, {2 * len(righe)} record, '
           f'rotture rotazione confermate: {len(rotture)}, avvisi: {len(avvisi)}')
 
+FASCIA_APPENNINICA_VOCABOLARIO = ['RENZI', 'DI SIGILLO', 'CLEMENTI', 'DEL SAGITTARIO']
+
+def parse_fascia_appenninica_ocr():
+    """File 14 (2026) e 15 (2027): turni della Fascia Appenninica.
+
+    Costacciaro · Fossato di Vico · Scheggia e Pascelupo · Sigillo.
+    Diurno e notturno quotidiani: coincidono in 723 giorni su 730; nei 7
+    giorni di vigilia di festività (Epifania, 1° maggio, 2 giugno, Natale,
+    Capodanno) il PDF assegna diurno e notturno a farmacie diverse.
+    La rotazione notturna è settimanale (ven→gio) ma non ciclica: l'ordine
+    delle farmacie varia di settimana in settimana nel documento sorgente,
+    quindi non si impone alcun ciclo in validazione.
+    """
+    from verifica_ocr import carica_csv, valida
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'fascia-appenninica.csv')
+    righe = carica_csv(percorso)
+    errori, rotture, avvisi = valida(
+        righe, FASCIA_APPENNINICA_VOCABOLARIO, diurno_quotidiano=True)
+    if errori:
+        raise SystemExit('Validazione OCR Fascia Appenninica fallita:\n' + '\n'.join(errori))
+    note('fascia-appenninica',
+         'PDF scannerizzato vettorizzato senza text layer: 730 giorni con diurno e notturno '
+         'quotidiani, estratti con OCR assistito a canali indipendenti. 1.458 celle su 1.460 '
+         'concordanti tra OCR integrale e blocchi mensili; il conflitto del 05/01/2026 '
+         '(notturno CLEMENTI) è confermato da OCR del blocco e zoom 3x. La riga "31 novembre" '
+         'letta dall\'OCR integrale 2027 è un artefatto: il blocco di novembre termina al '
+         'giorno 30, confermato da OCR del blocco e zoom 3x. Diurno e notturno coincidono in '
+         '723 giorni su 730; nei 7 giorni di vigilia di festività (05/01/2026, 30/04/2026, '
+         '01/06/2026, 24/12/2026, 31/12/2026, 05/01/2027, 01/06/2027) il PDF assegna diurno '
+         'e notturno a farmacie diverse, riportato come da fonte. Rotazione notturna '
+         'settimanale (ven→gio) non ciclica: l\'ordine delle farmacie varia nel documento '
+         'sorgente, nessuna interpolazione applicata. Nomi normalizzati al vocabolario chiuso: '
+         '"DI SEGULO"→DI SIGILLO, "CLENENTI"→CLEMENTI (refusi OCR, non del PDF).')
+    for r in righe:
+        i = 14 if r['data'].year == 2026 else 15
+        iso = r['data'].isoformat()
+        add('fascia-appenninica', iso, iso, 'diurno',
+            [{'nome': r['diurno']}], note='', fonte=url(i), fine_inclusiva=True)
+        add('fascia-appenninica', iso, iso, 'notturno',
+            [{'nome': r['notturno']}], note='', fonte=url(i), fine_inclusiva=True)
+    report(14, 'fascia_appenninica_ocr', sum(2 for r in righe if r['data'].year == 2026), [])
+    report(15, 'fascia_appenninica_ocr', sum(2 for r in righe if r['data'].year == 2027), [])
+    print(f'  OCR Fascia Appenninica: {len(righe)} giorni, {2 * len(righe)} record, '
+          f'rotture rotazione: {len(rotture)}, avvisi: {len(avvisi)}')
+
 # ---------------------------------------------------------------------------
 def main():
     for i, amb in [(2,'bevagna'),(3,'bevagna'),(26,'montefalco'),(27,'montefalco'),
@@ -631,6 +677,7 @@ def main():
             parse_distretto(k, 'perugia-et-altri', 2027, 'gen')
     parse_gubbio_ocr()
     parse_umbertide_ocr()
+    parse_fascia_appenninica_ocr()
 
     # deduplicazione: stesso ambito/periodo/tipo/orario/farmacie (nomi normalizzati)
     seen = set()

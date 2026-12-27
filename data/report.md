@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-27
 
-Record strutturati totali: **6082**
+Record strutturati totali: **7542**
 
 ## Copertura per ambito
 
@@ -15,7 +15,7 @@ Record strutturati totali: **6082**
 | Città di Castello — farmacie urbane | solo_pdf | 0 | 2 |
 | Città di Castello — zona sud | solo_pdf | 0 | 2 |
 | Città di Castello — zona nord | solo_pdf | 0 | 2 |
-| Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | solo_pdf | 0 | 2 |
+| Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | strutturato | 1460 | 2 |
 | Foligno | strutturato | 124 | 2 |
 | San Terenziano · Gualdo Cattaneo · Bastardo · Giano | strutturato | 53 | 2 |
 | Gualdo Tadino | strutturato | 730 | 2 |
@@ -113,6 +113,8 @@ Record strutturati totali: **6082**
 | 23 | GUBBIO | 2027 | gubbio_ocr | 365 | 0 |
 | 85 | UMBERTIDE | 2026 | umbertide_ocr | 730 | 0 |
 | 86 | UMBERTIDE | 2027 | umbertide_ocr | 730 | 0 |
+| 14 | FASCIA APPENNINICA | 2026 | fascia_appenninica_ocr | 730 | 0 |
+| 15 | FASCIA APPENNINICA | 2027 | fascia_appenninica_ocr | 730 | 0 |
 
 ## Righe non parsate (da revisionare)
 
@@ -281,3 +283,14 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Rotazione settimanale lunedì-domenica `COMUNALE 2 → BURELLI → COMUNALE 1`. Le 16 deviazioni confermate da almeno due letture sono: 2026-01-01 COMUNALE 2; 2026-01-06 COMUNALE 1; 2026-05-01 COMUNALE 1; 2026-06-02 BURELLI; 2026-08-15 COMUNALE 2; 2026-12-08 BURELLI; 2026-12-25 COMUNALE 2; 2027-01-01 BURELLI; 2027-01-06 COMUNALE 2; 2027-03-29 COMUNALE 1; 2027-05-01 BURELLI; 2027-06-02 COMUNALE 2; 2027-09-08 COMUNALE 1; 2027-11-01 COMUNALE 2; 2027-12-08 COMUNALE 1; 2027-12-25 BURELLI. Tutte cadono in festività, incluse Pasquetta 2027, Ognissanti e la festa locale della Madonna della Reggia (08/09).
 
 - Normalizzazione tipografica documentata: l'08/12/2027 la cella NOTTURNO stampa `COMUNALE1` senza spazio, normalizzata a `COMUNALE 1` nel vocabolario chiuso. Nessuna data è stata corretta e nessuna farmacia è stata interpolata.
+
+
+### Fascia Appenninica — verifica OCR 2026–2027
+
+- **730 giorni, 1.460 record** (730 diurni + 730 notturni), vocabolario chiuso di 4 farmacie: RENZI (Costacciaro), DI SIGILLO (Sigillo), CLEMENTI (Scheggia), DEL SAGITTARIO (Fossato di Vico). 1.458 celle su 1.460 concordanti tra OCR integrale e OCR dei blocchi mensili; l'unico conflitto, il notturno del 05/01/2026, è risolto a `CLEMENTI` con OCR del blocco e zoom 3x.
+
+- La riga «31 novembre» letta dall'OCR integrale 2027 è un artefatto di riconoscimento: novembre 2027 ha 30 giorni e il blocco mensile termina al giorno 30, confermato da OCR del blocco e zoom 3x. Nessuna data inventata.
+
+- Diurno e notturno coincidono in 723 giorni su 730. Nei 7 giorni di vigilia di festività il PDF assegna diurno e notturno a farmacie diverse, riportato come da fonte: 05/01/2026 (D=DI SIGILLO, N=CLEMENTI), 30/04/2026 (D=DEL SAGITTARIO, N=CLEMENTI), 01/06/2026 (D=CLEMENTI, N=DI SIGILLO), 24/12/2026 (D=RENZI, N=DEL SAGITTARIO), 31/12/2026 (D=DEL SAGITTARIO, N=CLEMENTI), 05/01/2027 (D=CLEMENTI, N=DI SIGILLO), 01/06/2027 (D=CLEMENTI, N=DEL SAGITTARIO).
+
+- Rotazione notturna settimanale (venerdì→giovedì) **non ciclica**: l'ordine delle farmacie varia di settimana in settimana nel documento sorgente. Non è stato imposto alcun ciclo in validazione e nessun valore è stato interpolato; ogni cella è tracciata al PDF con almeno due letture indipendenti. Normalizzazioni OCR documentate: «DI SEGULO»→DI SIGILLO e «CLENENTI»→CLEMENTI (refusi di riconoscimento, non stampati nel PDF).

@@ -13,6 +13,8 @@ NOTE = json.load(open(f'{WORK}/note_raw.json'))
 REPORT = json.load(open(f'{WORK}/report_raw.json'))
 for i in (85, 86):
     LINKS[i]['comune_guess'] = 'UMBERTIDE'
+for i in (14, 15):
+    LINKS[i]['comune_guess'] = 'FASCIA APPENNINICA'
 for r in REPORT:
     r['ambito'] = LINKS[r['file']]['comune_guess']
 
@@ -38,7 +40,7 @@ AMBITI = [
     ('citta-di-castello-sud', 'Città di Castello — zona sud', ['Città di Castello'], 'PG', [(9,0),(12,0)]),
     ('citta-di-castello-nord', 'Città di Castello — zona nord', ['Città di Castello'], 'PG', [(10,0),(13,0)]),
     ('fascia-appenninica', 'Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo)',
-     ['Costacciaro','Fossato di Vico','Scheggia e Pascelupo','Sigillo'], 'PG', [(14,0),(15,0)]),
+     ['Costacciaro','Fossato di Vico','Scheggia e Pascelupo','Sigillo'], 'PG', [(14,1),(15,1)]),
     ('foligno', 'Foligno', ['Foligno'], 'PG', [(16,1),(17,1)]),
     ('san-terenziano-et-altri', 'San Terenziano · Gualdo Cattaneo · Bastardo · Giano',
      ['San Terenziano','Gualdo Cattaneo','Bastardo','Giano dell\'Umbria'], 'PG', [(18,1),(19,0)]),
@@ -197,6 +199,28 @@ lines.append('- Rotazione settimanale lunedì-domenica `COMUNALE 2 → BURELLI �
 lines.append('- Normalizzazione tipografica documentata: l\'08/12/2027 la cella NOTTURNO '
              'stampa `COMUNALE1` senza spazio, normalizzata a `COMUNALE 1` nel vocabolario '
              'chiuso. Nessuna data è stata corretta e nessuna farmacia è stata interpolata.\n')
+lines.append('\n### Fascia Appenninica — verifica OCR 2026–2027\n')
+lines.append('- **730 giorni, 1.460 record** (730 diurni + 730 notturni), vocabolario chiuso '
+             'di 4 farmacie: RENZI (Costacciaro), DI SIGILLO (Sigillo), CLEMENTI (Scheggia), '
+             'DEL SAGITTARIO (Fossato di Vico). 1.458 celle su 1.460 concordanti tra OCR '
+             'integrale e OCR dei blocchi mensili; l\'unico conflitto, il notturno del '
+             '05/01/2026, è risolto a `CLEMENTI` con OCR del blocco e zoom 3x.\n')
+lines.append('- La riga «31 novembre» letta dall\'OCR integrale 2027 è un artefatto di '
+             'riconoscimento: novembre 2027 ha 30 giorni e il blocco mensile termina al '
+             'giorno 30, confermato da OCR del blocco e zoom 3x. Nessuna data inventata.\n')
+lines.append('- Diurno e notturno coincidono in 723 giorni su 730. Nei 7 giorni di vigilia '
+             'di festività il PDF assegna diurno e notturno a farmacie diverse, riportato '
+             'come da fonte: 05/01/2026 (D=DI SIGILLO, N=CLEMENTI), 30/04/2026 '
+             '(D=DEL SAGITTARIO, N=CLEMENTI), 01/06/2026 (D=CLEMENTI, N=DI SIGILLO), '
+             '24/12/2026 (D=RENZI, N=DEL SAGITTARIO), 31/12/2026 (D=DEL SAGITTARIO, '
+             'N=CLEMENTI), 05/01/2027 (D=CLEMENTI, N=DI SIGILLO), 01/06/2027 '
+             '(D=CLEMENTI, N=DEL SAGITTARIO).\n')
+lines.append('- Rotazione notturna settimanale (venerdì→giovedì) **non ciclica**: l\'ordine '
+             'delle farmacie varia di settimana in settimana nel documento sorgente. Non '
+             'è stato imposto alcun ciclo in validazione e nessun valore è stato '
+             'interpolato; ogni cella è tracciata al PDF con almeno due letture '
+             'indipendenti. Normalizzazioni OCR documentate: «DI SEGULO»→DI SIGILLO e '
+             '«CLENENTI»→CLEMENTI (refusi di riconoscimento, non stampati nel PDF).\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))
