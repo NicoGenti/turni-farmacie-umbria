@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-27
 
-Record strutturati totali: **4622**
+Record strutturati totali: **6082**
 
 ## Copertura per ambito
 
@@ -43,7 +43,7 @@ Record strutturati totali: **4622**
 | Fornole · Nera Montoro | solo_pdf | 0 | 2 |
 | Trasimeno | strutturato | 81 | 2 |
 | Trevi | strutturato | 122 | 2 |
-| Umbertide | solo_pdf | 0 | 2 |
+| Umbertide | strutturato | 1460 | 2 |
 
 ## Dettaglio per file
 
@@ -111,6 +111,8 @@ Record strutturati totali: **4622**
 | 48 | PERUGIA - CORCIANO - DERUTA - TORGIANO | 31/01/2027 | distretto | 17 | 0 |
 | 22 | GUBBIO | 2026 | gubbio_ocr | 365 | 0 |
 | 23 | GUBBIO | 2027 | gubbio_ocr | 365 | 0 |
+| 85 | UMBERTIDE | 2026 | umbertide_ocr | 730 | 0 |
+| 86 | UMBERTIDE | 2027 | umbertide_ocr | 730 | 0 |
 
 ## Righe non parsate (da revisionare)
 
@@ -270,3 +272,12 @@ Nessuno.
 ## OCR assistito (PDF scannerizzati)
 
 I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica, Città di Castello) sono scansioni vettorizzate ruotate di 90° senza text layer. Il flusso di estrazione, riproducibile e documentato in scripts/README.md, usa: OCR integrale della pagina ruotata a 300 dpi come primo canale, OCR dei singoli blocchi mensili come secondo canale, vocabolario chiuso delle farmacie dell'ambito, validazione contro calendario e festività (inclusa Pasqua) e controllo di continuità della rotazione. Il dato verificato è committato in scripts/dati_ocr/ e consumato da estrai_turni.py.
+
+
+### Umbertide — verifica OCR 2026–2027
+
+- **730 giorni, 1.460 record** (730 diurni + 730 notturni), con diurno e notturno coincidenti in ogni riga del PDF. 708 giorni concordanti tra OCR integrale e OCR dei blocchi mensili; i conflitti dell'11/01/2026 (COMUNALE 2), 03/03/2026 (COMUNALE 1) e 01/11/2026 (COMUNALE 2), insieme alle 19 code di dicembre lette da un solo canale, sono confermati da OCR del blocco e zoom 3x.
+
+- Rotazione settimanale lunedì-domenica `COMUNALE 2 → BURELLI → COMUNALE 1`. Le 16 deviazioni confermate da almeno due letture sono: 2026-01-01 COMUNALE 2; 2026-01-06 COMUNALE 1; 2026-05-01 COMUNALE 1; 2026-06-02 BURELLI; 2026-08-15 COMUNALE 2; 2026-12-08 BURELLI; 2026-12-25 COMUNALE 2; 2027-01-01 BURELLI; 2027-01-06 COMUNALE 2; 2027-03-29 COMUNALE 1; 2027-05-01 BURELLI; 2027-06-02 COMUNALE 2; 2027-09-08 COMUNALE 1; 2027-11-01 COMUNALE 2; 2027-12-08 COMUNALE 1; 2027-12-25 BURELLI. Tutte cadono in festività, incluse Pasquetta 2027, Ognissanti e la festa locale della Madonna della Reggia (08/09).
+
+- Normalizzazione tipografica documentata: l'08/12/2027 la cella NOTTURNO stampa `COMUNALE1` senza spazio, normalizzata a `COMUNALE 1` nel vocabolario chiuso. Nessuna data è stata corretta e nessuna farmacia è stata interpolata.

@@ -71,12 +71,22 @@ try {
   check('Gubbio 27/12/2026: diurno festivo Ceccarelli',
     corpoGubbio.match(/Ceccarelli/g)?.length >= 2)
 
-  // Ambito ancora solo PDF: messaggio onesto + link al PDF
   await page.selectOption('#ambito', 'umbertide')
+  await page.fill('#data', '2026-12-27')
+  await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoUmbertide = await page.locator('main').innerText()
-  check('Umbertide: avviso dati solo PDF', corpoUmbertide.includes('Nessun turno in dati strutturati'))
-  check('Umbertide: link Apri PDF presente', await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
+  check('Umbertide 27/12/2026: turno notturno Comunale 1', corpoUmbertide.includes('Comunale 1'))
+  check('Umbertide 27/12/2026: diurno e notturno Comunale 1',
+    corpoUmbertide.match(/Comunale 1/g)?.length >= 2)
+
+  await page.selectOption('#ambito', 'fascia-appenninica')
+  await page.waitForTimeout(300)
+  const corpoFasciaAppenninica = await page.locator('main').innerText()
+  check('Fascia Appenninica: avviso dati solo PDF',
+    corpoFasciaAppenninica.includes('Nessun turno in dati strutturati'))
+  check('Fascia Appenninica: link Apri PDF presente',
+    await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
 
   // Ricerca per comune
   await page.fill('#comune', 'Norcia')

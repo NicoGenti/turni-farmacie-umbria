@@ -54,13 +54,18 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
 3. **Canale B — OCR per blocco**: OCR dei singoli blocchi mensili ritagliati
    (attenzione: l'ultimo mese di ogni fascia, giugno e dicembre, occupa un
    "settimo slot" più a destra della pagina, oltre la griglia dei primi cinque).
+   Verificare sui bordi reali anche intestazione e giorno 1 della seconda fascia:
+   un OCR che inizia dal giorno 2 indica un ritaglio non valido, non un dato mancante.
 4. **Vocabolario chiuso**: i nomi delle farmacie dell'ambito si censiscono
    prima (elenco farmacie del comune) e ogni cella deve mapparvi; niente
    trascrizioni libere.
 5. **Validazione** con `verifica_ocr.py`: weekday contro calendario reale,
    diurno presente esattamente nei festivi (Pasqua inclusa; festività locali
-   con `--festivi-locali`, es. Sant'Ubaldo 16/5 per Gubbio), un notturno per
-   ogni giorno, continuità della rotazione ciclica.
+   con `--festivi-locali`, es. Sant'Ubaldo 16/5 per Gubbio) oppure in ogni giorno
+   con `--diurno-quotidiano`, un notturno per ogni giorno, continuità della
+   rotazione ciclica. Con `--rotazione-settimanale` la base dominante serve solo
+   a segnalare le deviazioni nelle settimane lunedì-domenica; una base ambigua
+   blocca la pubblicazione.
 6. **Conflitti tra canali**: risolti con zoom mirati sulla singola cella; una
    cella entra nel dataset solo con conferma di almeno due letture indipendenti
    o con validazioni automatiche unanimi.
@@ -74,19 +79,25 @@ python3 scripts/verifica_ocr.py scripts/dati_ocr/gubbio.csv \
     --vocabolario LUCONI CECCARELLI PIEROTTI "COMUNALE GUBBIO" "DEL CENTRO" \
     --festivi-locali 05-16 --eccezioni-diurno 2027-10-04 \
     --rotazione LUCONI CECCARELLI PIEROTTI "COMUNALE GUBBIO" "DEL CENTRO"
+
+# esempio: validazione del CSV di Umbertide
+python3 scripts/verifica_ocr.py scripts/dati_ocr/umbertide.csv \
+    --vocabolario "COMUNALE 1" "COMUNALE 2" BURELLI \
+    --festivi-locali 09-08 --diurno-quotidiano \
+    --rotazione "COMUNALE 2" BURELLI "COMUNALE 1" --rotazione-settimanale
 ```
 
 Le **rotture della rotazione** segnalate dal validatore non sono errori: il PDF
 interrompe la rotazione in coincidenza dei festivi (la farmacia del festivo copre
 giorno e notte, o un turno viene saltato). Vanno pubblicate solo se confermate da
-almeno due canali; quelle di Gubbio 2026–2027 sono elencate in `data/report.md`.
+almeno due canali; quelle di Gubbio e Umbertide 2026–2027 sono elencate in `data/report.md`.
 
 ### Stato degli ambiti `solo_pdf` (verifica 2026–2027)
 
 | Ambito | PDF | Struttura | Note per l'estrazione |
 |---|---|---|---|
 | Gubbio | 2 | vettorizzato ruotato, fam. ALL. A 12/70 | **estratto** (2026+2027), vocabolario 5 farmacie |
-| Umbertide | 2 | vettorizzato ruotato, stesso template | DIURNO e NOTTURNO entrambi quotidiani; vocabolario ~3 farmacie (COMUNALE 1/2, BURELLI) |
+| Umbertide | 2 | vettorizzato ruotato, stesso template | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 3 farmacie, rotazione settimanale, festa locale 08/09 |
 | Fascia Appenninica | 2 | vettorizzato ruotato, fam. ALL. A 11/70 | blocchi settimanali; vocabolario ~4 farmacie da censire (nomi parzialmente illeggibili in OCR grezzo) |
 | Città di Castello (3 zone) | 6 | vettorizzati ruotati, stessa famiglia grafica | da verificare blocco per blocco |
 | Fornole · Nera Montoro | 2 | 2026: scan raster puro; 2027: raster con header testuale | flusso OCR classico su immagine, non vettorizzato |
