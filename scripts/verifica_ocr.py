@@ -5,7 +5,8 @@ Un dato OCR è pubblicabile solo se supera tutte le verifiche di questa libreria
 - nomi delle farmacie appartenenti a un vocabolario chiuso (niente trascrizioni libere);
 - un turno notturno per ogni giorno del periodo, senza buchi;
 - turni diurni solo nei giorni festivi (domeniche e festività nazionali/locali),
-  oppure in ogni giorno quando è attivo `diurno_quotidiano`;
+  nei weekend quando è attivo `diurno_sabato`, oppure in ogni giorno quando è
+  attivo `diurno_quotidiano`;
 - coerenza con la rotazione ciclica giornaliera o settimanale dei turni: le deviazioni
   vengono segnalate e devono essere confermate da almeno due canali indipendenti.
 
@@ -72,7 +73,7 @@ def carica_csv(percorso):
 
 
 def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione=None,
-           diurno_quotidiano=False, rotazione_settimanale=False):
+           diurno_quotidiano=False, rotazione_settimanale=False, diurno_sabato=False):
     """Valida le righe di staging. Ritorna (errori, rotture_ciclo, avvisi).
 
     errori: problemi bloccanti (il dato NON va pubblicato);
@@ -108,10 +109,14 @@ def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione
             if not r['diurno']:
                 errori.append(f"{d}: diurno mancante")
         elif r['diurno']:
-            if not festivo(d, festivi_locali) and d.isoformat() not in eccezioni_diurno:
+            if (not festivo(d, festivi_locali)
+                    and not (diurno_sabato and d.weekday() == 5)
+                    and d.isoformat() not in eccezioni_diurno):
                 avvisi.append(f"{d}: diurno in giorno non festivo: {r['diurno']} (verificare sul PDF)")
         elif festivo(d, festivi_locali) and d.isoformat() not in eccezioni_diurno:
             errori.append(f"{d}: diurno mancante in giorno festivo")
+        elif diurno_sabato and d.weekday() == 5 and d.isoformat() not in eccezioni_diurno:
+            errori.append(f"{d}: diurno mancante il sabato")
 
     # rotazione ciclica: deviazioni segnalate, non bloccanti
     if not rotazione:
@@ -170,6 +175,8 @@ def main():
                     help='ordine della rotazione dei turni notturni, se ciclica')
     ap.add_argument('--diurno-quotidiano', action='store_true',
                     help='richiede il diurno in ogni giorno, senza vincolo ai soli festivi')
+    ap.add_argument('--diurno-sabato', action='store_true',
+                    help='richiede il diurno anche il sabato e lo consente nei weekend')
     ap.add_argument('--rotazione-settimanale', action='store_true',
                     help='valida la rotazione sulle settimane lunedì-domenica')
     args = ap.parse_args()
@@ -179,7 +186,8 @@ def main():
                                      tuple(args.festivi_locali), tuple(args.eccezioni_diurno),
                                      rotazione=tuple(args.rotazione) if args.rotazione else None,
                                      diurno_quotidiano=args.diurno_quotidiano,
-                                     rotazione_settimanale=args.rotazione_settimanale)
+                                     rotazione_settimanale=args.rotazione_settimanale,
+                                     diurno_sabato=args.diurno_sabato)
     print(f"Giorni: {len(righe)} ({righe[0]['data']} → {righe[-1]['data']})")
     print(f"Diurni: {sum(1 for r in righe if r['diurno'])}  "
           f"Notturni: {sum(1 for r in righe if r['notturno'])}")

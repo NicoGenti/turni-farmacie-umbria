@@ -90,6 +90,24 @@ class TestValida(unittest.TestCase):
         self.assertIn('diurno mancante', errori[0])
         self.assertFalse(avvisi)
 
+    def test_diurno_sabato_richiede_e_consente_weekend_e_festivi(self):
+        righe = [riga('2026-01-02'),
+                 riga('2026-01-03', diurno='FARMACIA A'),
+                 riga('2026-01-04', diurno='FARMACIA A'),
+                 riga('2026-01-05')]
+        errori, _, avvisi = valida(righe, self.VOCAB, diurno_sabato=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+
+        righe[1]['diurno'] = ''
+        errori, _, _ = valida(righe, self.VOCAB, diurno_sabato=True)
+        self.assertTrue(any('2026-01-03' in e and 'diurno mancante' in e for e in errori))
+
+        righe[1]['diurno'] = 'FARMACIA A'
+        righe[2]['diurno'] = ''
+        errori, _, _ = valida(righe, self.VOCAB, diurno_sabato=True)
+        self.assertTrue(any('2026-01-04' in e and 'diurno mancante' in e for e in errori))
+
     def test_giorni_mancanti(self):
         righe = [riga('2026-01-01', diurno='FARMACIA A'),
                  riga('2026-01-05', notturno='FARMACIA B')]
