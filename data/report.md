@@ -244,8 +244,22 @@ Record strutturati totali: **3768**
 
 - `CORNELI SNC VIA DELLA PARIGLIA N.30/34 - SAN MARTINO IN CAMPO075-609595`
 
+
+## Correzioni applicate a refusi dei PDF sorgenti
+
+- File 60: `2027-12-20 → 2027-01-27` corretto in `2027-12-20 → 2027-12-27`. PDF sorgente riporta AL 27/01/2027 invece di 27/12/2027: la riga successiva inizia DAL 27/12/2027, in sequenza settimanale continua.
+- File 74: `2027-12-27 → 2027-01-03` corretto in `2027-12-27 → 2028-01-03`. PDF sorgente riporta AL 03/01/2027 invece di 03/01/2028: la riga precedente termina AL 27/12/2027 e la sezione parallela dello stesso documento riporta AL 03/01/2028 per la stessa settimana.
+
+Le correzioni sono segnalate anche nella nota del record in `data/turni.json`; verificarle sul PDF ufficiale prima della pubblicazione.
+
+
+## Errori di validazione residuali (record scartati)
+
+Nessuno.
+
 ## Validazione
 
-- Ogni record con giorno della settimana esplicito e validato contro il calendario reale: nessun errore residuo.
-- Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) e verificata la copertura di ogni giorno del periodo.
-- I PDF scannerizzati (OCR non affidabile) non sono stati convertiti in dati strutturati: gli ambiti interessati sono marked `solo_pdf` e rimandano al documento ufficiale.
+- Ogni record con giorno della settimana esplicito è validato contro il calendario reale; errori residuali: **0** (dettaglio sopra).
+- Ogni range è controllato: i record con inizio successivo alla fine vengono scartati e segnalati, non emessi silenziosamente.
+- Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) è verificata la copertura di ogni giorno del periodo.
+- I PDF scannerizzati (OCR non affidabile) non sono stati convertiti in dati strutturati: gli ambiti interessati sono contrassegnati `solo_pdf` e rimandano al documento ufficiale.

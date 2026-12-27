@@ -37,6 +37,8 @@ try {
     const host = new URL(r.url()).hostname
     if (host !== '127.0.0.1' && host !== 'localhost') richiesteEsterne.push(host)
   })
+  const erroriJS = []
+  page.on('pageerror', (e) => erroriJS.push(e.message))
 
   await page.goto(BASE, { waitUntil: 'networkidle' })
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
@@ -79,6 +81,27 @@ try {
 
   // Regressione fix 3: nessuna richiesta a servizi esterni a runtime (font self-hosted)
   check('Nessuna richiesta esterna a runtime', richiesteEsterne.length === 0)
+
+  // Calendario: navigazione tra mesi e selezione di un giorno
+  const meseIniziale = await page.locator('#calendario-titolo + div span').innerText()
+  await page.click('button[aria-label="Mese successivo"]')
+  await page.waitForTimeout(200)
+  const meseSuccessivo = await page.locator('#calendario-titolo + div span').innerText()
+  check('Calendario: il mese successivo cambia', meseIniziale !== meseSuccessivo)
+  await page.click('button[aria-label="Mese precedente"]')
+  await page.waitForTimeout(200)
+  const giorno15 = page.locator('button[aria-label^="15:"]')
+  await giorno15.click()
+  await page.waitForTimeout(200)
+  check('Calendario: selezione giorno aggiorna i risultati',
+    (await page.locator('#risultati-titolo + p').innerText()).includes('15'))
+
+  // Sicurezza DOM: ogni link esterno ha rel=noreferrer
+  const linkSenzaRel = await page.locator('a[target="_blank"]:not([rel*="noreferrer"])').count()
+  check('DOM: nessun link _blank senza rel=noreferrer', linkSenzaRel === 0)
+
+  // Nessun errore JavaScript non catturato in tutti i flussi sopra
+  check('Nessun errore JS non catturato', erroriJS.length === 0)
 
   // Screenshot per revisione visiva
   await page.selectOption('#ambito', 'foligno')

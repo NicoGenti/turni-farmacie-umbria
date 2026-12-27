@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test tests/logica.mjs tests/sicurezza.mjs",
+    "test:py": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "test:smoke": "node tests/smoke.mjs"
   },
   "dependencies": {

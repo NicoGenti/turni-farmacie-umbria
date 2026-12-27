@@ -23,6 +23,8 @@ python3 scripts/assembla_dataset.py
 
 ## Note
 
+- `fonti_util.py` contiene la validazione condivisa degli URL delle fonti (solo path relativi
+  semplici): la usano tutti e tre gli script e la coprono i test in `tests/test_pipeline_security.py`.
 - `estrai_turni.py` contiene un parser per ogni famiglia di formato dei PDF e valida ogni record
   con giorno della settimana esplicito contro il calendario reale. Le griglie mensili vengono
   inoltre controllate per la copertura completa dei giorni.
@@ -31,3 +33,6 @@ python3 scripts/assembla_dataset.py
   Per digitalizzarli serve un OCR di qualità con verifica umana; i record prodotti andranno
   comunque validati contro il PDF prima della pubblicazione.
 - Le righe non parsate sono elencate in `data/report.md` per la revisione manuale.
+- I range con inizio successivo alla fine vengono scartati e segnalati; i refusi dei PDF sorgenti
+  corretti solo quando la sequenza del documento li rende inequivocabili sono elencati in
+  `data/report.md` («Correzioni applicate a refusi dei PDF sorgenti») e nella nota del record.
