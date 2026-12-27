@@ -80,12 +80,33 @@ try {
   check('Umbertide 27/12/2026: diurno e notturno Comunale 1',
     corpoUmbertide.match(/Comunale 1/g)?.length >= 2)
 
+  // Fascia Appenninica: dati strutturati estratti con OCR assistito
   await page.selectOption('#ambito', 'fascia-appenninica')
+  await page.fill('#data', '2026-12-27')
+  await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoFasciaAppenninica = await page.locator('main').innerText()
-  check('Fascia Appenninica: avviso dati solo PDF',
-    corpoFasciaAppenninica.includes('Nessun turno in dati strutturati'))
-  check('Fascia Appenninica: link Apri PDF presente',
+  check('Fascia Appenninica 27/12/2026: turno Del Sagittario',
+    corpoFasciaAppenninica.includes('Del Sagittario'))
+  check('Fascia Appenninica 27/12/2026: diurno e notturno Del Sagittario',
+    corpoFasciaAppenninica.match(/Del Sagittario/g)?.length >= 2)
+
+  // Fascia Appenninica 24/12/2026: vigilia di Natale, diurno e notturno divergenti
+  await page.fill('#data', '2026-12-24')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoFasciaVigilia = await page.locator('main').innerText()
+  check('Fascia Appenninica 24/12/2026: diurno Renzi', corpoFasciaVigilia.includes('Renzi'))
+  check('Fascia Appenninica 24/12/2026: notturno Del Sagittario',
+    corpoFasciaVigilia.includes('Del Sagittario'))
+
+  // Città di Castello (urbane): ancora solo PDF, la UI rimanda al documento ufficiale
+  await page.selectOption('#ambito', 'citta-di-castello-urbane')
+  await page.waitForTimeout(300)
+  const corpoCittaDiCastello = await page.locator('main').innerText()
+  check('Città di Castello urbane: avviso dati solo PDF',
+    corpoCittaDiCastello.includes('Nessun turno in dati strutturati'))
+  check('Città di Castello urbane: link Apri PDF presente',
     await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
 
   // Ricerca per comune

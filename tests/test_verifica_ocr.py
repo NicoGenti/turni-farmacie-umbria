@@ -262,5 +262,70 @@ class TestUmbertideDataset(unittest.TestCase):
             self.assertEqual(per_giorno[iso]['notturno'], nome, iso)
 
 
+class TestFasciaAppenninicaStaging(unittest.TestCase):
+    VOCAB = ['RENZI', 'DI SIGILLO', 'CLEMENTI', 'DEL SAGITTARIO']
+    # Giorni di vigilia di festività in cui il PDF assegna diurno e notturno
+    # a farmacie diverse (confermati da almeno due canali di lettura).
+    DIVERGENTI = {
+        '2026-01-05': ('DI SIGILLO', 'CLEMENTI'),
+        '2026-04-30': ('DEL SAGITTARIO', 'CLEMENTI'),
+        '2026-06-01': ('CLEMENTI', 'DI SIGILLO'),
+        '2026-12-24': ('RENZI', 'DEL SAGITTARIO'),
+        '2026-12-31': ('DEL SAGITTARIO', 'CLEMENTI'),
+        '2027-01-05': ('CLEMENTI', 'DI SIGILLO'),
+        '2027-06-01': ('CLEMENTI', 'DEL SAGITTARIO'),
+    }
+
+    def test_csv_fascia_appenninica_valido(self):
+        righe = carica_csv(str(ROOT / 'scripts' / 'dati_ocr' / 'fascia-appenninica.csv'))
+        self.assertEqual(len(righe), 730)
+        self.assertEqual(righe[0]['data'], dt.date(2026, 1, 1))
+        self.assertEqual(righe[-1]['data'], dt.date(2027, 12, 31))
+        errori, rotture, avvisi = valida(
+            righe, self.VOCAB, diurno_quotidiano=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        self.assertEqual(sum(1 for r in righe if r['diurno']), 730)
+        self.assertEqual(sum(1 for r in righe if r['notturno']), 730)
+        # diurno e notturno coincidono tranne nei 7 giorni di vigilia documentati
+        divergenti = {r['data'].isoformat(): (r['diurno'], r['notturno'])
+                      for r in righe if r['diurno'] != r['notturno']}
+        self.assertEqual(divergenti, self.DIVERGENTI)
+
+
+class TestFasciaAppenninicaDataset(unittest.TestCase):
+    def test_copertura_fascia_appenninica(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'fascia-appenninica')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 1460)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertEqual([f['comune'] for f in ambito['fonti']],
+                         ['FASCIA APPENNINICA', 'FASCIA APPENNINICA'])
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'fascia-appenninica']
+        self.assertEqual(len(turni), 1460)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'diurno'), 730)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'notturno'), 730)
+        per_giorno = {}
+        for t in turni:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertEqual(len(t['farmacie']), 1)
+            per_giorno.setdefault(t['inizio'], {})[t['tipo']] = t['farmacie'][0]['nome']
+        self.assertEqual(len(per_giorno), 730)
+        for anno in (2026, 2027):
+            d = dt.date(anno, 1, 1)
+            while d.year == anno:
+                giorni = per_giorno[d.isoformat()]
+                self.assertEqual(set(giorni), {'diurno', 'notturno'}, d)
+                d += dt.timedelta(days=1)
+        nomi = {f['nome'] for t in turni for f in t['farmacie']}
+        self.assertTrue(nomi <= set(TestFasciaAppenninicaStaging.VOCAB))
+        for iso, (diurno, notturno) in TestFasciaAppenninicaStaging.DIVERGENTI.items():
+            self.assertEqual(per_giorno[iso]['diurno'], diurno, iso)
+            self.assertEqual(per_giorno[iso]['notturno'], notturno, iso)
+
+
 if __name__ == '__main__':
     unittest.main()
