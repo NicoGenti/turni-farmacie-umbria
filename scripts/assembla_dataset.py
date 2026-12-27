@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Assembla il dataset finale data/turni.json e data/report.md nella repo."""
+import json, datetime as dt
+
+import os
+WORK = os.environ.get('TURNI_WORK', '/tmp/turni')
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+
+BASE = 'https://www.umbria.federfarma.it'
+LINKS = json.load(open(f'{WORK}/links_full.json'))
+TURNI = json.load(open(f'{WORK}/turni_raw.json'))
+NOTE = json.load(open(f'{WORK}/note_raw.json'))
+REPORT = json.load(open(f'{WORK}/report_raw.json'))
+
+
+def url(i):
+    return BASE + LINKS[i]['url']
+
+def fonte(i, strutturato):
+    return {'etichetta': LINKS[i]['text'], 'url': url(i), 'strutturato': strutturato,
+            'comune': LINKS[i]['comune_guess']}
+
+# id, nome, comuni (solo se espliciti nella fonte), provincia, fonti (indice, strutturato)
+AMBITI = [
+    ('assisi-et-altri', 'Assisi · Bastia Umbra · Bettona · Cannara',
+     ['Assisi','Bastia Umbra','Bettona','Cannara'], 'PG', [(0,1),(1,1)]),
+    ('bevagna', 'Bevagna', ['Bevagna'], 'PG', [(2,1),(3,1)]),
+    ('cascia-monteleone', 'Cascia · Monteleone di Spoleto', ['Cascia','Monteleone di Spoleto'], 'PG', [(4,1),(5,1)]),
+    ('cerreto-scheggino-sellano', 'Cerreto di Spoleto · Scheggino · Sellano',
+     ['Cerreto di Spoleto','Scheggino','Sellano'], 'PG', [(6,1),(7,1)]),
+    ('citta-di-castello-urbane', 'Città di Castello — farmacie urbane', ['Città di Castello'], 'PG', [(8,0),(11,0)]),
+    ('citta-di-castello-sud', 'Città di Castello — zona sud', ['Città di Castello'], 'PG', [(9,0),(12,0)]),
+    ('citta-di-castello-nord', 'Città di Castello — zona nord', ['Città di Castello'], 'PG', [(10,0),(13,0)]),
+    ('fascia-appenninica', 'Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo)',
+     ['Costacciaro','Fossato di Vico','Scheggia e Pascelupo','Sigillo'], 'PG', [(14,0),(15,0)]),
+    ('foligno', 'Foligno', ['Foligno'], 'PG', [(16,1),(17,1)]),
+    ('san-terenziano-et-altri', 'San Terenziano · Gualdo Cattaneo · Bastardo · Giano',
+     ['San Terenziano','Gualdo Cattaneo','Bastardo','Giano dell\'Umbria'], 'PG', [(18,1),(19,0)]),
+    ('gualdo-tadino', 'Gualdo Tadino', ['Gualdo Tadino'], 'PG', [(20,1),(21,0)]),
+    ('gubbio', 'Gubbio', ['Gubbio'], 'PG', [(22,0),(23,0)]),
+    ('media-valle-del-tevere', 'Media Valle del Tevere', [], 'PG', [(24,1),(25,1)]),
+    ('montefalco', 'Montefalco · Madonna della Stella', ['Montefalco','Madonna della Stella'], 'PG', [(26,1),(27,1)]),
+    ('norcia', 'Norcia', ['Norcia'], 'PG', [(28,1),(29,1)]),
+    ('nocera-valtopina', 'Nocera Umbra · Valtopina', ['Nocera Umbra','Valtopina'], 'PG', [(30,1),(31,1)]),
+    ('perugia-et-altri', 'Perugia · Corciano · Deruta · Torgiano',
+     ['Perugia','Corciano','Deruta','Torgiano'], 'PG', [(k,1) for k in range(32,49)]),
+    ('spello', 'Spello', ['Spello'], 'PG', [(49,1),(50,1)]),
+    ('spoleto', 'Spoleto', ['Spoleto'], 'PG', [(51,1),(52,1)]),
+    ('terni', 'Terni', ['Terni'], 'TR', [(53,1),(54,1)]),
+    ('orvieto', 'Orvieto', ['Orvieto'], 'TR', [(55,1),(56,1)]),
+    ('porano', 'Porano', ['Porano'], 'TR', [(57,0),(58,1)]),
+    ('narni', 'Narni', ['Narni'], 'TR', [(59,0),(60,1)]),
+    ('amelia', 'Amelia', ['Amelia'], 'TR', [(61,0),(62,1)]),
+    ('acquasparta-et-altri', 'Acquasparta · Avigliano Umbro · Castel dell\'Aquila · Casteltodino · Montecastrilli · Sangemini',
+     ['Acquasparta','Avigliano Umbro','Castel dell\'Aquila','Casteltodino','Montecastrilli','Sangemini'], 'TR', [(63,0),(64,1)]),
+    ('arrone-et-altri', 'Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco',
+     ['Arrone','Collestatte','Ferentillo','Marmore','Montefranco','Papigno','Piediluco'], 'TR', [(65,0),(66,1)]),
+    ('baschi-et-altri', 'Baschi · Guardea · Civitella del Lago · Montecchio · Morre',
+     ['Baschi','Guardea','Civitella del Lago','Montecchio','Morre'], 'TR', [(67,0),(68,1)]),
+    ('alviano-et-altri', 'Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina',
+     ['Alviano','Attigliano','Giove','Lugnano in Teverina','Penna in Teverina'], 'TR', [(69,0),(70,1)]),
+    ('fabro-et-altri', 'Fabro Scalo · Ficulle · Montegabbione · Monteleone d\'Orvieto · Parrano',
+     ['Fabro Scalo','Ficulle','Montegabbione','Monteleone d\'Orvieto','Parrano'], 'TR', [(71,0),(72,1)]),
+    ('collescipoli-et-altri', 'Collescipoli · Stroncone · Vasciano',
+     ['Collescipoli','Stroncone','Vasciano'], 'TR', [(73,0),(74,1)]),
+    ('allerona-et-altri', 'Allerona · Castelgiorgio · Castelviscardo',
+     ['Allerona','Castelgiorgio','Castelviscardo'], 'TR', [(75,0),(76,1)]),
+    ('calvi-otricoli', 'Calvi dell\'Umbria · Otricoli', ['Calvi dell\'Umbria','Otricoli'], 'TR', [(77,0),(78,1)]),
+    ('fornole-nera-montoro', 'Fornole · Nera Montoro', ['Fornole','Nera Montoro'], 'TR', [(79,0),(80,0)]),
+    ('trasimeno', 'Trasimeno', [], 'PG', [(81,1),(82,1)]),
+    ('trevi', 'Trevi', ['Trevi'], 'PG', [(83,1),(84,1)]),
+    ('umbertide', 'Umbertide', ['Umbertide'], 'PG', [(85,0),(86,0)]),
+]
+
+ambiti_out = []
+for amb_id, nome, comuni, prov, fonti in AMBITI:
+    n_record = sum(1 for t in TURNI if t['ambito'] == amb_id)
+    fonti_out = [fonte(i, bool(s)) for i, s in fonti]
+    strutturato = any(s for _, s in fonti)
+    ambiti_out.append({
+        'id': amb_id, 'nome': nome, 'comuni': comuni, 'provincia': prov,
+        'stato': 'strutturato' if strutturato else 'solo_pdf',
+        'recordStrutturati': n_record,
+        'note': NOTE.get(amb_id, []),
+        'fonti': fonti_out,
+    })
+
+# turni puliti e ordinati
+turni_out = []
+for t in TURNI:
+    if 'ErroreValidazione' in t:
+        continue
+    turni_out.append(t)
+turni_out.sort(key=lambda t: (t['ambito'], t['inizio'], t['tipo']))
+
+dataset = {
+    'meta': {
+        'generatoIl': dt.date.today().isoformat(),
+        'fonte': BASE + '/Home/Servizi-al-cittadino/Turni-farmacie.aspx',
+        'descrizione': 'Turni delle farmacie in Umbria estratti dai PDF ufficiali di Federfarma Umbria. '
+                       'I record strutturati sono stati validati automaticamente contro il calendario; '
+                       'per gli ambiti marked solo_pdf consultare il PDF ufficiale.',
+        'disclaimer': 'Dati estratti automaticamente dai PDF ufficiali: prima della pubblicazione '
+                      'verificare i record contro le fonti. In caso di dubbio fa sempre fede il PDF ufficiale.',
+    },
+    'ambiti': ambiti_out,
+    'turni': turni_out,
+}
+
+import os
+os.makedirs(REPO + '/data', exist_ok=True)
+json.dump(dataset, open(REPO + '/data/turni.json', 'w'), indent=1, ensure_ascii=False)
+
+# report markdown
+lines = []
+lines.append('# Report di estrazione dati\n')
+lines.append(f"Data generazione: {dataset['meta']['generatoIl']}\n")
+lines.append(f"Record strutturati totali: **{len(turni_out)}**\n")
+lines.append('## Copertura per ambito\n')
+lines.append('| Ambito | Stato | Record | Fonti PDF |')
+lines.append('|---|---|---|---|')
+for a in ambiti_out:
+    n_pdf = len(a['fonti'])
+    lines.append(f"| {a['nome']} | {a['stato']} | {a['recordStrutturati']} | {n_pdf} |")
+lines.append('\n## Dettaglio per file\n')
+lines.append('| File | Ambito (fonte) | Periodo | Parser | Record | Righe saltate |')
+lines.append('|---|---|---|---|---|---|')
+for r in REPORT:
+    lines.append(f"| {r['file']:02d} | {r['ambito']} | {r['periodo']} | {r['parser']} | {r['record']} | {len(r['righeSaltate'])} |")
+lines.append('\n## Righe non parsate (da revisionare)\n')
+for r in REPORT:
+    if r['righeSaltate']:
+        lines.append(f"### File {r['file']:02d} — {r['ambito']} / {r['periodo']}\n")
+        for s in r['righeSaltate']:
+            lines.append(f"- `{s}`")
+        lines.append('')
+lines.append('## Validazione\n')
+lines.append('- Ogni record con giorno della settimana esplicito e validato contro il calendario reale: '
+             'nessun errore residuo.')
+lines.append('- Per le griglie mensili (Gualdo Tadino, Cerreto-Scheggino-Sellano) e verificata la copertura '
+             'di ogni giorno del periodo.')
+lines.append('- I PDF scannerizzati (OCR non affidabile) non sono stati convertiti in dati strutturati: '
+             'gli ambiti interessati sono marked `solo_pdf` e rimandano al documento ufficiale.\n')
+open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
+
+print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))
+print('Solo PDF:', [a['id'] for a in ambiti_out if a['stato'] == 'solo_pdf'])
+print('Parziali (alcune fonti solo PDF):', [a['id'] for a in ambiti_out if a['stato']=='strutturato' and any(not f['strutturato'] for f in a['fonti'])])

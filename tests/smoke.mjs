@@ -1,0 +1,84 @@
+// Smoke test di rendering: avvia vite preview in locale e verifica i flussi principali.
+// Uso: npm run build && node tests/smoke.mjs
+import { chromium } from 'playwright'
+import { spawn } from 'node:child_process'
+
+const PORTA = 4173
+const BASE = `http://127.0.0.1:${PORTA}`
+
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORTA), '--strictPort'], {
+  stdio: 'ignore',
+})
+
+async function attendiServer() {
+  for (let i = 0; i < 40; i++) {
+    try {
+      const r = await fetch(BASE)
+      if (r.ok) return
+    } catch {}
+    await new Promise((r) => setTimeout(r, 250))
+  }
+  throw new Error('Server di anteprima non avviato')
+}
+
+let falliti = 0
+function check(nome, cond) {
+  console.log((cond ? 'OK  ' : 'FAIL') + ' ' + nome)
+  if (!cond) falliti++
+}
+
+try {
+  await attendiServer()
+  const browser = await chromium.launch()
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+
+  await page.goto(BASE, { waitUntil: 'networkidle' })
+  check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
+
+  // Seleziona Foligno e imposta una data nota
+  await page.selectOption('#ambito', 'foligno')
+  await page.fill('#data', '2026-12-27')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+
+  const corpo = await page.locator('main').innerText()
+  check('Foligno 27/12: compare La Paciana', corpo.includes('La Paciana'))
+  check('Foligno 27/12: compare Bartoli (notturno)', corpo.includes('Bartoli'))
+  check('Sezione calendario presente', corpo.includes('Calendario dei turni'))
+  check('Fonti PDF presenti', corpo.includes('Fonti ufficiali'))
+
+  // Ambito solo PDF: messaggio onesto + link al PDF
+  await page.selectOption('#ambito', 'gubbio')
+  await page.waitForTimeout(300)
+  const corpoGubbio = await page.locator('main').innerText()
+  check('Gubbio: avviso dati solo PDF', corpoGubbio.includes('Nessun turno in dati strutturati'))
+  check('Gubbio: link Apri PDF presente', await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
+
+  // Ricerca per comune
+  await page.fill('#comune', 'Norcia')
+  await page.click('button:has-text("Trova")')
+  await page.waitForTimeout(300)
+  check('Ricerca per comune seleziona Norcia',
+    (await page.locator('main').innerText()).includes('Norcia'))
+
+  // Accessibilita di base: label associate, contrasto del focus, aria-live
+  check('Label campo data associata', await page.locator('label[for="data"]').count() === 1)
+  check('Area risultati aria-live', await page.locator('[aria-live="polite"]').count() === 1)
+
+  // Screenshot per revisione visiva
+  await page.selectOption('#ambito', 'foligno')
+  await page.fill('#data', '2026-12-27')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: '/tmp/turni/screenshot-mobile.png', fullPage: true })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.waitForTimeout(200)
+  await page.screenshot({ path: '/tmp/turni/screenshot-desktop.png', fullPage: true })
+
+  await browser.close()
+} finally {
+  server.kill()
+}
+
+console.log(falliti === 0 ? '\nSMOKE TEST SUPERATO' : `\n${falliti} CONTROLLI FALLITI`)
+process.exit(falliti === 0 ? 0 : 1)
