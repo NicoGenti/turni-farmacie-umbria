@@ -85,6 +85,12 @@ python3 scripts/verifica_ocr.py scripts/dati_ocr/umbertide.csv \
     --vocabolario "COMUNALE 1" "COMUNALE 2" BURELLI \
     --festivi-locali 09-08 --diurno-quotidiano \
     --rotazione "COMUNALE 2" BURELLI "COMUNALE 1" --rotazione-settimanale
+
+# esempio: validazione del CSV di Fascia Appenninica
+# (rotazione settimanale non ciclica: nessuna --rotazione imposta)
+python3 scripts/verifica_ocr.py scripts/dati_ocr/fascia-appenninica.csv \
+    --vocabolario RENZI "DI SIGILLO" CLEMENTI "DEL SAGITTARIO" \
+    --diurno-quotidiano
 ```
 
 Le **rotture della rotazione** segnalate dal validatore non sono errori: il PDF
@@ -98,7 +104,7 @@ almeno due canali; quelle di Gubbio e Umbertide 2026–2027 sono elencate in `da
 |---|---|---|---|
 | Gubbio | 2 | vettorizzato ruotato, fam. ALL. A 12/70 | **estratto** (2026+2027), vocabolario 5 farmacie |
 | Umbertide | 2 | vettorizzato ruotato, stesso template | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 3 farmacie, rotazione settimanale, festa locale 08/09 |
-| Fascia Appenninica | 2 | vettorizzato ruotato, fam. ALL. A 11/70 | blocchi settimanali; vocabolario ~4 farmacie da censire (nomi parzialmente illeggibili in OCR grezzo) |
+| Fascia Appenninica | 2 | vettorizzato ruotato, fam. ALL. A 11/70 | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 4 farmacie (RENZI, DI SIGILLO, CLEMENTI, DEL SAGITTARIO), rotazione settimanale non ciclica, 7 vigilia di festività con diurno≠notturno |
 | Città di Castello (3 zone) | 6 | vettorizzati ruotati, stessa famiglia grafica | da verificare blocco per blocco |
 | Fornole · Nera Montoro | 2 | 2026: scan raster puro; 2027: raster con header testuale | flusso OCR classico su immagine, non vettorizzato |
 
