@@ -505,6 +505,52 @@ def parse_distretto(i, ambito, anno_base, periodo):
     report(i, 'distretto', len(OUT_TURN)-n0, skipped[:12])
 
 # ---------------------------------------------------------------------------
+# PDF scannerizzati vettorizzati (famiglia "ALL. A 11/12-70"): OCR assistito.
+# I PDF non hanno text layer: i dati vengono estratti con doppio canale
+# (OCR integrale + OCR per blocco mensile) e validati con scripts/verifica_ocr.py;
+# il CSV verificato viene committato in scripts/dati_ocr/ come dato di staging.
+
+GUBBIO_VOCABOLARIO = ['LUCONI', 'CECCARELLI', 'PIEROTTI', 'COMUNALE GUBBIO', 'DEL CENTRO']
+GUBBIO_ROTAZIONE = ['LUCONI', 'CECCARELLI', 'PIEROTTI', 'COMUNALE GUBBIO', 'DEL CENTRO']
+
+def parse_gubbio_ocr():
+    """File 22 (2026) e 23 (2027): turni delle farmacie urbane di Gubbio.
+
+    Estrazione OCR assistita dai PDF vettorizzati (pagine ruotate di 90°,
+    senza text layer), con verifica a canali indipendenti; metodologia e
+    anomalie documentate in data/report.md e scripts/README.md.
+    """
+    from verifica_ocr import carica_csv, valida
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'gubbio.csv')
+    righe = carica_csv(percorso)
+    errori, rotture, avvisi = valida(
+        righe, GUBBIO_VOCABOLARIO, festivi_locali=('05-16',),
+        eccezioni_diurno=('2027-10-04',), rotazione=GUBBIO_ROTAZIONE)
+    if errori:
+        raise SystemExit('Validazione OCR Gubbio fallita:\n' + '\n'.join(errori))
+    note('gubbio',
+         'PDF scannerizzato vettorizzato senza text layer: dati estratti con OCR assistito '
+         'a canali indipendenti e validati (calendario, festività incl. Sant\'Ubaldo 16/5, '
+         'rotazione). Deviazioni dalla rotazione in coincidenza dei festivi confermate '
+         'da almeno due letture indipendenti; il 4/10/2027 il PDF stampa un diurno '
+         'in lunedì non festivo (COMUNALE GUBBIO), riportato come da fonte.')
+    per_anno = {2026: 0, 2027: 0}
+    for r in righe:
+        i = 22 if r['data'].year == 2026 else 23
+        per_anno[r['data'].year] += 1
+        iso = r['data'].isoformat()
+        if r['diurno']:
+            add('gubbio', iso, iso, 'diurno',
+                [{'nome': r['diurno']}], note='', fonte=url(i), fine_inclusiva=True)
+        add('gubbio', iso, iso, 'notturno',
+            [{'nome': r['notturno']}], note='', fonte=url(i), fine_inclusiva=True)
+    report(22, 'gubbio_ocr', sum(1 for r in righe if r['data'].year == 2026), [])
+    report(23, 'gubbio_ocr', sum(1 for r in righe if r['data'].year == 2027), [])
+    print(f'  OCR Gubbio: {len(righe)} giorni, rotture rotazione confermate: {len(rotture)}, '
+          f'avvisi: {len(avvisi)}')
+
+# ---------------------------------------------------------------------------
 def main():
     for i, amb in [(2,'bevagna'),(3,'bevagna'),(26,'montefalco'),(27,'montefalco'),
                    (49,'spello'),(50,'spello'),(83,'trevi'),(84,'trevi')]:
@@ -546,6 +592,7 @@ def main():
             parse_distretto(k, 'perugia-et-altri', 2026, 'dic')
         else:
             parse_distretto(k, 'perugia-et-altri', 2027, 'gen')
+    parse_gubbio_ocr()
 
     # deduplicazione: stesso ambito/periodo/tipo/orario/farmacie (nomi normalizzati)
     seen = set()

@@ -1,0 +1,160 @@
+"""Test del modulo di validazione OCR (scripts/verifica_ocr.py).
+
+Il modulo è generale: serve per qualsiasi PDF scannerizzato della famiglia
+«ALL. A 11/12-70» estratto con OCR assistito, incluso quelli che verranno
+pubblicati nei prossimi anni. Il CSV di staging deve superare valida() senza
+errori prima di essere consumato da estrai_turni.py.
+
+Uso: npm run test:py  (python3 -m unittest discover -s tests -p 'test_*.py' -v)
+"""
+import datetime as dt
+import unittest
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+from verifica_ocr import pasqua, festivo, carica_csv, valida  # noqa: E402
+
+
+class TestPasqua(unittest.TestCase):
+    def test_pasqua_anni_nodi(self):
+        attese = {2024: (3, 31), 2025: (4, 20), 2026: (4, 5), 2027: (3, 28),
+                  2028: (4, 16), 2029: (4, 1), 2030: (4, 21)}
+        for anno, (mese, giorno) in attese.items():
+            self.assertEqual(pasqua(anno), dt.date(anno, mese, giorno), anno)
+
+    def test_pasqua_sempre_domenica(self):
+        for anno in range(2026, 2041):
+            self.assertEqual(pasqua(anno).weekday(), 6, anno)
+
+
+class TestFestivo(unittest.TestCase):
+    def test_domenica_e_festivita_nazionali(self):
+        self.assertTrue(festivo(dt.date(2026, 1, 1)))
+        self.assertTrue(festivo(dt.date(2026, 1, 6)))
+        self.assertTrue(festivo(dt.date(2026, 4, 25)))
+        self.assertTrue(festivo(dt.date(2027, 8, 15)))
+        self.assertTrue(festivo(dt.date(2026, 4, 5)))    # Pasqua 2026
+        self.assertTrue(festivo(dt.date(2026, 4, 6)))    # Pasquetta
+        self.assertFalse(festivo(dt.date(2026, 7, 14)))
+
+    def test_festivo_locale(self):
+        # Sant'Ubaldo, patrono di Gubbio: 16 maggio
+        self.assertTrue(festivo(dt.date(2026, 5, 16), festivi_locali=('05-16',)))
+        self.assertFalse(festivo(dt.date(2026, 5, 16)))
+
+
+def riga(iso, diurno='', notturno='FARMACIA A'):
+    return {'data': dt.date.fromisoformat(iso), 'diurno': diurno, 'notturno': notturno}
+
+
+class TestValida(unittest.TestCase):
+    VOCAB = ['FARMACIA A', 'FARMACIA B']
+    ROTAZIONE = ['FARMACIA A', 'FARMACIA B']
+
+    def test_notturno_mancante(self):
+        errori, _, _ = valida([riga('2026-01-01', notturno='')], self.VOCAB)
+        self.assertTrue(any('notturno' in e for e in errori))
+
+    def test_nome_fuori_vocabolario(self):
+        errori, _, _ = valida([riga('2026-01-01', notturno='FARMACIA Z')], self.VOCAB)
+        self.assertTrue(any('vocabolario' in e for e in errori))
+
+    def test_diurno_mancante_su_festivo(self):
+        errori, _, _ = valida([riga('2026-01-01')], self.VOCAB)  # 1/1 festivo
+        self.assertTrue(any('diurno' in e for e in errori))
+
+    def test_diurno_su_non_festivo_e_avviso(self):
+        righe = [riga('2026-01-01', diurno='FARMACIA A'),
+                 riga('2026-01-02', diurno='FARMACIA A')]
+        errori, _, avvisi = valida(righe, self.VOCAB)
+        self.assertFalse(errori)
+        self.assertEqual(len(avvisi), 1)
+
+    def test_eccezione_diurno_documentata(self):
+        righe = [riga('2026-01-01', diurno='FARMACIA A'),
+                 riga('2026-01-02', diurno='FARMACIA A')]
+        errori, _, avvisi = valida(righe, self.VOCAB, eccezioni_diurno=('2026-01-02',))
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+
+    def test_giorni_mancanti(self):
+        righe = [riga('2026-01-01', diurno='FARMACIA A'),
+                 riga('2026-01-05', notturno='FARMACIA B')]
+        errori, _, _ = valida(righe, self.VOCAB)
+        self.assertTrue(any('giorni mancanti' in e for e in errori))
+
+    def test_rottura_rotazione_rilevata(self):
+        # 1/1 festivo con diurno; 3/1 rompe la rotazione A→B
+        righe = [riga('2026-01-01', diurno='FARMACIA A', notturno='FARMACIA A'),
+                 riga('2026-01-02', notturno='FARMACIA B'),
+                 riga('2026-01-03', notturno='FARMACIA B')]
+        errori, rotture, _ = valida(righe, self.VOCAB, rotazione=self.ROTAZIONE)
+        self.assertFalse(errori)
+        self.assertEqual(len(rotture), 1)
+        self.assertIn('2026-01-03', rotture[0])
+
+    def test_rotazione_regolare_senza_rotture(self):
+        righe = [riga('2026-01-01', diurno='FARMACIA A', notturno='FARMACIA A'),
+                 riga('2026-01-02', notturno='FARMACIA B'),
+                 riga('2026-01-03', notturno='FARMACIA A')]
+        errori, rotture, _ = valida(righe, self.VOCAB, rotazione=self.ROTAZIONE)
+        self.assertFalse(errori)
+        self.assertFalse(rotture)
+
+
+class TestGubbioStaging(unittest.TestCase):
+    """Il CSV committato di Gubbio deve superare tutte le validazioni."""
+
+    VOCAB = ['LUCONI', 'CECCARELLI', 'PIEROTTI', 'COMUNALE GUBBIO', 'DEL CENTRO']
+    ROTAZIONE = ['LUCONI', 'CECCARELLI', 'PIEROTTI', 'COMUNALE GUBBIO', 'DEL CENTRO']
+
+    def test_csv_gubbio_valido(self):
+        righe = carica_csv(str(ROOT / 'scripts' / 'dati_ocr' / 'gubbio.csv'))
+        self.assertEqual(len(righe), 730)
+        self.assertEqual(righe[0]['data'], dt.date(2026, 1, 1))
+        self.assertEqual(righe[-1]['data'], dt.date(2027, 12, 31))
+        errori, rotture, avvisi = valida(
+            righe, self.VOCAB, festivi_locali=('05-16',),
+            eccezioni_diurno=('2027-10-04',), rotazione=self.ROTAZIONE)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        # le 32 rotture sono tutte confermate da almeno due canali e documentate
+        self.assertEqual(len(rotture), 32)
+        self.assertTrue(all(r['notturno'] for r in righe))
+        self.assertEqual(sum(1 for r in righe if r['diurno']), 124)
+
+
+class TestGubbioDataset(unittest.TestCase):
+    """Il dataset finale deve contenere i turni strutturati di Gubbio,
+    con un notturno per ogni giorno e diurni solo nei festivi."""
+
+    def test_copertura_gubbio(self):
+        import json
+        dataset = json.load(open(ROOT / 'data' / 'turni.json'))
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'gubbio')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'gubbio']
+        notturni = [t for t in turni if t['tipo'] == 'notturno']
+        diurni = [t for t in turni if t['tipo'] == 'diurno']
+        self.assertEqual(len(notturni), 730)
+        self.assertEqual(len(diurni), 124)
+        giorni = {t['inizio'] for t in notturni}
+        for anno in (2026, 2027):
+            d = dt.date(anno, 1, 1)
+            while d.year == anno:
+                self.assertIn(d.isoformat(), giorni, d)
+                d += dt.timedelta(days=1)
+        for t in diurni:
+            d = dt.date.fromisoformat(t['inizio'])
+            self.assertTrue(festivo(d, festivi_locali=('05-16',))
+                            or d.isoformat() == '2027-10-04', t['inizio'])
+            self.assertEqual(t['inizio'], t['fine'])
+        nomi = {f['nome'] for t in turni for f in t['farmacie']}
+        self.assertTrue(nomi <= set(TestGubbioStaging.VOCAB))
+
+
+if __name__ == '__main__':
+    unittest.main()
