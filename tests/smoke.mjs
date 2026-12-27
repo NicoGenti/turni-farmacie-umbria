@@ -61,12 +61,22 @@ try {
   check('Sezione calendario presente', corpo.includes('Calendario dei turni'))
   check('Fonti PDF presenti', corpo.includes('Fonti ufficiali'))
 
-  // Ambito solo PDF: messaggio onesto + link al PDF
+  // Gubbio: dati strutturati estratti con OCR assistito dai PDF scannerizzati
   await page.selectOption('#ambito', 'gubbio')
+  await page.fill('#data', '2026-12-27')
+  await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoGubbio = await page.locator('main').innerText()
-  check('Gubbio: avviso dati solo PDF', corpoGubbio.includes('Nessun turno in dati strutturati'))
-  check('Gubbio: link Apri PDF presente', await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
+  check('Gubbio 27/12/2026: turno notturno CECCARELLI', corpoGubbio.includes('CECCARELLI'))
+  check('Gubbio 27/12/2026: diurno festivo CECCARELLI',
+    corpoGubbio.match(/CECCARELLI/g)?.length >= 2)
+
+  // Ambito ancora solo PDF: messaggio onesto + link al PDF
+  await page.selectOption('#ambito', 'umbertide')
+  await page.waitForTimeout(300)
+  const corpoUmbertide = await page.locator('main').innerText()
+  check('Umbertide: avviso dati solo PDF', corpoUmbertide.includes('Nessun turno in dati strutturati'))
+  check('Umbertide: link Apri PDF presente', await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
 
   // Ricerca per comune
   await page.fill('#comune', 'Norcia')
