@@ -74,6 +74,24 @@ invece di dati non affidabili. Dettagli in `data/report.md`.
 > **Disclaimer**: i dati sono estratti automaticamente dai PDF ufficiali. Prima della pubblicazione
 > verificarli contro le fonti. In caso di dubbio fa sempre fede il PDF Federfarma.
 
+## CI (GitHub Actions)
+
+`.github/workflows/ci.yml` esegue **a ogni push e pull request**: test JS (`npm test`), test Python
+(`npm run test:py`), build di produzione e smoke test Playwright. Permessi minimi (`contents: read`).
+
+## Pubblicazione con GitHub Pages
+
+`.github/workflows/pages.yml` testa e pubblica il sito **a ogni push su `main`** (o manualmente con
+`workflow_dispatch`). Per attivarlo serve un'impostazione una tantum:
+**Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
+
+Al primo deploy il sito sarà pubblicato su `https://nicogenti.github.io/turni-farmacie-umbria/`.
+L'app è una SPA statica con asset relativi (`base: './'` in `vite.config.js`) e dataset incluso nel
+bundle: funziona tale e quale sotto il path del repository, senza alcuna configurazione aggiuntiva.
+
+> **Attenzione**: il merge su `main` pubblica il sito **in modo pubblico**. Prima di pubblicare
+> verificare i dati contro i PDF ufficiali (vedi disclaimer sopra).
+
 ## Struttura
 
 ```
@@ -83,5 +101,6 @@ src/
   App.jsx        layout e stato
   turni.js       query sui turni, formattazione, utility
   components/    SearchPanel, Results, Calendar, AmbitoDetails
-tests/smoke.mjs  smoke test di rendering (Playwright)
+tests/           test unitari, di sicurezza e smoke test
+.github/workflows/  CI (test a ogni push) e deploy GitHub Pages
 ```
