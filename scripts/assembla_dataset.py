@@ -11,9 +11,10 @@ LINKS = json.load(open(f'{WORK}/links_full.json'))
 TURNI = json.load(open(f'{WORK}/turni_raw.json'))
 NOTE = json.load(open(f'{WORK}/note_raw.json'))
 REPORT = json.load(open(f'{WORK}/report_raw.json'))
+for i in (85, 86):
+    LINKS[i]['comune_guess'] = 'UMBERTIDE'
 for r in REPORT:
-    if r['file'] in (85, 86):
-        r['ambito'] = 'UMBERTIDE'
+    r['ambito'] = LINKS[r['file']]['comune_guess']
 
 
 from fonti_util import url_fonte
@@ -22,9 +23,8 @@ def url(i):
     return url_fonte(BASE, LINKS[i]['url'])
 
 def fonte(i, strutturato):
-    comune = 'UMBERTIDE' if i in (85, 86) else LINKS[i]['comune_guess']
     return {'etichetta': LINKS[i]['text'], 'url': url(i), 'strutturato': strutturato,
-            'comune': comune}
+            'comune': LINKS[i]['comune_guess']}
 
 # id, nome, comuni (solo se espliciti nella fonte), provincia, fonti (indice, strutturato)
 AMBITI = [
