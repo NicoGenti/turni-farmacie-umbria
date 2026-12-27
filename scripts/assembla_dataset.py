@@ -14,7 +14,11 @@ REPORT = json.load(open(f'{WORK}/report_raw.json'))
 
 
 def url(i):
-    return BASE + LINKS[i]['url']
+    path = LINKS[i]['url']
+    if not (path.startswith('/') and not path.startswith('//')
+            and '\\' not in path and '@' not in path):
+        raise ValueError(f'URL fonte non relativo, rifiutato: {path!r}')
+    return BASE + path
 
 def fonte(i, strutturato):
     return {'etichetta': LINKS[i]['text'], 'url': url(i), 'strutturato': strutturato,

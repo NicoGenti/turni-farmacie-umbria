@@ -21,10 +21,14 @@ export function oggiISO() {
 }
 
 export function formattaData(iso, opzioni = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ''
   const [y, m, d] = iso.split('-').map(Number)
+  const data = new Date(y, m - 1, d)
+  if (Number.isNaN(data.getTime())) return ''
+  if (data.getFullYear() !== y || data.getMonth() !== m - 1 || data.getDate() !== d) return ''
   return new Intl.DateTimeFormat('it-IT', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', ...opzioni,
-  }).format(new Date(y, m - 1, d))
+  }).format(data)
 }
 
 export function turniPerGiorno(dataset, ambitoId, dataISO) {

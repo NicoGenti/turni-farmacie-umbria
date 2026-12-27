@@ -32,6 +32,12 @@ try {
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
 
+  const richiesteEsterne = []
+  page.on('request', (r) => {
+    const host = new URL(r.url()).hostname
+    if (host !== '127.0.0.1' && host !== 'localhost') richiesteEsterne.push(host)
+  })
+
   await page.goto(BASE, { waitUntil: 'networkidle' })
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
 
@@ -64,6 +70,15 @@ try {
   // Accessibilita di base: label associate, contrasto del focus, aria-live
   check('Label campo data associata', await page.locator('label[for="data"]').count() === 1)
   check('Area risultati aria-live', await page.locator('[aria-live="polite"]').count() === 1)
+
+  // Regressione fix 4: svuotare il campo data non deve crashare la vista
+  await page.fill('#data', '')
+  await page.waitForTimeout(300)
+  check('Data vuota: nessun crash', await page.locator('h1').isVisible()
+    && (await page.locator('main').innerText()).includes('Cerca la farmacia aperta'))
+
+  // Regressione fix 3: nessuna richiesta a servizi esterni a runtime (font self-hosted)
+  check('Nessuna richiesta esterna a runtime', richiesteEsterne.length === 0)
 
   // Screenshot per revisione visiva
   await page.selectOption('#ambito', 'foligno')
