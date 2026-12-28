@@ -49,7 +49,7 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
 
 1. **Render e rotazione**: `pymupdf` a 300 dpi, rotazione di 90° solo quando il
    documento la richiede. Le scansioni raster già in orientamento di lettura, come
-   Porano, Narni, Amelia, Acquasparta, Arrone, Baschi e Alviano, non vanno ruotate.
+   Porano, Narni, Amelia, Acquasparta, Arrone, Baschi, Alviano e Fabro, non vanno ruotate.
 2. **Canale A — OCR integrale**: OCR dell'intera pagina; per le griglie mensili,
    12 blocchi con colonne giorno/giorno-settimana/DIURNO e, quando presente, NOTTURNO;
    per i prospetti settimanali, intestazione e tutte le righe con date e farmacia.
@@ -80,7 +80,7 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
    per Porano; `tipo,inizio,fine,farmacia,data_sabato,farmacia_sabato,fonte` per Narni;
    `tipo,inizio,fine,indirizzo,farmacia,fonte` per Amelia;
    `tipo,inizio,fine,localita,farmacia,fonte` per Acquasparta e altri, Arrone e altri,
-   Baschi e altri e Alviano e altri)
+   Baschi e altri, Alviano e altri e Fabro e altri)
    e viene consumato dal parser dedicato in `estrai_turni.py`, che ri-esegue la
    validazione a ogni run (fallisce in caso di errore).
 
@@ -158,6 +158,12 @@ controlla il ciclo a cinque località e deduplica la settimana 26/12/2026 e la f
 artefatti tipografici nei nomi; la lettura errata 03/06/2027 è esclusa e il limite
 05/06/2027 è confermato da text layer, OCR integrale, blocco e zoom 3x.
 
+Per Fabro e altri il parser dedicato pubblica 105 settimane a 20:00–20:00 e due record
+per ciascuna delle 22 festività uniche (diurno e notturno). La rotazione è non ciclica:
+il parser valida il profilo delle transizioni senza correggere le 58 inversioni rispetto
+al ciclo iniziale. Sono esplicitate le quattro eccezioni stampate di 8+6 giorni e il
+ritaglio parziale 16/01/2026, escluso perché sostenuto da un solo canale.
+
 Le **rotture della rotazione** segnalate dal validatore non sono errori: segnalano
 deviazioni stampate nel PDF e non devono essere corrette automaticamente. Vanno
 pubblicate solo se confermate da almeno due canali; quelle di Gualdo Tadino, Gubbio,
@@ -183,6 +189,7 @@ Umbertide, San Terenziano, Arrone e Città di Castello (urbane, zona nord e zona
 | Arrone e altri | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; settimane del sabato estese all’08/01/2028 e festività diurne | **estratto** (2026+2027), 127 record unici: 106 settimane continue/742 giorni e 21 festività; doppia/tripla lettura concordante, 4 deviazioni stampate confermate, 3 duplicati deduplicati; sette località mappate a `ANGELICI`, `FATATI`, `CASCELLI`, `COMUNALE 3`, `MONTEFRANCO`, `MARCHETTI` e `LE NAIADI` |
 | Baschi e altri | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; settimane del sabato, nessuna tabella festiva | **estratto** (2026+2027), 106 record settimanali unici su 742 giorni; doppia/tripla lettura concordante, ciclo senza deviazioni, duplicato 26/12/2026 deduplicato; cinque località mappate a `BARTELLA`, `TRIPPETTA`, `SCUDERO`, `PASSERI` e `TROTTA`; nessuna festività inventata |
 | Alviano e altri | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; settimane del sabato e festività diurne | **estratto** (2026+2027), 127 record unici: 106 settimane continue/742 giorni e 21 festività; doppia/tripla lettura concordante, ciclo senza deviazioni, due duplicati deduplicati; cinque località mappate a `DEL CASTELLO`, `LUPATTELLI`, `GALENICA DR. NICOLA JEVA`, `FARMAPUBBLISANITARIA LUGNANO IN TEVERINA` e `SAN VALENTINO`; lettura 03/06/2027 esclusa e limite 05/06/2027 confermato con zoom 3x |
+| Fabro e altri | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; settimane a 20:00 e festività con diurno/notturno | **estratto** (2026+2027), 149 record unici: 105 settimane continue/735 giorni, 22 diurni festivi e 22 notturni; rotazione non ciclica con 58 cambi stampati, quattro eccezioni 8+6 giorni confermate, duplicato 01/01/2027 deduplicato; cinque località mappate a `TEDESCHINI`, `PROSPERINI`, `VALERI`, `TRIPPETTA` e `COMUNALE` |
 | Fornole · Nera Montoro | 2 | una pagina ciascuno: 2026 raster; 2027 con header testuale e resto vuoto | **nessun turno estraibile**: solo intestazione e reperibilità generale, senza tabella, date o farmacie; resta `solo_pdf` |
 
 Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in

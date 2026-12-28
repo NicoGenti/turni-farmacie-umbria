@@ -215,6 +215,29 @@ test('Alviano e altri: ciclo, festività, duplicati e boundary verificato', () =
   assert.equal(duplicati.length, 2)
 })
 
+test('Fabro e altri: rotazione stampata, eccezioni e doppio record festivo', () => {
+  const venticinqueAprile = turniPerGiorno(dataset, 'fabro-et-altri', '2026-04-25')
+  assert.equal(venticinqueAprile.length, 3)
+  assert.deepEqual(Object.fromEntries(venticinqueAprile.map((t) => [t.tipo, t.farmacie[0].nome])), {
+    settimanale: 'COMUNALE', festivo: 'PROSPERINI', notturno: 'PROSPERINI',
+  })
+  const eccezione = turniPerGiorno(dataset, 'fabro-et-altri', '2026-08-16')
+  assert.equal(eccezione.length, 1)
+  assert.equal(eccezione[0].tipo, 'settimanale')
+  assert.equal(eccezione[0].inizio, '2026-08-16')
+  assert.equal(eccezione[0].fine, '2026-08-22')
+  assert.equal(eccezione[0].farmacie[0].nome, 'COMUNALE')
+  assert.equal(eccezione[0].orario, '20:00-20:00 (da sabato a sabato)')
+  const capodanno2028 = turniPerGiorno(dataset, 'fabro-et-altri', '2028-01-01')
+  assert.deepEqual(capodanno2028.map((t) => t.tipo).sort(), ['festivo', 'notturno'])
+  assert.ok(capodanno2028.every((t) => t.farmacie[0].nome === 'TRIPPETTA'))
+  assert.equal(turniPerGiorno(dataset, 'fabro-et-altri', '2028-01-02').length, 0)
+  const duplicato = dataset.turni.filter((t) => t.ambito === 'fabro-et-altri'
+    && t.inizio === '2027-01-01' && ['festivo', 'notturno'].includes(t.tipo))
+  assert.equal(duplicato.length, 2)
+  assert.ok(duplicato.every((t) => t.farmacie[0].nome === 'VALERI'))
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

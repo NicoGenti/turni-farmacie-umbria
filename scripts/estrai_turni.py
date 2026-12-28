@@ -1222,6 +1222,174 @@ def parse_alviano_settimanale_ocr():
           f"{len(per_festivita)} festività uniche; rotture rotazione {rotture}, "
           f"duplicati {len(duplicati) + len(duplicati_festivi)}")
 
+FABRO_FARMACIE = {
+    'FABRO': 'TEDESCHINI',
+    'FICULLE': 'PROSPERINI',
+    'MONTEGABBIONE': 'VALERI',
+    'MONTELEONE': 'TRIPPETTA',
+    'PARRANO': 'COMUNALE',
+}
+FABRO_CICLO_INIZIALE = ['FABRO', 'FICULLE', 'MONTELEONE', 'PARRANO', 'MONTEGABBIONE']
+FABRO_RANGE_ECCEZIONI = {
+    (dt.date(2026, 8, 8), dt.date(2026, 8, 16)): 'MONTEGABBIONE',
+    (dt.date(2026, 8, 16), dt.date(2026, 8, 22)): 'PARRANO',
+    (dt.date(2027, 11, 27), dt.date(2027, 12, 5)): 'FICULLE',
+    (dt.date(2027, 12, 5), dt.date(2027, 12, 11)): 'MONTEGABBIONE',
+}
+FABRO_TRANSIZIONI_ATTESE = {
+    ('FABRO', 'FICULLE'): 19,
+    ('PARRANO', 'MONTELEONE'): 11,
+    ('MONTEGABBIONE', 'FABRO'): 10,
+    ('MONTELEONE', 'MONTEGABBIONE'): 10,
+    ('MONTEGABBIONE', 'PARRANO'): 9,
+    ('FICULLE', 'MONTELEONE'): 8,
+    ('FICULLE', 'PARRANO'): 6,
+    ('PARRANO', 'MONTEGABBIONE'): 5,
+    ('FICULLE', 'MONTEGABBIONE'): 5,
+    ('PARRANO', 'FABRO'): 5,
+    ('MONTELEONE', 'PARRANO'): 4,
+    ('MONTELEONE', 'FABRO'): 4,
+    ('FICULLE', 'FABRO'): 2,
+    ('FABRO', 'PARRANO'): 2,
+    ('MONTEGABBIONE', 'MONTELEONE'): 1,
+    ('MONTELEONE', 'FICULLE'): 1,
+    ('FABRO', 'MONTEGABBIONE'): 1,
+    ('MONTEGABBIONE', 'FICULLE'): 1,
+}
+FABRO_ORARIO_SETTIMANALE = '20:00-20:00 (da sabato a sabato)'
+FABRO_ORARIO_FESTIVO = '09:00-20:00'
+FABRO_ORARIO_NOTTURNO = '20:00-09:00 (fino al giorno successivo)'
+
+def parse_fabro_settimanale_ocr():
+    from collections import Counter
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'fabro-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {71: [0, 0], 72: [0, 0]}
+    eccezioni_viste = set()
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo not in ('settimanale', 'festivo') or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        localita = r['localita']
+        if localita not in FABRO_FARMACIE:
+            errori.append(f"{inizio}: località fuori vocabolario: {localita}")
+            continue
+        if r['farmacia'] != FABRO_FARMACIE[localita]:
+            errori.append(f"{inizio}: associazione località/farmacia non valida")
+        if tipo == 'settimanale':
+            chiave = (inizio, fine)
+            if chiave in FABRO_RANGE_ECCEZIONI:
+                eccezioni_viste.add(chiave)
+                if localita != FABRO_RANGE_ECCEZIONI[chiave]:
+                    errori.append(f"{inizio} → {fine}: eccezione di calendario non corrispondente")
+            else:
+                if inizio.weekday() != 5:
+                    errori.append(f"{inizio}: inizio settimanale non di sabato")
+                if fine != inizio + dt.timedelta(days=7):
+                    errori.append(f"{inizio} → {fine}: settimana non di sette giorni")
+            conteggi[fonte][0] += 1
+        else:
+            if fine != inizio + dt.timedelta(days=1):
+                errori.append(f"{inizio} → {fine}: notturno non fino al giorno successivo")
+            conteggi[fonte][1] += 1
+        preparate.append({'tipo': tipo, 'inizio': inizio, 'fine': fine,
+                          'localita': localita, 'fonte': fonte})
+    attesi = {71: (53, 12), 72: (52, 11)}
+    for fonte, valori_attesi in attesi.items():
+        if tuple(conteggi[fonte]) != valori_attesi:
+            errori.append(f"fonte {fonte}: conteggi {conteggi[fonte]}, attesi {valori_attesi}")
+    if len(righe) != 128:
+        errori.append(f"attese 128 righe sorgenti, lette {len(righe)}")
+    if eccezioni_viste != set(FABRO_RANGE_ECCEZIONI):
+        errori.append('eccezioni di calendario stampate non presenti tutte')
+    if errori:
+        raise SystemExit('Validazione Fabro fallita:\n' + '\n'.join(errori))
+    per_settimana = {}
+    for p in (p for p in preparate if p['tipo'] == 'settimanale'):
+        chiave = (p['inizio'], p['fine'])
+        per_settimana.setdefault(chiave, []).append(p)
+    for chiave, items in per_settimana.items():
+        if len(items) != 1 or len({p['localita'] for p in items}) != 1:
+            errori.append(f"{chiave[0]}: sovrapposizione settimanale non ammessa")
+    settimane = sorted((items[0] for items in per_settimana.values()),
+                       key=lambda p: p['inizio'])
+    if len(settimane) != 105:
+        errori.append(f"attese 105 settimane uniche, lette {len(settimane)}")
+    rotture = 0
+    for i, p in enumerate(settimane):
+        if i:
+            precedente = settimane[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: settimana mancante")
+            attesa = FABRO_CICLO_INIZIALE[
+                (FABRO_CICLO_INIZIALE.index(precedente['localita']) + 1) % 5]
+            if p['localita'] != attesa:
+                rotture += 1
+    if rotture != 58:
+        errori.append(f"profilo della rotazione non ciclica inatteso: {rotture} cambi")
+    transizioni = Counter((a['localita'], b['localita'])
+                          for a, b in zip(settimane, settimane[1:]))
+    if dict(transizioni) != FABRO_TRANSIZIONI_ATTESE:
+        errori.append('profilo delle transizioni settimanale inatteso')
+    if settimane and (settimane[0]['inizio'] != dt.date(2025, 12, 27)
+                      or settimane[-1]['fine'] != dt.date(2028, 1, 1)):
+        errori.append('estremi delle settimane non corretti')
+    per_festivita = {}
+    for p in (p for p in preparate if p['tipo'] == 'festivo'):
+        chiave = (p['inizio'], p['localita'])
+        per_festivita.setdefault(chiave, []).append(p)
+    if len(per_festivita) != 22:
+        errori.append(f"attese 22 assegnazioni festive uniche, lette {len(per_festivita)}")
+    if len({p['inizio'] for p in preparate if p['tipo'] == 'festivo'}) != 22:
+        errori.append('attese 22 date festive uniche')
+    duplicati_festivi = {chiave for chiave, items in per_festivita.items() if len(items) > 1}
+    duplicati_festivi_attesi = {(dt.date(2027, 1, 1), 'MONTEGABBIONE')}
+    if duplicati_festivi != duplicati_festivi_attesi:
+        errori.append(f"duplicati festivi inattesi: {sorted(duplicati_festivi)}")
+    else:
+        items = per_festivita[next(iter(duplicati_festivi_attesi))]
+        if {p['fonte'] for p in items} != {71, 72} or len(items) != 2:
+            errori.append('duplicato festivo 01/01/2027 MONTEGABBIONE non presente per fonte')
+    if errori:
+        raise SystemExit('Validazione Fabro fallita:\n' + '\n'.join(errori))
+    note('fabro-et-altri',
+         'LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA, '
+         'IL SABATO POMERIGGIO, LA DOMENICA E IL NOTTURNO')
+    note('fabro-et-altri',
+         'FESTE INFRASETTIMANALI: DIURNO DALLE ORE 9 ALLE ORE 20 E NOTTURNO DALLE 20 '
+         'ALLE 9 DEL GIORNO SUCCESSIVO')
+    note('fabro-et-altri',
+         'Nei PDF il turno è indicato per località: FABRO = TEDESCHINI; FICULLE = '
+         'PROSPERINI; MONTEGABBIONE = VALERI; MONTELEONE = TRIPPETTA; PARRANO = COMUNALE.')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'], p['tipo'])):
+        farmacia = {'nome': FABRO_FARMACIE[p['localita']]}
+        fonte = url(p['fonte'])
+        if p['tipo'] == 'settimanale':
+            add('fabro-et-altri', p['inizio'], p['fine'], 'settimanale', [farmacia],
+                orario=FABRO_ORARIO_SETTIMANALE, fonte=fonte, fine_inclusiva=False)
+        else:
+            add('fabro-et-altri', p['inizio'], p['inizio'], 'festivo', [dict(farmacia)],
+                orario=FABRO_ORARIO_FESTIVO, fonte=fonte, fine_inclusiva=True)
+            add('fabro-et-altri', p['inizio'], p['fine'], 'notturno', [farmacia],
+                orario=FABRO_ORARIO_NOTTURNO, fonte=fonte, fine_inclusiva=False)
+    report(71, 'fabro_settimanale_ocr', conteggi[71][0] + 2 * conteggi[71][1], [])
+    report(72, 'fabro_settimanale_ocr', conteggi[72][0] + 2 * conteggi[72][1], [])
+    print(f"  Fabro e altri: {len(settimane)} settimane, {len(per_festivita)} festività "
+          f"uniche; rotazione non ciclica {rotture} cambi, eccezioni calendario "
+          f"{len(eccezioni_viste)}, duplicati {len(duplicati_festivi)}")
+
 # ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
@@ -1749,13 +1917,14 @@ def main():
     parse_arrone_settimanale_ocr()
     parse_baschi_settimanale_ocr()
     parse_alviano_settimanale_ocr()
+    parse_fabro_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
+    for i, amb in [(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:
         parse_terni_rurale(i, amb)
     parse_distretto(0, 'assisi-et-altri', 2026, 'dic')
