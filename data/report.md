@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **9982**
+Record strutturati totali: **10712**
 
 ## Copertura per ambito
 
@@ -18,7 +18,7 @@ Record strutturati totali: **9982**
 | Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | strutturato | 1460 | 2 |
 | Foligno | strutturato | 124 | 2 |
 | San Terenziano · Gualdo Cattaneo · Bastardo · Giano | strutturato | 79 | 2 |
-| Gualdo Tadino | strutturato | 730 | 2 |
+| Gualdo Tadino | strutturato | 1460 | 2 |
 | Gubbio | strutturato | 854 | 2 |
 | Media Valle del Tevere | strutturato | 41 | 2 |
 | Montefalco · Madonna della Stella | strutturato | 123 | 2 |
@@ -66,6 +66,7 @@ Record strutturati totali: **9982**
 | 51 | SPOLETO | Dicembre 2026 | mensile_giornaliero | 34 | 0 |
 | 52 | SPOLETO | Gennaio 2027 | mensile_giornaliero | 36 | 0 |
 | 20 | GUALDO TADINO | 2026 | griglia_diurno_notturno | 730 | 0 |
+| 21 | GUALDO TADINO | 2027 | gualdo_tadino_2027_ocr | 730 | 0 |
 | 06 | CERRETO - SCHEGGINO - SELLANO | II semestre 2026 | griglia_localita | 184 | 0 |
 | 07 | CERRETO - SCHEGGINO - SELLANO | 2027 | griglia_localita | 365 | 0 |
 | 18 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2026 - I semestre 2027 | san_terenziano_settimanale_ocr | 53 | 0 |
@@ -332,6 +333,17 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Rotazione settimanale non unica, validata nei tre segmenti effettivamente stampati: dal 01/01 al 31/05/2026 `BONDI → CIMA → PASCUCCI → TIFERNATI SRL N.3`, senza deviazioni; dal 01/06/2026 `BONDI → CIMA → TIFERNATI SRL N.3 → PASCUCCI`; nel 2027 `BONDI → TIFERNATI SRL N.3 → CIMA → PASCUCCI`. Le 10 deviazioni, tutte confermate da entrambi i canali, sono: 2026-12-26 TIFERNATI SRL N.3 (base PASCUCCI); 2027-03-29 base CIMA (atteso TIFERNATI SRL N.3); 2027-04-05 base TIFERNATI SRL N.3 (atteso PASCUCCI); 2027-04-12 base BONDI (atteso CIMA); 2027-04-19 base PASCUCCI (atteso TIFERNATI SRL N.3); 2027-04-26 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-09 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-16 base BONDI (atteso CIMA); 2027-08-23 base CIMA (atteso TIFERNATI SRL N.3); 2027-12-25 CIMA (base PASCUCCI). Valori pubblicati come da fonte, senza reimpostare il ciclo.
 
 - Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`, `FARMACIA CIMA` e `FARMACIA PASCUCCI`, uniformate al vocabolario chiuso usato nel 2026; TIFERNATI SRL N.3 è la ragione sociale stampata nel 2026 e verificata sul web. Le letture SONDI, TIPERNATI e PASCUCO dell'OCR integrale sono errori di riconoscimento: zoom del vocabolario e canali mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o valore è stato interpolato.
+
+
+### Gualdo Tadino — verifica OCR 2027
+
+- **365 giorni, 730 record** (365 diurni + 365 notturni) per il 2027, senza modificare i 730 record del 2026. Le 1.095 celle giorno/weekday/farmacie danno 1.093 concordanze tra OCR integrale e blocchi mensili; tutte le 730 celle farmacia concordano. Nessuna data mancante, invalida o duplicata. Vocabolario chiuso CAPECI/COMUNALE: la grafia CAPECI con una sola C è confermata da zoom e sito ufficiale, COMUNALE dal Comune.
+
+- Le uniche due celle in conflitto sono weekday: il 27/10/2027 l'OCR integrale legge MAR, mentre blocco mensile, calendario e zoom 3x confermano MER; il 02/12/2027 legge MER, mentre gli stessi controlli confermano GIO. Nessuna cella farmacia è stata risolta per interpolazione.
+
+- Base settimanale alternata `CAPECI → COMUNALE → CAPECI`, senza rotture tra le basi dei lunedì. Le 21 deviazioni notturne interne alle settimane, tutte confermate dai due canali, sono: 2027-01-01 CAPECI (base COMUNALE); 01-05 e 01-06 COMUNALE (base CAPECI); 01-14 e 01-15 CAPECI (base COMUNALE); 03-29 COMUNALE (base CAPECI); 09-10, 09-11, 09-12, 09-25 e 09-26 CAPECI (base COMUNALE); 10-01, 10-02 e 10-03 COMUNALE (base CAPECI); 10-04 CAPECI (base COMUNALE); 10-15, 10-16 e 10-17 COMUNALE (base CAPECI); 12-24 e 12-25 COMUNALE (base CAPECI); 12-31 CAPECI (base COMUNALE). Le 17 deviazioni diurne occorrono negli stessi giorni, eccetto 05/01, 14/01, 24/12 e 31/12. Valori pubblicati come da fonte.
+
+- Diurno e notturno divergono in quattro giorni, concordi nei due canali: 05/01/2027 D=CAPECI N=COMUNALE; 14/01/2027 D=COMUNALE N=CAPECI; 24/12/2027 D=CAPECI N=COMUNALE; 31/12/2027 D=COMUNALE N=CAPECI. Il PDF non indica orari: nessun orario è stato inventato.
 
 
 ### San Terenziano · Gualdo Cattaneo · Bastardo · Giano — verifica 2026–2027
