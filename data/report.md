@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **11092**
+Record strutturati totali: **11144**
 
 ## Copertura per ambito
 
@@ -34,7 +34,7 @@ Record strutturati totali: **11092**
 | Amelia | strutturato | 150 | 2 |
 | Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 126 | 2 |
 | Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco | strutturato | 127 | 2 |
-| Baschi · Guardea · Civitella del Lago · Montecchio · Morre | strutturato | 54 | 2 |
+| Baschi · Guardea · Civitella del Lago · Montecchio · Morre | strutturato | 106 | 2 |
 | Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina | strutturato | 65 | 2 |
 | Fabro Scalo · Ficulle · Montegabbione · Monteleone d'Orvieto · Parrano | strutturato | 63 | 2 |
 | Collescipoli · Stroncone · Vasciano | strutturato | 116 | 2 |
@@ -81,13 +81,14 @@ Record strutturati totali: **11092**
 | 64 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027 | acquasparta_settimanale_ocr | 63 | 0 |
 | 65 | TERNI | ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2026 | arrone_settimanale_ocr | 64 | 0 |
 | 66 | TERNI | ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027 | arrone_settimanale_ocr | 66 | 0 |
+| 67 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2026 | baschi_settimanale_ocr | 53 | 0 |
+| 68 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027 | baschi_settimanale_ocr | 54 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
 | 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
 | 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
 | 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
-| 68 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
 | 70 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027 | terni_rurale | 65 | 4 |
 | 72 | TERNI | FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027 | terni_rurale | 63 | 2 |
 | 74 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2027 | terni_rurale | 116 | 0 |
@@ -166,12 +167,6 @@ Record strutturati totali: **11092**
 - `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
 - `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
 - `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
-
-### File 68 — TERNI / BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027
-
-- `POMERIDIANA DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20, LA DOMENICA, IL`
-- `FARMACIE APERTE IL SABATO POMERIGGIO (FERIALE) DALLE ORE 16 ALLE ORE 20:`
-- `BASCHI, GUARDEA, MONTECCHIO, MORRE`
 
 ### File 70 — TERNI / ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027
 
@@ -402,6 +397,19 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Vocabolario chiuso: `ANGELICI` (Arrone), `FATATI` (Collestatte), `CASCELLI` (Ferentillo), `COMUNALE 3` (Marmore), `MONTEFRANCO` (Montefranco), `MARCHETTI` (Papigno) e `LE NAIADI` (Piediluco). I PDF indicano la località; la corrispondenza è confermata dall'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022 e dai siti/elenchi pubblici delle farmacie. Le fonti aggiuntive sono usate solo per il vocabolario.
 
 - La nota generale sulle farmacie aperte il sabato (feriale) dalle 16 alle 20 è conservata nelle note dell'ambito, senza trasformarla in record giornalieri interpolati. Nel 2026 la stampa reca il refuso «FESTE APERTE», mentre nel 2027 è «FARMACIE APERTE»: nelle note è usata la forma normalizzata «FARMACIE APERTE», senza modificare alcun turno. Nessuna cella vuota o data assente è stata riempita.
+
+
+### Baschi e altri — verifica OCR 2026–2027
+
+- **106 record unici**, tutti settimanali: le fonti producono 107 righe grezze (53 dalla 67 e 54 dalla 68). La settimana 26/12/2026–02/01/2027 BASCHI è identica in entrambe e viene pubblicata una sola volta, conservando il riferimento alla fonte 68.
+
+- Le 106 settimane uniche sono continue dal 27/12/2025 al 08/01/2028 (fine esclusa), 742 giorni, con orario stampato 09:00–09:00 da sabato a sabato. Il ciclo `CIVITELLA DEL LAGO → GUARDEA → BASCHI → MORRE → MONTECCHIO` non presenta deviazioni. Nei PDF non esiste una tabella delle festività: la nota dichiara che domeniche, notti e festività infrasettimanali sono coperte dal turno settimanale, quindi non sono stati creati record festivi.
+
+- Nel 2026 tutte le 53 righe concordano tra OCR integrale a 300 dpi e blocchi ritagliati; nel 2027 tutte le 54 concordano tra text layer, OCR integrale e blocchi. Una lettura di bordo `05/08–18/08` e altre chiavi con un solo canale sono state escluse. Zoom 3x e doppio canale confermano 08/08/2026–15/08/2026 BASCHI; nessun conflitto residuo nei dati pubblicati.
+
+- Vocabolario chiuso: `BARTELLA` (Baschi), `TRIPPETTA` (Guardea), `SCUDERO` (Civitella del Lago), `PASSERI` (Montecchio) e `TROTTA` (Morre). La corrispondenza è confermata dall'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022 e dai siti/elenchi pubblici; Bartella risulta inoltre in turno nella settimana 10–17/01/2026, coerente col prospetto. Le fonti aggiuntive sono usate solo per il vocabolario.
+
+- La nota generale sulle aperture del sabato pomeriggio è conservata senza generare record giornalieri interpolati. Nel 2026 la stampa reca «FESTE APERTE», nel 2027 «FARMACIE APERTE»: nelle note è usata la forma normalizzata «FARMACIE APERTE», senza modificare alcun turno.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027

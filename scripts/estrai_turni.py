@@ -983,6 +983,111 @@ def parse_arrone_settimanale_ocr():
           f"{len(per_festivita)} festività uniche; rotture rotazione {rotture} confermate, "
           f"duplicati {len(duplicati) + len(duplicati_festivi)}")
 
+BASCHI_FARMACIE = {
+    'BASCHI': 'BARTELLA',
+    'GUARDEA': 'TRIPPETTA',
+    'CIVITELLA DEL LAGO': 'SCUDERO',
+    'MONTECCHIO': 'PASSERI',
+    'MORRE': 'TROTTA',
+}
+BASCHI_CICLO = ['CIVITELLA DEL LAGO', 'GUARDEA', 'BASCHI', 'MORRE', 'MONTECCHIO']
+BASCHI_ORARIO_SETTIMANALE = '09:00-09:00 (da sabato a sabato)'
+
+def parse_baschi_settimanale_ocr():
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'baschi-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {67: 0, 68: 0}
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo != 'settimanale' or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        localita = r['localita']
+        if localita not in BASCHI_FARMACIE:
+            errori.append(f"{inizio}: località fuori vocabolario: {localita}")
+            continue
+        if r['farmacia'] != BASCHI_FARMACIE[localita]:
+            errori.append(f"{inizio}: associazione località/farmacia non valida")
+        if inizio.weekday() != 5:
+            errori.append(f"{inizio}: inizio settimanale non di sabato")
+        if fine != inizio + dt.timedelta(days=7):
+            errori.append(f"{inizio} → {fine}: settimana non di sette giorni")
+        conteggi[fonte] += 1
+        preparate.append({'inizio': inizio, 'fine': fine,
+                          'localita': localita, 'fonte': fonte})
+    attesi = {67: 53, 68: 54}
+    for fonte, valore_atteso in attesi.items():
+        if conteggi[fonte] != valore_atteso:
+            errori.append(f"fonte {fonte}: conteggio {conteggi[fonte]}, atteso {valore_atteso}")
+    if len(righe) != 107:
+        errori.append(f"attese 107 righe sorgenti, lette {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Baschi fallita:\n' + '\n'.join(errori))
+    per_settimana = {}
+    for p in preparate:
+        chiave = (p['inizio'], p['fine'])
+        per_settimana.setdefault(chiave, []).append(p)
+    for chiave, items in per_settimana.items():
+        if len({p['localita'] for p in items}) != 1:
+            errori.append(f"{chiave[0]}: sovrapposizione con località differenti")
+    settimane = sorted((items[0] for items in per_settimana.values()),
+                       key=lambda p: p['inizio'])
+    if len(settimane) != 106:
+        errori.append(f"attese 106 settimane uniche, lette {len(settimane)}")
+    duplicati = {chiave for chiave, items in per_settimana.items() if len(items) > 1}
+    duplicato_atteso = {(dt.date(2026, 12, 26), dt.date(2027, 1, 2))}
+    if duplicati != duplicato_atteso:
+        errori.append(f"duplicati settimanali inattesi: {sorted(duplicati)}")
+    else:
+        items = per_settimana[next(iter(duplicato_atteso))]
+        if ({p['fonte'] for p in items} != {67, 68} or len(items) != 2
+                or {p['localita'] for p in items} != {'BASCHI'}):
+            errori.append('duplicato 26/12/2026 BASCHI non presente una volta per fonte')
+    rotture = 0
+    for i, p in enumerate(settimane):
+        if i:
+            precedente = settimane[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: settimana mancante")
+            attesa = BASCHI_CICLO[(BASCHI_CICLO.index(precedente['localita']) + 1) % 5]
+            if p['localita'] != attesa:
+                rotture += 1
+                errori.append(f"{p['inizio']}: deviazione non documentata {p['localita']}")
+    if settimane and (settimane[0]['inizio'] != dt.date(2025, 12, 27)
+                      or settimane[-1]['fine'] != dt.date(2028, 1, 8)):
+        errori.append('estremi delle settimane non corretti')
+    if errori:
+        raise SystemExit('Validazione Baschi fallita:\n' + '\n'.join(errori))
+    note('baschi-et-altri',
+         'LE FARMACIE IN TURNO ASSICURANO IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA '
+         'DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20, LA DOMENICA, IL NOTTURNO E LE '
+         'FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO')
+    note('baschi-et-altri',
+         'FARMACIE APERTE IL SABATO POMERIGGIO (FERIALE) DALLE ORE 16 ALLE ORE 20: '
+         'BASCHI, GUARDEA, MONTECCHIO, MORRE')
+    note('baschi-et-altri',
+         'Nei PDF il turno è indicato per località: BASCHI = BARTELLA; GUARDEA = '
+         'TRIPPETTA; CIVITELLA DEL LAGO = SCUDERO; MONTECCHIO = PASSERI; MORRE = TROTTA.')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'])):
+        add('baschi-et-altri', p['inizio'], p['fine'], 'settimanale',
+            [{'nome': BASCHI_FARMACIE[p['localita']]}],
+            orario=BASCHI_ORARIO_SETTIMANALE, fonte=url(p['fonte']), fine_inclusiva=False)
+    report(67, 'baschi_settimanale_ocr', conteggi[67], [])
+    report(68, 'baschi_settimanale_ocr', conteggi[68], [])
+    print(f"  Baschi e altri: {len(settimane)} settimane uniche; "
+          f"rotture rotazione {rotture}, duplicati {len(duplicati)}; nessuna tabella festiva")
+
 # ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
@@ -1508,13 +1613,14 @@ def main():
     parse_amelia_settimanale_ocr()
     parse_acquasparta_settimanale_ocr()
     parse_arrone_settimanale_ocr()
+    parse_baschi_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(68,'baschi-et-altri'),(70,'alviano-et-altri'),
+    for i, amb in [(70,'alviano-et-altri'),
                    (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:
         parse_terni_rurale(i, amb)

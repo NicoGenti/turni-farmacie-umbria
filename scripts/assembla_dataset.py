@@ -74,7 +74,7 @@ AMBITI = [
     ('arrone-et-altri', 'Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco',
      ['Arrone','Collestatte','Ferentillo','Marmore','Montefranco','Papigno','Piediluco'], 'TR', [(65,1),(66,1)]),
     ('baschi-et-altri', 'Baschi · Guardea · Civitella del Lago · Montecchio · Morre',
-     ['Baschi','Guardea','Civitella del Lago','Montecchio','Morre'], 'TR', [(67,0),(68,1)]),
+     ['Baschi','Guardea','Civitella del Lago','Montecchio','Morre'], 'TR', [(67,1),(68,1)]),
     ('alviano-et-altri', 'Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina',
      ['Alviano','Attigliano','Giove','Lugnano in Teverina','Penna in Teverina'], 'TR', [(69,0),(70,1)]),
     ('fabro-et-altri', 'Fabro Scalo · Ficulle · Montegabbione · Monteleone d\'Orvieto · Parrano',
@@ -512,6 +512,34 @@ lines.append('- La nota generale sulle farmacie aperte il sabato (feriale) dalle
              'mentre nel 2027 è «FARMACIE APERTE»: nelle note è usata la forma '
              'normalizzata «FARMACIE APERTE», senza modificare alcun turno. Nessuna '
              'cella vuota o data assente è stata riempita.\n')
+lines.append('\n### Baschi e altri — verifica OCR 2026–2027\n')
+lines.append('- **106 record unici**, tutti settimanali: le fonti producono 107 righe '
+             'grezze (53 dalla 67 e 54 dalla 68). La settimana 26/12/2026–02/01/2027 '
+             'BASCHI è identica in entrambe e viene pubblicata una sola volta, '
+             'conservando il riferimento alla fonte 68.\n')
+lines.append('- Le 106 settimane uniche sono continue dal 27/12/2025 al 08/01/2028 '
+             '(fine esclusa), 742 giorni, con orario stampato 09:00–09:00 da sabato a '
+             'sabato. Il ciclo `CIVITELLA DEL LAGO → GUARDEA → BASCHI → MORRE → '
+             'MONTECCHIO` non presenta deviazioni. Nei PDF non esiste una tabella delle '
+             'festività: la nota dichiara che domeniche, notti e festività '
+             'infrasettimanali sono coperte dal turno settimanale, quindi non sono stati '
+             'creati record festivi.\n')
+lines.append('- Nel 2026 tutte le 53 righe concordano tra OCR integrale a 300 dpi e '
+             'blocchi ritagliati; nel 2027 tutte le 54 concordano tra text layer, OCR '
+             'integrale e blocchi. Una lettura di bordo `05/08–18/08` e altre chiavi con '
+             'un solo canale sono state escluse. Zoom 3x e doppio canale confermano '
+             '08/08/2026–15/08/2026 BASCHI; nessun conflitto residuo nei dati pubblicati.\n')
+lines.append('- Vocabolario chiuso: `BARTELLA` (Baschi), `TRIPPETTA` (Guardea), '
+             '`SCUDERO` (Civitella del Lago), `PASSERI` (Montecchio) e `TROTTA` '
+             '(Morre). La corrispondenza è confermata dall\'elenco ufficiale '
+             'dell\'Ordine dei Farmacisti di Terni al 01/07/2022 e dai siti/elenchi '
+             'pubblici; Bartella risulta inoltre in turno nella settimana 10–17/01/2026, '
+             'coerente col prospetto. Le fonti aggiuntive sono usate solo per il '
+             'vocabolario.\n')
+lines.append('- La nota generale sulle aperture del sabato pomeriggio è conservata '
+             'senza generare record giornalieri interpolati. Nel 2026 la stampa reca '
+             '«FESTE APERTE», nel 2027 «FARMACIE APERTE»: nelle note è usata la forma '
+             'normalizzata «FARMACIE APERTE», senza modificare alcun turno.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '
