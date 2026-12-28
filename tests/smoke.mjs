@@ -111,6 +111,15 @@ try {
   check('Città di Castello urbane 27/12/2026: diurno e notturno Ducci',
     corpoCittaDiCastello.match(/Ducci/g)?.length >= 2)
 
+  // Città di Castello zona nord: solo diurno, senza notturni inventati
+  await page.selectOption('#ambito', 'citta-di-castello-nord')
+  await page.fill('#data', '2027-03-30')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoCittaDiCastelloNord = await page.locator('main').innerText()
+  check('Città di Castello zona nord 30/03/2027: diurno Rosati',
+    corpoCittaDiCastelloNord.includes('Rosati'))
+
   // Città di Castello (zona sud): ancora solo PDF, la UI rimanda al documento ufficiale
   await page.selectOption('#ambito', 'citta-di-castello-sud')
   await page.waitForTimeout(300)

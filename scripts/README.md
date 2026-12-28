@@ -63,8 +63,9 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
    diurno presente esattamente nei festivi (Pasqua inclusa; festività locali
    con `--festivi-locali`, es. Sant'Ubaldo 16/5 per Gubbio), nei weekend con
    `--diurno-sabato` oppure in ogni giorno con `--diurno-quotidiano`, un notturno
-   per ogni giorno, continuità della rotazione ciclica. Con
-   `--rotazione-settimanale` la base dominante serve solo a segnalare le deviazioni nelle settimane lunedì-domenica; una base ambigua
+   per ogni giorno oppure il solo diurno quotidiano con `--solo-diurno`, continuità
+   della rotazione ciclica. Con `--rotazione-settimanale` la base dominante serve
+   solo a segnalare le deviazioni nelle settimane lunedì-domenica; una base ambigua
    blocca la pubblicazione.
 6. **Conflitti tra canali**: risolti con zoom mirati sulla singola cella; una
    cella entra nel dataset solo con conferma di almeno due letture indipendenti
@@ -97,13 +98,19 @@ python3 scripts/verifica_ocr.py scripts/dati_ocr/citta-di-castello-urbane.csv \
     --vocabolario "LA TINA" BOTTEGHI DUCCI FRANCESCHETTI ORTALLI "TIFERNATI SRL N. 2" \
     --festivi-locali 11-13 --eccezioni-diurno 2026-11-30 2027-10-04 \
     --diurno-sabato --rotazione "LA TINA" BOTTEGHI DUCCI FRANCESCHETTI ORTALLI "TIFERNATI SRL N. 2"
+
+# esempio: validazione del CSV di Città di Castello zona nord (solo diurno)
+python3 scripts/verifica_ocr.py scripts/dati_ocr/citta-di-castello-nord.csv \
+    --vocabolario "TIFERNATI SRL N.1" ROSATI "EREDI CRISTINI SNC" "EREDI POLVERINI" \
+    --solo-diurno --rotazione-settimanale \
+    --rotazione "TIFERNATI SRL N.1" ROSATI "EREDI CRISTINI SNC" "EREDI POLVERINI"
 ```
 
 Le **rotture della rotazione** segnalate dal validatore non sono errori: il PDF
 interrompe la rotazione in coincidenza dei festivi (la farmacia del festivo copre
 giorno e notte, o un turno viene saltato). Vanno pubblicate solo se confermate da
-almeno due canali; quelle di Gubbio, Umbertide e Città di Castello urbane
-2026–2027 sono elencate in `data/report.md`.
+almeno due canali; quelle di Gubbio, Umbertide e Città di Castello
+(urbane e zona nord) 2026–2027 sono elencate in `data/report.md`.
 
 ### Stato degli ambiti `solo_pdf` (verifica 2026–2027)
 
@@ -113,7 +120,8 @@ almeno due canali; quelle di Gubbio, Umbertide e Città di Castello urbane
 | Umbertide | 2 | vettorizzato ruotato, stesso template | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 3 farmacie, rotazione settimanale, festa locale 08/09 |
 | Fascia Appenninica | 2 | vettorizzato ruotato, fam. ALL. A 11/70 | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 4 farmacie (RENZI, DI SIGILLO, CLEMENTI, DEL SAGITTARIO), rotazione settimanale non ciclica, 7 vigilia di festività con diurno≠notturno |
 | Città di Castello urbane | 2 | vettorizzato ruotato, fam. ALL. A 5/70 | **estratto** (2026+2027), 224 diurni + 730 notturni; vocabolario 6 farmacie, diurno nei weekend e festivi, rotazione giornaliera con 28 deviazioni confermate |
-| Città di Castello (zona sud e nord) | 4 | vettorizzati ruotati, stessa famiglia grafica | da verificare blocco per blocco |
+| Città di Castello zona nord | 2 | vettorizzato ruotato, fam. ALL. A 4/70 | **estratto** (2026+2027), 730 diurni e nessun notturno (colonna assente nel PDF); vocabolario 4 farmacie, rotazione settimanale con 16 deviazioni confermate |
+| Città di Castello zona sud | 2 | vettorizzato ruotato, stessa famiglia grafica | da verificare blocco per blocco |
 | Fornole · Nera Montoro | 2 | 2026: scan raster puro; 2027: raster con header testuale | flusso OCR classico su immagine, non vettorizzato |
 
 Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in
