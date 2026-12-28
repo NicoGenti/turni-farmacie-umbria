@@ -192,6 +192,15 @@ try {
   check('Narni 25/12/2027: cella seconda farmacia vuota non interpolata',
     !corpoNarniSabatoVuoto.includes('Turno diurno'))
 
+  await page.selectOption('#ambito', 'amelia')
+  await page.fill('#data', '2026-01-06')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoAmelia = await page.locator('main').innerText()
+  check('Amelia 06/01/2026: settimanale Bonanni Alta e festività Bonanni diurna/notturna',
+    corpoAmelia.includes('Bonanni Alta') && corpoAmelia.includes('Apertura festiva')
+      && corpoAmelia.includes('Notturno 20:00-09:00'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

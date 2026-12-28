@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **10882**
+Record strutturati totali: **10968**
 
 ## Copertura per ambito
 
@@ -31,7 +31,7 @@ Record strutturati totali: **10882**
 | Orvieto | strutturato | 106 | 2 |
 | Porano | strutturato | 15 | 2 |
 | Narni | strutturato | 227 | 2 |
-| Amelia | strutturato | 64 | 2 |
+| Amelia | strutturato | 150 | 2 |
 | Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 63 | 2 |
 | Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco | strutturato | 66 | 2 |
 | Baschi · Guardea · Civitella del Lago · Montecchio · Morre | strutturato | 54 | 2 |
@@ -75,13 +75,14 @@ Record strutturati totali: **10882**
 | 58 | TERNI | PORANO FINO AL 31/12/2027 | porano_settimanale_ocr | 7 | 0 |
 | 59 | TERNI | NARNI FINO AL 31/12/2026 | narni_settimanale_ocr | 114 | 0 |
 | 60 | TERNI | NARNI FINO AL 31/12/2027 | narni_settimanale_ocr | 116 | 0 |
+| 61 | TERNI | AMELIA FINO A DICEMBRE 2026 | amelia_settimanale_ocr | 77 | 0 |
+| 62 | TERNI | AMELIA FINO A DICEMBRE 2027 | amelia_settimanale_ocr | 75 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
 | 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
 | 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
 | 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
-| 62 | TERNI | AMELIA FINO A DICEMBRE 2027 | terni_rurale | 64 | 2 |
 | 64 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027 | terni_rurale | 63 | 4 |
 | 66 | TERNI | ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027 | terni_rurale | 66 | 4 |
 | 68 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
@@ -163,11 +164,6 @@ Record strutturati totali: **10882**
 - `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
 - `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
 - `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
-
-### File 62 — TERNI / AMELIA FINO A DICEMBRE 2027
-
-- `DA SABATO ORE 8.30 AL SABATO SUCCESSIVO ORE 8.30`
-- `*QUANDO NON DIVERSAMENTE INDICATO`
 
 ### File 64 — TERNI / ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027
 
@@ -379,6 +375,17 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Il refuso della fonte 60 `DAL 20/12/2027 AL 27/01/2027` è corretto in `AL 27/12/2027`: text layer, OCR, blocchi e zoom confermano la stampa errata, mentre la riga successiva inizia il 27/12/2027 e termina il 03/01/2028. Il CSV conserva il valore grezzo e il record corregtto porta la nota di correzione. Sono inoltre separati i nomi che il parser precedente fondeva con date e seconde farmacie, il tipo settimanale non è più notturno e le note sui servizi e sugli orari stagionali sono complete.
 
 - Vocabolario chiuso `ALBERTI`, `CARDUCCI`, `COMUNALE`, `PALLOTTA`, confermato dalle lettere ufficiali USL Umbria 2 pubblicate dall'Ordine dei Farmacisti di Terni per entrambi gli anni e dai siti istituzionali/elenchi delle farmacie di Narni.
+
+
+### Amelia — verifica OCR 2026–2027
+
+- **150 record unici**: 106 turni settimanali e 22 festività, ciascuna scomposta nel diurno 09:00–20:00 del singolo giorno (fine inclusa) e nel notturno 20:00–09:00 fino al giorno successivo (fine esclusa). Le fonti producono 152 record grezzi (77 dalla 61 e 75 dalla 62); il 01/01/2027 VIA RIMEMBRANZE 38 è identico in entrambe e viene pubblicato una sola volta per tipo, conservando il riferimento alla fonte 62.
+
+- Le 106 settimane uniche sono continue dal 27/12/2025 al 08/01/2028 (fine esclusa), 742 giorni, con orario stampato 08:30–08:30 da sabato a sabato. Le due sedi si alternano a ogni settimana senza rotture: VIA DELLA REPUBBLICA 11 e VIA RIMEMBRANZE 38. Non sono stati interpolati giorni o celle assenti.
+
+- Nel 2026 tutte le 53 righe settimanali e le 12 festive concordano tra OCR integrale a 300 dpi e OCR dei blocchi ritagliati. Nel 2027 tutte le 53 righe settimanali e le 11 festive concordano tra text layer, OCR integrale e blocchi. Il confronto cella per cella non ha prodotto conflitti; calendario e alternazione settimanale non segnalano deviazioni.
+
+- Vocabolario chiuso con due sedi distinte, non fuse in un'unica farmacia: `BONANNI`, Via della Repubblica 11 (Maria Cristina), e `BONANNI ALTA`, Via Rimembranze 38 (Daniela). I PDF indicano le sedi per indirizzo; la corrispondenza con i nomi è confermata dalle lettere ufficiali USL Umbria 2 pubblicate dall'Ordine dei Farmacisti di Terni e dagli elenchi pubblici delle farmacie. I documenti aggiuntivi sono usati solo per il vocabolario, non per importare turni.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027
