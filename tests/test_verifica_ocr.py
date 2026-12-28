@@ -345,5 +345,94 @@ class TestFasciaAppenninicaDataset(unittest.TestCase):
             self.assertEqual(per_giorno[iso]['notturno'], notturno, iso)
 
 
+class TestCittaDiCastelloUrbaneStaging(unittest.TestCase):
+    VOCAB = ['LA TINA', 'BOTTEGHI', 'DUCCI', 'FRANCESCHETTI', 'ORTALLI', 'TIFERNATI SRL N. 2']
+    ROTAZIONE = VOCAB
+    FESTIVI_LOCALI = ('11-13',)
+    ECCEZIONI = {'2026-11-30', '2027-10-04'}
+    ROTTURE = {
+        '2026-01-02', '2026-04-05', '2026-04-07', '2026-04-25',
+        '2026-04-26', '2026-05-01', '2026-05-02', '2026-06-02',
+        '2026-06-03', '2026-11-01', '2026-11-02', '2026-12-08',
+        '2026-12-09', '2026-12-24', '2026-12-27', '2027-01-06',
+        '2027-01-07', '2027-04-25', '2027-04-26', '2027-05-01',
+        '2027-05-02', '2027-06-02', '2027-06-03', '2027-11-01',
+        '2027-11-02', '2027-12-08', '2027-12-09', '2027-12-31',
+    }
+
+    def test_csv_citta_di_castello_urbane_valido(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'citta-di-castello-urbane.csv'
+        righe = carica_csv(str(percorso))
+        self.assertEqual(len(righe), 730)
+        self.assertEqual(righe[0]['data'], dt.date(2026, 1, 1))
+        self.assertEqual(righe[-1]['data'], dt.date(2027, 12, 31))
+        errori, rotture, avvisi = valida(
+            righe, self.VOCAB, festivi_locali=self.FESTIVI_LOCALI,
+            eccezioni_diurno=tuple(self.ECCEZIONI), rotazione=self.ROTAZIONE,
+            diurno_sabato=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        self.assertEqual({r.split(':')[0] for r in rotture}, self.ROTTURE)
+        self.assertEqual(sum(1 for r in righe if r['diurno']), 224)
+        self.assertEqual(sum(1 for r in righe if r['notturno']), 730)
+        self.assertEqual(sum(1 for r in righe
+                             if r['data'].weekday() == 5 and r['diurno']), 104)
+        extra_feriali = {r['data'].isoformat() for r in righe
+                         if r['diurno'] and r['data'].weekday() < 5
+                         and not festivo(r['data'], self.FESTIVI_LOCALI)}
+        self.assertEqual(extra_feriali, self.ECCEZIONI)
+
+
+class TestCittaDiCastelloUrbaneDataset(unittest.TestCase):
+    def test_copertura_citta_di_castello_urbane(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti']
+                      if a['id'] == 'citta-di-castello-urbane')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 954)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertEqual([f['comune'] for f in ambito['fonti']],
+                         ["CITTA' DI CASTELLO URBANE", "CITTA' DI CASTELLO URBANE"])
+        turni = [t for t in dataset['turni']
+                 if t['ambito'] == 'citta-di-castello-urbane']
+        self.assertEqual(len(turni), 954)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'diurno'), 224)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'notturno'), 730)
+        per_giorno = {}
+        for t in turni:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertEqual(len(t['farmacie']), 1)
+            per_giorno.setdefault(t['inizio'], {})[t['tipo']] = t['farmacie'][0]['nome']
+        self.assertEqual(len(per_giorno), 730)
+        staging = TestCittaDiCastelloUrbaneStaging
+        for anno in (2026, 2027):
+            d = dt.date(anno, 1, 1)
+            while d.year == anno:
+                iso = d.isoformat()
+                giorni = per_giorno[iso]
+                self.assertIn('notturno', giorni, iso)
+                diurno_atteso = (d.weekday() >= 5
+                                 or festivo(d, staging.FESTIVI_LOCALI)
+                                 or iso in staging.ECCEZIONI)
+                self.assertEqual('diurno' in giorni, diurno_atteso, iso)
+                d += dt.timedelta(days=1)
+        nomi = {f['nome'] for t in turni for f in t['farmacie']}
+        self.assertTrue(nomi <= set(staging.VOCAB))
+        attesi = {
+            '2026-01-02': 'FRANCESCHETTI',
+            '2026-11-30': 'TIFERNATI SRL N. 2',
+            '2026-12-27': 'DUCCI',
+            '2027-01-13': 'BOTTEGHI',
+            '2027-10-04': 'BOTTEGHI',
+            '2027-12-31': 'BOTTEGHI',
+        }
+        for iso, nome in attesi.items():
+            self.assertEqual(per_giorno[iso]['notturno'], nome, iso)
+        for iso in staging.ECCEZIONI:
+            self.assertEqual(per_giorno[iso]['diurno'], per_giorno[iso]['notturno'], iso)
+
+
 if __name__ == '__main__':
     unittest.main()

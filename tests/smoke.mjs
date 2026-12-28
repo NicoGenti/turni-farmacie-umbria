@@ -100,13 +100,24 @@ try {
   check('Fascia Appenninica 24/12/2026: notturno Del Sagittario',
     corpoFasciaVigilia.includes('Del Sagittario'))
 
-  // Città di Castello (urbane): ancora solo PDF, la UI rimanda al documento ufficiale
+  // Città di Castello urbane: dati strutturati estratti con OCR assistito
   await page.selectOption('#ambito', 'citta-di-castello-urbane')
+  await page.fill('#data', '2026-12-27')
+  await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoCittaDiCastello = await page.locator('main').innerText()
-  check('Città di Castello urbane: avviso dati solo PDF',
-    corpoCittaDiCastello.includes('Nessun turno in dati strutturati'))
-  check('Città di Castello urbane: link Apri PDF presente',
+  check('Città di Castello urbane 27/12/2026: turno Ducci',
+    corpoCittaDiCastello.includes('Ducci'))
+  check('Città di Castello urbane 27/12/2026: diurno e notturno Ducci',
+    corpoCittaDiCastello.match(/Ducci/g)?.length >= 2)
+
+  // Città di Castello (zona sud): ancora solo PDF, la UI rimanda al documento ufficiale
+  await page.selectOption('#ambito', 'citta-di-castello-sud')
+  await page.waitForTimeout(300)
+  const corpoCittaDiCastelloSud = await page.locator('main').innerText()
+  check('Città di Castello zona sud: avviso dati solo PDF',
+    corpoCittaDiCastelloSud.includes('Nessun turno in dati strutturati'))
+  check('Città di Castello zona sud: link Apri PDF presente',
     await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
 
   // Ricerca per comune
