@@ -36,10 +36,28 @@ function Caricamento() {
   )
 }
 
+function ErroreCaricamento() {
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-6">
+      <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6">
+        <p className="font-semibold text-amber-900">Impossibile caricare i dati dei turni.</p>
+        <p className="mt-1 text-sm text-amber-900">
+          Controlla la connessione e ricarica la pagina.
+        </p>
+        <button type="button" onClick={() => window.location.reload()}
+          className="mt-3 min-h-[44px] rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">
+          Ricarica
+        </button>
+      </div>
+    </main>
+  )
+}
+
 export default function App() {
   const [dataset, setDataset] = useState(null)
   const [ambitoId, setAmbitoId] = useState(null)
   const [dataISO, setDataISO] = useState(null)
+  const [errore, setErrore] = useState(false)
 
   useEffect(() => {
     let attivo = true
@@ -49,6 +67,8 @@ export default function App() {
       setDataset(mod.default)
       setAmbitoId(stato.ambitoId)
       setDataISO(stato.dataISO)
+    }).catch(() => {
+      if (attivo) setErrore(true)
     })
     return () => { attivo = false }
   }, [])
@@ -63,6 +83,15 @@ export default function App() {
     () => (dataset && ambitoId && dataISO ? turniPerGiorno(dataset, ambitoId, dataISO) : []),
     [dataset, ambitoId, dataISO],
   )
+
+  if (errore) {
+    return (
+      <div className="min-h-screen">
+        <Header />
+        <ErroreCaricamento />
+      </div>
+    )
+  }
 
   if (!dataset || !ambito || !dataISO) {
     return (
