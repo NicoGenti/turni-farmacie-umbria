@@ -1010,8 +1010,13 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 55,
+   "recordStrutturati": 108,
    "note": [
+    "DA SABATO ORE 13 AL SABATO SUCCESSIVO ORE 13",
+    "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE: CHIUSURA POMERIDIANA, SABBATO POMERIGGIO, DOMENICA, FESTE INFRASETTIMANALI E NOTTURNO RICADENTI NELL’INTERVALLO",
+    "QUANDO APERTA DI TURNO IL SABATO POMERIGGIO LA FARMACIA È CHIUSA: ALLERONA SCALO GIOVEDÌ MATTINA; CASTEL GIORGIO GIOVEDÌ POMERIGGIO; CASTELVISCARDO MERCOLEDÌ POMERIGGIO",
+    "Note ferie stampate nel PDF 2026: * dal 13/07 al 19/07 compresi ferie Castel Visardo; ** dal 14/08 al 23/08 compresi ferie Allerona; *** Castel Giorgio aperto solo 22-23/08, poi ferie dal 24 al 31/08 compresi, dalle ore 09:00 del 24/08 copre Allerona; **** dal 14/09 al 20/09 compresi ferie Castelviscardo",
+    "Prospetto 2026 estratto da scansione raster con OCR assistito a due canali indipendenti (pagine intere a 300 dpi + ritagli di riga), 53 range concordanti. Rotazione non ciclica: 20 deviazioni dal ciclo iniziale CASTEL GIORGIO → ALLERONA → CASTELVISCARDO, confermate da entrambi i canali; due range di durata non standard (22–24/08 e 24/08–05/09) documentati dalla nota ***. Il PDF 2027 (text layer) usa orario 09:00-09:00 dal parser generico parse_terni_rurale, ma l’header di entrambi gli anni stampa «DA SABATO ORE 13 AL SABATO SUCCESSIVO ORE 13»: il 2026 usa 13:00-13:00, differenza documentata in data/report.md.",
     "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE:",
     "CHIUSURA POMERIDIANA, SABATO POMERIGGIO, DOMENICA, FESTE",
     "INFRASETTIMANALI E NOTTURNO RICADENTI NELL’INTERVALLO",
@@ -1025,7 +1030,7 @@
     {
      "etichetta": "ALLERONA - CASTELGIORGIO - CASTELVISCARDO FINO AL 31/12/2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -3061,6 +3066,801 @@
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2025-12-27",
+   "fine": "2026-01-03",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-01-03",
+   "fine": "2026-01-10",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-01-10",
+   "fine": "2026-01-17",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-01-17",
+   "fine": "2026-01-24",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-01-24",
+   "fine": "2026-01-31",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-01-31",
+   "fine": "2026-02-07",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-02-07",
+   "fine": "2026-02-14",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-02-14",
+   "fine": "2026-02-21",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-02-21",
+   "fine": "2026-02-28",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-02-28",
+   "fine": "2026-03-07",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-03-07",
+   "fine": "2026-03-14",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-03-14",
+   "fine": "2026-03-21",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-03-21",
+   "fine": "2026-03-28",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-03-28",
+   "fine": "2026-04-04",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-04-04",
+   "fine": "2026-04-11",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-04-11",
+   "fine": "2026-04-18",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-04-18",
+   "fine": "2026-04-25",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-04-25",
+   "fine": "2026-05-02",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-05-02",
+   "fine": "2026-05-09",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-05-09",
+   "fine": "2026-05-16",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-05-16",
+   "fine": "2026-05-23",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-05-23",
+   "fine": "2026-05-30",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-05-30",
+   "fine": "2026-06-06",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-06-06",
+   "fine": "2026-06-13",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-06-13",
+   "fine": "2026-06-20",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-06-20",
+   "fine": "2026-06-27",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-06-27",
+   "fine": "2026-07-04",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-07-04",
+   "fine": "2026-07-11",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-07-11",
+   "fine": "2026-07-18",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-07-18",
+   "fine": "2026-07-25",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-07-25",
+   "fine": "2026-08-01",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-08-01",
+   "fine": "2026-08-08",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-08-08",
+   "fine": "2026-08-15",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-22",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-08-22",
+   "fine": "2026-08-24",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-08-24",
+   "fine": "2026-09-05",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-09-05",
+   "fine": "2026-09-12",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-09-12",
+   "fine": "2026-09-19",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-09-19",
+   "fine": "2026-09-26",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-09-26",
+   "fine": "2026-10-03",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-10-03",
+   "fine": "2026-10-10",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-10-10",
+   "fine": "2026-10-17",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-10-17",
+   "fine": "2026-10-24",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-10-24",
+   "fine": "2026-10-31",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-10-31",
+   "fine": "2026-11-07",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-11-07",
+   "fine": "2026-11-14",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-11-14",
+   "fine": "2026-11-21",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-11-21",
+   "fine": "2026-11-28",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-11-28",
+   "fine": "2026-12-05",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-12-05",
+   "fine": "2026-12-12",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-12-12",
+   "fine": "2026-12-19",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ALLERONA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-12-19",
+   "fine": "2026-12-26",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTELVISCARDO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "allerona-et-altri",
+   "inizio": "2026-12-26",
+   "fine": "2027-01-02",
+   "tipo": "settimanale",
+   "orario": "13:00-13:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CASTEL GIORGIO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALLERONA-(4).pdf.aspx",
    "fineInclusiva": false
   },
   {

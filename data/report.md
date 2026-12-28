@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **11324**
+Record strutturati totali: **11377**
 
 ## Copertura per ambito
 
@@ -38,7 +38,7 @@ Record strutturati totali: **11324**
 | Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina | strutturato | 127 | 2 |
 | Fabro Scalo · Ficulle · Montegabbione · Monteleone d'Orvieto · Parrano | strutturato | 149 | 2 |
 | Collescipoli · Stroncone · Vasciano | strutturato | 124 | 2 |
-| Allerona · Castelgiorgio · Castelviscardo | strutturato | 55 | 2 |
+| Allerona · Castelgiorgio · Castelviscardo | strutturato | 108 | 2 |
 | Calvi dell'Umbria · Otricoli | strutturato | 48 | 2 |
 | Fornole · Nera Montoro | solo_pdf | 0 | 2 |
 | Trasimeno | strutturato | 81 | 2 |
@@ -90,6 +90,7 @@ Record strutturati totali: **11324**
 | 73 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2026 | collescipoli_notturno_ocr | 63 | 1 |
 | 74 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2027 | collescipoli_notturno_ocr | 62 | 1 |
 | 77 | TERNI | CALVI DELL'UMBRIA E OTRICOLI FINO AL 31/12/2026 | calvi_reperibilita_ocr | 24 | 0 |
+| 75 | TERNI | ALLERONA - CASTELGIORGIO - CASTELVISCARDO FINO AL 31/12/2026 | allerona_settimanale_ocr | 53 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
@@ -462,6 +463,19 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - I range DAL/AL sono pubblicati con `fineInclusiva=true` perché il PDF stampa estremi inclusivi (es. «DAL 01/01/2026 AL 15/01/2026»). Il PDF 2027 (fonte 78, text layer) è parsato dal parser generico `parse_terni_rurale` che usa `tipo=settimanale` e `fineInclusiva=false`: i due anni hanno codifica diversa. Il 2026 usa `tipo=reperibilita` perché l'header del PDF dichiara «REPERIBILITÀ DIURNA E NOTTURNA DURANTE TUTTO IL PERIODO».
 
 - L'header del PDF precisa che il turno diurno Domenicale e festivo è assicurato dalla farmacia in turno a NARNI: questa indicazione è conservata come nota dell'ambito, senza generare record interpolati per Narni.
+
+
+### Allerona · Castelgiorgio · Castelviscardo — verifica OCR 2026
+
+- **53 range settimanali 2026** (fonte 75): da 27/12/2025 a 02/01/2027, continuità senza gap. Il PDF 2026 è scansione raster pura (2 pagine, 9 immagini/pagina, 0 text layer): ogni riga è confermata da due canali indipendenti (OCR pagine intere a 300 dpi + OCR dei ritagli di riga).
+
+- **Rotazione non ciclica con 20 deviazioni** dal ciclo iniziale `CASTEL GIORGIO → ALLERONA → CASTELVISCARDO`: il ciclo si inverte a fine marzo 2026 e further deviazioni ad agosto 2026 per ferie stampate. Tutte le deviazioni sono confermate da entrambi i canali di lettura e pubblicate come stampate, senza correzioni automatiche. Profilo delle transizioni validato nel parser.
+
+- **Due range di durata non standard** documentati dalla nota ***: 22/08→24/08/2026 (2 giorni, CASTEL GIORGIO) e 24/08→05/09/2026 (12 giorni, ALLERONA). La nota *** stampa: «Castel Giorgio aperto solo 22-23/08, poi ferie dal 24 al 31/08 compresi, dalle ore 09:00 del 24/08 copre Allerona».
+
+- **Orario**: l'header di entrambi i PDF (2026 e 2027) stampa «DA SABATO ORE 13 AL SABATO SUCCESSIVO ORE 13». Il 2026 usa `13:00-13:00`; il 2027 (text layer, parser generico `parse_terni_rurale`) usa `09:00-09:00` per default: differenza documentata, il dato 2027 non è stato modificato.
+
+- **Nomi normalizzati**: `CASTELGIORGIO` → `CASTEL GIORGIO`, `CASTEL VISCARDO` → `CASTELVISCARDO`; gli asterischi delle note ferie (*, **, ***, ****) non sono inclusi nel nome della farmacia ma documentati come nota dell'ambito.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027

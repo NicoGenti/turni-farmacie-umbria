@@ -1614,6 +1614,129 @@ def parse_calvi_reperibilita_ocr():
           f"(GENOVESI/DE BELLA bisettimanale)")
 
 # ---------------------------------------------------------------------------
+ALLERONA_VOCABOLARIO = {'ALLERONA', 'CASTEL GIORGIO', 'CASTELVISCARDO'}
+ALLERONA_CICLO_INIZIALE = ['CASTEL GIORGIO', 'ALLERONA', 'CASTELVISCARDO']
+ALLERONA_ORARIO = '13:00-13:00 (da sabato a sabato)'
+ALLERONA_RANGE_ECCEZIONI = {
+    (dt.date(2026, 8, 22), dt.date(2026, 8, 24)): 'CASTEL GIORGIO',
+    (dt.date(2026, 8, 24), dt.date(2026, 9, 5)): 'ALLERONA',
+}
+ALLERONA_TRANSIZIONI_ATTESE = {
+    ('ALLERONA', 'CASTEL GIORGIO'): 7,
+    ('ALLERONA', 'CASTELVISCARDO'): 10,
+    ('CASTEL GIORGIO', 'ALLERONA'): 11,
+    ('CASTEL GIORGIO', 'CASTELVISCARDO'): 7,
+    ('CASTELVISCARDO', 'ALLERONA'): 6,
+    ('CASTELVISCARDO', 'CASTEL GIORGIO'): 11,
+}
+
+def parse_allerona_settimanale_ocr():
+    """File 75 (2026): turni settimanali Allerona/Castelgiorgio/Castelviscardo.
+
+    Rotazione non ciclica: il ciclo iniziale CASTEL GIORGIO → ALLERONA →
+    CASTELVISCARDO si inverte a fine marzo 2026; further deviazioni ad agosto
+    per ferie stampate (note *, **, ***, ****). Tutte confermate da due canali.
+    """
+    from collections import Counter
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'allerona-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    eccezioni_viste = set()
+    for r in righe:
+        try:
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if fonte != 75:
+            errori.append(f"{inizio}: fonte inattesa {fonte}")
+            continue
+        nome = r['nome_fonte']
+        if nome not in ALLERONA_VOCABOLARIO:
+            errori.append(f"{inizio}: nome fuori vocabolario: {nome}")
+            continue
+        if r['farmacia'] != nome:
+            errori.append(f"{inizio}: farmacia {r['farmacia']} != nome_fonte {nome}")
+        chiave = (inizio, fine)
+        if chiave in ALLERONA_RANGE_ECCEZIONI:
+            eccezioni_viste.add(chiave)
+            if nome != ALLERONA_RANGE_ECCEZIONI[chiave]:
+                errori.append(f"{inizio} → {fine}: eccezione non corrispondente")
+        else:
+            if inizio.weekday() != 5:
+                errori.append(f"{inizio}: inizio non di sabato")
+            if fine != inizio + dt.timedelta(days=7):
+                errori.append(f"{inizio} → {fine}: settimana non di 7 giorni")
+        preparate.append({'inizio': inizio, 'fine': fine, 'farmacia': nome})
+    if len(righe) != 53:
+        errori.append(f"attese 53 righe, lette {len(righe)}")
+    if eccezioni_viste != set(ALLERONA_RANGE_ECCEZIONI):
+        errori.append('eccezioni di calendario stampate non presenti tutte')
+    preparate.sort(key=lambda p: p['inizio'])
+    for prec, succ in zip(preparate, preparate[1:]):
+        if succ['inizio'] != prec['fine']:
+            errori.append(f"{prec['fine']} → {succ['inizio']}: gap o sovrapposizione")
+    if preparate:
+        if preparate[0]['inizio'] != dt.date(2025, 12, 27):
+            errori.append(f"inizio inatteso: {preparate[0]['inizio']}")
+        if preparate[-1]['fine'] != dt.date(2027, 1, 2):
+            errori.append(f"fine inattesa: {preparate[-1]['fine']}")
+    rotture = 0
+    for i, p in enumerate(preparate):
+        if i:
+            precedente = preparate[i - 1]
+            attesa = ALLERONA_CICLO_INIZIALE[
+                (ALLERONA_CICLO_INIZIALE.index(precedente['farmacia']) + 1) % 3]
+            if p['farmacia'] != attesa:
+                rotture += 1
+    if rotture != 20:
+        errori.append(f"profilo rotazione inatteso: {rotture} cambi (attesi 20)")
+    transizioni = Counter((a['farmacia'], b['farmacia'])
+                          for a, b in zip(preparate, preparate[1:]))
+    if dict(transizioni) != ALLERONA_TRANSIZIONI_ATTESE:
+        errori.append(f"transizioni inattese: {dict(transizioni)}")
+    if errori:
+        raise SystemExit('Validazione Allerona fallita:\n' + '\n'.join(errori))
+    note('allerona-et-altri',
+         'DA SABATO ORE 13 AL SABATO SUCCESSIVO ORE 13')
+    note('allerona-et-altri',
+         'LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE: CHIUSURA POMERIDIANA, '
+         'SABBATO POMERIGGIO, DOMENICA, FESTE INFRASETTIMANALI E NOTTURNO '
+         'RICADENTI NELL’INTERVALLO')
+    note('allerona-et-altri',
+         'QUANDO APERTA DI TURNO IL SABATO POMERIGGIO LA FARMACIA È CHIUSA: '
+         'ALLERONA SCALO GIOVEDÌ MATTINA; CASTEL GIORGIO GIOVEDÌ POMERIGGIO; '
+         'CASTELVISCARDO MERCOLEDÌ POMERIGGIO')
+    note('allerona-et-altri',
+         'Note ferie stampate nel PDF 2026: * dal 13/07 al 19/07 compresi ferie '
+         'Castel Visardo; ** dal 14/08 al 23/08 compresi ferie Allerona; *** Castel '
+         'Giorgio aperto solo 22-23/08, poi ferie dal 24 al 31/08 compresi, dalle '
+         'ore 09:00 del 24/08 copre Allerona; **** dal 14/09 al 20/09 compresi '
+         'ferie Castelviscardo')
+    note('allerona-et-altri',
+         'Prospetto 2026 estratto da scansione raster con OCR assistito a due '
+         'canali indipendenti (pagine intere a 300 dpi + ritagli di riga), 53 range '
+         'concordanti. Rotazione non ciclica: 20 deviazioni dal ciclo iniziale '
+         'CASTEL GIORGIO → ALLERONA → CASTELVISCARDO, confermate da entrambi i '
+         'canali; due range di durata non standard (22–24/08 e 24/08–05/09) '
+         'documentati dalla nota ***. Il PDF 2027 (text layer) usa orario '
+         '09:00-09:00 dal parser generico parse_terni_rurale, ma l’header di '
+         'entrambi gli anni stampa «DA SABATO ORE 13 AL SABATO SUCCESSIVO ORE 13»: '
+         'il 2026 usa 13:00-13:00, differenza documentata in data/report.md.')
+    for p in preparate:
+        add('allerona-et-altri', p['inizio'], p['fine'], 'settimanale',
+            [{'nome': p['farmacia']}], orario=ALLERONA_ORARIO,
+            fonte=url(75), fine_inclusiva=False)
+    report(75, 'allerona_settimanale_ocr', len(preparate), [])
+    print(f"  Allerona e altri: {len(preparate)} settimane 2026 "
+          f"(rotazione non ciclica, {rotture} deviazioni confermate)")
+
+# ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
     n0 = len(OUT_TURN); skipped = []
@@ -2143,6 +2266,7 @@ def main():
     parse_fabro_settimanale_ocr()
     parse_collescipoli_notturno_ocr()
     parse_calvi_reperibilita_ocr()
+    parse_allerona_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
