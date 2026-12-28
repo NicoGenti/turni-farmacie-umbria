@@ -683,6 +683,51 @@ def parse_citta_di_castello_urbane_ocr():
           f'{sum(2 if r["diurno"] else 1 for r in righe)} record, '
           f'rotture rotazione confermate: {len(rotture)}, avvisi: {len(avvisi)}')
 
+CITTA_DI_CASTELLO_NORD_VOCABOLARIO = [
+    'TIFERNATI SRL N.1', 'ROSATI', 'EREDI CRISTINI SNC', 'EREDI POLVERINI']
+CITTA_DI_CASTELLO_NORD_ROTAZIONE = CITTA_DI_CASTELLO_NORD_VOCABOLARIO
+
+def parse_citta_di_castello_nord_ocr():
+    """File 10 (2026) e 13 (2027): farmacie della zona nord.
+
+    Il PDF contiene solo il DIURNO quotidiano: nessun notturno viene inventato.
+    La rotazione settimanale ha 16 deviazioni confermate da almeno due canali.
+    """
+    from verifica_ocr import carica_csv, valida
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'citta-di-castello-nord.csv')
+    righe = carica_csv(percorso)
+    errori, rotture, avvisi = valida(
+        righe, CITTA_DI_CASTELLO_NORD_VOCABOLARIO,
+        rotazione=CITTA_DI_CASTELLO_NORD_ROTAZIONE,
+        rotazione_settimanale=True, solo_diurno=True)
+    if errori:
+        raise SystemExit('Validazione OCR Città di Castello zona nord fallita:\n' + '\n'.join(errori))
+    note('citta-di-castello-nord',
+         'PDF scannerizzato vettorizzato senza text layer: 730 giorni e 730 record '
+         'diurni, senza notturni perché la colonna non esiste nel documento. 727 celle '
+         'concordanti tra OCR integrale e blocchi mensili; i giorni 29-31/03/2027, '
+         'mancanti nell\'OCR integrale, sono confermati da blocco mensile e zoom 3x. '
+         'La riga "31 settembre 2026" letta dall\'OCR integrale è un artefatto: il '
+         'blocco termina al giorno 30, confermato da OCR e zoom. Rotazione settimanale '
+         'TIFERNATI SRL N.1 → ROSATI → EREDI CRISTINI SNC → EREDI POLVERINI, con 16 '
+         'deviazioni confermate da almeno due canali. Nel 2027 il PDF stampa la forma '
+         'breve "EREDI CRISTINI", uniformata alla ragione sociale "EREDI CRISTINI SNC" '
+         'già stampata nel 2026 e verificata sul web; varianti OCR TIFERNAITI→TIFERNATI '
+         'e ROSAITI→ROSATI documentate.')
+    for r in righe:
+        i = 10 if r['data'].year == 2026 else 13
+        iso = r['data'].isoformat()
+        add('citta-di-castello-nord', iso, iso, 'diurno',
+            [{'nome': r['diurno']}], note='', fonte=url(i), fine_inclusiva=True)
+    report(10, 'citta_di_castello_nord_ocr',
+           sum(1 for r in righe if r['data'].year == 2026), [])
+    report(13, 'citta_di_castello_nord_ocr',
+           sum(1 for r in righe if r['data'].year == 2027), [])
+    print(f'  OCR Città di Castello zona nord: {len(righe)} giorni, '
+          f'{len(righe)} record diurni, rotture rotazione confermate: {len(rotture)}, '
+          f'avvisi: {len(avvisi)}')
+
 # ---------------------------------------------------------------------------
 def main():
     for i, amb in [(2,'bevagna'),(3,'bevagna'),(26,'montefalco'),(27,'montefalco'),
@@ -729,6 +774,7 @@ def main():
     parse_umbertide_ocr()
     parse_fascia_appenninica_ocr()
     parse_citta_di_castello_urbane_ocr()
+    parse_citta_di_castello_nord_ocr()
 
     # deduplicazione: stesso ambito/periodo/tipo/orario/farmacie (nomi normalizzati)
     seen = set()
