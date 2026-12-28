@@ -4,8 +4,8 @@ import Results from './components/Results.jsx'
 import Calendar from './components/Calendar.jsx'
 import AmbitoDetails from './components/AmbitoDetails.jsx'
 import RetryAlert from './components/RetryAlert.jsx'
+import Footer from './components/Footer.jsx'
 import { turniPerGiorno, statoDaUrl, urlPerStato } from './turni.js'
-import { leggiUltimaZona, salvaUltimaZona } from './storage.js'
 
 function Header() {
   return (
@@ -67,7 +67,7 @@ export default function App() {
     let attivo = true
     import('../data/indice.json').then((mod) => {
       if (!attivo) return
-      const stato = statoDaUrl(window.location.search, mod.default, leggiUltimaZona())
+      const stato = statoDaUrl(window.location.search, mod.default)
       setIndice(mod.default)
       setAmbitoId(stato.ambitoId)
       setDataISO(stato.dataISO)
@@ -99,7 +99,6 @@ export default function App() {
   useEffect(() => {
     if (!dataset || !ambitoId || !dataISO) return
     window.history.replaceState(null, '', urlPerStato(ambitoId, dataISO))
-    salvaUltimaZona(ambitoId)
   }, [dataset, ambitoId, dataISO])
 
   useEffect(() => {
@@ -128,6 +127,7 @@ export default function App() {
       <div className="min-h-screen">
         <Header />
         <ErroreCaricamento />
+        <Footer />
       </div>
     )
   }
@@ -139,6 +139,7 @@ export default function App() {
         <main className="mx-auto max-w-3xl px-gutter py-section">
           <Caricamento />
         </main>
+        <Footer />
       </div>
     )
   }
@@ -194,18 +195,7 @@ export default function App() {
         <AmbitoDetails ambito={ambito} />
       </main>
 
-      <footer className="mt-10 border-t border-line bg-surface">
-        <div className="mx-auto max-w-3xl px-gutter py-section text-sm text-content-muted">
-          <p>
-            Dati estratti automaticamente dai PDF ufficiali del sito{' '}
-            <a className="font-semibold text-action-strong underline" href={indice.meta.fonte} target="_blank" rel="noreferrer">
-              Federfarma Umbria
-            </a>
-            {' '}(aggiornati al {indice.meta.generatoIl}): in caso di dubbio fa sempre fede il documento ufficiale.
-            Per emergenze sanitarie chiama il <strong>118</strong>; per la guardia medica contatta il servizio del tuo ambito.
-          </p>
-        </div>
-      </footer>
+      <Footer indice={indice} />
     </div>
   )
 }

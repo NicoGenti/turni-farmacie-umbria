@@ -22,7 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
-      - run: npm test
+      - name: Test unitari, sicurezza e privacy statica
+        run: npm test
       - run: npm run test:py
       - run: npm run build
 
@@ -39,4 +40,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npm run test:smoke
+      - name: Controlli privacy e smoke test Playwright
+        run: npm run test:smoke

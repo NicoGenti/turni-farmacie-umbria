@@ -42,6 +42,25 @@ async function apriPannelloSeChiuso(page) {
   }
 }
 
+async function verificaFooter(page, stato, conFonte) {
+  const footer = page.locator('footer')
+  check(`Footer ${stato}: presente`, await footer.count() === 1)
+  const privacy = footer.getByRole('link', { name: 'Privacy policy', exact: true })
+  const cookie = footer.getByRole('link', { name: 'Cookie policy', exact: true })
+  check(`Footer ${stato}: Privacy policy con path relativo`,
+    await privacy.count() === 1 && await privacy.getAttribute('href') === './privacy.html')
+  check(`Footer ${stato}: Cookie policy con path relativo`,
+    await cookie.count() === 1 && await cookie.getAttribute('href') === './cookie-policy.html')
+  check(`Footer ${stato}: fonte Federfarma ${conFonte ? 'presente' : 'assente'}`,
+    await footer.getByRole('link', { name: 'Federfarma Umbria', exact: true }).count() === (conFonte ? 1 : 0))
+}
+
+async function verificaStorageVuoto(context, stato) {
+  const storage = await context.storageState()
+  check(`Privacy ${stato}: nessun cookie o storage persistente`,
+    storage.cookies.length === 0 && storage.origins.every((origin) => origin.localStorage.length === 0))
+}
+
 async function payloadByte(risposte) {
   let totale = 0
   for (const risposta of risposte) {
@@ -115,7 +134,8 @@ async function verificaContrasto(page, stato) {
 try {
   await attendiServer()
   const browser = await chromium.launch()
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  const page = await context.newPage()
 
   const richiesteEsterne = []
   page.on('request', (r) => {
@@ -132,6 +152,9 @@ try {
 
   await page.goto(BASE, { waitUntil: 'networkidle' })
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
+  await verificaStorageVuoto(context, 'prima dell’interazione')
+  check('Privacy prima dell’interazione: nessuna richiesta a terzi', richiesteEsterne.length === 0)
+  await verificaFooter(page, 'normale', true)
   const manifestHref = await page.evaluate(() =>
     document.querySelector('link[rel="manifest"]')?.getAttribute('href') ?? null)
   check('Manifest: collegato dalla pagina con URL relativo', manifestHref?.startsWith('./') ?? false)
@@ -235,6 +258,8 @@ try {
   await page.waitForTimeout(300)
   check('Focus: il cambio data sposta il focus ai risultati',
     await page.evaluate(() => document.activeElement?.id === 'risultati-titolo'))
+  await verificaStorageVuoto(context, 'dopo ricerca e cambio zona')
+  check('Privacy dopo ricerca e cambio zona: nessuna richiesta a terzi', richiesteEsterne.length === 0)
 
   const corpo = await page.locator('main').innerText()
   check('Foligno 27/12: compare La Paciana', corpo.includes('La Paciana'))
@@ -705,11 +730,37 @@ try {
   const corpoDeep = await pageDeep.locator('main').innerText()
   check('Deep link: apertura diretta ripristina zona e data',
     corpoDeep.includes('Carducci') && corpoDeep.includes('9 maggio 2026'))
-  // Issue #31 — la zona vista viene ricordata: senza parametri URL riparte da lì
   await pageDeep.goto(BASE, { waitUntil: 'networkidle' })
-  check('Ultima zona: senza parametri URL ripristina la zona salvata',
-    (await pageDeep.locator('#risultati-titolo').innerText()).includes('Narni'))
+  check('Privacy: senza parametri URL riparte dalla zona predefinita',
+    new URL(pageDeep.url()).searchParams.get('zona') === idsAmbiti[0])
+  await verificaStorageVuoto(pageDeep.context(), 'dopo deep link e ritorno senza parametri')
   await pageDeep.close()
+
+  const pageLegacy = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await pageLegacy.addInitScript(() => window.localStorage.setItem('ultimaZona', 'narni'))
+  await pageLegacy.goto(BASE, { waitUntil: 'networkidle' })
+  check('Privacy: la chiave legacy ultimaZona viene rimossa senza essere usata',
+    await pageLegacy.evaluate(() => window.localStorage.getItem('ultimaZona')) === null
+      && new URL(pageLegacy.url()).searchParams.get('zona') === idsAmbiti[0])
+  await pageLegacy.close()
+
+  const pageLoading = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await pageLoading.route('**/assets/indice-*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await route.continue()
+  })
+  await pageLoading.goto(BASE, { waitUntil: 'domcontentloaded' })
+  await pageLoading.getByRole('status').filter({ hasText: 'Caricamento dei turni in corso' }).waitFor()
+  await verificaFooter(pageLoading, 'caricamento senza indice', false)
+  await pageLoading.close()
+
+  const pageErrIndice = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await pageErrIndice.route('**/assets/indice-*.js', (route) => route.abort())
+  await pageErrIndice.goto(BASE, { waitUntil: 'networkidle' })
+  check('Caricamento: errore dell’indice mostra il messaggio di errore',
+    (await pageErrIndice.locator('main').innerText()).includes('Impossibile caricare'))
+  await verificaFooter(pageErrIndice, 'errore senza indice', false)
+  await pageErrIndice.close()
 
   // Caricamento dataset: un errore di rete mostra un messaggio, non uno skeleton eterno
   const pageErr = await browser.newPage({ viewport: { width: 390, height: 844 } })
@@ -717,6 +768,7 @@ try {
   await pageErr.goto(`${BASE}/?zona=foligno&data=2026-12-27`, { waitUntil: 'networkidle' })
   check('Caricamento: errore di rete mostra messaggio di errore',
     (await pageErr.locator('main').innerText()).includes('Impossibile caricare'))
+  await verificaFooter(pageErr, 'errore chunk', true)
   await verificaContrasto(pageErr, 'errore caricamento')
 
   // Issue #42 — dopo un retry fallito il pulsante diventa «Ricarica» (reload completo)

@@ -84,3 +84,27 @@ Staging in `.import_state/` (gitignored, mai pubblicato); storico in
 `data/importi/storico.json` (committato, solo dati pubblici + hash). Dopo la conferma:
 commit di `data/turni.json` + `data/importi/storico.json` e PR; il merge su `main`
 attiva il workflow Pages esistente.
+
+## Issue #51 — privacy by design, Ramo 1
+
+- **Decisione:** lo stato dell'app deriva solo da `zona` e `data` nell'URL; senza una zona
+  valida si usa `dataset.ambiti[0].id`. La persistenza dell'ultima zona introdotta da #31
+  è rimossa. All'avvio `src/main.jsx` chiama una sola volta `rimuoviUltimaZona`; il wrapper
+  `src/storage.js` esegue solo `removeItem('ultimaZona')`, senza leggerla, dentro `try/catch`.
+- **Footer:** `src/components/Footer.jsx` è presente negli stati normale, caricamento ed
+  errore. La fonte Federfarma e `indice.meta.generatoIl` sono condizionati alla disponibilità
+  di `indice`; i link relativi Privacy policy e Cookie policy restano sempre visibili.
+- **Inventario empirico (build in `vite preview`):** nessun cookie o storage persistente prima
+  dell'interazione e dopo ricerca/cambio zona; nessuna richiesta a terze parti. Google Maps e
+  PDF Federfarma sono link attivati dall'utente con `rel="noreferrer"`, non embed. GitHub Pages può registrarne
+  l'IP nei log di sicurezza; DPA, tempi di conservazione e trasferimenti extra-UE sono da
+  verificare prima di pubblicare le informative.
+- **Guardie:** `tests/sicurezza.mjs` vieta ogni `getItem`/`setItem` e ammette solo la rimozione
+  legacy nel wrapper; `tests/smoke.mjs` verifica storage, richieste esterne, deep link e footer
+  in tutti gli stati. CI e deploy Pages eseguono questi controlli prima della pubblicazione.
+- **Ramo 2 bloccato:** mancano identità/contatti del titolare, eventuale DPO e canale diritti,
+  ruolo/DPA GitHub con log e conservazione verificati, meccanismo dei trasferimenti extra-UE
+  e conferma del titolare. Non creare pagine segnaposto; i test HTTP 200 delle due informative
+  vanno aggiunti insieme ai contenuti approvati.
+- **Verifica residua:** dopo la pubblicazione delle informative, navigazione anonima sul deploy
+  pubblicato per cookie tecnici GitHub Pages, deep link, mobile/desktop, focus e overflow a 320 px.
