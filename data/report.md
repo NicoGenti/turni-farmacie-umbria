@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **10968**
+Record strutturati totali: **11031**
 
 ## Copertura per ambito
 
@@ -32,7 +32,7 @@ Record strutturati totali: **10968**
 | Porano | strutturato | 15 | 2 |
 | Narni | strutturato | 227 | 2 |
 | Amelia | strutturato | 150 | 2 |
-| Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 63 | 2 |
+| Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 126 | 2 |
 | Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco | strutturato | 66 | 2 |
 | Baschi · Guardea · Civitella del Lago · Montecchio · Morre | strutturato | 54 | 2 |
 | Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina | strutturato | 65 | 2 |
@@ -77,13 +77,14 @@ Record strutturati totali: **10968**
 | 60 | TERNI | NARNI FINO AL 31/12/2027 | narni_settimanale_ocr | 116 | 0 |
 | 61 | TERNI | AMELIA FINO A DICEMBRE 2026 | amelia_settimanale_ocr | 77 | 0 |
 | 62 | TERNI | AMELIA FINO A DICEMBRE 2027 | amelia_settimanale_ocr | 75 | 0 |
+| 63 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTEL DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2026 | acquasparta_settimanale_ocr | 64 | 0 |
+| 64 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027 | acquasparta_settimanale_ocr | 63 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
 | 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
 | 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
 | 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
-| 64 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027 | terni_rurale | 63 | 4 |
 | 66 | TERNI | ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027 | terni_rurale | 66 | 4 |
 | 68 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
 | 70 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027 | terni_rurale | 65 | 4 |
@@ -164,13 +165,6 @@ Record strutturati totali: **10968**
 - `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
 - `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
 - `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
-
-### File 64 — TERNI / ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027
-
-- `DELL’AQUILA, CASTELTODINO, MONTECASTRILLI, SANGEMINI`
-- `FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20:`
-- `ACQUASPARTA, AVIGLIANO UMBRO, CASTEL DELL’AQUILA, SANGEMINI E CASTELTODINO`
-- `DAL 1° GENNAIO AL 31 DICEMBRE`
 
 ### File 66 — TERNI / ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027
 
@@ -386,6 +380,19 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Nel 2026 tutte le 53 righe settimanali e le 12 festive concordano tra OCR integrale a 300 dpi e OCR dei blocchi ritagliati. Nel 2027 tutte le 53 righe settimanali e le 11 festive concordano tra text layer, OCR integrale e blocchi. Il confronto cella per cella non ha prodotto conflitti; calendario e alternazione settimanale non segnalano deviazioni.
 
 - Vocabolario chiuso con due sedi distinte, non fuse in un'unica farmacia: `BONANNI`, Via della Repubblica 11 (Maria Cristina), e `BONANNI ALTA`, Via Rimembranze 38 (Daniela). I PDF indicano le sedi per indirizzo; la corrispondenza con i nomi è confermata dalle lettere ufficiali USL Umbria 2 pubblicate dall'Ordine dei Farmacisti di Terni e dagli elenchi pubblici delle farmacie. I documenti aggiuntivi sono usati solo per il vocabolario, non per importare turni.
+
+
+### Acquasparta e altri — verifica OCR 2026–2027
+
+- **126 record unici**: 105 turni settimanali e 21 festività diurne. Le fonti producono 127 record grezzi (64 dalla 63 e 63 dalla 64); la settimana 26/12/2026–02/01/2027 è identica in entrambe e viene pubblicata una sola volta, conservando il riferimento alla fonte 64.
+
+- Le 105 settimane uniche sono continue dal 27/12/2025 al 01/01/2028 (fine esclusa), 735 giorni, con orario stampato 09:00–09:00 da sabato a sabato. Il ciclo `SANGEMINI → MONTECASTRILLI → AVIGLIANO → ACQUASPARTA → CASTEL DELL'AQUILA → CASTELTODINO` non presenta deviazioni. Le festività sono pubblicate solo nel singolo giorno indicato, 09:00–20:00 con fine inclusa; il notturno è già compreso nel turno settimanale.
+
+- Nel 2026 tutte le 53 righe settimanali e le 11 festive concordano tra OCR integrale a 300 dpi e OCR dei blocchi ritagliati. Nel 2027 tutte le 53 righe settimanali e le 10 festive concordano tra text layer, OCR integrale e blocchi; la festività 25/12/2027 è inoltre confermata da zoom 3x. Il confronto cella per cella non ha prodotto conflitti.
+
+- Vocabolario chiuso: `BRUTTI` (Acquasparta), `BETTELLI SNC` (Avigliano), `ROTINI` (Castel dell'Aquila), `BETTELLI MARTA` (Casteltodino), `CATASTINI` (Montecastrilli) e `CARINI` (Sangemini). I PDF indicano la località, non il nome della farmacia; la corrispondenza è confermata dall'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022 e dai siti/elenchi pubblici delle farmacie. Le due Bettelli sono entità e sedi distinte e non sono state fuse. Le fonti aggiuntive sono usate solo per il vocabolario.
+
+- La nota generale «farmacie aperte il sabato (feriale) dalle 16 alle 20» è conservata nelle note dell'ambito, senza trasformarla in record giornalieri interpolati. Nessuna cella vuota o data assente è stata riempita.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027

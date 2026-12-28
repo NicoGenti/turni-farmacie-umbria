@@ -1090,6 +1090,151 @@ class TestAmeliaDataset(unittest.TestCase):
         self.assertTrue(all(t['fonte'] == ambito['fonti'][1]['url'] for t in turni))
 
 
+class TestAcquaspartaStaging(unittest.TestCase):
+    MAPPING = {
+        'ACQUASPARTA': 'BRUTTI',
+        'AVIGLIANO': 'BETTELLI SNC',
+        "CASTEL DELL'AQUILA": 'ROTINI',
+        'CASTELTODINO': 'BETTELLI MARTA',
+        'MONTECASTRILLI': 'CATASTINI',
+        'SANGEMINI': 'CARINI',
+    }
+    CICLO = [
+        'SANGEMINI', 'MONTECASTRILLI', 'AVIGLIANO', 'ACQUASPARTA',
+        "CASTEL DELL'AQUILA", 'CASTELTODINO',
+    ]
+    FESTIVE = [
+        ('2026-01-01', 'SANGEMINI', 63),
+        ('2026-01-06', 'MONTECASTRILLI', 63),
+        ('2026-04-05', 'AVIGLIANO', 63),
+        ('2026-04-06', 'AVIGLIANO', 63),
+        ('2026-04-25', 'CASTELTODINO', 63),
+        ('2026-05-01', 'CASTELTODINO', 63),
+        ('2026-06-02', "CASTEL DELL'AQUILA", 63),
+        ('2026-08-15', 'ACQUASPARTA', 63),
+        ('2026-12-08', 'MONTECASTRILLI', 63),
+        ('2026-12-25', 'ACQUASPARTA', 63),
+        ('2026-12-26', "CASTEL DELL'AQUILA", 63),
+        ('2027-01-01', "CASTEL DELL'AQUILA", 64),
+        ('2027-01-06', 'CASTELTODINO', 64),
+        ('2027-03-29', 'ACQUASPARTA', 64),
+        ('2027-05-01', "CASTEL DELL'AQUILA", 64),
+        ('2027-06-02', 'AVIGLIANO', 64),
+        ('2027-08-15', 'MONTECASTRILLI', 64),
+        ('2027-10-04', 'MONTECASTRILLI', 64),
+        ('2027-11-01', 'SANGEMINI', 64),
+        ('2027-12-08', 'CASTELTODINO', 64),
+        ('2027-12-25', 'AVIGLIANO', 64),
+    ]
+
+    def test_csv_acquasparta_settimane_e_rotazione(self):
+        from collections import Counter
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'acquasparta-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 127)
+        conteggi = Counter((int(r['fonte']), r['tipo']) for r in righe)
+        self.assertEqual(conteggi, {
+            (63, 'settimanale'): 53, (63, 'festivo'): 11,
+            (64, 'settimanale'): 53, (64, 'festivo'): 10,
+        })
+        per_settimana = {}
+        for r in righe:
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+            if r['tipo'] != 'settimanale':
+                continue
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            per_settimana.setdefault((r['inizio'], r['fine']), []).append(r)
+        self.assertEqual(len(per_settimana), 105)
+        duplicati = {k: v for k, v in per_settimana.items() if len(v) > 1}
+        self.assertEqual(set(duplicati), {('2026-12-26', '2027-01-02')})
+        items = duplicati[('2026-12-26', '2027-01-02')]
+        self.assertEqual({int(r['fonte']) for r in items}, {63, 64})
+        self.assertEqual(len({r['localita'] for r in items}), 1)
+        ordinate = sorted((items[0] for items in per_settimana.values()),
+                          key=lambda r: r['inizio'])
+        self.assertEqual(ordinate[0]['inizio'], '2025-12-27')
+        self.assertEqual(ordinate[-1]['fine'], '2028-01-01')
+        for precedente, corrente in zip(ordinate, ordinate[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = self.CICLO[(self.CICLO.index(precedente['localita']) + 1) % 6]
+            self.assertEqual(corrente['localita'], attesa)
+
+    def test_csv_acquasparta_tutte_le_festivita(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'acquasparta-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            festive = [r for r in csv.DictReader(f) if r['tipo'] == 'festivo']
+        attuali = sorted((r['inizio'], r['localita'], int(r['fonte'])) for r in festive)
+        self.assertEqual(attuali, sorted(self.FESTIVE))
+        self.assertEqual(len({r['inizio'] for r in festive}), 21)
+        for r in festive:
+            self.assertEqual(r['inizio'], r['fine'])
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+
+
+class TestAcquaspartaDataset(unittest.TestCase):
+    def test_copertura_ciclo_e_festivita_acquasparta(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'acquasparta-et-altri')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 126)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        note = ' '.join(ambito['note'])
+        self.assertIn('FARMACIE APERTE IL SABATO (FERIALE)', note)
+        self.assertIn('CASTELTODINO = BETTELLI MARTA', note)
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'acquasparta-et-altri']
+        self.assertEqual(len(turni), 126)
+        self.assertEqual(Counter(t['tipo'] for t in turni),
+                         {'settimanale': 105, 'festivo': 21})
+        mapping = TestAcquaspartaStaging.MAPPING
+        self.assertTrue({t['farmacie'][0]['nome'] for t in turni} <= set(mapping.values()))
+        settimanali = sorted((t for t in turni if t['tipo'] == 'settimanale'),
+                             key=lambda t: t['inizio'])
+        copertura = Counter()
+        for t in settimanali:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-09:00 (da sabato a sabato)')
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 735)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 27))
+        self.assertEqual(max(copertura), dt.date(2027, 12, 31))
+        ciclo = [mapping[loc] for loc in TestAcquaspartaStaging.CICLO]
+        for precedente, corrente in zip(settimanali, settimanali[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = ciclo[(ciclo.index(precedente['farmacie'][0]['nome']) + 1) % 6]
+            self.assertEqual(corrente['farmacie'][0]['nome'], attesa)
+        for t in (t for t in turni if t['tipo'] == 'festivo'):
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-20:00')
+
+    def test_duplicato_acquasparta_pubblicato_una_sola_volta(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'acquasparta-et-altri')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'acquasparta-et-altri'
+                 and t['tipo'] == 'settimanale' and t['inizio'] == '2026-12-26']
+        self.assertEqual(len(turni), 1)
+        self.assertEqual(turni[0]['fine'], '2027-01-02')
+        self.assertEqual(turni[0]['farmacie'][0]['nome'], 'ROTINI')
+        self.assertEqual(turni[0]['fonte'], ambito['fonti'][1]['url'])
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {

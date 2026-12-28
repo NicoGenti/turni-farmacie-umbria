@@ -202,6 +202,17 @@ try {
       && corpoAmelia.includes('Apertura festiva') && corpoAmelia.includes('Turno notturno')
       && corpoAmelia.includes('20:00-09:00 (fino al giorno successivo)'))
 
+  await page.selectOption('#ambito', 'acquasparta-et-altri')
+  await page.fill('#data', '2026-01-01')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoAcquasparta = await page.locator('main').innerText()
+  check('Acquasparta 01/01/2026: turno settimanale e festivo Carini',
+    corpoAcquasparta.includes('Carini') && corpoAcquasparta.includes('Apertura festiva')
+      && corpoAcquasparta.includes('Turno settimanale')
+      && corpoAcquasparta.includes('09:00-09:00 (da sabato a sabato)')
+      && corpoAcquasparta.includes('09:00-20:00'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

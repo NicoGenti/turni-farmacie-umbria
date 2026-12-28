@@ -807,16 +807,18 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 63,
+   "recordStrutturati": 126,
    "note": [
-    "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA",
-    "DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20. LA DOMENICA E IL NOTTURNO"
+    "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20. LA DOMENICA E IL NOTTURNO",
+    "FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20: ACQUASPARTA, AVIGLIANO UMBRO, CASTEL DELL'AQUILA, SANGEMINI E CASTELTODINO — DAL 1° GENNAIO AL 31 DICEMBRE",
+    "FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20",
+    "Nei PDF il turno è indicato per località: ACQUASPARTA = BRUTTI; AVIGLIANO = BETTELLI SNC; CASTEL DELL'AQUILA = ROTINI; CASTELTODINO = BETTELLI MARTA; MONTECASTRILLI = CATASTINI; SANGEMINI = CARINI."
    ],
    "fonti": [
     {
      "etichetta": "ACQUASPARTA - AVIGLIANO UMBRO - CASTEL DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -1163,13 +1165,958 @@
  "turni": [
   {
    "ambito": "acquasparta-et-altri",
+   "inizio": "2025-12-27",
+   "fine": "2026-01-03",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-01-01",
+   "fine": "2026-01-01",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-01-03",
+   "fine": "2026-01-10",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-01-06",
+   "fine": "2026-01-06",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-01-10",
+   "fine": "2026-01-17",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-01-17",
+   "fine": "2026-01-24",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-01-24",
+   "fine": "2026-01-31",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-01-31",
+   "fine": "2026-02-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-02-07",
+   "fine": "2026-02-14",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-02-14",
+   "fine": "2026-02-21",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-02-21",
+   "fine": "2026-02-28",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-02-28",
+   "fine": "2026-03-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-03-07",
+   "fine": "2026-03-14",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-03-14",
+   "fine": "2026-03-21",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-03-21",
+   "fine": "2026-03-28",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-03-28",
+   "fine": "2026-04-04",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-04-04",
+   "fine": "2026-04-11",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-04-05",
+   "fine": "2026-04-05",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-06",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-04-11",
+   "fine": "2026-04-18",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-04-18",
+   "fine": "2026-04-25",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-04-25",
+   "fine": "2026-04-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-04-25",
+   "fine": "2026-05-02",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-05-01",
+   "fine": "2026-05-01",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-05-02",
+   "fine": "2026-05-09",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-05-09",
+   "fine": "2026-05-16",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-05-16",
+   "fine": "2026-05-23",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-05-23",
+   "fine": "2026-05-30",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-05-30",
+   "fine": "2026-06-06",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-06-02",
+   "fine": "2026-06-02",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-06-06",
+   "fine": "2026-06-13",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-06-13",
+   "fine": "2026-06-20",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-06-20",
+   "fine": "2026-06-27",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-06-27",
+   "fine": "2026-07-04",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-07-04",
+   "fine": "2026-07-11",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-07-11",
+   "fine": "2026-07-18",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-07-18",
+   "fine": "2026-07-25",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-07-25",
+   "fine": "2026-08-01",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-08-01",
+   "fine": "2026-08-08",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-08-08",
+   "fine": "2026-08-15",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-15",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-22",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-08-22",
+   "fine": "2026-08-29",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-08-29",
+   "fine": "2026-09-05",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-09-05",
+   "fine": "2026-09-12",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-09-12",
+   "fine": "2026-09-19",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-09-19",
+   "fine": "2026-09-26",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-09-26",
+   "fine": "2026-10-03",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-10-03",
+   "fine": "2026-10-10",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-10-10",
+   "fine": "2026-10-17",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-10-17",
+   "fine": "2026-10-24",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-10-24",
+   "fine": "2026-10-31",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-10-31",
+   "fine": "2026-11-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-11-07",
+   "fine": "2026-11-14",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-11-14",
+   "fine": "2026-11-21",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-11-21",
+   "fine": "2026-11-28",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI MARTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-11-28",
+   "fine": "2026-12-05",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CARINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-12-05",
+   "fine": "2026-12-12",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-12-08",
+   "fine": "2026-12-08",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "CATASTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-12-12",
+   "fine": "2026-12-19",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BETTELLI SNC"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-12-19",
+   "fine": "2026-12-26",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-12-25",
+   "fine": "2026-12-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BRUTTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
+   "inizio": "2026-12-26",
+   "fine": "2026-12-26",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "ROTINI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ACQUASPARTA-(2).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "acquasparta-et-altri",
    "inizio": "2026-12-26",
    "fine": "2027-01-02",
    "tipo": "settimanale",
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1184,7 +2131,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1199,7 +2146,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1214,7 +2161,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1229,7 +2176,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1244,7 +2191,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1259,7 +2206,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1274,7 +2221,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1289,7 +2236,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1304,7 +2251,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1319,7 +2266,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1334,7 +2281,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1349,7 +2296,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1364,7 +2311,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1379,7 +2326,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1394,7 +2341,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1409,7 +2356,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1424,7 +2371,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1439,7 +2386,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1454,7 +2401,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1469,7 +2416,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1484,7 +2431,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1499,7 +2446,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1514,7 +2461,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1529,7 +2476,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1544,7 +2491,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1559,7 +2506,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1574,7 +2521,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1589,7 +2536,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1604,7 +2551,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1619,7 +2566,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1634,7 +2581,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1649,7 +2596,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1664,7 +2611,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1679,7 +2626,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1694,7 +2641,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1709,7 +2656,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1724,7 +2671,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1739,7 +2686,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1754,7 +2701,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1769,7 +2716,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1784,7 +2731,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1799,7 +2746,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1814,7 +2761,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1829,7 +2776,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1844,7 +2791,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1859,7 +2806,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1874,7 +2821,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1889,7 +2836,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -1904,7 +2851,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -1919,7 +2866,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -1934,7 +2881,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1949,7 +2896,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -1964,7 +2911,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -1979,7 +2926,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -1994,7 +2941,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ACQUASPARTA"
+     "nome": "BRUTTI"
     }
    ],
    "note": "",
@@ -2009,7 +2956,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTEL DELL’AQUILA"
+     "nome": "ROTINI"
     }
    ],
    "note": "",
@@ -2024,7 +2971,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -2039,7 +2986,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "CASTELTODINO"
+     "nome": "BETTELLI MARTA"
     }
    ],
    "note": "",
@@ -2054,7 +3001,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "SANGEMINI"
+     "nome": "CARINI"
     }
    ],
    "note": "",
@@ -2069,7 +3016,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "MONTECASTRILLI"
+     "nome": "CATASTINI"
     }
    ],
    "note": "",
@@ -2084,7 +3031,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",
@@ -2099,7 +3046,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "AVIGLIANO"
+     "nome": "BETTELLI SNC"
     }
    ],
    "note": "",

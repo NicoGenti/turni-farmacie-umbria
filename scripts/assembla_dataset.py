@@ -70,7 +70,7 @@ AMBITI = [
     ('narni', 'Narni', ['Narni'], 'TR', [(59,1),(60,1)]),
     ('amelia', 'Amelia', ['Amelia'], 'TR', [(61,1),(62,1)]),
     ('acquasparta-et-altri', 'Acquasparta · Avigliano Umbro · Castel dell\'Aquila · Casteltodino · Montecastrilli · Sangemini',
-     ['Acquasparta','Avigliano Umbro','Castel dell\'Aquila','Casteltodino','Montecastrilli','Sangemini'], 'TR', [(63,0),(64,1)]),
+     ['Acquasparta','Avigliano Umbro','Castel dell\'Aquila','Casteltodino','Montecastrilli','Sangemini'], 'TR', [(63,1),(64,1)]),
     ('arrone-et-altri', 'Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco',
      ['Arrone','Collestatte','Ferentillo','Marmore','Montefranco','Papigno','Piediluco'], 'TR', [(65,0),(66,1)]),
     ('baschi-et-altri', 'Baschi · Guardea · Civitella del Lago · Montecchio · Morre',
@@ -448,6 +448,33 @@ lines.append('- Vocabolario chiuso con due sedi distinte, non fuse in un\'unica 
              'pubblicate dall\'Ordine dei Farmacisti di Terni e dagli elenchi pubblici '
              'delle farmacie. I documenti aggiuntivi sono usati solo per il vocabolario, '
              'non per importare turni.\n')
+lines.append('\n### Acquasparta e altri — verifica OCR 2026–2027\n')
+lines.append('- **126 record unici**: 105 turni settimanali e 21 festività diurne. Le '
+             'fonti producono 127 record grezzi (64 dalla 63 e 63 dalla 64); la settimana '
+             '26/12/2026–02/01/2027 è identica in entrambe e viene pubblicata una sola '
+             'volta, conservando il riferimento alla fonte 64.\n')
+lines.append('- Le 105 settimane uniche sono continue dal 27/12/2025 al 01/01/2028 '
+             '(fine esclusa), 735 giorni, con orario stampato 09:00–09:00 da sabato a '
+             'sabato. Il ciclo `SANGEMINI → MONTECASTRILLI → AVIGLIANO → ACQUASPARTA → '
+             'CASTEL DELL\'AQUILA → CASTELTODINO` non presenta deviazioni. Le festività '
+             'sono pubblicate solo nel singolo giorno indicato, 09:00–20:00 con fine '
+             'inclusa; il notturno è già compreso nel turno settimanale.\n')
+lines.append('- Nel 2026 tutte le 53 righe settimanali e le 11 festive concordano tra '
+             'OCR integrale a 300 dpi e OCR dei blocchi ritagliati. Nel 2027 tutte le 53 '
+             'righe settimanali e le 10 festive concordano tra text layer, OCR integrale '
+             'e blocchi; la festività 25/12/2027 è inoltre confermata da zoom 3x. Il '
+             'confronto cella per cella non ha prodotto conflitti.\n')
+lines.append('- Vocabolario chiuso: `BRUTTI` (Acquasparta), `BETTELLI SNC` (Avigliano), '
+             '`ROTINI` (Castel dell\'Aquila), `BETTELLI MARTA` (Casteltodino), `CATASTINI` '
+             '(Montecastrilli) e `CARINI` (Sangemini). I PDF indicano la località, non il '
+             'nome della farmacia; la corrispondenza è confermata dall\'elenco ufficiale '
+             'dell\'Ordine dei Farmacisti di Terni al 01/07/2022 e dai siti/elenchi '
+             'pubblici delle farmacie. Le due Bettelli sono entità e sedi distinte e non '
+             'sono state fuse. Le fonti aggiuntive sono usate solo per il vocabolario.\n')
+lines.append('- La nota generale «farmacie aperte il sabato (feriale) dalle 16 alle 20» '
+             'è conservata nelle note dell\'ambito, senza trasformarla in record '
+             'giornalieri interpolati. Nessuna cella vuota o data assente è stata '
+             'riempita.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '
