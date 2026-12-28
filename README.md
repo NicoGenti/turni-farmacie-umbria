@@ -26,7 +26,7 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 - **Link condivisibili**: zona e data sono nell'URL (`?zona=…&data=…`) e un'apertura diretta ripristina la vista
 - **Prima la risposta** (issue #31): su mobile il pannello di ricerca è compatto e collassabile (riepilogo «zona · data» con pulsante *Modifica*), così i risultati sono visibili senza scroll; su desktop resta esteso di default
 - **Condividi**: pulsante accanto ai risultati che usa `navigator.share` con fallback copia dell'URL negli appunti
-- **Ultima zona ricordata**: la zona visualizzata è salvata in `localStorage` (solo chiave `ultimaZona`, wrapper isolato in `src/storage.js`) ed è il default quando l'URL non ha parametri
+- **Nessuno storage persistente** (issue #51): zona e data restano nell'URL; all'avvio la chiave legacy `ultimaZona` viene rimossa senza leggerla. Nessun cookie analytics/marketing e nessun altro `localStorage` o `sessionStorage`
 - Mobile-first, target touch ≥ 44 px, label e `aria-live` per screen reader
 
 ## Stack
@@ -36,6 +36,21 @@ sviluppo, test e build, `scripts/dividi_dataset.py` genera l'indice `data/indice
 per zona in `data/ambiti/` (file generati, non committati). All'avvio l'app scarica solo indice e
 zona selezionata, con skeleton di caricamento e nessuna richiesta esterna a runtime.
 Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessuna richiesta a servizi esterni a runtime.
+
+## Privacy e servizi esterni
+
+- Inventario verificato dai test sulla build in `vite preview`: nessun cookie o storage
+  persistente dopo la rimozione della chiave legacy, nessuna richiesta a terze parti prima
+  dell'interazione e dopo ricerca/cambio zona. Nessun banner, analytics, pixel, chat, embed o
+  font remoto.
+- Google Maps e i PDF Federfarma sono link esterni attivati solo dall'utente, con
+  `rel="noreferrer"`; non sono embed e non richiedono click-to-load.
+- GitHub Pages può registrare l'IP del visitatore nei log di sicurezza. Contratto/DPA,
+  conservazione e trasferimenti extra-UE devono essere verificati prima di pubblicare le
+  informative.
+- Il footer condiviso mostra Privacy policy e Cookie policy in ogni stato. **Ramo 2 bloccato**:
+  le pagine e i testi legali non sono ancora pubblicati perché mancano gli input del titolare
+  elencati in issue #51. La persistenza introdotta da issue #31 è stata rimossa.
 
 ## Design system
 
@@ -61,11 +76,11 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 | File | Cosa copre |
 |---|---|
 | `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), equivalenza dei chunk con il dataset canonico, integrità, formattazione date, copertura annuale |
-| `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, fonti solo su host ufficiale, nessuna risorsa remota in `index.html`, scan dei segreti e di prompt injection |
+| `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, solo rimozione della chiave legacy nello storage, fonti su host ufficiale, nessuna risorsa remota, scan di segreti e prompt injection |
 | `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, suddivisione per anno oltre soglia, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
 | `tests/test_importa_turni.py` | Tool di import amministrato (issue #25): formati canonici JSON/CSV, migrazione ID, preview del diff, conferma atomica, concorrenza, idempotenza, ripristino, round-trip |
-| `tests/smoke.mjs` | Rendering mobile/desktop, flussi di ricerca, caricamento del solo chunk di zona, payload < 500 KB, stato `solo_pdf`, calendario, zero richieste esterne, zero errori JS |
+| `tests/smoke.mjs` | Rendering mobile/desktop, ricerca, chunk di zona, payload < 500 KB, `solo_pdf`, calendario, assenza di cookie/storage e richieste esterne, rimozione legacy, deep link, footer in ogni stato, zero errori JS |
 
 ## Dati
 
@@ -106,12 +121,14 @@ invece di dati non affidabili. Dettagli in `data/report.md`.
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` esegue **a ogni push e pull request**: test JS (`npm test`), test Python
-(`npm run test:py`), build di produzione e smoke test Playwright. Permessi minimi (`contents: read`).
+(`npm run test:py`), build di produzione e smoke test Playwright (`npm run test:smoke`), inclusi
+i controlli privacy statici e browser. Permessi minimi (`contents: read`).
 
 ## Pubblicazione con GitHub Pages
 
 `.github/workflows/pages.yml` testa e pubblica il sito **a ogni push su `main`** (o manualmente con
-`workflow_dispatch`). Per attivarlo serve un'impostazione una tantum:
+`workflow_dispatch`). Prima di caricare l'artefatto esegue anche i controlli privacy e lo smoke
+test Playwright: un loro fallimento blocca il deploy. Per attivarlo serve un'impostazione una tantum:
 **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
 
 Al primo deploy il sito sarà pubblicato su `https://nicogenti.github.io/turni-farmacie-umbria/`.
@@ -130,7 +147,8 @@ scripts/         pipeline di estrazione (Python)
 src/
   App.jsx        layout e stato
   turni.js       query sui turni, formattazione, utility
-  components/    SearchPanel, Results, Calendar, AmbitoDetails
+  storage.js     rimozione della sola chiave legacy ultimaZona
+  components/    SearchPanel, Results, Calendar, AmbitoDetails, Footer
 tests/           test unitari, di sicurezza e smoke test
 .github/workflows/  CI (test a ogni push) e deploy GitHub Pages
 ```

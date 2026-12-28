@@ -47,16 +47,36 @@ test('nessun sink DOM pericoloso nei sorgenti', () => {
   }
 })
 
-test('localStorage solo nel wrapper src/storage.js e solo per la chiave ultimaZona (issue #31)', () => {
-  const pattern = /localStorage|sessionStorage/
+test('storage: solo rimozione della chiave legacy ultimaZona nel wrapper (issue #51)', () => {
+  const patternStorage = /localStorage|sessionStorage/
+  const patternLettureScritture = /\.(?:getItem|setItem)\s*\(/
   for (const [path, contenuto] of sorgentiJS) {
+    assert.ok(!patternLettureScritture.test(contenuto), `lettura o scrittura storage in ${path}`)
     if (path.endsWith(join('src', 'storage.js'))) continue
-    assert.ok(!pattern.test(contenuto), `storage fuori dal wrapper in ${path}`)
+    assert.ok(!patternStorage.test(contenuto), `storage fuori dal wrapper in ${path}`)
   }
   const wrapper = readFileSync(join(ROOT, 'src', 'storage.js'), 'utf8')
-  const chiavi = [...wrapper.matchAll(/(?:getItem|setItem|removeItem)\(\s*['"]([^'"]+)['"]/g)]
-    .map((m) => m[1])
-  assert.deepEqual([...new Set(chiavi)], ['ultimaZona'])
+  const accessi = [...wrapper.matchAll(/(?:localStorage|sessionStorage)\.(getItem|setItem|removeItem)\s*\(\s*['"]([^'"]+)['"]\s*\)/g)]
+  assert.deepEqual(accessi.map((m) => [m[1], m[2]]), [['removeItem', 'ultimaZona']])
+  assert.equal([...wrapper.matchAll(/localStorage|sessionStorage/g)].length, accessi.length,
+    'accessi storage non riconosciuti nel wrapper')
+})
+
+test('rimuoviUltimaZona: rimuove la chiave legacy e tollera errori del browser', async () => {
+  const { rimuoviUltimaZona } = await import('../src/storage.js')
+  assert.equal(typeof rimuoviUltimaZona, 'function')
+  const chiavi = []
+  const precedenteWindow = globalThis.window
+  try {
+    globalThis.window = { localStorage: { removeItem: (chiave) => chiavi.push(chiave) } }
+    rimuoviUltimaZona()
+    assert.deepEqual(chiavi, ['ultimaZona'])
+    globalThis.window = { localStorage: { removeItem: () => { throw new Error('private mode') } } }
+    assert.doesNotThrow(() => rimuoviUltimaZona())
+  } finally {
+    if (precedenteWindow === undefined) delete globalThis.window
+    else globalThis.window = precedenteWindow
+  }
 })
 
 test('nessuna classe colore raw nei componenti JSX (anti-pattern MASTER.md, issue #44)', () => {

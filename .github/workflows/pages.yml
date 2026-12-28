@@ -33,6 +33,9 @@ jobs:
       - run: npm test
       - run: npm run test:py
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Controlli privacy e smoke test prima della pubblicazione
+        run: npm run test:smoke
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
