@@ -59,6 +59,8 @@ export default function App() {
   const [ambitoId, setAmbitoId] = useState(null)
   const [dataISO, setDataISO] = useState(null)
   const [errore, setErrore] = useState(false)
+  const [erroreZona, setErroreZona] = useState(false)
+  const [tentativo, setTentativo] = useState(0)
   const focusIniziale = useRef(true)
   const dataset = useMemo(() => (
     indice && chunk?.ambitoId === ambitoId ? { ...indice, turni: chunk.turni } : null
@@ -81,13 +83,14 @@ export default function App() {
   useEffect(() => {
     if (!indice || !ambitoId) return
     let attivo = true
+    setErroreZona(false)
     import(`../data/ambiti/${ambitoId}.json`).then((mod) => {
       if (attivo) setChunk({ ambitoId, turni: mod.default })
     }).catch(() => {
-      if (attivo) setErrore(true)
+      if (attivo) setErroreZona(true)
     })
     return () => { attivo = false }
-  }, [indice, ambitoId])
+  }, [indice, ambitoId, tentativo])
 
   useEffect(() => {
     if (!dataset || !ambitoId || !dataISO) return
@@ -157,6 +160,17 @@ export default function App() {
               setDataISO={setDataISO}
             />
           </>
+        ) : erroreZona ? (
+          <div role="alert" className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6">
+            <p className="font-semibold text-amber-900">Impossibile caricare i dati dei turni.</p>
+            <p className="mt-1 text-sm text-amber-900">
+              Controlla la connessione e riprova.
+            </p>
+            <button type="button" onClick={() => setTentativo((t) => t + 1)}
+              className="mt-3 min-h-[44px] rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">
+              Riprova
+            </button>
+          </div>
         ) : (
           <div className="mt-6">
             <Caricamento />
