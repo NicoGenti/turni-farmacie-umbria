@@ -7,9 +7,14 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 
 def dividi_dataset(dataset, repo=REPO):
+    ids_ambiti = set()
     for ambito in dataset['ambiti']:
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ambito['id']):
             raise ValueError(f"ID ambito non valido: {ambito['id']!r}")
+        ids_ambiti.add(ambito['id'])
+    for turno in dataset['turni']:
+        if turno['ambito'] not in ids_ambiti:
+            raise ValueError(f"Ambito sconosciuto nel turno: {turno['ambito']!r}")
 
     data_dir = os.path.join(repo, 'data')
     ambiti_dir = os.path.join(data_dir, 'ambiti')

@@ -20,6 +20,7 @@ test('chunk statici: indice e turni corrispondono al dataset canonico', () => {
   const canonico = JSON.parse(readFileSync(new URL('../data/turni.json', import.meta.url), 'utf8'))
   assert.deepEqual(indice, { meta: canonico.meta, ambiti: canonico.ambiti })
   assert.equal('turni' in indice, false)
+  assert.equal(dataset.turni.length, canonico.turni.length)
   for (const a of canonico.ambiti) {
     assert.deepEqual(chunkPerAmbito.get(a.id), canonico.turni.filter((t) => t.ambito === a.id), a.id)
   }

@@ -2,7 +2,7 @@
 // Uso: npm run build && node tests/smoke.mjs
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
-import { openSync, readFileSync } from 'node:fs'
+import { openSync, readFileSync, readdirSync } from 'node:fs'
 
 const PORTA = 4173
 const BASE = `http://127.0.0.1:${PORTA}`
@@ -128,6 +128,12 @@ try {
   check(`Payload iniziale < 500 KB (${payloadIniziale} byte)`, payloadIniziale < MAX_PAYLOAD)
   check('Dataset monolitico non richiesto', !risposteLocali.some((r) =>
     /\/assets\/turni-.*\.js$/.test(new URL(r.url()).pathname)))
+  const chunkDataset = readdirSync(new URL('../dist/assets/', import.meta.url))
+    .filter((file) => file.endsWith('.js') && !file.startsWith('index-'))
+  const payloadMassimo = Math.max(...chunkDataset.map((file) =>
+    readFileSync(new URL(`../dist/assets/${file}`, import.meta.url)).length))
+  check(`Build: chunk dataset più grande < 500 KB (${payloadMassimo} byte)`,
+    chunkDataset.length > 0 && payloadMassimo < MAX_PAYLOAD)
 
   const skipLink = page.getByRole('link', { name: 'Vai ai risultati' })
   await page.keyboard.press('Tab')
@@ -220,14 +226,10 @@ try {
     corpoUmbertide.match(/Comunale 1/g)?.length >= 2)
 
   // Fascia Appenninica: dati strutturati estratti con OCR assistito
-  risposteLocali.length = 0
   await page.selectOption('#ambito', 'fascia-appenninica')
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
-  const payloadFascia = await payloadByte(risposteLocali.filter((r) => r.request().resourceType() === 'script'))
-  check(`Chunk Fascia Appenninica < 500 KB (${payloadFascia} byte)`,
-    payloadFascia > 0 && payloadFascia < MAX_PAYLOAD)
   const corpoFasciaAppenninica = await page.locator('main').innerText()
   check('Fascia Appenninica 27/12/2026: turno Del Sagittario',
     corpoFasciaAppenninica.includes('Del Sagittario'))
