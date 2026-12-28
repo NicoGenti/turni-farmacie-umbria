@@ -33,6 +33,68 @@ function check(nome, cond) {
   if (!cond) falliti++
 }
 
+function luminanza(rgb) {
+  const canali = rgb.slice(0, 3).map((v) => {
+    const c = v / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return canali[0] * 0.2126 + canali[1] * 0.7152 + canali[2] * 0.0722
+}
+
+function rapportoContrasto(a, b) {
+  const [chiaro, scuro] = [luminanza(a), luminanza(b)].sort((x, y) => y - x)
+  return (chiaro + 0.05) / (scuro + 0.05)
+}
+
+async function verificaContrasto(page, stato) {
+  const coppie = await page.evaluate(() => {
+    const colore = (valore) => {
+      const parti = valore.match(/[\d.]+/g)?.map(Number)
+      return parti?.length >= 3 ? [parti[0], parti[1], parti[2], parti[3] ?? 1] : null
+    }
+    const sovrapponi = (davanti, dietro) => {
+      const alpha = davanti[3] + dietro[3] * (1 - davanti[3])
+      return [0, 1, 2].map((i) =>
+        (davanti[i] * davanti[3] + dietro[i] * dietro[3] * (1 - davanti[3])) / alpha
+      ).concat(alpha)
+    }
+    const sfondo = (el) => {
+      const livelli = []
+      for (let node = el; node; node = node.parentElement) {
+        const c = colore(getComputedStyle(node).backgroundColor)
+        if (c && c[3] > 0) livelli.unshift(c)
+      }
+      return livelli.reduce((dietro, davanti) => sovrapponi(davanti, dietro), [255, 255, 255, 1])
+    }
+    return [...document.querySelectorAll('body *')].filter((el) => {
+      const style = getComputedStyle(el)
+      const rect = el.getBoundingClientRect()
+      const testoDiretto = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim())
+      const controllo = el.matches('input, select, textarea')
+      return (testoDiretto || controllo) && style.display !== 'none' && style.visibility !== 'hidden'
+        && Number(style.opacity) > 0 && rect.width > 1 && rect.height > 1
+    }).map((el) => {
+      const style = getComputedStyle(el)
+      const placeholder = el.matches('input[placeholder]') && !el.value
+      const primoPiano = colore(placeholder ? getComputedStyle(el, '::placeholder').color : style.color)
+      const secondoPiano = sfondo(el)
+      const size = parseFloat(style.fontSize)
+      const weight = Number(style.fontWeight) || 400
+      return {
+        elemento: el.tagName.toLowerCase() + (el.id ? `#${el.id}` : ''),
+        testo: (placeholder ? el.placeholder : el.textContent).trim().replace(/\s+/g, ' ').slice(0, 100),
+        primoPiano: sovrapponi(primoPiano, secondoPiano).slice(0, 3),
+        secondoPiano: secondoPiano.slice(0, 3),
+        richiesto: size >= 24 || (size >= 18.66 && weight >= 700) ? 4.5 : 7,
+      }
+    })
+  })
+  const errori = coppie.map((c) => ({ ...c, ratio: rapportoContrasto(c.primoPiano, c.secondoPiano) }))
+    .filter((c) => c.ratio + 0.01 < c.richiesto)
+  check(`Contrasto ${stato}: ${coppie.length} coppie testo/sfondo`, errori.length === 0)
+  if (errori.length > 0) console.log(JSON.stringify(errori, null, 2))
+}
+
 try {
   await attendiServer()
   const browser = await chromium.launch()
@@ -48,6 +110,16 @@ try {
 
   await page.goto(BASE, { waitUntil: 'networkidle' })
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
+
+  const skipLink = page.getByRole('link', { name: 'Vai ai risultati' })
+  await page.keyboard.press('Tab')
+  check('Skip-link: primo elemento raggiungibile da tastiera e visibile al focus',
+    await skipLink.count() === 1 && await skipLink.isVisible()
+      && await page.evaluate(() => document.activeElement?.textContent === 'Vai ai risultati'))
+  await verificaContrasto(page, 'skip-link')
+  await page.keyboard.press('Enter')
+  check('Skip-link: sposta il focus al titolo dei risultati',
+    await page.evaluate(() => document.activeElement?.id === 'risultati-titolo'))
 
   // Issue #31 — pannello di ricerca compatto su mobile: la risposta è subito visibile
   const toggleRicerca = page.locator('button[aria-controls="pannello-ricerca"]')
@@ -68,15 +140,29 @@ try {
 
   // Seleziona Foligno e imposta una data nota
   await page.selectOption('#ambito', 'foligno')
+  await page.waitForTimeout(200)
+  check('Focus: il cambio zona sposta il focus ai risultati',
+    await page.evaluate(() => document.activeElement?.id === 'risultati-titolo'))
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
+  check('Focus: il cambio data sposta il focus ai risultati',
+    await page.evaluate(() => document.activeElement?.id === 'risultati-titolo'))
 
   const corpo = await page.locator('main').innerText()
   check('Foligno 27/12: compare La Paciana', corpo.includes('La Paciana'))
   check('Foligno 27/12: compare Bartoli (notturno)', corpo.includes('Bartoli'))
   check('Sezione calendario presente', corpo.includes('Calendario dei turni'))
   check('Fonti PDF presenti', corpo.includes('Fonti ufficiali'))
+  const fontIntestazioniGiorni = await page.locator('div.grid[aria-hidden="true"] > div')
+    .evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)))
+  check('Calendario: intestazioni dei giorni a 14px',
+    fontIntestazioniGiorni.length === 7 && fontIntestazioniGiorni.every((size) => size >= 14))
+  const fontBadge = await page.locator('span.rounded-full')
+    .evaluateAll((els) => els.filter((el) => el.textContent.trim()).map((el) => parseFloat(getComputedStyle(el).fontSize)))
+  check('Badge: testo a 14px',
+    fontBadge.length > 0 && fontBadge.every((size) => size >= 14))
+  await verificaContrasto(page, 'vista principale')
 
   // Issue #31 — Condividi: navigator.share assente su desktop, fallback negli appunti
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE })
@@ -196,6 +282,7 @@ try {
   const corpoPoranoFineEsclusa = await page.locator('main').innerText()
   check('Porano 17/01/2026: fine settimana esclusa e nessun dato interpolato',
     corpoPoranoFineEsclusa.includes('Nessun turno in dati strutturati'))
+  await verificaContrasto(page, 'assenza dati')
 
   await page.selectOption('#ambito', 'narni')
   await page.fill('#data', '2026-05-09')
@@ -318,6 +405,12 @@ try {
   await page.waitForTimeout(300)
   check('Ricerca per comune seleziona Norcia',
     (await page.locator('main').innerText()).includes('Norcia'))
+  await page.fill('#comune', 'localitainesistente')
+  await page.click('button:has-text("Trova")')
+  await page.waitForTimeout(200)
+  check('Ricerca: assenza di risultati annunciata',
+    await page.getByRole('status').filter({ hasText: 'Nessun comune trovato' }).count() === 1)
+  await verificaContrasto(page, 'nessun risultato')
 
   // Accessibilita di base: label associate, contrasto del focus, aria-live
   check('Label campo data associata', await page.locator('label[for="data"]').count() === 1)
@@ -352,6 +445,16 @@ try {
   check('320px: nessun overflow orizzontale',
     await page320.evaluate(() =>
       document.documentElement.scrollWidth <= document.documentElement.clientWidth))
+  const geometrieCelle320 = await page320.locator('div[role="group"][aria-label^="Giorni"] button')
+    .evaluateAll((els) => els.map((el) => {
+      const r = el.getBoundingClientRect()
+      return { width: r.width, height: r.height, left: r.left, right: r.right, top: r.top, bottom: r.bottom }
+    }))
+  check('320px: celle calendario almeno 44×44px',
+    geometrieCelle320.length > 0 && geometrieCelle320.every((r) => r.width >= 44 && r.height >= 44))
+  check('320px: celle calendario senza sovrapposizioni',
+    geometrieCelle320.every((a, i) => geometrieCelle320.slice(i + 1).every((b) =>
+      a.left >= b.right || a.right <= b.left || a.top >= b.bottom || a.bottom <= b.top)))
   await page320.close()
 
   // Issue #31 — su desktop il pannello di ricerca resta esteso di default
@@ -380,9 +483,46 @@ try {
     await page.locator('button[aria-pressed="true"]:has-text("Oggi")').count() === 1)
 
   // Issue #28 — fix 4: suggerimenti live durante la digitazione
+  const combobox = page.locator('#comune')
+  await page.fill('#comune', 'castello')
+  await page.waitForTimeout(200)
+  const opzioni = page.locator('#suggerimenti-comune [role="option"]')
+  check('Combobox: semantica e lista associata',
+    await combobox.getAttribute('role') === 'combobox'
+      && await combobox.getAttribute('aria-expanded') === 'true'
+      && await combobox.getAttribute('aria-controls') === 'suggerimenti-comune'
+      && await page.locator('#suggerimenti-comune[role="listbox"]').count() === 1)
+  check('Combobox: tre opzioni e annuncio del conteggio',
+    await opzioni.count() === 3
+      && await page.getByRole('status').filter({ hasText: '3 suggerimenti' }).count() === 1)
+  await combobox.press('ArrowDown')
+  check('Combobox: freccia giù attiva la prima opzione',
+    await combobox.getAttribute('aria-activedescendant') === await opzioni.nth(0).getAttribute('id')
+      && await opzioni.nth(0).getAttribute('aria-selected') === 'true')
+  await verificaContrasto(page, 'combobox')
+  await combobox.press('ArrowDown')
+  check('Combobox: freccia giù attiva la seconda opzione',
+    await combobox.getAttribute('aria-activedescendant') === await opzioni.nth(1).getAttribute('id')
+      && await opzioni.nth(1).getAttribute('aria-selected') === 'true')
+  await combobox.press('ArrowUp')
+  check('Combobox: freccia su torna alla prima opzione',
+    await combobox.getAttribute('aria-activedescendant') === await opzioni.nth(0).getAttribute('id'))
+  await combobox.press('Escape')
+  check('Combobox: Esc chiude la lista e reimposta il discendente attivo',
+    await combobox.getAttribute('aria-expanded') === 'false'
+      && await combobox.getAttribute('aria-activedescendant') === null
+      && await page.getByRole('listbox').count() === 0)
+  await combobox.press('ArrowDown')
+  await combobox.press('Enter')
+  await page.waitForTimeout(200)
+  check('Combobox: Invio seleziona l’opzione attiva',
+    (await page.locator('#risultati-titolo').innerText()).includes('farmacie urbane')
+      && await combobox.inputValue() === ''
+      && await page.getByRole('listbox').count() === 0)
+
   await page.fill('#comune', 'foli')
   await page.waitForTimeout(200)
-  const listaSuggerimenti = page.locator('[aria-label="Suggerimenti di ricerca"] button')
+  const listaSuggerimenti = page.locator('#suggerimenti-comune [role="option"]')
   check('Ricerca: suggerimenti live presenti', await listaSuggerimenti.count() > 0)
   await listaSuggerimenti.first().click()
   await page.waitForTimeout(200)
@@ -413,6 +553,7 @@ try {
   await pageErr.goto(BASE, { waitUntil: 'networkidle' })
   check('Caricamento: errore di rete mostra messaggio di errore',
     (await pageErr.locator('main').innerText()).includes('Impossibile caricare'))
+  await verificaContrasto(pageErr, 'errore caricamento')
   await pageErr.close()
 
   // Sicurezza DOM: ogni link esterno ha rel=noreferrer

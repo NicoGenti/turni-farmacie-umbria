@@ -33,7 +33,7 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
   const oggi = oggiISO()
 
   return (
-    <section aria-labelledby="calendario-titolo" className="mt-6 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 sm:p-5">
+    <section aria-labelledby="calendario-titolo" className="mx-[-1rem] mt-6 rounded-2xl bg-white p-2 shadow-sm ring-1 ring-black/5 sm:mx-0 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="calendario-titolo" className="text-lg font-semibold">Calendario dei turni</h2>
         <div className="flex items-center gap-1">
@@ -46,10 +46,10 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
       </div>
 
       <div className="mx-auto max-w-sm">
-        <div className="mt-3 grid grid-cols-7 gap-0.5 text-center text-xs font-semibold text-gray-600 sm:gap-1" aria-hidden="true">
+        <div className="mt-3 grid grid-cols-[repeat(7,minmax(44px,1fr))] gap-0 text-center text-sm font-semibold text-gray-600 sm:gap-1" aria-hidden="true">
           {GIORNI_SETTIMANA.map((g) => <div key={g}>{g}</div>)}
         </div>
-        <div className="mt-1 grid grid-cols-7 gap-0.5 sm:gap-1" role="group" aria-label={`Giorni di ${etichettaMese}`}>
+        <div className="mt-1 grid grid-cols-[repeat(7,minmax(44px,1fr))] gap-0 sm:gap-1" role="group" aria-label={`Giorni di ${etichettaMese}`}>
           {celle.map((c, i) => c === null ? <div key={`v${i}`} /> : (
             <button
               key={c.iso}
@@ -57,7 +57,7 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
               onClick={() => setDataISO(c.iso)}
               aria-pressed={c.iso === dataISO}
               aria-label={`${c.giorno}: ${c.n === 0 ? 'nessun dato strutturato' : `${c.n} turni`}`}
-              className={`flex min-h-[44px] flex-col items-center justify-center rounded-lg border text-sm ${
+              className={`flex min-h-[44px] min-w-[44px] flex-col items-center justify-center rounded-lg border text-sm ${
                 c.iso === dataISO
                   ? 'border-brand-700 bg-brand-700 font-bold text-white'
                   : c.iso === oggi

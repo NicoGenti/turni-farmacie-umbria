@@ -25,7 +25,7 @@ export default function AmbitoDetails({ ambito }) {
                 <span className="text-gray-600"> · {f.comune}</span>
               </span>
               <span className="flex items-center gap-2">
-                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                <span className={`rounded-full px-2 py-0.5 text-sm font-semibold ${
                   f.strutturato ? 'bg-brand-100 text-brand-900' : 'bg-gray-200 text-gray-700'}`}>
                   {f.strutturato ? 'dati strutturati' : 'solo PDF'}
                 </span>
