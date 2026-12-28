@@ -728,6 +728,62 @@ def parse_citta_di_castello_nord_ocr():
           f'{len(righe)} record diurni, rotture rotazione confermate: {len(rotture)}, '
           f'avvisi: {len(avvisi)}')
 
+CITTA_DI_CASTELLO_SUD_VOCABOLARIO = [
+    'BONDI', 'CIMA', 'PASCUCCI', 'TIFERNATI SRL N.3']
+CITTA_DI_CASTELLO_SUD_ROTAZIONI = (
+    (dt.date(2026, 1, 1), dt.date(2026, 5, 31),
+     ('BONDI', 'CIMA', 'PASCUCCI', 'TIFERNATI SRL N.3')),
+    (dt.date(2026, 6, 1), dt.date(2026, 12, 31),
+     ('BONDI', 'CIMA', 'TIFERNATI SRL N.3', 'PASCUCCI')),
+    (dt.date(2027, 1, 1), dt.date(2027, 12, 31),
+     ('BONDI', 'TIFERNATI SRL N.3', 'CIMA', 'PASCUCCI')),
+)
+
+def parse_citta_di_castello_sud_ocr():
+    """File 9 (2026) e 12 (2027): farmacie della zona sud, solo diurno."""
+    from verifica_ocr import carica_csv, valida
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'citta-di-castello-sud.csv')
+    righe = carica_csv(percorso)
+    errori, _, avvisi = valida(
+        righe, CITTA_DI_CASTELLO_SUD_VOCABOLARIO, solo_diurno=True)
+    rotture = []
+    for inizio, fine, rotazione in CITTA_DI_CASTELLO_SUD_ROTAZIONI:
+        segmento = [r for r in righe if inizio <= r['data'] <= fine]
+        errori_segmento, rotture_segmento, avvisi_segmento = valida(
+            segmento, CITTA_DI_CASTELLO_SUD_VOCABOLARIO, rotazione=rotazione,
+            rotazione_settimanale=True, solo_diurno=True)
+        errori.extend(errori_segmento)
+        rotture.extend(rotture_segmento)
+        avvisi.extend(avvisi_segmento)
+    if errori:
+        raise SystemExit('Validazione OCR Città di Castello zona sud fallita:\n' + '\n'.join(errori))
+    note('citta-di-castello-sud',
+         'PDF scannerizzato vettorizzato senza text layer: 730 giorni e 730 record '
+         'diurni, senza notturni perché la colonna non esiste nel documento. Tutte le '
+         '730 celle DIURNO e tutti i weekday concordano tra OCR integrale e blocchi '
+         'mensili dopo la normalizzazione al vocabolario chiuso, e i weekday corrispondono '
+         'al calendario. La rotazione settimanale cambia nel documento: dal 01/01 al '
+         '31/05/2026 BONDI → CIMA → PASCUCCI → TIFERNATI SRL N.3; dal 01/06/2026 '
+         'BONDI → CIMA → TIFERNATI SRL N.3 → PASCUCCI; nel 2027 BONDI → TIFERNATI '
+         'SRL N.3 → CIMA → PASCUCCI. Dieci deviazioni confermate da entrambi i canali: '
+         '26/12/2026; 29/03, 05/04, 12/04, 19/04, 26/04, 09/08, 16/08, 23/08 e 25/12/2027. '
+         'Nel 2027 le forme stampate FARMACIA BONDI, FARMACIE TIFERNATI 3, FARMACIA CIMA '
+         'e FARMACIA PASCUCCI sono uniformate al vocabolario; SONDI, TIPERNATI e PASCUCO '
+         'sono varianti OCR corrette solo dopo zoom del vocabolario. Nessun valore interpolato.')
+    for r in righe:
+        i = 9 if r['data'].year == 2026 else 12
+        iso = r['data'].isoformat()
+        add('citta-di-castello-sud', iso, iso, 'diurno',
+            [{'nome': r['diurno']}], note='', fonte=url(i), fine_inclusiva=True)
+    report(9, 'citta_di_castello_sud_ocr',
+           sum(1 for r in righe if r['data'].year == 2026), [])
+    report(12, 'citta_di_castello_sud_ocr',
+           sum(1 for r in righe if r['data'].year == 2027), [])
+    print(f'  OCR Città di Castello zona sud: {len(righe)} giorni, '
+          f'{len(righe)} record diurni, rotture rotazione confermate: {len(rotture)}, '
+          f'avvisi: {len(avvisi)}')
+
 # ---------------------------------------------------------------------------
 def main():
     for i, amb in [(2,'bevagna'),(3,'bevagna'),(26,'montefalco'),(27,'montefalco'),
@@ -775,6 +831,7 @@ def main():
     parse_fascia_appenninica_ocr()
     parse_citta_di_castello_urbane_ocr()
     parse_citta_di_castello_nord_ocr()
+    parse_citta_di_castello_sud_ocr()
 
     # deduplicazione: stesso ambito/periodo/tipo/orario/farmacie (nomi normalizzati)
     seen = set()
