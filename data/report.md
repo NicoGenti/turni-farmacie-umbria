@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-27
 
-Record strutturati totali: **7542**
+Record strutturati totali: **8496**
 
 ## Copertura per ambito
 
@@ -12,7 +12,7 @@ Record strutturati totali: **7542**
 | Bevagna | strutturato | 123 | 2 |
 | Cascia · Monteleone di Spoleto | strutturato | 2 | 2 |
 | Cerreto di Spoleto · Scheggino · Sellano | strutturato | 549 | 2 |
-| Città di Castello — farmacie urbane | solo_pdf | 0 | 2 |
+| Città di Castello — farmacie urbane | strutturato | 954 | 2 |
 | Città di Castello — zona sud | solo_pdf | 0 | 2 |
 | Città di Castello — zona nord | solo_pdf | 0 | 2 |
 | Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | strutturato | 1460 | 2 |
@@ -115,6 +115,8 @@ Record strutturati totali: **7542**
 | 86 | UMBERTIDE | 2027 | umbertide_ocr | 730 | 0 |
 | 14 | FASCIA APPENNINICA | 2026 | fascia_appenninica_ocr | 730 | 0 |
 | 15 | FASCIA APPENNINICA | 2027 | fascia_appenninica_ocr | 730 | 0 |
+| 08 | CITTA' DI CASTELLO URBANE | Farmacie urbane Città di Castello 2026 | citta_di_castello_urbane_ocr | 478 | 0 |
+| 11 | CITTA' DI CASTELLO URBANE | Farmacie urbane Città di Castello 2027 | citta_di_castello_urbane_ocr | 476 | 0 |
 
 ## Righe non parsate (da revisionare)
 
@@ -294,3 +296,14 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Diurno e notturno coincidono in 723 giorni su 730. Nei 7 giorni di vigilia di festività il PDF assegna diurno e notturno a farmacie diverse, riportato come da fonte: 05/01/2026 (D=DI SIGILLO, N=CLEMENTI), 30/04/2026 (D=DEL SAGITTARIO, N=CLEMENTI), 01/06/2026 (D=CLEMENTI, N=DI SIGILLO), 24/12/2026 (D=RENZI, N=DEL SAGITTARIO), 31/12/2026 (D=DEL SAGITTARIO, N=CLEMENTI), 05/01/2027 (D=CLEMENTI, N=DI SIGILLO), 01/06/2027 (D=CLEMENTI, N=DEL SAGITTARIO).
 
 - Rotazione notturna settimanale (venerdì→giovedì) **non ciclica**: l'ordine delle farmacie varia di settimana in settimana nel documento sorgente. Non è stato imposto alcun ciclo in validazione e nessun valore è stato interpolato; ogni cella è tracciata al PDF con almeno due letture indipendenti. Normalizzazioni OCR documentate: «DI SEGULO»→DI SIGILLO e «CLENENTI»→CLEMENTI (refusi di riconoscimento, non stampati nel PDF).
+
+
+### Città di Castello urbane — verifica OCR 2026–2027
+
+- **730 giorni, 954 record** (224 diurni + 730 notturni), vocabolario chiuso di 6 farmacie: LA TINA, BOTTEGHI, DUCCI, FRANCESCHETTI, ORTALLI e TIFERNATI SRL N. 2. Tutte le 1.460 celle concordano tra OCR integrale e blocchi mensili dopo la normalizzazione delle varianti OCR.
+
+- Diurno presente in tutti i 104 sabati, nelle domeniche e nei festivi; festività locale dei Santi Florido e Amanzio il 13/11. Il PDF stampa anche un diurno feriale il 30/11/2026 (TIFERNATI SRL N. 2) e il 04/10/2027 (BOTTEGHI), senza indicarne la causale: entrambi i diurni sono confermati dai due canali e da zoom 3x e pubblicati come da fonte.
+
+- Rotazione notturna giornaliera `LA TINA → BOTTEGHI → DUCCI → FRANCESCHETTI → ORTALLI → TIFERNATI SRL N. 2`. Le 28 deviazioni, tutte confermate da entrambi i canali, sono: 2026-01-02 FRANCESCHETTI; 2026-04-05 DUCCI; 2026-04-07 DUCCI; 2026-04-25 ORTALLI; 2026-04-26 FRANCESCHETTI; 2026-05-01 TIFERNATI SRL N. 2; 2026-05-02 FRANCESCHETTI; 2026-06-02 LA TINA; 2026-06-03 TIFERNATI SRL N. 2; 2026-11-01 BOTTEGHI; 2026-11-02 BOTTEGHI; 2026-12-08 DUCCI; 2026-12-09 DUCCI; 2026-12-24 FRANCESCHETTI; 2026-12-27 DUCCI; 2027-01-06 DUCCI; 2027-01-07 BOTTEGHI; 2027-04-25 TIFERNATI SRL N. 2; 2027-04-26 DUCCI; 2027-05-01 LA TINA; 2027-05-02 DUCCI; 2027-06-02 BOTTEGHI; 2027-06-03 ORTALLI; 2027-11-01 DUCCI; 2027-11-02 LA TINA; 2027-12-08 FRANCESCHETTI; 2027-12-09 BOTTEGHI; 2027-12-31 BOTTEGHI.
+
+- Il 13/01/2027 l'OCR integrale legge il weekday come VEN; il blocco mensile, il calendario e lo zoom 3x confermano MER. Normalizzazioni documentate: TRERNATI/TPERNATI→TIFERNATI, DUCOI→DUCCI, FRANCESCCHETTI→FRANCESCHETTI e spazio tipografico uniformato in `TIFERNATI SRL N. 2`. Nessuna data o farmacia è stata interpolata.
