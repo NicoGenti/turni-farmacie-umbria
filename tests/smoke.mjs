@@ -233,6 +233,18 @@ try {
       && !corpoBaschi.includes('Apertura festiva')
       && corpoBaschi.includes('09:00-09:00 (da sabato a sabato)'))
 
+  await page.selectOption('#ambito', 'alviano-et-altri')
+  await page.fill('#data', '2027-01-01')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoAlviano = await page.locator('main').innerText()
+  check('Alviano 01/01/2027: festivo Del Castello e settimanale Farmapubblisanitaria',
+    corpoAlviano.includes('Del Castello')
+      && corpoAlviano.includes('Farmapubblisanitaria Lugnano In Teverina')
+      && corpoAlviano.includes('Apertura festiva') && corpoAlviano.includes('Turno settimanale')
+      && corpoAlviano.includes('09:00-20:00')
+      && corpoAlviano.includes('09:00-09:00 (da sabato a sabato)'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

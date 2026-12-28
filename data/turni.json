@@ -910,15 +910,18 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 65,
+   "recordStrutturati": 127,
    "note": [
-    "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA"
+    "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20. LA DOMENICA E IL NOTTURNO",
+    "FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20: ATTIGLIANO, GIOVE E PENNA IN TEVERINA",
+    "FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20",
+    "Nei PDF il turno è indicato per località: ALVIANO = DEL CASTELLO; ATTIGLIANO = LUPATTELLI; GIOVE = GALENICA DR. NICOLA JEVA; LUGNANO = FARMAPUBBLISANITARIA LUGNANO IN TEVERINA; PENNA = SAN VALENTINO."
    ],
    "fonti": [
     {
      "etichetta": "ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -3883,13 +3886,943 @@
   },
   {
    "ambito": "alviano-et-altri",
+   "inizio": "2025-12-27",
+   "fine": "2026-01-03",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-01-01",
+   "fine": "2026-01-01",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-01-03",
+   "fine": "2026-01-10",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-01-06",
+   "fine": "2026-01-06",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-01-10",
+   "fine": "2026-01-17",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-01-17",
+   "fine": "2026-01-24",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-01-24",
+   "fine": "2026-01-31",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-01-31",
+   "fine": "2026-02-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-02-07",
+   "fine": "2026-02-14",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-02-14",
+   "fine": "2026-02-21",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-02-21",
+   "fine": "2026-02-28",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-02-28",
+   "fine": "2026-03-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-03-07",
+   "fine": "2026-03-14",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-03-14",
+   "fine": "2026-03-21",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-03-21",
+   "fine": "2026-03-28",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-03-28",
+   "fine": "2026-04-04",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-04-04",
+   "fine": "2026-04-11",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-06",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-04-11",
+   "fine": "2026-04-18",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-04-18",
+   "fine": "2026-04-25",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-04-25",
+   "fine": "2026-04-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-04-25",
+   "fine": "2026-05-02",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-05-01",
+   "fine": "2026-05-01",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-05-02",
+   "fine": "2026-05-09",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-05-09",
+   "fine": "2026-05-16",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-05-16",
+   "fine": "2026-05-23",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-05-23",
+   "fine": "2026-05-30",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-05-30",
+   "fine": "2026-06-06",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-06-02",
+   "fine": "2026-06-02",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-06-06",
+   "fine": "2026-06-13",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-06-13",
+   "fine": "2026-06-20",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-06-20",
+   "fine": "2026-06-27",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-06-27",
+   "fine": "2026-07-04",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-07-04",
+   "fine": "2026-07-11",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-07-11",
+   "fine": "2026-07-18",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-07-18",
+   "fine": "2026-07-25",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-07-25",
+   "fine": "2026-08-01",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-08-01",
+   "fine": "2026-08-08",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-08-08",
+   "fine": "2026-08-15",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-15",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-22",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-08-22",
+   "fine": "2026-08-29",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-08-29",
+   "fine": "2026-09-05",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-09-05",
+   "fine": "2026-09-12",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-09-12",
+   "fine": "2026-09-19",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-09-19",
+   "fine": "2026-09-26",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-09-26",
+   "fine": "2026-10-03",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-10-03",
+   "fine": "2026-10-10",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-10-10",
+   "fine": "2026-10-17",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-10-17",
+   "fine": "2026-10-24",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-10-24",
+   "fine": "2026-10-31",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-10-31",
+   "fine": "2026-11-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-11-07",
+   "fine": "2026-11-14",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-11-14",
+   "fine": "2026-11-21",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-11-21",
+   "fine": "2026-11-28",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-11-28",
+   "fine": "2026-12-05",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-12-05",
+   "fine": "2026-12-12",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-12-08",
+   "fine": "2026-12-08",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-12-12",
+   "fine": "2026-12-19",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "GALENICA DR. NICOLA JEVA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-12-19",
+   "fine": "2026-12-26",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "LUPATTELLI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-12-25",
+   "fine": "2026-12-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "DEL CASTELLO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
+   "inizio": "2026-12-26",
+   "fine": "2026-12-26",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "SAN VALENTINO"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/ALVIANO-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "alviano-et-altri",
    "inizio": "2026-12-26",
    "fine": "2027-01-02",
    "tipo": "settimanale",
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -3904,7 +4837,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -3919,7 +4852,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -3934,7 +4867,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -3949,7 +4882,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -3964,7 +4897,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE ____"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -3979,7 +4912,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "_ __ ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -3994,7 +4927,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4009,7 +4942,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4024,7 +4957,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4039,7 +4972,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4054,7 +4987,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4069,7 +5002,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4084,7 +5017,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4099,7 +5032,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4114,7 +5047,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE ____"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4129,7 +5062,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4144,7 +5077,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "_ __ ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4159,7 +5092,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4174,7 +5107,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4189,7 +5122,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4204,7 +5137,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4219,7 +5152,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4234,7 +5167,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4249,7 +5182,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4264,7 +5197,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4279,7 +5212,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4294,7 +5227,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4309,7 +5242,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE ____"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4324,7 +5257,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "_ __ ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4339,7 +5272,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4354,7 +5287,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4369,7 +5302,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4384,7 +5317,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4399,7 +5332,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4414,7 +5347,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4429,7 +5362,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4444,7 +5377,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4459,7 +5392,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE ____"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4474,7 +5407,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "_ __ ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4489,7 +5422,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4504,7 +5437,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4519,7 +5452,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4534,7 +5467,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4549,7 +5482,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4564,7 +5497,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4579,7 +5512,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4594,7 +5527,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4609,7 +5542,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4624,7 +5557,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4639,7 +5572,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4654,7 +5587,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4669,7 +5602,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4684,7 +5617,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4699,7 +5632,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4714,7 +5647,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE ____"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4729,7 +5662,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "_ __ ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
@@ -4744,7 +5677,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4759,7 +5692,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "LUGNANO"
+     "nome": "FARMAPUBBLISANITARIA LUGNANO IN TEVERINA"
     }
    ],
    "note": "",
@@ -4774,7 +5707,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4789,7 +5722,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4804,7 +5737,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "ALVIANO"
+     "nome": "DEL CASTELLO"
     }
    ],
    "note": "",
@@ -4819,7 +5752,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "PENNA"
+     "nome": "SAN VALENTINO"
     }
    ],
    "note": "",
@@ -4834,7 +5767,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "GIOVE"
+     "nome": "GALENICA DR. NICOLA JEVA"
     }
    ],
    "note": "",
@@ -4849,7 +5782,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "ATTIGLIANO"
+     "nome": "LUPATTELLI"
     }
    ],
    "note": "",
