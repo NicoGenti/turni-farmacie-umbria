@@ -700,6 +700,13 @@ def _ambito_esiste(dataset, ambito):
     return any(a['id'] == ambito for a in dataset.get('ambiti', []))
 
 
+def _corrisponde_comune(ambito, comune):
+    """True se il comune corrisponde al nome o ai comuni della zona."""
+    cercata = comune.lower()
+    return (cercata in ambito['nome'].lower()
+            or any(cercata in c.lower() for c in ambito.get('comuni', [])))
+
+
 def _risolvi_ambito(dataset, args, meta_file):
     """Ambito efficace: flag CLI, altrimenti quello dichiarato nel file."""
     if args.ambito and meta_file.get('ambito') and args.ambito != meta_file['ambito']:
@@ -708,8 +715,7 @@ def _risolvi_ambito(dataset, args, meta_file):
     ambito = args.ambito or meta_file.get('ambito')
     if args.comune:
         candidati = [a for a in dataset['ambiti']
-                     if args.comune.lower() in a['nome'].lower()
-                     or any(args.comune.lower() in c.lower() for c in a.get('comuni', []))]
+                     if _corrisponde_comune(a, args.comune)]
         if len(candidati) > 1:
             elenco = ', '.join(a['id'] for a in candidati)
             raise ErroreImport(f"comune '{args.comune}' ambiguo: più zone corrispondono "
@@ -734,6 +740,8 @@ def _risolvi_anno(args, meta_file):
     anno = args.anno or meta_file.get('anno')
     if not anno:
         raise ErroreImport('specificare --anno (o "anno" nel file)')
+    if not 2000 <= anno <= 2100:
+        raise ErroreImport(f'anno fuori range (2000-2100): {anno}')
     return anno
 
 
@@ -801,8 +809,7 @@ def cmd_template(args, repo):
 def cmd_ambiti(args, repo):
     dataset, _ = _carica_dataset(repo)
     for a in dataset['ambiti']:
-        if args.comune and args.comune.lower() not in a['nome'].lower() and not any(
-                args.comune.lower() in c.lower() for c in a.get('comuni', [])):
+        if args.comune and not _corrisponde_comune(a, args.comune):
             continue
         comuni = ', '.join(a.get('comuni', []))
         print(f"{a['id']}\t{a['nome']}\t[{a['stato']}]\t{comuni}")
