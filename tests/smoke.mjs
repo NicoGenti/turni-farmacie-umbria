@@ -133,6 +133,10 @@ async function verificaContrasto(page, stato) {
 
 try {
   await attendiServer()
+  for (const pagina of ['privacy.html', 'cookie-policy.html']) {
+    const risposta = await fetch(`${BASE}/${pagina}`)
+    check(`Informativa ${pagina}: raggiungibile (HTTP ${risposta.status})`, risposta.ok)
+  }
   const browser = await chromium.launch()
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
