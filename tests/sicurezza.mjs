@@ -59,6 +59,14 @@ test('localStorage solo nel wrapper src/storage.js e solo per la chiave ultimaZo
   assert.deepEqual([...new Set(chiavi)], ['ultimaZona'])
 })
 
+test('nessuna classe colore raw nei componenti JSX (anti-pattern MASTER.md, issue #44)', () => {
+  const pattern = /\b(?:gray|brand|amber|red)-\d|\bbg-white\b|\btext-white\b|#[0-9a-fA-F]{3,8}\b/
+  for (const [path, contenuto] of sorgentiJS) {
+    if (!path.endsWith('.jsx')) continue
+    assert.ok(!pattern.test(contenuto), `classe colore raw in ${path}`)
+  }
+})
+
 test('ogni link target=_blank ha rel=noreferrer', () => {
   for (const [path, contenuto] of sorgentiJS) {
     const links = contenuto.match(/<a\b[^>]*target="_blank"[^>]*>/g) ?? []
