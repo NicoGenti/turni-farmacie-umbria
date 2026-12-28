@@ -296,7 +296,9 @@ test('refusi dei PDF sorgenti corretti e documentati (regressione)', () => {
     && t.farmacie[0].nome === 'PALLOTTA' && t.note.includes('refuso')))
 })
 
-test('integrità dataset: ambiti, date, farmacie e fonti', () => {
+test('integrità dataset: ambiti, date, farmacie, identità e fonti', () => {
+  const host = 'https://www.umbria.federfarma.it/'
+  const idPerAmbito = new Map()
   for (const t of dataset.turni) {
     assert.ok(ambiti.has(t.ambito), `ambito sconosciuto: ${t.ambito}`)
     assert.match(t.inizio, /^\d{4}-\d{2}-\d{2}$/)
@@ -304,7 +306,20 @@ test('integrità dataset: ambiti, date, farmacie e fonti', () => {
     assert.ok(t.inizio <= t.fine, `range invertito: ${t.ambito} ${t.inizio} > ${t.fine}`)
     assert.ok(t.farmacie.length > 0, 'turno senza farmacie')
     assert.ok(!('ErroreValidazione' in t), 'record con errore di validazione residuo')
-    assert.ok(t.fonte.startsWith('https://www.umbria.federfarma.it/'), `fonte inattesa: ${t.fonte}`)
+    // identità persistente (issue #25): id UUID univoco nell'ambito,
+    // annoRiferimento metadato di importazione fuori dall'identità
+    assert.match(t.id, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
+      `id non UUID: ${t.id}`)
+    const chiave = `${t.ambito}|${t.id}`
+    assert.ok(!idPerAmbito.has(chiave), `id duplicato nell'ambito: ${chiave}`)
+    idPerAmbito.set(chiave, true)
+    assert.ok(Number.isInteger(t.annoRiferimento) && t.annoRiferimento >= 2000
+      && t.annoRiferimento <= 2100, `annoRiferimento non valido: ${t.annoRiferimento}`)
+    // fonte vuota ammessa per import da file locale (provenienza in storico);
+    // se presente deve restare sull'host ufficiale
+    if (t.fonte !== '') {
+      assert.ok(t.fonte.startsWith(host), `fonte inattesa: ${t.fonte}`)
+    }
   }
 })
 
