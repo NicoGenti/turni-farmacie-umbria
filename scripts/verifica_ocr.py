@@ -3,7 +3,8 @@
 
 Un dato OCR è pubblicabile solo se supera tutte le verifiche di questa libreria:
 - nomi delle farmacie appartenenti a un vocabolario chiuso (niente trascrizioni libere);
-- un turno notturno per ogni giorno del periodo, senza buchi;
+- un turno notturno per ogni giorno del periodo, senza buchi, oppure il solo
+  diurno quotidiano quando è attivo `solo_diurno`;
 - turni diurni solo nei giorni festivi (domeniche e festività nazionali/locali),
   nei weekend quando è attivo `diurno_sabato`, oppure in ogni giorno quando è
   attivo `diurno_quotidiano`;
@@ -73,7 +74,8 @@ def carica_csv(percorso):
 
 
 def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione=None,
-           diurno_quotidiano=False, rotazione_settimanale=False, diurno_sabato=False):
+           diurno_quotidiano=False, rotazione_settimanale=False, diurno_sabato=False,
+           solo_diurno=False):
     """Valida le righe di staging. Ritorna (errori, rotture_ciclo, avvisi).
 
     errori: problemi bloccanti (il dato NON va pubblicato);
@@ -84,6 +86,8 @@ def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione
     Con rotazione_settimanale, la base è la farmacia dominante nella settimana
     lunedì-domenica: serve solo a segnalare deviazioni, non a modificare i dati.
     Una settimana con base ambigua produce un errore bloccante.
+    Con solo_diurno il diurno è obbligatorio, il notturno deve essere assente
+    e la rotazione viene calcolata sul diurno.
     """
     errori, rotture, avvisi = [], [], []
     vocab = set(vocabolario)
@@ -103,25 +107,32 @@ def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione
             v = r[campo]
             if v and v not in vocab:
                 errori.append(f"{d}: {campo} fuori vocabolario: {v!r}")
-        if not r['notturno']:
-            errori.append(f"{d}: turno notturno mancante")
-        if diurno_quotidiano:
+        if solo_diurno:
             if not r['diurno']:
                 errori.append(f"{d}: diurno mancante")
-        elif r['diurno']:
-            if (not festivo(d, festivi_locali)
-                    and not (diurno_sabato and d.weekday() == 5)
-                    and d.isoformat() not in eccezioni_diurno):
-                avvisi.append(f"{d}: diurno in giorno non festivo: {r['diurno']} (verificare sul PDF)")
-        elif festivo(d, festivi_locali) and d.isoformat() not in eccezioni_diurno:
-            errori.append(f"{d}: diurno mancante in giorno festivo")
-        elif diurno_sabato and d.weekday() == 5 and d.isoformat() not in eccezioni_diurno:
-            errori.append(f"{d}: diurno mancante il sabato")
+            if r['notturno']:
+                errori.append(f"{d}: notturno non ammesso nel formato solo diurno")
+        else:
+            if not r['notturno']:
+                errori.append(f"{d}: turno notturno mancante")
+            if diurno_quotidiano:
+                if not r['diurno']:
+                    errori.append(f"{d}: diurno mancante")
+            elif r['diurno']:
+                if (not festivo(d, festivi_locali)
+                        and not (diurno_sabato and d.weekday() == 5)
+                        and d.isoformat() not in eccezioni_diurno):
+                    avvisi.append(f"{d}: diurno in giorno non festivo: {r['diurno']} (verificare sul PDF)")
+            elif festivo(d, festivi_locali) and d.isoformat() not in eccezioni_diurno:
+                errori.append(f"{d}: diurno mancante in giorno festivo")
+            elif diurno_sabato and d.weekday() == 5 and d.isoformat() not in eccezioni_diurno:
+                errori.append(f"{d}: diurno mancante il sabato")
 
     # rotazione ciclica: deviazioni segnalate, non bloccanti
     if not rotazione:
         return errori, rotture, avvisi
     ciclo = list(rotazione)
+    campo_turno = 'diurno' if solo_diurno else 'notturno'
     if rotazione_settimanale:
         settimane = []
         for r in righe:
@@ -131,7 +142,7 @@ def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione
             settimane[-1][1].append(r)
         basi = []
         for lunedi, items in settimane:
-            conteggi = Counter(r['notturno'] for r in items if r['notturno'] in ciclo)
+            conteggi = Counter(r[campo_turno] for r in items if r[campo_turno] in ciclo)
             if not conteggi:
                 continue
             massimo = max(conteggi.values())
@@ -142,8 +153,8 @@ def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione
             base = candidati[0]
             basi.append((lunedi, base))
             for r in items:
-                if r['notturno'] in ciclo and r['notturno'] != base:
-                    rotture.append(f"{r['data']}: {r['notturno']} (base settimanale {base})")
+                if r[campo_turno] in ciclo and r[campo_turno] != base:
+                    rotture.append(f"{r['data']}: {r[campo_turno]} (base settimanale {base})")
         for (prec_lunedi, prec_base), (lunedi, base) in zip(basi, basi[1:]):
             if lunedi != prec_lunedi + dt.timedelta(days=7):
                 continue
@@ -154,11 +165,11 @@ def valida(righe, vocabolario, festivi_locali=(), eccezioni_diurno=(), rotazione
     for prec, succ in zip(righe, righe[1:]):
         if succ['data'] != prec['data'] + dt.timedelta(days=1):
             continue
-        if prec['notturno'] not in ciclo:
+        if prec[campo_turno] not in ciclo:
             continue
-        atteso = ciclo[(ciclo.index(prec['notturno']) + 1) % len(ciclo)]
-        if succ['notturno'] != atteso:
-            rotture.append(f"{succ['data']}: {succ['notturno']} (atteso {atteso})")
+        atteso = ciclo[(ciclo.index(prec[campo_turno]) + 1) % len(ciclo)]
+        if succ[campo_turno] != atteso:
+            rotture.append(f"{succ['data']}: {succ[campo_turno]} (atteso {atteso})")
     return errori, rotture, avvisi
 
 
@@ -172,11 +183,13 @@ def main():
     ap.add_argument('--eccezioni-diurno', nargs='*', default=[],
                     help='date ISO con diurno stampato fuori dai festivi, verificate sul PDF')
     ap.add_argument('--rotazione', nargs='*', default=None,
-                    help='ordine della rotazione dei turni notturni, se ciclica')
+                    help='ordine della rotazione dei turni, se ciclica')
     ap.add_argument('--diurno-quotidiano', action='store_true',
                     help='richiede il diurno in ogni giorno, senza vincolo ai soli festivi')
     ap.add_argument('--diurno-sabato', action='store_true',
                     help='richiede il diurno anche il sabato e lo consente nei weekend')
+    ap.add_argument('--solo-diurno', action='store_true',
+                    help='valida un documento con solo diurno quotidiano, senza notturno')
     ap.add_argument('--rotazione-settimanale', action='store_true',
                     help='valida la rotazione sulle settimane lunedì-domenica')
     args = ap.parse_args()
@@ -187,7 +200,8 @@ def main():
                                      rotazione=tuple(args.rotazione) if args.rotazione else None,
                                      diurno_quotidiano=args.diurno_quotidiano,
                                      rotazione_settimanale=args.rotazione_settimanale,
-                                     diurno_sabato=args.diurno_sabato)
+                                     diurno_sabato=args.diurno_sabato,
+                                     solo_diurno=args.solo_diurno)
     print(f"Giorni: {len(righe)} ({righe[0]['data']} → {righe[-1]['data']})")
     print(f"Diurni: {sum(1 for r in righe if r['diurno'])}  "
           f"Notturni: {sum(1 for r in righe if r['notturno'])}")
