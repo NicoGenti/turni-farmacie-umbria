@@ -1,6 +1,7 @@
 # Pipeline di estrazione dei dati
 
-Gli script riproducono `data/turni.json` e `data/report.md` dai PDF ufficiali di Federfarma Umbria.
+Gli script riproducono `data/turni.json` e `data/report.md` dai PDF ufficiali di Federfarma Umbria,
+più l'indice `data/indice.json` e i chunk per zona in `data/ambiti/` usati dall'app.
 
 ## Requisiti
 
@@ -17,12 +18,15 @@ python3 scripts/scarica_fonti.py
 # 2. Parsa i PDF in record strutturati, con validazione sul calendario
 python3 scripts/estrai_turni.py
 
-# 3. Assembla il dataset finale nella repo (data/turni.json + data/report.md)
+# 3. Assembla dataset, report, indice e chunk per zona nella repo
 python3 scripts/assembla_dataset.py
 ```
 
 ## Note
 
+- `dividi_dataset.py` rigenera indice e chunk dal dataset canonico; viene eseguito automaticamente
+  da `npm run dev`, `npm test` e `npm run build`. I file generati sono gitignored: dopo un import
+  amministrato non vanno committati, perché la build successiva li allinea a `data/turni.json`.
 - `fonti_util.py` contiene la validazione condivisa degli URL delle fonti (solo path relativi
   semplici): la usano tutti e tre gli script e la coprono i test in `tests/test_pipeline_security.py`.
 - `estrai_turni.py` contiene un parser per ogni famiglia di formato dei PDF e valida ogni record

@@ -1,5 +1,7 @@
 node_modules/
 dist/
+data/indice.json
+data/ambiti/
 __pycache__/
 *.pyc
 .import_state/

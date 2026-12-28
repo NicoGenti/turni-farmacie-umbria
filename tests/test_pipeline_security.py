@@ -69,7 +69,7 @@ class TestPathRelativo(unittest.TestCase):
 class TestScriptSorgenti(unittest.TestCase):
     """Controlli statici sui tre script della pipeline."""
 
-    SCRIPT = ['scarica_fonti.py', 'estrai_turni.py', 'assembla_dataset.py', 'fonti_util.py']
+    SCRIPT = ['scarica_fonti.py', 'estrai_turni.py', 'assembla_dataset.py', 'dividi_dataset.py', 'fonti_util.py']
 
     def sorgenti(self):
         for nome in self.SCRIPT:
