@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **10712**
+Record strutturati totali: **10720**
 
 ## Copertura per ambito
 
@@ -29,7 +29,7 @@ Record strutturati totali: **10712**
 | Spoleto | strutturato | 70 | 2 |
 | Terni | strutturato | 180 | 2 |
 | Orvieto | strutturato | 106 | 2 |
-| Porano | strutturato | 7 | 2 |
+| Porano | strutturato | 15 | 2 |
 | Narni | strutturato | 65 | 2 |
 | Amelia | strutturato | 64 | 2 |
 | Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 63 | 2 |
@@ -71,13 +71,14 @@ Record strutturati totali: **10712**
 | 07 | CERRETO - SCHEGGINO - SELLANO | 2027 | griglia_localita | 365 | 0 |
 | 18 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2026 - I semestre 2027 | san_terenziano_settimanale_ocr | 53 | 0 |
 | 19 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2027 | san_terenziano_settimanale_ocr | 26 | 0 |
+| 57 | TERNI | PORANO FINO AL 31/12/2026 | porano_settimanale_ocr | 8 | 0 |
+| 58 | TERNI | PORANO FINO AL 31/12/2027 | porano_settimanale_ocr | 7 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
 | 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
 | 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
 | 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
-| 58 | TERNI | PORANO FINO AL 31/12/2027 | terni_rurale | 7 | 0 |
 | 60 | TERNI | NARNI FINO AL 31/12/2027 | terni_rurale | 65 | 1 |
 | 62 | TERNI | AMELIA FINO A DICEMBRE 2027 | terni_rurale | 64 | 2 |
 | 64 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027 | terni_rurale | 63 | 4 |
@@ -357,6 +358,15 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Nomi abbreviati uniformati a `Comunale Giano`, `Farchioni Bastardo`, `Pontini Ponte di Ferro G.Cattaneo` e `Graziani S.Terenziano`, forme presenti nel documento ufficiale 2023 usato solo per vocabolario e formato e riscontrate sui siti delle farmacie/comune. Nessun dato 2023 importato.
 
 - Rispetto al ciclo dominante `Comunale Giano → Farchioni Bastardo → Pontini Ponte di Ferro G.Cattaneo → Graziani S.Terenziano`, le 14 deviazioni confermate da entrambi i canali sono: 2026-07-27 Pontini; 2026-08-03 Comunale Giano; 2026-08-10 Graziani; 2026-08-17 Farchioni; 2026-08-24 Comunale Giano; 2027-01-04 Comunale Giano; 2027-01-11 Graziani; 2027-01-18 Farchioni; 2027-08-02 Pontini; 2027-08-09 Farchioni; 2027-08-16 Graziani; 2027-11-01 Graziani; 2027-11-08 Pontini; 2027-11-15 Comunale Giano. Valori pubblicati come da fonte, senza reimpostare il ciclo.
+
+
+### Porano — verifica OCR 2026–2027
+
+- **15 turni settimanali, 105 giorni**: 8 dalla fonte 57 (56 giorni nel 2026) e 7 dalla fonte 58 (49 giorni nel 2027), dal sabato 09:00 al sabato successivo 09:00 con fine esclusa. Nel 2026 tutte le 8 righe (24/24 celle data/farmacia) concordano tra OCR integrale a 300 dpi e OCR dei singoli ritagli di riga; nel 2027 tutte le 7 righe concordano tra text layer e OCR integrale. Nessun conflitto, nessuna data corretta e nessuna rotazione da validare, essendo presente una sola farmacia.
+
+- Gli intervalli non elencati non sono stati riempiti: il piè di pagina afferma che negli altri periodi il servizio è assicurato dalle farmacie in turno nel Comune di Orvieto. La nota precedente era tronca prima di «COMUNE DI ORVIETO» ed è stata ripristinata dalla doppia lettura del piè di pagina.
+
+- Vocabolario chiuso `DRAGONI`. Nei prospetti il campo della farmacia riporta `PORANO`, che indica la località; la lettera ufficiale USL Umbria 2 protocollo 297692, pubblicata dall'Ordine dei Farmacisti di Terni, è indirizzata alle farmacie, tra cui `DRAGONI SNC`, e al Comune di Porano. La lettera ufficiale 2024 usa `DRAGONI` e gli elenchi pubblici identificano la Farmacia Dragoni come unica farmacia del comune. Il nome è quindi normalizzato in `DRAGONI` per entrambi gli anni, senza modificare le date 2027; i documenti aggiuntivi sono usati solo per il vocabolario, non per importare turni.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027

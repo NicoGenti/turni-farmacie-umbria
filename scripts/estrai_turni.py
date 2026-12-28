@@ -388,6 +388,69 @@ def parse_san_terenziano_settimanale_ocr():
           f'{sum(1 for r in righe if r["fonte"] == 19)} aggiunti dal II semestre 2027')
 
 # ---------------------------------------------------------------------------
+PORANO_VOCABOLARIO = {'DRAGONI'}
+PORANO_ORARIO = '09:00-09:00 (da sabato a sabato)'
+
+def parse_porano_settimanale_ocr():
+    """File 57 e 58: turni dal sabato 09:00 al sabato successivo 09:00."""
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'porano.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    visti = set()
+    attesi = {57: 8, 58: 7}
+    conteggi = {57: 0, 58: 0}
+    for r in righe:
+        try:
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if r.get('nome_fonte') != 'PORANO':
+            errori.append(f"{inizio}: nome nella fonte non riconosciuto: {r.get('nome_fonte')}")
+        if r.get('farmacia') not in PORANO_VOCABOLARIO:
+            errori.append(f"{inizio}: farmacia fuori vocabolario: {r.get('farmacia')}")
+        if fonte not in attesi:
+            errori.append(f"{inizio}: fonte non valida: {fonte}")
+            continue
+        if inizio.year != (2026 if fonte == 57 else 2027):
+            errori.append(f"{inizio}: anno non coerente con la fonte {fonte}")
+        if inizio.weekday() != 5 or fine.weekday() != 5:
+            errori.append(f"{inizio} → {fine}: estremi non di sabato")
+        if fine != inizio + dt.timedelta(days=7):
+            errori.append(f"{inizio} → {fine}: turno non di sette giorni")
+        if inizio in visti:
+            errori.append(f"{inizio}: turno duplicato")
+        visti.add(inizio)
+        conteggi[fonte] += 1
+    for fonte, atteso in attesi.items():
+        if conteggi[fonte] != atteso:
+            errori.append(f"fonte {fonte}: attesi {atteso} turni, letti {conteggi[fonte]}")
+    if len(righe) != 15:
+        errori.append(f"attesi 15 turni settimanali, letti {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Porano fallita:\n' + '\n'.join(errori))
+    for testo in (
+        'LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA',
+        'DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20, LA DOMENICA, IL NOTTURNO.',
+        'NEGLI ALTRI PERIODI IL SERVIZIO È ASSICURATO DALLE FARMACIE IN TURNO NEL COMUNE DI ORVIETO',
+        'Nei PDF il campo della farmacia riporta PORANO, che indica la località: '
+        'il nome è normalizzato in DRAGONI, unica farmacia del comune; dettagli in data/report.md.',
+    ):
+        note('porano', testo)
+    for r in righe:
+        add('porano', r['inizio'], r['fine'], 'settimanale',
+            [{'nome': r['farmacia']}], orario=PORANO_ORARIO,
+            fonte=url(int(r['fonte'])), fine_inclusiva=False)
+    report(57, 'porano_settimanale_ocr', conteggi[57], [])
+    report(58, 'porano_settimanale_ocr', conteggi[58], [])
+    print(f"  Porano: {len(righe)} turni settimanali, "
+          f"{conteggi[57]} nel 2026 e {conteggi[58]} nel 2027")
+
+# ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
     n0 = len(OUT_TURN); skipped = []
@@ -907,13 +970,14 @@ def main():
         [['gennaio','febbraio','marzo','aprile','maggio','giugno'],
          ['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'localita')
     parse_san_terenziano_settimanale_ocr()
+    parse_porano_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(58,'porano'),(60,'narni'),(62,'amelia'),(64,'acquasparta-et-altri'),
+    for i, amb in [(60,'narni'),(62,'amelia'),(64,'acquasparta-et-altri'),
                    (66,'arrone-et-altri'),(68,'baschi-et-altri'),(70,'alviano-et-altri'),
                    (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:

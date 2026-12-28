@@ -154,6 +154,20 @@ try {
     corpoSanTerenziano.includes('Turno settimanale')
       && corpoSanTerenziano.includes('Notturno 20:00-24:00'))
 
+  await page.selectOption('#ambito', 'porano')
+  await page.fill('#data', '2026-01-14')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoPorano = await page.locator('main').innerText()
+  check('Porano 14/01/2026: turno settimanale Dragoni',
+    corpoPorano.includes('Dragoni') && corpoPorano.includes('Turno settimanale'))
+  await page.fill('#data', '2026-01-17')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoPoranoFineEsclusa = await page.locator('main').innerText()
+  check('Porano 17/01/2026: fine settimana esclusa e nessun dato interpolato',
+    corpoPoranoFineEsclusa.includes('Nessun turno in dati strutturati'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

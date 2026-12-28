@@ -74,6 +74,24 @@ test('San Terenziano: il turno settimanale copre anche i giorni infrasettimanali
   assert.equal(lunedìSuccessivo[0].farmacie[0].nome, 'Pontini Ponte di Ferro G.Cattaneo')
 })
 
+test('Porano: settimane Dragoni, fine esclusa e nessun intervallo interpolato', () => {
+  const mercoledì = turniPerGiorno(dataset, 'porano', '2026-01-14')
+  assert.equal(mercoledì.length, 1)
+  assert.equal(mercoledì[0].tipo, 'settimanale')
+  assert.equal(mercoledì[0].inizio, '2026-01-10')
+  assert.equal(mercoledì[0].fine, '2026-01-17')
+  assert.equal(mercoledì[0].farmacie[0].nome, 'DRAGONI')
+  assert.equal(turniPerGiorno(dataset, 'porano', '2026-01-17').length, 0)
+  assert.equal(turniPerGiorno(dataset, 'porano', '2026-02-01').length, 0)
+  const venerdì2027 = turniPerGiorno(dataset, 'porano', '2027-02-12')
+  assert.equal(venerdì2027.length, 1)
+  assert.equal(venerdì2027[0].farmacie[0].nome, 'DRAGONI')
+  assert.equal(turniPerGiorno(dataset, 'porano', '2027-02-13').length, 0)
+  const note = ambiti.get('porano').note.join(' ')
+  assert.match(note, /COMUNE DI ORVIETO/)
+  assert.match(note, /normalizzato in DRAGONI/)
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)
