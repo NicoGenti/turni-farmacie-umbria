@@ -15,6 +15,8 @@ for i in (85, 86):
     LINKS[i]['comune_guess'] = 'UMBERTIDE'
 for i in (14, 15):
     LINKS[i]['comune_guess'] = 'FASCIA APPENNINICA'
+for i in (8, 11):
+    LINKS[i]['comune_guess'] = "CITTA' DI CASTELLO URBANE"
 for r in REPORT:
     r['ambito'] = LINKS[r['file']]['comune_guess']
 
@@ -36,7 +38,7 @@ AMBITI = [
     ('cascia-monteleone', 'Cascia · Monteleone di Spoleto', ['Cascia','Monteleone di Spoleto'], 'PG', [(4,1),(5,1)]),
     ('cerreto-scheggino-sellano', 'Cerreto di Spoleto · Scheggino · Sellano',
      ['Cerreto di Spoleto','Scheggino','Sellano'], 'PG', [(6,1),(7,1)]),
-    ('citta-di-castello-urbane', 'Città di Castello — farmacie urbane', ['Città di Castello'], 'PG', [(8,0),(11,0)]),
+    ('citta-di-castello-urbane', 'Città di Castello — farmacie urbane', ['Città di Castello'], 'PG', [(8,1),(11,1)]),
     ('citta-di-castello-sud', 'Città di Castello — zona sud', ['Città di Castello'], 'PG', [(9,0),(12,0)]),
     ('citta-di-castello-nord', 'Città di Castello — zona nord', ['Città di Castello'], 'PG', [(10,0),(13,0)]),
     ('fascia-appenninica', 'Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo)',
@@ -221,6 +223,35 @@ lines.append('- Rotazione notturna settimanale (venerdì→giovedì) **non cicli
              'interpolato; ogni cella è tracciata al PDF con almeno due letture '
              'indipendenti. Normalizzazioni OCR documentate: «DI SEGULO»→DI SIGILLO e '
              '«CLENENTI»→CLEMENTI (refusi di riconoscimento, non stampati nel PDF).\n')
+lines.append('\n### Città di Castello urbane — verifica OCR 2026–2027\n')
+lines.append('- **730 giorni, 954 record** (224 diurni + 730 notturni), vocabolario chiuso '
+             'di 6 farmacie: LA TINA, BOTTEGHI, DUCCI, FRANCESCHETTI, ORTALLI e '
+             'TIFERNATI SRL N. 2. Tutte le 1.460 celle concordano tra OCR integrale e '
+             'blocchi mensili dopo la normalizzazione delle varianti OCR.\n')
+lines.append('- Diurno presente in tutti i 104 sabati, nelle domeniche e nei festivi; '
+             'festività locale dei Santi Florido e Amanzio il 13/11. Il PDF stampa anche '
+             'un diurno feriale il 30/11/2026 (TIFERNATI SRL N. 2) e il 04/10/2027 '
+             '(BOTTEGHI), senza indicarne la causale: entrambi i diurni sono confermati '
+             'dai due canali e da zoom 3x e pubblicati come da fonte.\n')
+lines.append('- Rotazione notturna giornaliera `LA TINA → BOTTEGHI → DUCCI → '
+             'FRANCESCHETTI → ORTALLI → TIFERNATI SRL N. 2`. Le 28 deviazioni, tutte '
+             'confermate da entrambi i canali, sono: 2026-01-02 FRANCESCHETTI; '
+             '2026-04-05 DUCCI; 2026-04-07 DUCCI; 2026-04-25 ORTALLI; '
+             '2026-04-26 FRANCESCHETTI; 2026-05-01 TIFERNATI SRL N. 2; '
+             '2026-05-02 FRANCESCHETTI; 2026-06-02 LA TINA; '
+             '2026-06-03 TIFERNATI SRL N. 2; 2026-11-01 BOTTEGHI; '
+             '2026-11-02 BOTTEGHI; 2026-12-08 DUCCI; 2026-12-09 DUCCI; '
+             '2026-12-24 FRANCESCHETTI; 2026-12-27 DUCCI; 2027-01-06 DUCCI; '
+             '2027-01-07 BOTTEGHI; 2027-04-25 TIFERNATI SRL N. 2; '
+             '2027-04-26 DUCCI; 2027-05-01 LA TINA; 2027-05-02 DUCCI; '
+             '2027-06-02 BOTTEGHI; 2027-06-03 ORTALLI; 2027-11-01 DUCCI; '
+             '2027-11-02 LA TINA; 2027-12-08 FRANCESCHETTI; '
+             '2027-12-09 BOTTEGHI; 2027-12-31 BOTTEGHI.\n')
+lines.append('- Il 13/01/2027 l\'OCR integrale legge il weekday come VEN; il blocco '
+             'mensile, il calendario e lo zoom 3x confermano MER. Normalizzazioni '
+             'documentate: TRERNATI/TPERNATI→TIFERNATI, DUCOI→DUCCI, '
+             'FRANCESCCHETTI→FRANCESCHETTI e spazio tipografico uniformato in '
+             '`TIFERNATI SRL N. 2`. Nessuna data o farmacia è stata interpolata.\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))

@@ -633,6 +633,56 @@ def parse_fascia_appenninica_ocr():
     print(f'  OCR Fascia Appenninica: {len(righe)} giorni, {2 * len(righe)} record, '
           f'rotture rotazione: {len(rotture)}, avvisi: {len(avvisi)}')
 
+CITTA_DI_CASTELLO_URBANE_VOCABOLARIO = [
+    'LA TINA', 'BOTTEGHI', 'DUCCI', 'FRANCESCHETTI', 'ORTALLI', 'TIFERNATI SRL N. 2']
+CITTA_DI_CASTELLO_URBANE_ROTAZIONE = CITTA_DI_CASTELLO_URBANE_VOCABOLARIO
+
+def parse_citta_di_castello_urbane_ocr():
+    """File 8 (2026) e 11 (2027): farmacie urbane di Città di Castello.
+
+    Notturno quotidiano e diurno nei weekend e nei festivi. La rotazione
+    notturna giornaliera ha 28 deviazioni, tutte confermate dai due canali.
+    """
+    from verifica_ocr import carica_csv, valida
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'citta-di-castello-urbane.csv')
+    righe = carica_csv(percorso)
+    errori, rotture, avvisi = valida(
+        righe, CITTA_DI_CASTELLO_URBANE_VOCABOLARIO, festivi_locali=('11-13',),
+        eccezioni_diurno=('2026-11-30', '2027-10-04'),
+        rotazione=CITTA_DI_CASTELLO_URBANE_ROTAZIONE, diurno_sabato=True)
+    if errori:
+        raise SystemExit('Validazione OCR Città di Castello urbane fallita:\n' + '\n'.join(errori))
+    note('citta-di-castello-urbane',
+         'PDF scannerizzato vettorizzato senza text layer: 730 giorni, 954 record '
+         '(224 diurni + 730 notturni), estratti con OCR assistito a canali indipendenti. '
+         'Tutte le 1.460 celle concordano tra OCR integrale e blocchi mensili dopo la '
+         'normalizzazione al vocabolario chiuso. Il weekday del 13/01/2027 letto come VEN '
+         'dall\'OCR integrale è MER, confermato da blocco mensile, calendario e zoom 3x. '
+         'Diurno presente in tutti i sabati, domeniche e festivi; festività locale dei '
+         'Santi Florido e Amanzio il 13/11. Il PDF stampa inoltre un diurno feriale il '
+         '30/11/2026 (TIFERNATI SRL N. 2) e il 04/10/2027 (BOTTEGHI), senza indicarne la '
+         'causale: valori riportati come da fonte. Rotazione giornaliera LA TINA → BOTTEGHI '
+         '→ DUCCI → FRANCESCHETTI → ORTALLI → TIFERNATI SRL N. 2: 28 deviazioni confermate '
+         'da entrambi i canali. Varianti OCR normalizzate: TRERNATI/TPERNATI → TIFERNATI, '
+         'DUCOI → DUCCI, FRANCESCCHETTI → FRANCESCHETTI; spazio tipografico uniformato in '
+         '"TIFERNATI SRL N. 2".')
+    for r in righe:
+        i = 8 if r['data'].year == 2026 else 11
+        iso = r['data'].isoformat()
+        if r['diurno']:
+            add('citta-di-castello-urbane', iso, iso, 'diurno',
+                [{'nome': r['diurno']}], note='', fonte=url(i), fine_inclusiva=True)
+        add('citta-di-castello-urbane', iso, iso, 'notturno',
+            [{'nome': r['notturno']}], note='', fonte=url(i), fine_inclusiva=True)
+    report(8, 'citta_di_castello_urbane_ocr',
+           sum(2 if r['diurno'] else 1 for r in righe if r['data'].year == 2026), [])
+    report(11, 'citta_di_castello_urbane_ocr',
+           sum(2 if r['diurno'] else 1 for r in righe if r['data'].year == 2027), [])
+    print(f'  OCR Città di Castello urbane: {len(righe)} giorni, '
+          f'{sum(2 if r["diurno"] else 1 for r in righe)} record, '
+          f'rotture rotazione confermate: {len(rotture)}, avvisi: {len(avvisi)}')
+
 # ---------------------------------------------------------------------------
 def main():
     for i, amb in [(2,'bevagna'),(3,'bevagna'),(26,'montefalco'),(27,'montefalco'),
@@ -678,6 +728,7 @@ def main():
     parse_gubbio_ocr()
     parse_umbertide_ocr()
     parse_fascia_appenninica_ocr()
+    parse_citta_di_castello_urbane_ocr()
 
     # deduplicazione: stesso ambito/periodo/tipo/orario/farmacie (nomi normalizzati)
     seen = set()
