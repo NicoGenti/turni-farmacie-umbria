@@ -714,17 +714,18 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 7,
+   "recordStrutturati": 15,
    "note": [
     "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA",
     "DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20, LA DOMENICA, IL NOTTURNO.",
-    "NEGLI ALTRI PERIODI IL SERVIZIO È ASSICURATO DALLE FARMACIE IN TURNO NEL"
+    "NEGLI ALTRI PERIODI IL SERVIZIO È ASSICURATO DALLE FARMACIE IN TURNO NEL COMUNE DI ORVIETO",
+    "Nei PDF il campo della farmacia riporta PORANO, che indica la località: il nome è normalizzato in DRAGONI, unica farmacia del comune; dettagli in data/report.md."
    ],
    "fonti": [
     {
      "etichetta": "PORANO FINO AL 31/12/2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -131588,13 +131589,133 @@
   },
   {
    "ambito": "porano",
+   "inizio": "2026-01-10",
+   "fine": "2026-01-17",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
+   "inizio": "2026-02-28",
+   "fine": "2026-03-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
+   "inizio": "2026-04-18",
+   "fine": "2026-04-25",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
+   "inizio": "2026-06-06",
+   "fine": "2026-06-13",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
+   "inizio": "2026-07-25",
+   "fine": "2026-08-01",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
+   "inizio": "2026-09-12",
+   "fine": "2026-09-19",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
+   "inizio": "2026-10-31",
+   "fine": "2026-11-07",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
+   "inizio": "2026-12-19",
+   "fine": "2026-12-26",
+   "tipo": "settimanale",
+   "orario": "09:00-09:00 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "DRAGONI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/PORANO-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "porano",
    "inizio": "2027-02-06",
    "fine": "2027-02-13",
    "tipo": "settimanale",
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PORANO"
+     "nome": "DRAGONI"
     }
    ],
    "note": "",
@@ -131609,7 +131730,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PORANO"
+     "nome": "DRAGONI"
     }
    ],
    "note": "",
@@ -131624,7 +131745,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PORANO"
+     "nome": "DRAGONI"
     }
    ],
    "note": "",
@@ -131639,7 +131760,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PORANO"
+     "nome": "DRAGONI"
     }
    ],
    "note": "",
@@ -131654,7 +131775,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PORANO"
+     "nome": "DRAGONI"
     }
    ],
    "note": "",
@@ -131669,7 +131790,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PORANO"
+     "nome": "DRAGONI"
     }
    ],
    "note": "",
@@ -131684,7 +131805,7 @@
    "orario": "09:00-09:00 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "PORANO"
+     "nome": "DRAGONI"
     }
    ],
    "note": "",

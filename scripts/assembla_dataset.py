@@ -66,7 +66,7 @@ AMBITI = [
     ('spoleto', 'Spoleto', ['Spoleto'], 'PG', [(51,1),(52,1)]),
     ('terni', 'Terni', ['Terni'], 'TR', [(53,1),(54,1)]),
     ('orvieto', 'Orvieto', ['Orvieto'], 'TR', [(55,1),(56,1)]),
-    ('porano', 'Porano', ['Porano'], 'TR', [(57,0),(58,1)]),
+    ('porano', 'Porano', ['Porano'], 'TR', [(57,1),(58,1)]),
     ('narni', 'Narni', ['Narni'], 'TR', [(59,0),(60,1)]),
     ('amelia', 'Amelia', ['Amelia'], 'TR', [(61,0),(62,1)]),
     ('acquasparta-et-altri', 'Acquasparta · Avigliano Umbro · Castel dell\'Aquila · Casteltodino · Montecastrilli · Sangemini',
@@ -369,6 +369,26 @@ lines.append('- Rispetto al ciclo dominante `Comunale Giano → Farchioni Bastar
              '2027-08-16 Graziani; 2027-11-01 Graziani; 2027-11-08 Pontini; '
              '2027-11-15 Comunale Giano. Valori pubblicati come da fonte, senza '
              'reimpostare il ciclo.\n')
+lines.append('\n### Porano — verifica OCR 2026–2027\n')
+lines.append('- **15 turni settimanali, 105 giorni**: 8 dalla fonte 57 (56 giorni nel 2026) '
+             'e 7 dalla fonte 58 (49 giorni nel 2027), dal sabato 09:00 al sabato '
+             'successivo 09:00 con fine esclusa. Nel 2026 tutte le 8 righe (24/24 celle '
+             'data/farmacia) concordano tra OCR integrale a 300 dpi e OCR dei singoli '
+             'ritagli di riga; nel 2027 tutte le 7 righe concordano tra text layer e OCR '
+             'integrale. Nessun conflitto, nessuna data corretta e nessuna rotazione da '
+             'validare, essendo presente una sola farmacia.\n')
+lines.append('- Gli intervalli non elencati non sono stati riempiti: il piè di pagina '
+             'afferma che negli altri periodi il servizio è assicurato dalle farmacie in '
+             'turno nel Comune di Orvieto. La nota precedente era tronca prima di «COMUNE '
+             'DI ORVIETO» ed è stata ripristinata dalla doppia lettura del piè di pagina.\n')
+lines.append('- Vocabolario chiuso `DRAGONI`. Nei prospetti il campo della farmacia riporta '
+             '`PORANO`, che indica la località; la lettera ufficiale USL Umbria 2 protocollo '
+             '297692, pubblicata dall\'Ordine dei Farmacisti di Terni, è indirizzata alle '
+             'farmacie, tra cui `DRAGONI SNC`, e al Comune di Porano. La lettera ufficiale '
+             '2024 usa `DRAGONI` e gli elenchi pubblici identificano la Farmacia '
+             'Dragoni come unica farmacia del comune. Il nome è quindi normalizzato in '
+             '`DRAGONI` per entrambi gli anni, senza modificare le date 2027; i documenti '
+             'aggiuntivi sono usati solo per il vocabolario, non per importare turni.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

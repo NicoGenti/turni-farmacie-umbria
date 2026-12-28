@@ -47,13 +47,16 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
 
 ### Flusso (per ciascun ambito)
 
-1. **Render e rotazione**: `pymupdf` a 300 dpi, rotazione di 90° per riportare la
-   tabella in orientamento di lettura.
-2. **Canale A — OCR integrale**: OCR dell'intera pagina ruotata; 12 blocchi mensili
-   con colonne giorno/giorno-settimana/DIURNO e, quando presente, NOTTURNO.
-3. **Canale B — OCR per blocco**: OCR dei singoli blocchi mensili ritagliati
-   (attenzione: l'ultimo mese di ogni fascia, giugno e dicembre, occupa un
-   "settimo slot" più a destra della pagina, oltre la griglia dei primi cinque).
+1. **Render e rotazione**: `pymupdf` a 300 dpi, rotazione di 90° solo quando il
+   documento la richiede. Le scansioni raster già in orientamento di lettura, come
+   Porano, non vanno ruotate.
+2. **Canale A — OCR integrale**: OCR dell'intera pagina; per le griglie mensili,
+   12 blocchi con colonne giorno/giorno-settimana/DIURNO e, quando presente, NOTTURNO;
+   per i prospetti settimanali, intestazione e tutte le righe con date e farmacia.
+3. **Canale B — OCR per blocco**: OCR dei singoli blocchi mensili ritagliati oppure,
+   per i prospetti settimanali, delle singole righe (attenzione: l'ultimo mese di ogni
+   fascia, giugno e dicembre, occupa un "settimo slot" più a destra della pagina,
+   oltre la griglia dei primi cinque).
    Verificare sui bordi reali anche intestazione e giorno 1 della seconda fascia:
    un OCR che inizia dal giorno 2 indica un ritaglio non valido, non un dato mancante.
 4. **Vocabolario chiuso**: i nomi delle farmacie dell'ambito si censiscono
@@ -66,13 +69,16 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
    per ogni giorno oppure il solo diurno quotidiano con `--solo-diurno`, continuità
    della rotazione ciclica. Con `--rotazione-settimanale` la base dominante serve
    solo a segnalare le deviazioni nelle settimane lunedì-domenica; una base ambigua
-   blocca la pubblicazione.
+   blocca la pubblicazione. Per i prospetti settimanali il validatore giornaliero non
+   viene forzato: il parser dedicato controlla vocabolario, fonte, weekday e ampiezza
+   esatta del range stampato.
 6. **Conflitti tra canali**: risolti con zoom mirati sulla singola cella; una
    cella entra nel dataset solo con conferma di almeno due letture indipendenti
    o con validazioni automatiche unanimi.
 7. **Staging committato**: il dato verificato finisce in `scripts/dati_ocr/<ambito>.csv`
-   (`data,diurno,notturno`) e viene consumato dal parser dedicato in `estrai_turni.py`,
-   che ri-esegue la validazione a ogni run (fallisce in caso di errore).
+   (`data,diurno,notturno` per le griglie giornaliere; `inizio,fine,nome_fonte,farmacia,fonte`
+   per Porano) e viene consumato dal parser dedicato in `estrai_turni.py`, che ri-esegue
+   la validazione a ogni run (fallisce in caso di errore).
 
 ```bash
 # esempio: validazione del CSV di Gubbio
@@ -133,6 +139,7 @@ Umbertide, San Terenziano e Città di Castello (urbane, zona nord e zona sud)
 | Città di Castello urbane | 2 | vettorizzato ruotato, fam. ALL. A 5/70 | **estratto** (2026+2027), 224 diurni + 730 notturni; vocabolario 6 farmacie, diurno nei weekend e festivi, rotazione giornaliera con 28 deviazioni confermate |
 | Città di Castello zona nord | 2 | vettorizzato ruotato, fam. ALL. A 4/70 | **estratto** (2026+2027), 730 diurni e nessun notturno (colonna assente nel PDF); vocabolario 4 farmacie, rotazione settimanale con 16 deviazioni confermate |
 | Città di Castello zona sud | 2 | vettorizzato ruotato, fam. ALL. A 6/70 | **estratto** (2026+2027), 730 diurni e nessun notturno (colonna assente nel PDF); vocabolario 4 farmacie, tre segmenti di rotazione settimanale con 10 deviazioni confermate |
+| Porano | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; turni settimanali da sabato 09:00 al sabato successivo | **estratto** (2026+2027), 15 turni settimanali per 105 giorni: 8 righe 2026 concordanti tra OCR integrale e ritagli di riga, 7 righe 2027 concordanti tra text layer e OCR; `PORANO` normalizzato a `DRAGONI` con riscontro ufficiale; intervalli non interpolati, nota Orvieto completa |
 | Fornole · Nera Montoro | 2 | una pagina ciascuno: 2026 raster; 2027 con header testuale e resto vuoto | **nessun turno estraibile**: solo intestazione e reperibilità generale, senza tabella, date o farmacie; resta `solo_pdf` |
 
 Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in

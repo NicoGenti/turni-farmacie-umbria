@@ -736,6 +736,85 @@ class TestSanTerenzianoDataset(unittest.TestCase):
         self.assertIn('Festività: CAPODANNO', per_inizio['2026-12-28']['note'])
 
 
+class TestPoranoStaging(unittest.TestCase):
+    ATTESI = [
+        ('2026-01-10', '2026-01-17', '57'),
+        ('2026-02-28', '2026-03-07', '57'),
+        ('2026-04-18', '2026-04-25', '57'),
+        ('2026-06-06', '2026-06-13', '57'),
+        ('2026-07-25', '2026-08-01', '57'),
+        ('2026-09-12', '2026-09-19', '57'),
+        ('2026-10-31', '2026-11-07', '57'),
+        ('2026-12-19', '2026-12-26', '57'),
+        ('2027-02-06', '2027-02-13', '58'),
+        ('2027-03-27', '2027-04-03', '58'),
+        ('2027-05-15', '2027-05-22', '58'),
+        ('2027-07-03', '2027-07-10', '58'),
+        ('2027-08-21', '2027-08-28', '58'),
+        ('2027-10-09', '2027-10-16', '58'),
+        ('2027-11-27', '2027-12-04', '58'),
+    ]
+
+    def test_csv_porano_settimane_valide(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'porano.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        attesi = [(r['inizio'], r['fine'], r['fonte']) for r in righe]
+        self.assertEqual(attesi, self.ATTESI)
+        self.assertTrue(all(r['nome_fonte'] == 'PORANO' for r in righe))
+        self.assertTrue(all(r['farmacia'] == 'DRAGONI' for r in righe))
+        for r in righe:
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertEqual(inizio.year, 2026 if r['fonte'] == '57' else 2027)
+
+
+class TestPoranoDataset(unittest.TestCase):
+    def test_copertura_settimanale_porano_senza_interpolazioni(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'porano')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 15)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        note = ' '.join(ambito['note'])
+        self.assertIn('COMUNE DI ORVIETO', note)
+        self.assertIn('normalizzato in DRAGONI', note)
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'porano']
+        self.assertEqual(len(turni), 15)
+        attesi = [(t['inizio'], t['fine'],
+                   '57' if t['inizio'].startswith('2026-') else '58') for t in turni]
+        self.assertEqual(attesi, TestPoranoStaging.ATTESI)
+        copertura = Counter()
+        for t in turni:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(t['tipo'], 'settimanale')
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-09:00 (da sabato a sabato)')
+            self.assertEqual(t['farmacie'], [{'nome': 'DRAGONI'}])
+            indice_fonte = 0 if inizio.year == 2026 else 1
+            self.assertEqual(t['fonte'], ambito['fonti'][indice_fonte]['url'])
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 105)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(sum(d.year == 2026 for d in copertura), 56)
+        self.assertEqual(sum(d.year == 2027 for d in copertura), 49)
+        self.assertEqual(min(copertura), dt.date(2026, 1, 10))
+        self.assertEqual(max(copertura), dt.date(2027, 12, 3))
+        for escluso in (dt.date(2026, 1, 17), dt.date(2026, 2, 1),
+                        dt.date(2027, 2, 13), dt.date(2027, 12, 4)):
+            self.assertNotIn(escluso, copertura)
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {
