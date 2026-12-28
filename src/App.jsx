@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import SearchPanel from './components/SearchPanel.jsx'
 import Results from './components/Results.jsx'
 import Calendar from './components/Calendar.jsx'
@@ -60,6 +60,7 @@ export default function App() {
   const [ambitoId, setAmbitoId] = useState(null)
   const [dataISO, setDataISO] = useState(null)
   const [errore, setErrore] = useState(false)
+  const focusIniziale = useRef(true)
 
   useEffect(() => {
     let attivo = true
@@ -79,6 +80,15 @@ export default function App() {
     if (!dataset || !ambitoId || !dataISO) return
     window.history.replaceState(null, '', urlPerStato(ambitoId, dataISO))
     salvaUltimaZona(ambitoId)
+  }, [dataset, ambitoId, dataISO])
+
+  useEffect(() => {
+    if (!dataset || !ambitoId || !dataISO) return
+    if (focusIniziale.current) {
+      focusIniziale.current = false
+      return
+    }
+    document.getElementById('risultati-titolo')?.focus()
   }, [dataset, ambitoId, dataISO])
 
   const ambito = dataset?.ambiti.find((a) => a.id === ambitoId)
@@ -107,6 +117,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      <a href="#risultati-titolo"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-brand-800 focus:shadow-lg">
+        Vai ai risultati
+      </a>
       <Header />
 
       <main className="mx-auto max-w-3xl px-4 py-6">

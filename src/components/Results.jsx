@@ -23,7 +23,7 @@ function FarmCard({ farmacia, turno, ambitoNome }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h4 className="text-base font-semibold leading-snug">{titleCase(farmacia.nome)}</h4>
         {farmacia.ruolo && (
-          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+          <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${
             farmacia.ruolo === 'appoggio' ? 'bg-amber-100 text-amber-900' : 'bg-brand-100 text-brand-900'}`}>
             {farmacia.ruolo === 'appoggio' ? 'In appoggio' : 'In turno'}
           </span>
@@ -97,7 +97,7 @@ export default function Results({ dataset, ambito, dataISO, turni }) {
     <section aria-labelledby="risultati-titolo" className="mt-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 id="risultati-titolo" className="text-xl font-bold leading-snug">
+          <h2 id="risultati-titolo" tabIndex={-1} className="text-xl font-bold leading-snug">
             {ambito.nome}
           </h2>
           <p className="mt-0.5 text-gray-700">{formattaData(dataISO)}</p>

@@ -20,6 +20,8 @@ function CalendarIcon() {
 export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, setDataISO }) {
   const [testoComune, setTestoComune] = useState('')
   const [suggerimento, setSuggerimento] = useState(null)
+  const [indiceAttivo, setIndiceAttivo] = useState(-1)
+  const [listaAperta, setListaAperta] = useState(false)
   const [aperto, setAperto] = useState(() => (
     typeof window.matchMedia === 'function'
       ? window.matchMedia('(min-width: 640px)').matches
@@ -35,11 +37,14 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
         a.comuni.some((c) => c.toLowerCase().includes(qComune)) ||
         a.nome.toLowerCase().includes(qComune))
     : []
+  const mostraSuggerimenti = listaAperta && suggerimenti.length > 0
 
   function selezionaAmbito(id) {
     setAmbitoId(id)
     setTestoComune('')
     setSuggerimento(null)
+    setIndiceAttivo(-1)
+    setListaAperta(false)
   }
 
   function cercaComune(e) {
@@ -50,7 +55,34 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
     const trovato = dataset.ambiti.find((a) =>
       a.comuni.some((c) => c.toLowerCase().includes(q)) || a.nome.toLowerCase().includes(q))
     if (trovato) selezionaAmbito(trovato.id)
-    else setSuggerimento('nessuno')
+    else {
+      setSuggerimento('nessuno')
+      setListaAperta(false)
+      setIndiceAttivo(-1)
+    }
+  }
+
+  function gestisciTastieraComune(e) {
+    if (e.key === 'Escape' && mostraSuggerimenti) {
+      e.preventDefault()
+      setListaAperta(false)
+      setIndiceAttivo(-1)
+      return
+    }
+    if (suggerimenti.length === 0) return
+    if (e.key === 'Enter' && mostraSuggerimenti && indiceAttivo >= 0) {
+      e.preventDefault()
+      selezionaAmbito(suggerimenti[indiceAttivo].id)
+      return
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    setListaAperta(true)
+    setIndiceAttivo((attuale) => {
+      if (!mostraSuggerimenti) return e.key === 'ArrowDown' ? 0 : suggerimenti.length - 1
+      if (e.key === 'ArrowDown') return (attuale + 1) % suggerimenti.length
+      return attuale <= 0 ? suggerimenti.length - 1 : attuale - 1
+    })
   }
 
   function dataDomani() {
@@ -95,29 +127,58 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
               <input
                 id="comune"
                 type="text"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded={mostraSuggerimenti}
+                aria-controls="suggerimenti-comune"
+                aria-activedescendant={mostraSuggerimenti && indiceAttivo >= 0
+                  ? `suggerimento-comune-${suggerimenti[indiceAttivo].id}`
+                  : undefined}
                 value={testoComune}
-                onChange={(e) => { setTestoComune(e.target.value); setSuggerimento(null) }}
+                onChange={(e) => {
+                  setTestoComune(e.target.value)
+                  setSuggerimento(null)
+                  setIndiceAttivo(-1)
+                  setListaAperta(true)
+                }}
+                onKeyDown={gestisciTastieraComune}
+                onBlur={() => { setListaAperta(false); setIndiceAttivo(-1) }}
                 placeholder="Es. Foligno, Norcia, Orvieto…"
-                className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base placeholder:text-gray-500"
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base placeholder:text-gray-700"
               />
               <button type="submit" className="min-h-[44px] shrink-0 rounded-lg bg-brand-700 px-4 font-semibold text-white hover:bg-brand-800">
                 Trova
               </button>
             </div>
-            {suggerimenti.length > 0 && (
-              <ul className="mt-2 space-y-1" aria-label="Suggerimenti di ricerca">
-                {suggerimenti.map((a) => (
-                  <li key={a.id}>
-                    <button type="button" onClick={() => selezionaAmbito(a.id)}
-                      className="min-h-[44px] w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm hover:bg-brand-50">
-                      {a.nome}
-                    </button>
+            <p role="status" className="sr-only">
+              {mostraSuggerimenti
+                ? `${suggerimenti.length} ${suggerimenti.length === 1 ? 'suggerimento' : 'suggerimenti'}`
+                : ''}
+            </p>
+            {mostraSuggerimenti && (
+              <ul id="suggerimenti-comune" role="listbox" className="mt-2 space-y-1" aria-label="Suggerimenti di ricerca">
+                {suggerimenti.map((a, i) => (
+                  <li
+                    key={a.id}
+                    id={`suggerimento-comune-${a.id}`}
+                    role="option"
+                    aria-selected={i === indiceAttivo}
+                    onMouseEnter={() => setIndiceAttivo(i)}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => selezionaAmbito(a.id)}
+                    className={`flex min-h-[44px] w-full cursor-pointer items-center rounded-lg border px-3 py-2 text-left text-sm ${
+                      i === indiceAttivo
+                        ? 'border-brand-700 bg-brand-50 text-brand-900'
+                        : 'border-gray-200 bg-white'
+                    }`}
+                  >
+                    {a.nome}
                   </li>
                 ))}
               </ul>
             )}
             {suggerimento === 'nessuno' && (
-              <p role="status" className="mt-2 text-sm text-red-700">
+              <p role="status" className="mt-2 text-sm text-red-800">
                 Nessun comune trovato. Prova con il nome della zona dall’elenco qui sotto.
               </p>
             )}
