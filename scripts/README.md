@@ -49,7 +49,7 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
 
 1. **Render e rotazione**: `pymupdf` a 300 dpi, rotazione di 90° solo quando il
    documento la richiede. Le scansioni raster già in orientamento di lettura, come
-   Porano, Narni, Amelia e Acquasparta, non vanno ruotate.
+   Porano, Narni, Amelia, Acquasparta e Arrone, non vanno ruotate.
 2. **Canale A — OCR integrale**: OCR dell'intera pagina; per le griglie mensili,
    12 blocchi con colonne giorno/giorno-settimana/DIURNO e, quando presente, NOTTURNO;
    per i prospetti settimanali, intestazione e tutte le righe con date e farmacia.
@@ -79,7 +79,7 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
    (`data,diurno,notturno` per le griglie giornaliere; `inizio,fine,nome_fonte,farmacia,fonte`
    per Porano; `tipo,inizio,fine,farmacia,data_sabato,farmacia_sabato,fonte` per Narni;
    `tipo,inizio,fine,indirizzo,farmacia,fonte` per Amelia;
-   `tipo,inizio,fine,localita,farmacia,fonte` per Acquasparta e altri)
+   `tipo,inizio,fine,localita,farmacia,fonte` per Acquasparta e altri e per Arrone e altri)
    e viene consumato dal parser dedicato in `estrai_turni.py`, che ri-esegue la
    validazione a ogni run (fallisce in caso di errore).
 
@@ -140,10 +140,16 @@ continuità e ciclo settimanale, le 21 festività e il duplicato della settimana
 26/12/2026–02/01/2027. La nota generale sulle aperture del sabato resta una nota,
 senza generare record giornalieri interpolati.
 
+Per Arrone e altri il parser dedicato valida sette località, 106 settimane uniche e
+21 festività uniche. Accetta soltanto le quattro deviazioni di rotazione stampate a
+inizio 2026 e confermate da due canali; controlla anche i tre duplicati tra le fonti.
+La lettura del 25/04/2026 è verificata con tabella completa e zoom 3x dopo un ritaglio
+parziale non valido.
+
 Le **rotture della rotazione** segnalate dal validatore non sono errori: segnalano
 deviazioni stampate nel PDF e non devono essere corrette automaticamente. Vanno
 pubblicate solo se confermate da almeno due canali; quelle di Gualdo Tadino, Gubbio,
-Umbertide, San Terenziano e Città di Castello (urbane, zona nord e zona sud)
+Umbertide, San Terenziano, Arrone e Città di Castello (urbane, zona nord e zona sud)
 2026–2027 sono elencate in `data/report.md`.
 
 ### Stato degli ambiti `solo_pdf` (verifica 2026–2027)
@@ -162,6 +168,7 @@ Umbertide, San Terenziano e Città di Castello (urbane, zona nord e zona sud)
 | Narni | 2 | 2026 raster in nove fasce per pagina; 2027 con text layer; turno lunedì→lunedì, seconda farmacia del sabato e festività | **estratto** (2026+2027), 227 record unici: 105 settimane continue/735 giorni, 99 sabati e 23 assegnazioni festive; rotazione senza deviazioni, 6 celle del sabato vuote, un conflitto risolto con zoom 3x e refuso di fine 2027 documentato |
 | Amelia | 2 | 2026 raster senza text layer; 2027 con text layer; settimane del sabato e festività con diurno/notturno | **estratto** (2026+2027), 150 record unici: 106 settimane continue/742 giorni e 22 festività con 22 diurni + 22 notturni; doppia/tripla lettura concordante, nessun conflitto o deviazione, duplicato 01/01/2027 deduplicato; due sedi `BONANNI` e `BONANNI ALTA` con nomi e indirizzi |
 | Acquasparta e altri | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; settimane del sabato e festività diurne | **estratto** (2026+2027), 126 record unici: 105 settimane continue/735 giorni e 21 festività; doppia/tripla lettura concordante, zero conflitti o deviazioni, duplicato 26/12/2026 deduplicato; sei località mappate a `BRUTTI`, `BETTELLI SNC`, `ROTINI`, `BETTELLI MARTA`, `CATASTINI` e `CARINI` |
+| Arrone e altri | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; settimane del sabato estese all’08/01/2028 e festività diurne | **estratto** (2026+2027), 127 record unici: 106 settimane continue/742 giorni e 21 festività; doppia/tripla lettura concordante, 4 deviazioni stampate confermate, 3 duplicati deduplicati; sette località mappate a `ANGELICI`, `FATATI`, `CASCELLI`, `COMUNALE 3`, `MONTEFRANCO`, `MARCHETTI` e `LE NAIADI` |
 | Fornole · Nera Montoro | 2 | una pagina ciascuno: 2026 raster; 2027 con header testuale e resto vuoto | **nessun turno estraibile**: solo intestazione e reperibilità generale, senza tabella, date o farmacie; resta `solo_pdf` |
 
 Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in
