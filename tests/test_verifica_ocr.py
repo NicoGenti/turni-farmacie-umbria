@@ -108,6 +108,49 @@ class TestValida(unittest.TestCase):
         errori, _, _ = valida(righe, self.VOCAB, diurno_sabato=True)
         self.assertTrue(any('2026-01-04' in e and 'diurno mancante' in e for e in errori))
 
+    def test_solo_diurno_richiede_diurno_e_vieta_notturno(self):
+        righe = [riga('2026-01-02', diurno='FARMACIA A', notturno=''),
+                 riga('2026-01-03', diurno='FARMACIA A', notturno='')]
+        errori, _, avvisi = valida(righe, self.VOCAB, solo_diurno=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+
+        righe[0]['diurno'] = ''
+        errori, _, _ = valida(righe, self.VOCAB, solo_diurno=True)
+        self.assertTrue(any('diurno mancante' in e for e in errori))
+
+        righe[0]['diurno'] = 'FARMACIA A'
+        righe[0]['notturno'] = 'FARMACIA A'
+        errori, _, _ = valida(righe, self.VOCAB, solo_diurno=True)
+        self.assertTrue(any('notturno non ammesso' in e for e in errori))
+
+    def test_solo_diurno_rotazione_giornaliera_usa_diurno(self):
+        righe = [riga('2026-01-01', diurno='FARMACIA A', notturno=''),
+                 riga('2026-01-02', diurno='FARMACIA B', notturno=''),
+                 riga('2026-01-03', diurno='FARMACIA B', notturno='')]
+        errori, rotture, _ = valida(
+            righe, self.VOCAB, rotazione=self.ROTAZIONE, solo_diurno=True)
+        self.assertFalse(errori)
+        self.assertEqual(len(rotture), 1)
+        self.assertIn('2026-01-03', rotture[0])
+
+    def test_solo_diurno_rotazione_settimanale_usa_diurno(self):
+        righe = []
+        for i in range(14):
+            d = dt.date(2026, 1, 5) + dt.timedelta(days=i)
+            diurno = 'FARMACIA A' if i < 7 else 'FARMACIA B'
+            if d == dt.date(2026, 1, 6):
+                diurno = 'FARMACIA B'
+            righe.append(riga(d.isoformat(), diurno=diurno, notturno=''))
+        errori, rotture, avvisi = valida(
+            righe, self.VOCAB, rotazione=self.ROTAZIONE,
+            rotazione_settimanale=True, solo_diurno=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        self.assertEqual(len(rotture), 1)
+        self.assertIn('2026-01-06', rotture[0])
+        self.assertIn('base settimanale FARMACIA A', rotture[0])
+
     def test_giorni_mancanti(self):
         righe = [riga('2026-01-01', diurno='FARMACIA A'),
                  riga('2026-01-05', notturno='FARMACIA B')]
