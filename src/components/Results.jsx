@@ -31,14 +31,14 @@ function FarmCard({ farmacia, turno, ambitoNome }) {
       </div>
 
       {turno.orario && (
-        <p className="mt-2 flex items-center gap-1.5 text-sm text-content-muted">
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-content-subtle">
           <ClockIcon /> <span><span className="font-medium">Orario:</span> {turno.orario}</span>
         </p>
       )}
       {farmacia.indirizzo && (
-        <p className="mt-1 text-sm text-content-muted">{farmacia.indirizzo}</p>
+        <p className="mt-1 text-sm text-content-subtle">{farmacia.indirizzo}</p>
       )}
-      {turno.note && <p className="mt-1 text-sm text-content-subtle">{turno.note}</p>}
+      {turno.note && <p className="mt-1 text-sm text-content-muted">{turno.note}</p>}
 
       <div className="mt-3 flex flex-wrap gap-2">
         {farmacia.telefono && (
@@ -100,7 +100,7 @@ export default function Results({ dataset, ambito, dataISO, turni }) {
           <h2 id="risultati-titolo" tabIndex={-1} className="text-xl font-bold leading-snug">
             {ambito.nome}
           </h2>
-          <p className="mt-0.5 text-content-muted">{formattaData(dataISO)}</p>
+          <p className="mt-0.5 text-content-subtle">{formattaData(dataISO)}</p>
         </div>
         <Condividi ambito={ambito} dataISO={dataISO} />
       </div>
@@ -122,12 +122,12 @@ export default function Results({ dataset, ambito, dataISO, turni }) {
             <h3 className="flex items-center gap-2 text-base font-bold text-action-emphasis">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-action-accent" aria-hidden="true" />
               {TIPI[tipo]?.etichetta ?? tipo}
-              <span className="text-sm font-normal text-content-subtle">
+              <span className="text-sm font-normal text-content-muted">
                 ({lista.length} {lista.length === 1 ? 'farmacia' : 'farmacie'})
               </span>
             </h3>
             {lista[0].orario && (
-              <p className="mt-0.5 text-sm text-content-subtle">{lista[0].orario}</p>
+              <p className="mt-0.5 text-sm text-content-muted">{lista[0].orario}</p>
             )}
             <ul className="mt-2 grid gap-3 sm:grid-cols-2">
               {lista.map((t, i) =>
