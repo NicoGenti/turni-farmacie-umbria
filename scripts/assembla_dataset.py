@@ -17,6 +17,8 @@ for i in (14, 15):
     LINKS[i]['comune_guess'] = 'FASCIA APPENNINICA'
 for i in (8, 11):
     LINKS[i]['comune_guess'] = "CITTA' DI CASTELLO URBANE"
+for i in (10, 13):
+    LINKS[i]['comune_guess'] = "CITTA' DI CASTELLO ZONA NORD"
 for r in REPORT:
     r['ambito'] = LINKS[r['file']]['comune_guess']
 
@@ -40,7 +42,7 @@ AMBITI = [
      ['Cerreto di Spoleto','Scheggino','Sellano'], 'PG', [(6,1),(7,1)]),
     ('citta-di-castello-urbane', 'Città di Castello — farmacie urbane', ['Città di Castello'], 'PG', [(8,1),(11,1)]),
     ('citta-di-castello-sud', 'Città di Castello — zona sud', ['Città di Castello'], 'PG', [(9,0),(12,0)]),
-    ('citta-di-castello-nord', 'Città di Castello — zona nord', ['Città di Castello'], 'PG', [(10,0),(13,0)]),
+    ('citta-di-castello-nord', 'Città di Castello — zona nord', ['Città di Castello'], 'PG', [(10,1),(13,1)]),
     ('fascia-appenninica', 'Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo)',
      ['Costacciaro','Fossato di Vico','Scheggia e Pascelupo','Sigillo'], 'PG', [(14,1),(15,1)]),
     ('foligno', 'Foligno', ['Foligno'], 'PG', [(16,1),(17,1)]),
@@ -252,6 +254,30 @@ lines.append('- Il 13/01/2027 l\'OCR integrale legge il weekday come VEN; il blo
              'documentate: TRERNATI/TPERNATI→TIFERNATI, DUCOI→DUCCI, '
              'FRANCESCCHETTI→FRANCESCHETTI e spazio tipografico uniformato in '
              '`TIFERNATI SRL N. 2`. Nessuna data o farmacia è stata interpolata.\n')
+lines.append('\n### Città di Castello zona nord — verifica OCR 2026–2027\n')
+lines.append('- **730 giorni, 730 record diurni**, nessun notturno perché la colonna '
+             'non esiste nel PDF. Vocabolario chiuso di 4 farmacie: TIFERNATI SRL N.1, '
+             'ROSATI, EREDI CRISTINI SNC ed EREDI POLVERINI. 727 celle concordanti '
+             'tra OCR integrale e blocchi mensili; i giorni 29-31/03/2027, mancanti '
+             'nell\'OCR integrale, sono confermati da blocco mensile e zoom 3x.\n')
+lines.append('- La riga «31 settembre 2026» letta dall\'OCR integrale è un artefatto: '
+             'il blocco mensile termina al giorno 30, confermato da OCR e zoom 3x. '
+             'Nessuna data inventata.\n')
+lines.append('- Rotazione settimanale `TIFERNATI SRL N.1 → ROSATI → EREDI CRISTINI SNC '
+             '→ EREDI POLVERINI`, con base dominante non ambigua in ogni settimana. '
+             'Le 16 deviazioni, tutte confermate da almeno due canali, sono: '
+             '2026-01-01 EREDI CRISTINI SNC; 2026-01-06 TIFERNATI SRL N.1; '
+             '2026-04-06 EREDI POLVERINI; 2026-04-25 ROSATI; '
+             '2026-05-01 EREDI CRISTINI SNC; 2026-06-02 TIFERNATI SRL N.1; '
+             '2026-08-15 EREDI POLVERINI; 2026-12-25 EREDI CRISTINI SNC; '
+             '2026-12-26 TIFERNATI SRL N.1; 2027-01-01 EREDI POLVERINI; '
+             '2027-03-29 EREDI CRISTINI SNC; 2027-05-01 TIFERNATI SRL N.1; '
+             '2027-06-02 EREDI POLVERINI; 2027-10-04 ROSATI; '
+             '2027-11-01 EREDI CRISTINI SNC; 2027-12-08 TIFERNATI SRL N.1.\n')
+lines.append('- Nel 2027 il PDF stampa la forma breve `EREDI CRISTINI`, uniformata '
+             'alla ragione sociale `EREDI CRISTINI SNC` già stampata nel 2026 e '
+             'verificata sul web. Varianti OCR documentate: TIFERNAITI→TIFERNATI e '
+             'ROSAITI→ROSATI. Nessun notturno o valore è stato interpolato.\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))

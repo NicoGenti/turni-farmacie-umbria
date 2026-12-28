@@ -1,8 +1,8 @@
 # Report di estrazione dati
 
-Data generazione: 2026-12-27
+Data generazione: 2026-12-28
 
-Record strutturati totali: **8496**
+Record strutturati totali: **9226**
 
 ## Copertura per ambito
 
@@ -14,7 +14,7 @@ Record strutturati totali: **8496**
 | Cerreto di Spoleto · Scheggino · Sellano | strutturato | 549 | 2 |
 | Città di Castello — farmacie urbane | strutturato | 954 | 2 |
 | Città di Castello — zona sud | solo_pdf | 0 | 2 |
-| Città di Castello — zona nord | solo_pdf | 0 | 2 |
+| Città di Castello — zona nord | strutturato | 730 | 2 |
 | Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | strutturato | 1460 | 2 |
 | Foligno | strutturato | 124 | 2 |
 | San Terenziano · Gualdo Cattaneo · Bastardo · Giano | strutturato | 53 | 2 |
@@ -117,6 +117,8 @@ Record strutturati totali: **8496**
 | 15 | FASCIA APPENNINICA | 2027 | fascia_appenninica_ocr | 730 | 0 |
 | 08 | CITTA' DI CASTELLO URBANE | Farmacie urbane Città di Castello 2026 | citta_di_castello_urbane_ocr | 478 | 0 |
 | 11 | CITTA' DI CASTELLO URBANE | Farmacie urbane Città di Castello 2027 | citta_di_castello_urbane_ocr | 476 | 0 |
+| 10 | CITTA' DI CASTELLO ZONA NORD | Zona nord Città di Castello 2026 | citta_di_castello_nord_ocr | 365 | 0 |
+| 13 | CITTA' DI CASTELLO ZONA NORD | Zona nord Città di Castello 2027 | citta_di_castello_nord_ocr | 365 | 0 |
 
 ## Righe non parsate (da revisionare)
 
@@ -307,3 +309,14 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Rotazione notturna giornaliera `LA TINA → BOTTEGHI → DUCCI → FRANCESCHETTI → ORTALLI → TIFERNATI SRL N. 2`. Le 28 deviazioni, tutte confermate da entrambi i canali, sono: 2026-01-02 FRANCESCHETTI; 2026-04-05 DUCCI; 2026-04-07 DUCCI; 2026-04-25 ORTALLI; 2026-04-26 FRANCESCHETTI; 2026-05-01 TIFERNATI SRL N. 2; 2026-05-02 FRANCESCHETTI; 2026-06-02 LA TINA; 2026-06-03 TIFERNATI SRL N. 2; 2026-11-01 BOTTEGHI; 2026-11-02 BOTTEGHI; 2026-12-08 DUCCI; 2026-12-09 DUCCI; 2026-12-24 FRANCESCHETTI; 2026-12-27 DUCCI; 2027-01-06 DUCCI; 2027-01-07 BOTTEGHI; 2027-04-25 TIFERNATI SRL N. 2; 2027-04-26 DUCCI; 2027-05-01 LA TINA; 2027-05-02 DUCCI; 2027-06-02 BOTTEGHI; 2027-06-03 ORTALLI; 2027-11-01 DUCCI; 2027-11-02 LA TINA; 2027-12-08 FRANCESCHETTI; 2027-12-09 BOTTEGHI; 2027-12-31 BOTTEGHI.
 
 - Il 13/01/2027 l'OCR integrale legge il weekday come VEN; il blocco mensile, il calendario e lo zoom 3x confermano MER. Normalizzazioni documentate: TRERNATI/TPERNATI→TIFERNATI, DUCOI→DUCCI, FRANCESCCHETTI→FRANCESCHETTI e spazio tipografico uniformato in `TIFERNATI SRL N. 2`. Nessuna data o farmacia è stata interpolata.
+
+
+### Città di Castello zona nord — verifica OCR 2026–2027
+
+- **730 giorni, 730 record diurni**, nessun notturno perché la colonna non esiste nel PDF. Vocabolario chiuso di 4 farmacie: TIFERNATI SRL N.1, ROSATI, EREDI CRISTINI SNC ed EREDI POLVERINI. 727 celle concordanti tra OCR integrale e blocchi mensili; i giorni 29-31/03/2027, mancanti nell'OCR integrale, sono confermati da blocco mensile e zoom 3x.
+
+- La riga «31 settembre 2026» letta dall'OCR integrale è un artefatto: il blocco mensile termina al giorno 30, confermato da OCR e zoom 3x. Nessuna data inventata.
+
+- Rotazione settimanale `TIFERNATI SRL N.1 → ROSATI → EREDI CRISTINI SNC → EREDI POLVERINI`, con base dominante non ambigua in ogni settimana. Le 16 deviazioni, tutte confermate da almeno due canali, sono: 2026-01-01 EREDI CRISTINI SNC; 2026-01-06 TIFERNATI SRL N.1; 2026-04-06 EREDI POLVERINI; 2026-04-25 ROSATI; 2026-05-01 EREDI CRISTINI SNC; 2026-06-02 TIFERNATI SRL N.1; 2026-08-15 EREDI POLVERINI; 2026-12-25 EREDI CRISTINI SNC; 2026-12-26 TIFERNATI SRL N.1; 2027-01-01 EREDI POLVERINI; 2027-03-29 EREDI CRISTINI SNC; 2027-05-01 TIFERNATI SRL N.1; 2027-06-02 EREDI POLVERINI; 2027-10-04 ROSATI; 2027-11-01 EREDI CRISTINI SNC; 2027-12-08 TIFERNATI SRL N.1.
+
+- Nel 2027 il PDF stampa la forma breve `EREDI CRISTINI`, uniformata alla ragione sociale `EREDI CRISTINI SNC` già stampata nel 2026 e verificata sul web. Varianti OCR documentate: TIFERNAITI→TIFERNATI e ROSAITI→ROSATI. Nessun notturno o valore è stato interpolato.
