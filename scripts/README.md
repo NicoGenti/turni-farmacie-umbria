@@ -131,7 +131,7 @@ Città di Castello (urbane, zona nord e zona sud) 2026–2027 sono elencate in
 | Città di Castello urbane | 2 | vettorizzato ruotato, fam. ALL. A 5/70 | **estratto** (2026+2027), 224 diurni + 730 notturni; vocabolario 6 farmacie, diurno nei weekend e festivi, rotazione giornaliera con 28 deviazioni confermate |
 | Città di Castello zona nord | 2 | vettorizzato ruotato, fam. ALL. A 4/70 | **estratto** (2026+2027), 730 diurni e nessun notturno (colonna assente nel PDF); vocabolario 4 farmacie, rotazione settimanale con 16 deviazioni confermate |
 | Città di Castello zona sud | 2 | vettorizzato ruotato, fam. ALL. A 6/70 | **estratto** (2026+2027), 730 diurni e nessun notturno (colonna assente nel PDF); vocabolario 4 farmacie, tre segmenti di rotazione settimanale con 10 deviazioni confermate |
-| Fornole · Nera Montoro | 2 | 2026: scan raster puro; 2027: raster con header testuale | flusso OCR classico su immagine, non vettorizzato |
+| Fornole · Nera Montoro | 2 | una pagina ciascuno: 2026 raster; 2027 con header testuale e resto vuoto | **nessun turno estraibile**: solo intestazione e reperibilità generale, senza tabella, date o farmacie; resta `solo_pdf` |
 
 Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in
 `scripts/dati_ocr/`, aggiungere il parser in `estrai_turni.py`, mettere le fonti
