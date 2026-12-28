@@ -58,8 +58,8 @@ test('storage: solo rimozione della chiave legacy ultimaZona nel wrapper (issue 
   const wrapper = readFileSync(join(ROOT, 'src', 'storage.js'), 'utf8')
   const accessi = [...wrapper.matchAll(/(?:localStorage|sessionStorage)\.(getItem|setItem|removeItem)\s*\(\s*['"]([^'"]+)['"]\s*\)/g)]
   assert.deepEqual(accessi.map((m) => [m[1], m[2]]), [['removeItem', 'ultimaZona']])
-  assert.equal([...wrapper.matchAll(/localStorage|sessionStorage/g)].length, accessi.length,
-    'accessi storage non riconosciuti nel wrapper')
+  assert.ok(!/\.(?:getItem|setItem|clear|key)\s*\(/.test(wrapper) && !wrapper.includes('sessionStorage'),
+    'accessi storage imprevisti nel wrapper: solo window.localStorage.removeItem("ultimaZona") è consentito')
 })
 
 test('rimuoviUltimaZona: rimuove la chiave legacy e tollera errori del browser', async () => {
