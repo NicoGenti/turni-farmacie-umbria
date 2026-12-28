@@ -83,7 +83,7 @@ AMBITI = [
      ['Collescipoli','Stroncone','Vasciano'], 'TR', [(73,1),(74,1)]),
     ('allerona-et-altri', 'Allerona · Castelgiorgio · Castelviscardo',
      ['Allerona','Castelgiorgio','Castelviscardo'], 'TR', [(75,0),(76,1)]),
-    ('calvi-otricoli', 'Calvi dell\'Umbria · Otricoli', ['Calvi dell\'Umbria','Otricoli'], 'TR', [(77,0),(78,1)]),
+    ('calvi-otricoli', 'Calvi dell\'Umbria · Otricoli', ['Calvi dell\'Umbria','Otricoli'], 'TR', [(77,1),(78,1)]),
     ('fornole-nera-montoro', 'Fornole · Nera Montoro', ['Fornole','Nera Montoro'], 'TR', [(79,0),(80,0)]),
     ('trasimeno', 'Trasimeno', [], 'PG', [(81,1),(82,1)]),
     ('trevi', 'Trevi', ['Trevi'], 'PG', [(83,1),(84,1)]),
@@ -629,6 +629,21 @@ lines.append('- Nell\'ultima notte della fonte 74 è corretto solo il refuso ine
              '`AL 03/01/2027` in `AL 03/01/2028`: la riga precedente termina il 27/12/2027 '
              'e la sezione parallela dello stesso PDF riporta il 03/01/2028. La correzione '
              'usa il meccanismo documentato `CORREZIONI_FONTE` ed è segnalata nel record.\n')
+lines.append('\n### Calvi dell\'Umbria · Otricoli — verifica OCR 2026\n')
+lines.append('- **24 range di reperibilità 2026** (fonte 77): rotazione bisettimanale '
+             'GENOVESI 1–15 di ogni mese, DE BELLA 16–fine mese, da 01/01/2026 a 31/12/2026 '
+             'senza gap né sovrapposizioni. Il PDF 2026 è scansione raster pura (9 immagini, '
+             '0 text layer): ogni riga è confermata da due canali indipendenti (OCR pagina '
+             'intera a 300 dpi + OCR dei ritagli di riga).\n')
+lines.append('- I range DAL/AL sono pubblicati con `fineInclusiva=true` perché il PDF stampa '
+             'estremi inclusivi (es. «DAL 01/01/2026 AL 15/01/2026»). Il PDF 2027 (fonte 78, '
+             'text layer) è parsato dal parser generico `parse_terni_rurale` che usa '
+             '`tipo=settimanale` e `fineInclusiva=false`: i due anni hanno codifica diversa. '
+             'Il 2026 usa `tipo=reperibilita` perché l\'header del PDF dichiara '
+             '«REPERIBILITÀ DIURNA E NOTTURNA DURANTE TUTTO IL PERIODO».\n')
+lines.append('- L\'header del PDF precisa che il turno diurno Domenicale e festivo è '
+             'assicurato dalla farmacia in turno a NARNI: questa indicazione è conservata '
+             'come nota dell\'ambito, senza generare record interpolati per Narni.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

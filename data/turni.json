@@ -1045,8 +1045,10 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 24,
+   "recordStrutturati": 48,
    "note": [
+    "LE FARMACIE EFFETTUANO REPERIBILITÀ DIURNA E NOTTURNA DURANTE TUTTO IL PERIODO, AD ECCEZIONE DEL TURNO DIURNO DOMENICALE E FESTIVO CHE È ASSICURATO DALLA FARMACIA IN TURNO A NARNI",
+    "Prospetto reperibilità 2026 estratto da scansione raster con OCR assistito a due canali indipendenti (pagina intera e ritagli di riga), 24 range concordanti. Rotazione bisettimanale: GENOVESI 1-15 di ogni mese, DE BELLA 16-fine mese. I range DAL/AL sono pubblicati con estremi inclusivi (fineInclusiva=true). Il PDF 2027 (text layer) usa tipo=settimanale e fineInclusiva=false dal parser generico parse_terni_rurale: i due anni hanno codifica diversa, documentata in data/report.md.",
     "LE FARMACIE EFFETUANO REPERIBILITÀ DIURNA E NOTTURNA",
     "DURANTE TUTTO IL PERIODO, AD ECCEZIONE DEL TURNO DIURNO",
     "DOMENICALE E FESTIVO CHE È ASSICURATO DALLA FARMACIA"
@@ -1055,7 +1057,7 @@
     {
      "etichetta": "CALVI DELL'UMBRIA E OTRICOLI FINO AL 31/12/2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -14532,6 +14534,366 @@
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-BEVAGNA-2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-01-01",
+   "fine": "2026-01-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-01-16",
+   "fine": "2026-01-31",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-02-01",
+   "fine": "2026-02-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-02-16",
+   "fine": "2026-02-28",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-03-01",
+   "fine": "2026-03-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-03-16",
+   "fine": "2026-03-31",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-04-01",
+   "fine": "2026-04-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-04-16",
+   "fine": "2026-04-30",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-05-01",
+   "fine": "2026-05-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-05-16",
+   "fine": "2026-05-31",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-06-01",
+   "fine": "2026-06-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-06-16",
+   "fine": "2026-06-30",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-07-01",
+   "fine": "2026-07-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-07-16",
+   "fine": "2026-07-31",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-08-01",
+   "fine": "2026-08-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-08-16",
+   "fine": "2026-08-31",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-09-01",
+   "fine": "2026-09-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-09-16",
+   "fine": "2026-09-30",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-10-01",
+   "fine": "2026-10-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-10-16",
+   "fine": "2026-10-31",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-11-01",
+   "fine": "2026-11-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-11-16",
+   "fine": "2026-11-30",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-12-01",
+   "fine": "2026-12-15",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "GENOVESI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "calvi-otricoli",
+   "inizio": "2026-12-16",
+   "fine": "2026-12-31",
+   "tipo": "reperibilita",
+   "orario": "Reperibilità diurna e notturna durante tutto il periodo; turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni",
+   "farmacie": [
+    {
+     "nome": "DE BELLA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/CALVI-OTRICOLI-(4).pdf.aspx",
    "fineInclusiva": true
   },
   {
