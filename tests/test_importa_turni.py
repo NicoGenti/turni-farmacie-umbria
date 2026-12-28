@@ -677,6 +677,24 @@ class TestComandoPreview(TestCliBase):
         staging = json.loads(self.staging_path(import_id).read_text())
         self.assertTrue(staging['erroriValidazione'])
 
+    def test_anno_fuori_range_rifiutato_in_preview(self):
+        # file senza anno dichiarato: il flag CLI è l'unica fonte
+        percorso = self.scrivi_import('import.json',
+                                      json.dumps({'turni': [record_uguale()]}))
+        for anno in (1999, 2101):
+            codice, out = self.run_cli('preview', '--file', percorso,
+                                       '--ambito', 'narni', '--anno', anno)
+            self.assertEqual(codice, 1, anno)
+            self.assertIn('anno', out.lower())
+
+    def test_anno_ai_limiti_accettato(self):
+        percorso = self.scrivi_import('import.json',
+                                      json.dumps({'turni': [record_uguale()]}))
+        for anno in (2000, 2100):
+            codice, _out = self.run_cli('preview', '--file', percorso,
+                                        '--ambito', 'narni', '--anno', anno)
+            self.assertEqual(codice, 0, anno)
+
 
 class TestComandoConferma(TestCliBase):
     def _preview_e_conferma(self, *turni):
@@ -867,6 +885,30 @@ class TestCliRoundTripEFasiSuccessive(TestCliBase):
         codice2, out2 = self.run_cli('ripristina', import_id)
         self.assertEqual(codice2, 1)
         self.assertIn('già ripristinato', out2.lower())
+
+    def test_ripristina_ripristina_i_valori_di_un_record_modificato(self):
+        mod = record_uguale(id=self.esistente['id'], orario='09:00-13:00',
+                            note='nota importata')
+        percorso = self.scrivi_import('mod.json', doc_json(mod))
+        codice, out = self.run_cli('preview', '--file', percorso,
+                                   '--ambito', 'narni', '--anno', '2026')
+        self.assertEqual(codice, 0)
+        self.assertIn('modificati: 1', out)
+        import_id = self.estrai_import_id(out)
+        codice, _ = self.run_cli('conferma', '--preview', import_id)
+        self.assertEqual(codice, 0)
+        t = [x for x in self.leggi_dataset()['turni']
+             if x['id'] == self.esistente['id']][0]
+        self.assertEqual(t['orario'], '09:00-13:00')
+        self.assertEqual(t['note'], 'nota importata')
+        codice, out = self.run_cli('ripristina', import_id)
+        self.assertEqual(codice, 0, out)
+        ds = self.leggi_dataset()
+        self.assertEqual(len(ds['turni']), len(self.dataset['turni']))
+        t = [x for x in ds['turni'] if x['id'] == self.esistente['id']][0]
+        self.assertEqual(t['orario'], '08:30-08:30')
+        self.assertEqual(t['note'], '')
+        self.assertEqual(t['annoRiferimento'], 2026)
 
     def test_ripristina_rifiutato_se_i_record_sono_cambiati_dopo(self):
         codice, out = self.preview_file(record_uguale(note='nota importata'))
