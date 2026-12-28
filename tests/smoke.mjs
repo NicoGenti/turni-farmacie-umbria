@@ -37,7 +37,7 @@ function check(nome, cond) {
 async function payloadByte(risposte) {
   let totale = 0
   for (const risposta of risposte) {
-    try { totale += (await risposta.body()).length } catch {}
+    try { totale += (await risposta.body()).length } catch (e) { console.warn(`body non leggibile per ${risposta.url()}: ${e.message}`) }
   }
   return totale
 }
@@ -128,8 +128,10 @@ try {
   check(`Payload iniziale < 500 KB (${payloadIniziale} byte)`, payloadIniziale < MAX_PAYLOAD)
   check('Dataset monolitico non richiesto', !risposteLocali.some((r) =>
     /\/assets\/turni-.*\.js$/.test(new URL(r.url()).pathname)))
+  const idsAmbiti = JSON.parse(readFileSync(new URL('../data/indice.json', import.meta.url), 'utf8'))
+    .ambiti.map((a) => a.id)
   const chunkDataset = readdirSync(new URL('../dist/assets/', import.meta.url))
-    .filter((file) => file.endsWith('.js') && !file.startsWith('index-'))
+    .filter((file) => file.endsWith('.js') && idsAmbiti.some((id) => file.startsWith(`${id}-`)))
   const payloadMassimo = Math.max(...chunkDataset.map((file) =>
     readFileSync(new URL(`../dist/assets/${file}`, import.meta.url)).length))
   check(`Build: chunk dataset più grande < 500 KB (${payloadMassimo} byte)`,
