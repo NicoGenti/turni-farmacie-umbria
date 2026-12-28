@@ -76,7 +76,7 @@ AMBITI = [
     ('baschi-et-altri', 'Baschi · Guardea · Civitella del Lago · Montecchio · Morre',
      ['Baschi','Guardea','Civitella del Lago','Montecchio','Morre'], 'TR', [(67,1),(68,1)]),
     ('alviano-et-altri', 'Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina',
-     ['Alviano','Attigliano','Giove','Lugnano in Teverina','Penna in Teverina'], 'TR', [(69,0),(70,1)]),
+     ['Alviano','Attigliano','Giove','Lugnano in Teverina','Penna in Teverina'], 'TR', [(69,1),(70,1)]),
     ('fabro-et-altri', 'Fabro Scalo · Ficulle · Montegabbione · Monteleone d\'Orvieto · Parrano',
      ['Fabro Scalo','Ficulle','Montegabbione','Monteleone d\'Orvieto','Parrano'], 'TR', [(71,0),(72,1)]),
     ('collescipoli-et-altri', 'Collescipoli · Stroncone · Vasciano',
@@ -540,6 +540,33 @@ lines.append('- La nota generale sulle aperture del sabato pomeriggio è conserv
              'senza generare record giornalieri interpolati. Nel 2026 la stampa reca '
              '«FESTE APERTE», nel 2027 «FARMACIE APERTE»: nelle note è usata la forma '
              'normalizzata «FARMACIE APERTE», senza modificare alcun turno.\n')
+lines.append('\n### Alviano e altri — verifica OCR 2026–2027\n')
+lines.append('- **127 record unici**: 106 settimane e 21 festività. Le fonti producono '
+             '129 righe grezze (64 dalla 69 e 65 dalla 70). Sono deduplicate la settimana '
+             '26/12/2026–02/01/2027 LUGNANO e la festività 01/01/2027 ALVIANO, identiche '
+             'nelle due fonti; per entrambe è conservato il riferimento alla fonte 70.\n')
+lines.append('- Le 106 settimane uniche sono continue dal 27/12/2025 al 08/01/2028 '
+             '(fine esclusa), 742 giorni, con orario stampato 09:00–09:00 da sabato a '
+             'sabato. Il ciclo `GIOVE → ATTIGLIANO → LUGNANO → PENNA → ALVIANO` non '
+             'presenta deviazioni. Le 21 festività sono pubblicate nel singolo giorno '
+             'indicato, 09:00–20:00 con fine inclusa, anche quando cade di sabato '
+             '(26/12/2026): le date sono fedeli alla stampa, senza riclassificazioni.\n')
+lines.append('- Nel 2026 tutte le 53 righe settimanali e le 11 festive concordano tra '
+             'OCR integrale a 300 dpi e blocchi ritagliati; nel 2027 tutte le 54 settimanali '
+             'e le 11 festive concordano tra text layer, OCR integrale e blocchi. La lettura '
+             'di bordo `03/06/2027–12/06/2027 GIOVE`, sostenuta da un solo canale, è stata '
+             'esclusa: text layer, OCR integrale, blocco e zoom 3x confermano '
+             '`05/06/2027–12/06/2027 GIOVE`. Nessun conflitto residuo nei dati pubblicati.\n')
+lines.append('- Vocabolario chiuso: `DEL CASTELLO` (Alviano), `LUPATTELLI` (Attigliano), '
+             '`GALENICA DR. NICOLA JEVA` (Giove), `FARMAPUBBLISANITARIA LUGNANO IN TEVERINA` '
+             '(Lugnano) e `SAN VALENTINO` (Penna). La corrispondenza è verificata con '
+             'l\'elenco ufficiale dell\'Ordine dei Farmacisti di Terni al 01/07/2022, il sito '
+             'del Comune di Lugnano e fonti pubbliche delle farmacie. Per Giove la denominazione '
+             'pubblica corrente include `JEVA`, presente nell\'elenco come `FARMACIA JEVA`; '
+             'per Penna è usato il nome della farmacia, non il cognome della titolare.\n')
+lines.append('- Le note su chiusura pomeridiana, domeniche, notturno e aperture del sabato '
+             'sono conservate senza generare record giornalieri interpolati. Il turno '
+             'settimanale resta distinto dalle assegnazioni festive stampate.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

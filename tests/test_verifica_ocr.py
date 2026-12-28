@@ -1506,6 +1506,173 @@ class TestBaschiDataset(unittest.TestCase):
                              for t in turni))
 
 
+class TestAlvianoStaging(unittest.TestCase):
+    MAPPING = {
+        'ALVIANO': 'DEL CASTELLO',
+        'ATTIGLIANO': 'LUPATTELLI',
+        'GIOVE': 'GALENICA DR. NICOLA JEVA',
+        'LUGNANO': 'FARMAPUBBLISANITARIA LUGNANO IN TEVERINA',
+        'PENNA': 'SAN VALENTINO',
+    }
+    CICLO = ['GIOVE', 'ATTIGLIANO', 'LUGNANO', 'PENNA', 'ALVIANO']
+    FESTIVE = [
+        ('2026-01-01', 'LUGNANO', 69),
+        ('2026-01-06', 'PENNA', 69),
+        ('2026-04-06', 'GIOVE', 69),
+        ('2026-04-25', 'ATTIGLIANO', 69),
+        ('2026-05-01', 'GIOVE', 69),
+        ('2026-06-02', 'ALVIANO', 69),
+        ('2026-08-15', 'ATTIGLIANO', 69),
+        ('2026-12-08', 'LUGNANO', 69),
+        ('2026-12-25', 'ALVIANO', 69),
+        ('2026-12-26', 'PENNA', 69),
+        ('2027-01-01', 'ALVIANO', 69),
+        ('2027-01-01', 'ALVIANO', 70),
+        ('2027-01-06', 'LUGNANO', 70),
+        ('2027-03-29', 'ATTIGLIANO', 70),
+        ('2027-05-01', 'PENNA', 70),
+        ('2027-06-02', 'LUGNANO', 70),
+        ('2027-10-04', 'ATTIGLIANO', 70),
+        ('2027-11-01', 'GIOVE', 70),
+        ('2027-12-08', 'ALVIANO', 70),
+        ('2027-12-25', 'GIOVE', 70),
+        ('2028-01-01', 'PENNA', 70),
+        ('2028-01-06', 'ATTIGLIANO', 70),
+    ]
+
+    def test_csv_alviano_settimane_ciclo_e_boundary(self):
+        from collections import Counter
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'alviano-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 129)
+        conteggi = Counter((int(r['fonte']), r['tipo']) for r in righe)
+        self.assertEqual(conteggi, {
+            (69, 'settimanale'): 53, (69, 'festivo'): 11,
+            (70, 'settimanale'): 54, (70, 'festivo'): 11,
+        })
+        per_settimana = {}
+        for r in righe:
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+            if r['tipo'] != 'settimanale':
+                continue
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            per_settimana.setdefault((r['inizio'], r['fine']), []).append(r)
+        self.assertEqual(len(per_settimana), 106)
+        duplicati = {k: v for k, v in per_settimana.items() if len(v) > 1}
+        self.assertEqual(set(duplicati), {('2026-12-26', '2027-01-02')})
+        items = duplicati[('2026-12-26', '2027-01-02')]
+        self.assertEqual({int(r['fonte']) for r in items}, {69, 70})
+        self.assertEqual({r['localita'] for r in items}, {'LUGNANO'})
+        ordinate = sorted((items[0] for items in per_settimana.values()),
+                          key=lambda r: r['inizio'])
+        self.assertEqual(ordinate[0]['inizio'], '2025-12-27')
+        self.assertEqual(ordinate[-1]['fine'], '2028-01-08')
+        for precedente, corrente in zip(ordinate, ordinate[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = self.CICLO[(self.CICLO.index(precedente['localita']) + 1) % 5]
+            self.assertEqual(corrente['localita'], attesa)
+        self.assertFalse(any(r['inizio'] == '2027-06-03' for r in righe))
+        boundary = [r for r in righe if r['inizio'] == '2027-06-05'
+                    and r['tipo'] == 'settimanale']
+        self.assertEqual(len(boundary), 1)
+        self.assertEqual(boundary[0]['fine'], '2027-06-12')
+        self.assertEqual(boundary[0]['localita'], 'GIOVE')
+
+    def test_csv_alviano_tutte_le_festivita_e_duplicati(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'alviano-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            festive = [r for r in csv.DictReader(f) if r['tipo'] == 'festivo']
+        attuali = sorted((r['inizio'], r['localita'], int(r['fonte'])) for r in festive)
+        self.assertEqual(attuali, sorted(self.FESTIVE))
+        self.assertEqual(len({(r['inizio'], r['localita']) for r in festive}), 21)
+        self.assertEqual(len({r['inizio'] for r in festive}), 21)
+        for r in festive:
+            self.assertEqual(r['inizio'], r['fine'])
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+
+
+class TestAlvianoDataset(unittest.TestCase):
+    def test_copertura_ciclo_e_festivita_alviano(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'alviano-et-altri')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 127)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        note = ' '.join(ambito['note'])
+        self.assertIn('FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20', note)
+        self.assertIn('GIOVE = GALENICA DR. NICOLA JEVA', note)
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'alviano-et-altri']
+        self.assertEqual(len(turni), 127)
+        self.assertEqual(Counter(t['tipo'] for t in turni),
+                         {'settimanale': 106, 'festivo': 21})
+        mapping = TestAlvianoStaging.MAPPING
+        self.assertEqual({t['farmacie'][0]['nome'] for t in turni}, set(mapping.values()))
+        settimanali = sorted((t for t in turni if t['tipo'] == 'settimanale'),
+                             key=lambda t: t['inizio'])
+        copertura = Counter()
+        for t in settimanali:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-09:00 (da sabato a sabato)')
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 742)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 27))
+        self.assertEqual(max(copertura), dt.date(2028, 1, 7))
+        ciclo = [mapping[loc] for loc in TestAlvianoStaging.CICLO]
+        for precedente, corrente in zip(settimanali, settimanali[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = ciclo[(ciclo.index(precedente['farmacie'][0]['nome']) + 1) % 5]
+            self.assertEqual(corrente['farmacie'][0]['nome'], attesa)
+        festive = [t for t in turni if t['tipo'] == 'festivo']
+        self.assertEqual({t['inizio'] for t in festive},
+                         {data for data, _, _ in TestAlvianoStaging.FESTIVE})
+        for t in festive:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-20:00')
+
+    def test_duplicati_nomi_e_boundary_alviano(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'alviano-et-altri')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'alviano-et-altri']
+        settimanali = [t for t in turni if t['tipo'] == 'settimanale'
+                       and t['inizio'] == '2026-12-26']
+        self.assertEqual(len(settimanali), 1)
+        self.assertEqual(settimanali[0]['farmacie'][0]['nome'],
+                         'FARMAPUBBLISANITARIA LUGNANO IN TEVERINA')
+        self.assertEqual(settimanali[0]['fonte'], ambito['fonti'][1]['url'])
+        festivi = [t for t in turni if t['tipo'] == 'festivo'
+                   and t['inizio'] == '2027-01-01']
+        self.assertEqual(len(festivi), 1)
+        self.assertEqual(festivi[0]['farmacie'][0]['nome'], 'DEL CASTELLO')
+        self.assertEqual(festivi[0]['fonte'], ambito['fonti'][1]['url'])
+        boundary = [t for t in turni if t['inizio'] == '2027-06-05'
+                    and t['tipo'] == 'settimanale']
+        self.assertEqual(len(boundary), 1)
+        self.assertEqual(boundary[0]['fine'], '2027-06-12')
+        self.assertEqual(boundary[0]['farmacie'][0]['nome'], 'GALENICA DR. NICOLA JEVA')
+        self.assertFalse(any(t['inizio'] == '2027-06-03' for t in turni))
+        nomi = {t['farmacie'][0]['nome'] for t in turni}
+        self.assertNotIn('GIOVE ____', nomi)
+        self.assertNotIn('_ __ ATTIGLIANO', nomi)
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {

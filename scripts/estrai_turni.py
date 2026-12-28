@@ -1088,6 +1088,140 @@ def parse_baschi_settimanale_ocr():
     print(f"  Baschi e altri: {len(settimane)} settimane uniche; "
           f"rotture rotazione {rotture}, duplicati {len(duplicati)}; nessuna tabella festiva")
 
+ALVIANO_FARMACIE = {
+    'ALVIANO': 'DEL CASTELLO',
+    'ATTIGLIANO': 'LUPATTELLI',
+    'GIOVE': 'GALENICA DR. NICOLA JEVA',
+    'LUGNANO': 'FARMAPUBBLISANITARIA LUGNANO IN TEVERINA',
+    'PENNA': 'SAN VALENTINO',
+}
+ALVIANO_CICLO = ['GIOVE', 'ATTIGLIANO', 'LUGNANO', 'PENNA', 'ALVIANO']
+ALVIANO_ORARIO_SETTIMANALE = '09:00-09:00 (da sabato a sabato)'
+ALVIANO_ORARIO_FESTIVO = '09:00-20:00'
+
+def parse_alviano_settimanale_ocr():
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'alviano-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {69: [0, 0], 70: [0, 0]}
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo not in ('settimanale', 'festivo') or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        localita = r['localita']
+        if localita not in ALVIANO_FARMACIE:
+            errori.append(f"{inizio}: località fuori vocabolario: {localita}")
+            continue
+        if r['farmacia'] != ALVIANO_FARMACIE[localita]:
+            errori.append(f"{inizio}: associazione località/farmacia non valida")
+        if tipo == 'settimanale':
+            if inizio.weekday() != 5:
+                errori.append(f"{inizio}: inizio settimanale non di sabato")
+            if fine != inizio + dt.timedelta(days=7):
+                errori.append(f"{inizio} → {fine}: settimana non di sette giorni")
+            conteggi[fonte][0] += 1
+        else:
+            if fine != inizio:
+                errori.append(f"{inizio} → {fine}: festività non di un solo giorno")
+            conteggi[fonte][1] += 1
+        preparate.append({'tipo': tipo, 'inizio': inizio, 'fine': fine,
+                          'localita': localita, 'fonte': fonte})
+    attesi = {69: (53, 11), 70: (54, 11)}
+    for fonte, valori_attesi in attesi.items():
+        if tuple(conteggi[fonte]) != valori_attesi:
+            errori.append(f"fonte {fonte}: conteggi {conteggi[fonte]}, attesi {valori_attesi}")
+    if len(righe) != 129:
+        errori.append(f"attese 129 righe sorgenti, lette {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Alviano fallita:\n' + '\n'.join(errori))
+    per_settimana = {}
+    for p in (p for p in preparate if p['tipo'] == 'settimanale'):
+        chiave = (p['inizio'], p['fine'])
+        per_settimana.setdefault(chiave, []).append(p)
+    for chiave, items in per_settimana.items():
+        if len({p['localita'] for p in items}) != 1:
+            errori.append(f"{chiave[0]}: sovrapposizione con località differenti")
+    settimane = sorted((items[0] for items in per_settimana.values()),
+                       key=lambda p: p['inizio'])
+    if len(settimane) != 106:
+        errori.append(f"attese 106 settimane uniche, lette {len(settimane)}")
+    duplicati = {chiave for chiave, items in per_settimana.items() if len(items) > 1}
+    duplicato_atteso = {(dt.date(2026, 12, 26), dt.date(2027, 1, 2))}
+    if duplicati != duplicato_atteso:
+        errori.append(f"duplicati settimanali inattesi: {sorted(duplicati)}")
+    else:
+        items = per_settimana[next(iter(duplicato_atteso))]
+        if ({p['fonte'] for p in items} != {69, 70} or len(items) != 2
+                or {p['localita'] for p in items} != {'LUGNANO'}):
+            errori.append('duplicato 26/12/2026 LUGNANO non presente una volta per fonte')
+    rotture = 0
+    for i, p in enumerate(settimane):
+        if i:
+            precedente = settimane[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: settimana mancante")
+            attesa = ALVIANO_CICLO[(ALVIANO_CICLO.index(precedente['localita']) + 1) % 5]
+            if p['localita'] != attesa:
+                rotture += 1
+                errori.append(f"{p['inizio']}: deviazione non documentata {p['localita']}")
+    if settimane and (settimane[0]['inizio'] != dt.date(2025, 12, 27)
+                      or settimane[-1]['fine'] != dt.date(2028, 1, 8)):
+        errori.append('estremi delle settimane non corretti')
+    per_festivita = {}
+    for p in (p for p in preparate if p['tipo'] == 'festivo'):
+        chiave = (p['inizio'], p['localita'])
+        per_festivita.setdefault(chiave, []).append(p)
+    if len(per_festivita) != 21:
+        errori.append(f"attese 21 assegnazioni festive uniche, lette {len(per_festivita)}")
+    if len({p['inizio'] for p in preparate if p['tipo'] == 'festivo'}) != 21:
+        errori.append('attese 21 date festive uniche')
+    duplicati_festivi = {chiave for chiave, items in per_festivita.items() if len(items) > 1}
+    duplicati_festivi_attesi = {(dt.date(2027, 1, 1), 'ALVIANO')}
+    if duplicati_festivi != duplicati_festivi_attesi:
+        errori.append(f"duplicati festivi inattesi: {sorted(duplicati_festivi)}")
+    else:
+        items = per_festivita[next(iter(duplicati_festivi_attesi))]
+        if {p['fonte'] for p in items} != {69, 70} or len(items) != 2:
+            errori.append('duplicato festivo 01/01/2027 ALVIANO non presente una volta per fonte')
+    if errori:
+        raise SystemExit('Validazione Alviano fallita:\n' + '\n'.join(errori))
+    note('alviano-et-altri',
+         'LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA '
+         'DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20. LA DOMENICA E IL NOTTURNO')
+    note('alviano-et-altri',
+         'FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20: '
+         'ATTIGLIANO, GIOVE E PENNA IN TEVERINA')
+    note('alviano-et-altri', 'FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20')
+    note('alviano-et-altri',
+         'Nei PDF il turno è indicato per località: ALVIANO = DEL CASTELLO; ATTIGLIANO = '
+         'LUPATTELLI; GIOVE = GALENICA DR. NICOLA JEVA; LUGNANO = FARMAPUBBLISANITARIA '
+         'LUGNANO IN TEVERINA; PENNA = SAN VALENTINO.')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'], p['tipo'])):
+        farmacia = {'nome': ALVIANO_FARMACIE[p['localita']]}
+        fonte = url(p['fonte'])
+        if p['tipo'] == 'settimanale':
+            add('alviano-et-altri', p['inizio'], p['fine'], 'settimanale', [farmacia],
+                orario=ALVIANO_ORARIO_SETTIMANALE, fonte=fonte, fine_inclusiva=False)
+        else:
+            add('alviano-et-altri', p['inizio'], p['inizio'], 'festivo', [farmacia],
+                orario=ALVIANO_ORARIO_FESTIVO, fonte=fonte, fine_inclusiva=True)
+    report(69, 'alviano_settimanale_ocr', sum(conteggi[69]), [])
+    report(70, 'alviano_settimanale_ocr', sum(conteggi[70]), [])
+    print(f"  Alviano e altri: {len(settimane)} settimane uniche, "
+          f"{len(per_festivita)} festività uniche; rotture rotazione {rotture}, "
+          f"duplicati {len(duplicati) + len(duplicati_festivi)}")
+
 # ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
@@ -1614,14 +1748,14 @@ def main():
     parse_acquasparta_settimanale_ocr()
     parse_arrone_settimanale_ocr()
     parse_baschi_settimanale_ocr()
+    parse_alviano_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(70,'alviano-et-altri'),
-                   (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
+    for i, amb in [(72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:
         parse_terni_rurale(i, amb)
     parse_distretto(0, 'assisi-et-altri', 2026, 'dic')

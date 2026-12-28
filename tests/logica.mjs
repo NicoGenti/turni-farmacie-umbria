@@ -195,6 +195,26 @@ test('Baschi e altri: ciclo settimanale senza festività inventate', () => {
     .every((t) => t.tipo === 'settimanale'))
 })
 
+test('Alviano e altri: ciclo, festività, duplicati e boundary verificato', () => {
+  const capodanno = turniPerGiorno(dataset, 'alviano-et-altri', '2027-01-01')
+  assert.deepEqual(Object.fromEntries(capodanno.map((t) => [t.tipo, t.farmacie[0].nome])), {
+    festivo: 'DEL CASTELLO',
+    settimanale: 'FARMAPUBBLISANITARIA LUGNANO IN TEVERINA',
+  })
+  const boundary = turniPerGiorno(dataset, 'alviano-et-altri', '2027-06-05')
+  assert.equal(boundary.length, 1)
+  assert.equal(boundary[0].tipo, 'settimanale')
+  assert.equal(boundary[0].inizio, '2027-06-05')
+  assert.equal(boundary[0].fine, '2027-06-12')
+  assert.equal(boundary[0].farmacie[0].nome, 'GALENICA DR. NICOLA JEVA')
+  assert.equal(turniPerGiorno(dataset, 'alviano-et-altri', '2027-06-03').length, 1)
+  assert.equal(turniPerGiorno(dataset, 'alviano-et-altri', '2028-01-08').length, 0)
+  const duplicati = dataset.turni.filter((t) => t.ambito === 'alviano-et-altri'
+    && ((t.tipo === 'settimanale' && t.inizio === '2026-12-26')
+      || (t.tipo === 'festivo' && t.inizio === '2027-01-01')))
+  assert.equal(duplicati.length, 2)
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

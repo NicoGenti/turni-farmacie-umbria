@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **11144**
+Record strutturati totali: **11206**
 
 ## Copertura per ambito
 
@@ -35,7 +35,7 @@ Record strutturati totali: **11144**
 | Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 126 | 2 |
 | Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco | strutturato | 127 | 2 |
 | Baschi · Guardea · Civitella del Lago · Montecchio · Morre | strutturato | 106 | 2 |
-| Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina | strutturato | 65 | 2 |
+| Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina | strutturato | 127 | 2 |
 | Fabro Scalo · Ficulle · Montegabbione · Monteleone d'Orvieto · Parrano | strutturato | 63 | 2 |
 | Collescipoli · Stroncone · Vasciano | strutturato | 116 | 2 |
 | Allerona · Castelgiorgio · Castelviscardo | strutturato | 55 | 2 |
@@ -83,13 +83,14 @@ Record strutturati totali: **11144**
 | 66 | TERNI | ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027 | arrone_settimanale_ocr | 66 | 0 |
 | 67 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2026 | baschi_settimanale_ocr | 53 | 0 |
 | 68 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027 | baschi_settimanale_ocr | 54 | 0 |
+| 69 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2026 | alviano_settimanale_ocr | 64 | 0 |
+| 70 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027 | alviano_settimanale_ocr | 65 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
 | 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
 | 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
 | 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
-| 70 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027 | terni_rurale | 65 | 4 |
 | 72 | TERNI | FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027 | terni_rurale | 63 | 2 |
 | 74 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2027 | terni_rurale | 116 | 0 |
 | 76 | TERNI | ALLERONA - CASTELGIORGIO - CASTELVISCARDO FINO AL 31/12/2027 | terni_rurale | 55 | 5 |
@@ -167,13 +168,6 @@ Record strutturati totali: **11144**
 - `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
 - `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
 - `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
-
-### File 70 — TERNI / ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027
-
-- `LUGNANO IN TEVERINA, PENNA IN TEVERINA`
-- `DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20.`
-- `FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20:`
-- `ATTIGLIANO, GIOVE e PENNA IN TEVERINA`
 
 ### File 72 — TERNI / FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027
 
@@ -410,6 +404,19 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Vocabolario chiuso: `BARTELLA` (Baschi), `TRIPPETTA` (Guardea), `SCUDERO` (Civitella del Lago), `PASSERI` (Montecchio) e `TROTTA` (Morre). La corrispondenza è confermata dall'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022 e dai siti/elenchi pubblici; Bartella risulta inoltre in turno nella settimana 10–17/01/2026, coerente col prospetto. Le fonti aggiuntive sono usate solo per il vocabolario.
 
 - La nota generale sulle aperture del sabato pomeriggio è conservata senza generare record giornalieri interpolati. Nel 2026 la stampa reca «FESTE APERTE», nel 2027 «FARMACIE APERTE»: nelle note è usata la forma normalizzata «FARMACIE APERTE», senza modificare alcun turno.
+
+
+### Alviano e altri — verifica OCR 2026–2027
+
+- **127 record unici**: 106 settimane e 21 festività. Le fonti producono 129 righe grezze (64 dalla 69 e 65 dalla 70). Sono deduplicate la settimana 26/12/2026–02/01/2027 LUGNANO e la festività 01/01/2027 ALVIANO, identiche nelle due fonti; per entrambe è conservato il riferimento alla fonte 70.
+
+- Le 106 settimane uniche sono continue dal 27/12/2025 al 08/01/2028 (fine esclusa), 742 giorni, con orario stampato 09:00–09:00 da sabato a sabato. Il ciclo `GIOVE → ATTIGLIANO → LUGNANO → PENNA → ALVIANO` non presenta deviazioni. Le 21 festività sono pubblicate nel singolo giorno indicato, 09:00–20:00 con fine inclusa, anche quando cade di sabato (26/12/2026): le date sono fedeli alla stampa, senza riclassificazioni.
+
+- Nel 2026 tutte le 53 righe settimanali e le 11 festive concordano tra OCR integrale a 300 dpi e blocchi ritagliati; nel 2027 tutte le 54 settimanali e le 11 festive concordano tra text layer, OCR integrale e blocchi. La lettura di bordo `03/06/2027–12/06/2027 GIOVE`, sostenuta da un solo canale, è stata esclusa: text layer, OCR integrale, blocco e zoom 3x confermano `05/06/2027–12/06/2027 GIOVE`. Nessun conflitto residuo nei dati pubblicati.
+
+- Vocabolario chiuso: `DEL CASTELLO` (Alviano), `LUPATTELLI` (Attigliano), `GALENICA DR. NICOLA JEVA` (Giove), `FARMAPUBBLISANITARIA LUGNANO IN TEVERINA` (Lugnano) e `SAN VALENTINO` (Penna). La corrispondenza è verificata con l'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022, il sito del Comune di Lugnano e fonti pubbliche delle farmacie. Per Giove la denominazione pubblica corrente include `JEVA`, presente nell'elenco come `FARMACIA JEVA`; per Penna è usato il nome della farmacia, non il cognome della titolare.
+
+- Le note su chiusura pomeridiana, domeniche, notturno e aperture del sabato sono conservate senza generare record giornalieri interpolati. Il turno settimanale resta distinto dalle assegnazioni festive stampate.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027
