@@ -78,7 +78,7 @@ AMBITI = [
     ('alviano-et-altri', 'Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina',
      ['Alviano','Attigliano','Giove','Lugnano in Teverina','Penna in Teverina'], 'TR', [(69,1),(70,1)]),
     ('fabro-et-altri', 'Fabro Scalo · Ficulle · Montegabbione · Monteleone d\'Orvieto · Parrano',
-     ['Fabro Scalo','Ficulle','Montegabbione','Monteleone d\'Orvieto','Parrano'], 'TR', [(71,0),(72,1)]),
+     ['Fabro Scalo','Ficulle','Montegabbione','Monteleone d\'Orvieto','Parrano'], 'TR', [(71,1),(72,1)]),
     ('collescipoli-et-altri', 'Collescipoli · Stroncone · Vasciano',
      ['Collescipoli','Stroncone','Vasciano'], 'TR', [(73,0),(74,1)]),
     ('allerona-et-altri', 'Allerona · Castelgiorgio · Castelviscardo',
@@ -567,6 +567,36 @@ lines.append('- Vocabolario chiuso: `DEL CASTELLO` (Alviano), `LUPATTELLI` (Atti
 lines.append('- Le note su chiusura pomeridiana, domeniche, notturno e aperture del sabato '
              'sono conservate senza generare record giornalieri interpolati. Il turno '
              'settimanale resta distinto dalle assegnazioni festive stampate.\n')
+lines.append('\n### Fabro e altri — verifica OCR 2026–2027\n')
+lines.append('- **149 record unici**: 105 settimane, 22 diurni festivi e 22 notturni. '
+             'Le 128 righe di staging (65 dalla 71 e 63 dalla 72) generano 151 assegnazioni, '
+             'perché ogni data festiva produce diurno e notturno. Il 01/01/2027 MONTEGABBIONE '
+             'è identico nelle due fonti: i due record duplicati sono pubblicati una sola volta, '
+             'con riferimento alla fonte 72. Non ci sono settimane duplicate.\n')
+lines.append('- Le 105 settimane sono continue dal 27/12/2025 al 01/01/2028 (fine esclusa), '
+             '735 giorni con ultimo giorno coperto 31/12/2027 e orario stampato 20:00–20:00. '
+             'Ogni festività è pubblicata con diurno 09:00–20:00 nel singolo giorno e notturno '
+             '20:00–09:00 fino al giorno successivo, con fine esclusa come negli altri ambiti.\n')
+lines.append('- La rotazione **non è ciclica**. Rispetto al ciclo iniziale `FABRO → FICULLE → '
+             'MONTELEONE → PARRANO → MONTEGABBIONE` si contano 58 cambi di sequenza, presenti '
+             'nelle letture concordanti e pubblicati come stampati. Il parser valida continuità '
+             'e profilo delle transizioni, senza normalizzare le inversioni.\n')
+lines.append('- Quattro intervalli stampati derogano al sabato–sabato di sette giorni: '
+             '08/08/2026–16/08/2026 MONTEGABBIONE (8 giorni), 16/08/2026–22/08/2026 PARRANO '
+             '(6), 27/11/2027–05/12/2027 FICULLE (8) e 05/12/2027–11/12/2027 MONTEGABBIONE (6). '
+             'Sono confermati da OCR integrale, blocchi, text layer dove presente e controllo '
+             'visivo mirato; sono mantenuti senza correzioni e la continuità non presenta gap.\n')
+lines.append('- Nel 2026 tutte le 53 righe settimanali e le 12 festive concordano tra OCR '
+             'integrale e blocchi; nel 2027 tutte le 52 settimanali e le 11 festive concordano '
+             'tra text layer, OCR integrale e blocchi. Il ritaglio parziale '
+             '`16/01/2026–17/01/2026 MONTELEONE`, a canale singolo, è escluso: i due canali '
+             'confermano `10/01/2026–17/01/2026 MONTELEONE`. Nessun conflitto residuo.\n')
+lines.append('- Vocabolario chiuso: `TEDESCHINI` (Fabro), `PROSPERINI` (Ficulle), `VALERI` '
+             '(Montegabbione), `TRIPPETTA` (Monteleone) e `COMUNALE` (Parrano), verificato '
+             'con l\'elenco ufficiale dell\'Ordine dei Farmacisti di Terni al 01/07/2022 e '
+             'fonti pubbliche dei Comuni/farmacie. `MONTELEONE` e `MONTELEONE D’ORVIETO` '
+             'sono normalizzati alla stessa località. Le note generali sono conservate senza '
+             'ulteriori record interpolati.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

@@ -245,6 +245,17 @@ try {
       && corpoAlviano.includes('09:00-20:00')
       && corpoAlviano.includes('09:00-09:00 (da sabato a sabato)'))
 
+  await page.selectOption('#ambito', 'fabro-et-altri')
+  await page.fill('#data', '2026-04-25')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoFabro = await page.locator('main').innerText()
+  check('Fabro 25/04/2026: settimanale Comunale e festivo diurno/notturno Prosperini',
+    corpoFabro.includes('Comunale') && corpoFabro.includes('Prosperini')
+      && corpoFabro.includes('Apertura festiva') && corpoFabro.includes('Turno notturno')
+      && corpoFabro.includes('Turno settimanale') && corpoFabro.includes('20:00-20:00')
+      && corpoFabro.includes('09:00-20:00') && corpoFabro.includes('20:00-09:00'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

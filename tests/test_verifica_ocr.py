@@ -1673,6 +1673,212 @@ class TestAlvianoDataset(unittest.TestCase):
         self.assertNotIn('_ __ ATTIGLIANO', nomi)
 
 
+class TestFabroStaging(unittest.TestCase):
+    MAPPING = {
+        'FABRO': 'TEDESCHINI',
+        'FICULLE': 'PROSPERINI',
+        'MONTEGABBIONE': 'VALERI',
+        'MONTELEONE': 'TRIPPETTA',
+        'PARRANO': 'COMUNALE',
+    }
+    CICLO = ['FABRO', 'FICULLE', 'MONTELEONE', 'PARRANO', 'MONTEGABBIONE']
+    ECCEZIONI = {
+        ('2026-08-08', '2026-08-16'): 'MONTEGABBIONE',
+        ('2026-08-16', '2026-08-22'): 'PARRANO',
+        ('2027-11-27', '2027-12-05'): 'FICULLE',
+        ('2027-12-05', '2027-12-11'): 'MONTEGABBIONE',
+    }
+    TRANSIZIONI = {
+        ('FABRO', 'FICULLE'): 19,
+        ('PARRANO', 'MONTELEONE'): 11,
+        ('MONTEGABBIONE', 'FABRO'): 10,
+        ('MONTELEONE', 'MONTEGABBIONE'): 10,
+        ('MONTEGABBIONE', 'PARRANO'): 9,
+        ('FICULLE', 'MONTELEONE'): 8,
+        ('FICULLE', 'PARRANO'): 6,
+        ('PARRANO', 'MONTEGABBIONE'): 5,
+        ('FICULLE', 'MONTEGABBIONE'): 5,
+        ('PARRANO', 'FABRO'): 5,
+        ('MONTELEONE', 'PARRANO'): 4,
+        ('MONTELEONE', 'FABRO'): 4,
+        ('FICULLE', 'FABRO'): 2,
+        ('FABRO', 'PARRANO'): 2,
+        ('MONTEGABBIONE', 'MONTELEONE'): 1,
+        ('MONTELEONE', 'FICULLE'): 1,
+        ('FABRO', 'MONTEGABBIONE'): 1,
+        ('MONTEGABBIONE', 'FICULLE'): 1,
+    }
+    FESTIVE = [
+        ('2026-01-01', 'FABRO', 71),
+        ('2026-01-06', 'FICULLE', 71),
+        ('2026-04-06', 'MONTEGABBIONE', 71),
+        ('2026-04-25', 'FICULLE', 71),
+        ('2026-05-01', 'PARRANO', 71),
+        ('2026-06-02', 'PARRANO', 71),
+        ('2026-08-15', 'MONTEGABBIONE', 71),
+        ('2026-11-01', 'MONTELEONE', 71),
+        ('2026-12-08', 'FABRO', 71),
+        ('2026-12-25', 'MONTELEONE', 71),
+        ('2026-12-26', 'MONTELEONE', 71),
+        ('2027-01-01', 'MONTEGABBIONE', 71),
+        ('2027-01-01', 'MONTEGABBIONE', 72),
+        ('2027-01-06', 'PARRANO', 72),
+        ('2027-03-29', 'FICULLE', 72),
+        ('2027-04-25', 'FABRO', 72),
+        ('2027-05-01', 'FABRO', 72),
+        ('2027-06-02', 'FICULLE', 72),
+        ('2027-10-04', 'MONTELEONE', 72),
+        ('2027-11-01', 'MONTEGABBIONE', 72),
+        ('2027-12-08', 'MONTEGABBIONE', 72),
+        ('2027-12-25', 'PARRANO', 72),
+        ('2028-01-01', 'MONTELEONE', 72),
+    ]
+
+    def test_csv_fabro_settimane_rotazione_ed_eccezioni(self):
+        from collections import Counter
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'fabro-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 128)
+        conteggi = Counter((int(r['fonte']), r['tipo']) for r in righe)
+        self.assertEqual(conteggi, {
+            (71, 'settimanale'): 53, (71, 'festivo'): 12,
+            (72, 'settimanale'): 52, (72, 'festivo'): 11,
+        })
+        per_settimana = {}
+        for r in righe:
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+            if r['tipo'] != 'settimanale':
+                continue
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            chiave = (r['inizio'], r['fine'])
+            if chiave in self.ECCEZIONI:
+                self.assertEqual(r['localita'], self.ECCEZIONI[chiave])
+            else:
+                self.assertEqual(inizio.weekday(), 5)
+                self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            per_settimana.setdefault(chiave, []).append(r)
+        self.assertEqual(len(per_settimana), 105)
+        self.assertTrue(all(len(items) == 1 for items in per_settimana.values()))
+        ordinate = sorted((items[0] for items in per_settimana.values()),
+                          key=lambda r: r['inizio'])
+        self.assertEqual(ordinate[0]['inizio'], '2025-12-27')
+        self.assertEqual(ordinate[-1]['fine'], '2028-01-01')
+        rotture = 0
+        for precedente, corrente in zip(ordinate, ordinate[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = self.CICLO[(self.CICLO.index(precedente['localita']) + 1) % 5]
+            if corrente['localita'] != attesa:
+                rotture += 1
+        self.assertEqual(rotture, 58)
+        transizioni = Counter((a['localita'], b['localita'])
+                              for a, b in zip(ordinate, ordinate[1:]))
+        self.assertEqual(dict(transizioni), self.TRANSIZIONI)
+        self.assertFalse(any(r['inizio'] == '2026-01-16' and r['tipo'] == 'settimanale'
+                             for r in righe))
+        boundary = [r for r in righe if r['inizio'] == '2026-01-10'
+                    and r['tipo'] == 'settimanale']
+        self.assertEqual(len(boundary), 1)
+        self.assertEqual(boundary[0]['fine'], '2026-01-17')
+        self.assertEqual(boundary[0]['localita'], 'MONTELEONE')
+
+    def test_csv_fabro_tutte_le_festivita_e_duplicato(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'fabro-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            festive = [r for r in csv.DictReader(f) if r['tipo'] == 'festivo']
+        attuali = sorted((r['inizio'], r['localita'], int(r['fonte'])) for r in festive)
+        self.assertEqual(attuali, sorted(self.FESTIVE))
+        self.assertEqual(len({(r['inizio'], r['localita']) for r in festive}), 22)
+        self.assertEqual(len({r['inizio'] for r in festive}), 22)
+        duplicato = [r for r in festive if r['inizio'] == '2027-01-01']
+        self.assertEqual(len(duplicato), 2)
+        self.assertEqual({int(r['fonte']) for r in duplicato}, {71, 72})
+        self.assertEqual({r['localita'] for r in duplicato}, {'MONTEGABBIONE'})
+        for r in festive:
+            self.assertEqual(dt.date.fromisoformat(r['fine']),
+                             dt.date.fromisoformat(r['inizio']) + dt.timedelta(days=1))
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+
+
+class TestFabroDataset(unittest.TestCase):
+    def test_copertura_orari_e_rotazione_non_ciclica_fabro(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'fabro-et-altri')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 149)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertIn('MONTELEONE = TRIPPETTA', ' '.join(ambito['note']))
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'fabro-et-altri']
+        self.assertEqual(len(turni), 149)
+        self.assertEqual(Counter(t['tipo'] for t in turni),
+                         {'settimanale': 105, 'festivo': 22, 'notturno': 22})
+        mapping = TestFabroStaging.MAPPING
+        self.assertEqual({t['farmacie'][0]['nome'] for t in turni}, set(mapping.values()))
+        settimanali = sorted((t for t in turni if t['tipo'] == 'settimanale'),
+                             key=lambda t: t['inizio'])
+        copertura = Counter()
+        for t in settimanali:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            chiave = (t['inizio'], t['fine'])
+            if chiave not in TestFabroStaging.ECCEZIONI:
+                self.assertEqual(inizio.weekday(), 5)
+                self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '20:00-20:00 (da sabato a sabato)')
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 735)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 27))
+        self.assertEqual(max(copertura), dt.date(2027, 12, 31))
+        for precedente, corrente in zip(settimanali, settimanali[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+        for t in (t for t in turni if t['tipo'] == 'festivo'):
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-20:00')
+        for t in (t for t in turni if t['tipo'] == 'notturno'):
+            self.assertEqual(dt.date.fromisoformat(t['fine']),
+                             dt.date.fromisoformat(t['inizio']) + dt.timedelta(days=1))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '20:00-09:00 (fino al giorno successivo)')
+
+    def test_duplicati_boundary_ed_eccezioni_fabro(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'fabro-et-altri')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'fabro-et-altri']
+        for inizio, fine, nome in (
+                ('2026-08-08', '2026-08-16', 'VALERI'),
+                ('2026-08-16', '2026-08-22', 'COMUNALE'),
+                ('2027-11-27', '2027-12-05', 'PROSPERINI'),
+                ('2027-12-05', '2027-12-11', 'VALERI')):
+            rows = [t for t in turni if t['tipo'] == 'settimanale' and t['inizio'] == inizio]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]['fine'], fine)
+            self.assertEqual(rows[0]['farmacie'][0]['nome'], nome)
+        self.assertFalse(any(t['tipo'] == 'settimanale' and t['inizio'] == '2026-01-16'
+                             for t in turni))
+        duplicato = [t for t in turni if t['inizio'] == '2027-01-01'
+                     and t['tipo'] in ('festivo', 'notturno')]
+        self.assertEqual(len(duplicato), 2)
+        self.assertEqual({t['tipo'] for t in duplicato}, {'festivo', 'notturno'})
+        self.assertEqual({t['farmacie'][0]['nome'] for t in duplicato}, {'VALERI'})
+        self.assertEqual({t['fonte'] for t in duplicato}, {ambito['fonti'][1]['url']})
+        nomi = {t['farmacie'][0]['nome'] for t in turni}
+        self.assertNotIn('FABRO ____', nomi)
+        self.assertNotIn('PARRANO ____', nomi)
+        self.assertNotIn('FICULLE __ _', nomi)
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {

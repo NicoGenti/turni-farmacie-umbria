@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **11206**
+Record strutturati totali: **11292**
 
 ## Copertura per ambito
 
@@ -36,7 +36,7 @@ Record strutturati totali: **11206**
 | Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco | strutturato | 127 | 2 |
 | Baschi · Guardea · Civitella del Lago · Montecchio · Morre | strutturato | 106 | 2 |
 | Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina | strutturato | 127 | 2 |
-| Fabro Scalo · Ficulle · Montegabbione · Monteleone d'Orvieto · Parrano | strutturato | 63 | 2 |
+| Fabro Scalo · Ficulle · Montegabbione · Monteleone d'Orvieto · Parrano | strutturato | 149 | 2 |
 | Collescipoli · Stroncone · Vasciano | strutturato | 116 | 2 |
 | Allerona · Castelgiorgio · Castelviscardo | strutturato | 55 | 2 |
 | Calvi dell'Umbria · Otricoli | strutturato | 24 | 2 |
@@ -85,13 +85,14 @@ Record strutturati totali: **11206**
 | 68 | TERNI | BASCHI - GUARDEA - CIVITELLA DEL LAGO - MONTECCHIO - MORRE FINO AL 31/12/2027 | baschi_settimanale_ocr | 54 | 0 |
 | 69 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2026 | alviano_settimanale_ocr | 64 | 0 |
 | 70 | TERNI | ALVIANO - ATTIGLIANO - GIOVE - LUGNANO IN TEVERINA - PENNA IN TEVERINA FINO AL 31/12/2027 | alviano_settimanale_ocr | 65 | 0 |
+| 71 | TERNI | FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2026 | fabro_settimanale_ocr | 77 | 0 |
+| 72 | TERNI | FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027 | fabro_settimanale_ocr | 74 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
 | 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
 | 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
 | 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
-| 72 | TERNI | FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027 | terni_rurale | 63 | 2 |
 | 74 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2027 | terni_rurale | 116 | 0 |
 | 76 | TERNI | ALLERONA - CASTELGIORGIO - CASTELVISCARDO FINO AL 31/12/2027 | terni_rurale | 55 | 5 |
 | 78 | TERNI | CALVI DELL'UMBRIA E OTRICOLI FINO AL 31/12/2027 | terni_rurale | 24 | 0 |
@@ -168,11 +169,6 @@ Record strutturati totali: **11206**
 - `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
 - `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
 - `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
-
-### File 72 — TERNI / FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027
-
-- `MONTEGABBIONE, MONTELEONE D’ORVIETO, PARRANO`
-- `DA SABATO ORE 20 AL SABATO SUCCESSIVO ORE 20`
 
 ### File 76 — TERNI / ALLERONA - CASTELGIORGIO - CASTELVISCARDO FINO AL 31/12/2027
 
@@ -417,6 +413,21 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Vocabolario chiuso: `DEL CASTELLO` (Alviano), `LUPATTELLI` (Attigliano), `GALENICA DR. NICOLA JEVA` (Giove), `FARMAPUBBLISANITARIA LUGNANO IN TEVERINA` (Lugnano) e `SAN VALENTINO` (Penna). La corrispondenza è verificata con l'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022, il sito del Comune di Lugnano e fonti pubbliche delle farmacie. Per Giove la denominazione pubblica corrente include `JEVA`, presente nell'elenco come `FARMACIA JEVA`; per Penna è usato il nome della farmacia, non il cognome della titolare.
 
 - Le note su chiusura pomeridiana, domeniche, notturno e aperture del sabato sono conservate senza generare record giornalieri interpolati. Il turno settimanale resta distinto dalle assegnazioni festive stampate.
+
+
+### Fabro e altri — verifica OCR 2026–2027
+
+- **149 record unici**: 105 settimane, 22 diurni festivi e 22 notturni. Le 128 righe di staging (65 dalla 71 e 63 dalla 72) generano 151 assegnazioni, perché ogni data festiva produce diurno e notturno. Il 01/01/2027 MONTEGABBIONE è identico nelle due fonti: i due record duplicati sono pubblicati una sola volta, con riferimento alla fonte 72. Non ci sono settimane duplicate.
+
+- Le 105 settimane sono continue dal 27/12/2025 al 01/01/2028 (fine esclusa), 735 giorni con ultimo giorno coperto 31/12/2027 e orario stampato 20:00–20:00. Ogni festività è pubblicata con diurno 09:00–20:00 nel singolo giorno e notturno 20:00–09:00 fino al giorno successivo, con fine esclusa come negli altri ambiti.
+
+- La rotazione **non è ciclica**. Rispetto al ciclo iniziale `FABRO → FICULLE → MONTELEONE → PARRANO → MONTEGABBIONE` si contano 58 cambi di sequenza, presenti nelle letture concordanti e pubblicati come stampati. Il parser valida continuità e profilo delle transizioni, senza normalizzare le inversioni.
+
+- Quattro intervalli stampati derogano al sabato–sabato di sette giorni: 08/08/2026–16/08/2026 MONTEGABBIONE (8 giorni), 16/08/2026–22/08/2026 PARRANO (6), 27/11/2027–05/12/2027 FICULLE (8) e 05/12/2027–11/12/2027 MONTEGABBIONE (6). Sono confermati da OCR integrale, blocchi, text layer dove presente e controllo visivo mirato; sono mantenuti senza correzioni e la continuità non presenta gap.
+
+- Nel 2026 tutte le 53 righe settimanali e le 12 festive concordano tra OCR integrale e blocchi; nel 2027 tutte le 52 settimanali e le 11 festive concordano tra text layer, OCR integrale e blocchi. Il ritaglio parziale `16/01/2026–17/01/2026 MONTELEONE`, a canale singolo, è escluso: i due canali confermano `10/01/2026–17/01/2026 MONTELEONE`. Nessun conflitto residuo.
+
+- Vocabolario chiuso: `TEDESCHINI` (Fabro), `PROSPERINI` (Ficulle), `VALERI` (Montegabbione), `TRIPPETTA` (Monteleone) e `COMUNALE` (Parrano), verificato con l'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022 e fonti pubbliche dei Comuni/farmacie. `MONTELEONE` e `MONTELEONE D’ORVIETO` sono normalizzati alla stessa località. Le note generali sono conservate senza ulteriori record interpolati.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027
