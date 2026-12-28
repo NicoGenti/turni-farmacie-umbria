@@ -131,6 +131,17 @@ try {
   check('Città di Castello zona sud: dati strutturati presenti',
     !corpoCittaDiCastelloSud.includes('Nessun turno in dati strutturati'))
 
+  // Gualdo Tadino 2027: diurno e notturno divergenti come nel PDF
+  await page.selectOption('#ambito', 'gualdo-tadino')
+  await page.fill('#data', '2027-12-24')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoGualdoTadino = await page.locator('main').innerText()
+  check('Gualdo Tadino 24/12/2027: diurno Capecci e notturno Comunale',
+    corpoGualdoTadino.includes('Capecci') && corpoGualdoTadino.includes('Comunale'))
+  check('Gualdo Tadino 24/12/2027: entrambi i turni presenti',
+    corpoGualdoTadino.includes('Turno diurno') && corpoGualdoTadino.includes('Turno notturno'))
+
   // San Terenziano: il turno settimanale è visibile anche di mercoledì
   await page.selectOption('#ambito', 'san-terenziano-et-altri')
   await page.fill('#data', '2027-07-07')

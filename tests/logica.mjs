@@ -82,6 +82,21 @@ test('Terni: festivo con farmacia in turno e in appoggio', () => {
   assert.equal(turni[0].farmacie[1].ruolo, 'appoggio')
 })
 
+test('Gualdo Tadino 2027: divergenze diurno/notturno fedeli al PDF', () => {
+  const attesi = {
+    '2027-01-05': ['CAPECI', 'COMUNALE'],
+    '2027-01-14': ['COMUNALE', 'CAPECI'],
+    '2027-12-24': ['CAPECI', 'COMUNALE'],
+    '2027-12-31': ['COMUNALE', 'CAPECI'],
+  }
+  for (const [iso, [diurno, notturno]] of Object.entries(attesi)) {
+    const turni = turniPerGiorno(dataset, 'gualdo-tadino', iso)
+    assert.equal(turni.length, 2, iso)
+    const perTipo = Object.fromEntries(turni.map((t) => [t.tipo, t.farmacie[0].nome]))
+    assert.deepEqual(perTipo, { diurno, notturno }, iso)
+  }
+})
+
 test('Gualdo Tadino: copertura di tutti i 365 giorni del 2026', () => {
   let coperti = 0
   for (let m = 0; m < 12; m++) {
