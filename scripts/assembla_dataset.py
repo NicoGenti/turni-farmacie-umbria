@@ -19,6 +19,8 @@ for i in (8, 11):
     LINKS[i]['comune_guess'] = "CITTA' DI CASTELLO URBANE"
 for i in (10, 13):
     LINKS[i]['comune_guess'] = "CITTA' DI CASTELLO ZONA NORD"
+for i in (9, 12):
+    LINKS[i]['comune_guess'] = "CITTA' DI CASTELLO ZONA SUD"
 for r in REPORT:
     r['ambito'] = LINKS[r['file']]['comune_guess']
 
@@ -41,7 +43,7 @@ AMBITI = [
     ('cerreto-scheggino-sellano', 'Cerreto di Spoleto · Scheggino · Sellano',
      ['Cerreto di Spoleto','Scheggino','Sellano'], 'PG', [(6,1),(7,1)]),
     ('citta-di-castello-urbane', 'Città di Castello — farmacie urbane', ['Città di Castello'], 'PG', [(8,1),(11,1)]),
-    ('citta-di-castello-sud', 'Città di Castello — zona sud', ['Città di Castello'], 'PG', [(9,0),(12,0)]),
+    ('citta-di-castello-sud', 'Città di Castello — zona sud', ['Città di Castello'], 'PG', [(9,1),(12,1)]),
     ('citta-di-castello-nord', 'Città di Castello — zona nord', ['Città di Castello'], 'PG', [(10,1),(13,1)]),
     ('fascia-appenninica', 'Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo)',
      ['Costacciaro','Fossato di Vico','Scheggia e Pascelupo','Sigillo'], 'PG', [(14,1),(15,1)]),
@@ -278,6 +280,33 @@ lines.append('- Nel 2027 il PDF stampa la forma breve `EREDI CRISTINI`, uniforma
              'alla ragione sociale `EREDI CRISTINI SNC` già stampata nel 2026 e '
              'verificata sul web. Varianti OCR documentate: TIFERNAITI→TIFERNATI e '
              'ROSAITI→ROSATI. Nessun notturno o valore è stato interpolato.\n')
+lines.append('\n### Città di Castello zona sud — verifica OCR 2026–2027\n')
+lines.append('- **730 giorni, 730 record diurni**, nessun notturno perché la colonna '
+             'non esiste nel PDF. Vocabolario chiuso di 4 farmacie: BONDI, CIMA, '
+             'PASCUCCI e TIFERNATI SRL N.3. Tutte le 730 celle DIURNO concordano tra '
+             'OCR integrale e blocchi mensili dopo la normalizzazione documentata; '
+             'anche tutti i 730 weekday di entrambi i canali corrispondono al calendario. '
+             'Nessuna data invalida o riga duplicata.\n')
+lines.append('- Rotazione settimanale non unica, validata nei tre segmenti effettivamente '
+             'stampati: dal 01/01 al 31/05/2026 `BONDI → CIMA → PASCUCCI → TIFERNATI '
+             'SRL N.3`, senza deviazioni; dal 01/06/2026 `BONDI → CIMA → TIFERNATI '
+             'SRL N.3 → PASCUCCI`; nel 2027 `BONDI → TIFERNATI SRL N.3 → CIMA → '
+             'PASCUCCI`. Le 10 deviazioni, tutte confermate da entrambi i canali, sono: '
+             '2026-12-26 TIFERNATI SRL N.3 (base PASCUCCI); 2027-03-29 base CIMA '
+             '(atteso TIFERNATI SRL N.3); 2027-04-05 base TIFERNATI SRL N.3 (atteso '
+             'PASCUCCI); 2027-04-12 base BONDI (atteso CIMA); 2027-04-19 base PASCUCCI '
+             '(atteso TIFERNATI SRL N.3); 2027-04-26 base TIFERNATI SRL N.3 (atteso '
+             'BONDI); 2027-08-09 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-16 '
+             'base BONDI (atteso CIMA); 2027-08-23 base CIMA (atteso TIFERNATI SRL N.3); '
+             '2027-12-25 CIMA (base PASCUCCI). Valori pubblicati come da fonte, senza '
+             'reimpostare il ciclo.\n')
+lines.append('- Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`, '
+             '`FARMACIA CIMA` e `FARMACIA PASCUCCI`, uniformate al vocabolario chiuso '
+             'usato nel 2026; TIFERNATI SRL N.3 è la ragione sociale stampata nel 2026 '
+             'e verificata sul web. Le letture SONDI, TIPERNATI e PASCUCO dell\'OCR '
+             'integrale sono errori di riconoscimento: zoom del vocabolario e canali '
+             'mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o '
+             'valore è stato interpolato.\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))

@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **9226**
+Record strutturati totali: **9956**
 
 ## Copertura per ambito
 
@@ -13,7 +13,7 @@ Record strutturati totali: **9226**
 | Cascia · Monteleone di Spoleto | strutturato | 2 | 2 |
 | Cerreto di Spoleto · Scheggino · Sellano | strutturato | 549 | 2 |
 | Città di Castello — farmacie urbane | strutturato | 954 | 2 |
-| Città di Castello — zona sud | solo_pdf | 0 | 2 |
+| Città di Castello — zona sud | strutturato | 730 | 2 |
 | Città di Castello — zona nord | strutturato | 730 | 2 |
 | Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | strutturato | 1460 | 2 |
 | Foligno | strutturato | 124 | 2 |
@@ -119,6 +119,8 @@ Record strutturati totali: **9226**
 | 11 | CITTA' DI CASTELLO URBANE | Farmacie urbane Città di Castello 2027 | citta_di_castello_urbane_ocr | 476 | 0 |
 | 10 | CITTA' DI CASTELLO ZONA NORD | Zona nord Città di Castello 2026 | citta_di_castello_nord_ocr | 365 | 0 |
 | 13 | CITTA' DI CASTELLO ZONA NORD | Zona nord Città di Castello 2027 | citta_di_castello_nord_ocr | 365 | 0 |
+| 09 | CITTA' DI CASTELLO ZONA SUD | Zona sud Città di Castello 2026 | citta_di_castello_sud_ocr | 365 | 0 |
+| 12 | CITTA' DI CASTELLO ZONA SUD | Zona sud Città di Castello 2027 | citta_di_castello_sud_ocr | 365 | 0 |
 
 ## Righe non parsate (da revisionare)
 
@@ -320,3 +322,12 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Rotazione settimanale `TIFERNATI SRL N.1 → ROSATI → EREDI CRISTINI SNC → EREDI POLVERINI`, con base dominante non ambigua in ogni settimana. Le 16 deviazioni, tutte confermate da almeno due canali, sono: 2026-01-01 EREDI CRISTINI SNC; 2026-01-06 TIFERNATI SRL N.1; 2026-04-06 EREDI POLVERINI; 2026-04-25 ROSATI; 2026-05-01 EREDI CRISTINI SNC; 2026-06-02 TIFERNATI SRL N.1; 2026-08-15 EREDI POLVERINI; 2026-12-25 EREDI CRISTINI SNC; 2026-12-26 TIFERNATI SRL N.1; 2027-01-01 EREDI POLVERINI; 2027-03-29 EREDI CRISTINI SNC; 2027-05-01 TIFERNATI SRL N.1; 2027-06-02 EREDI POLVERINI; 2027-10-04 ROSATI; 2027-11-01 EREDI CRISTINI SNC; 2027-12-08 TIFERNATI SRL N.1.
 
 - Nel 2027 il PDF stampa la forma breve `EREDI CRISTINI`, uniformata alla ragione sociale `EREDI CRISTINI SNC` già stampata nel 2026 e verificata sul web. Varianti OCR documentate: TIFERNAITI→TIFERNATI e ROSAITI→ROSATI. Nessun notturno o valore è stato interpolato.
+
+
+### Città di Castello zona sud — verifica OCR 2026–2027
+
+- **730 giorni, 730 record diurni**, nessun notturno perché la colonna non esiste nel PDF. Vocabolario chiuso di 4 farmacie: BONDI, CIMA, PASCUCCI e TIFERNATI SRL N.3. Tutte le 730 celle DIURNO concordano tra OCR integrale e blocchi mensili dopo la normalizzazione documentata; anche tutti i 730 weekday di entrambi i canali corrispondono al calendario. Nessuna data invalida o riga duplicata.
+
+- Rotazione settimanale non unica, validata nei tre segmenti effettivamente stampati: dal 01/01 al 31/05/2026 `BONDI → CIMA → PASCUCCI → TIFERNATI SRL N.3`, senza deviazioni; dal 01/06/2026 `BONDI → CIMA → TIFERNATI SRL N.3 → PASCUCCI`; nel 2027 `BONDI → TIFERNATI SRL N.3 → CIMA → PASCUCCI`. Le 10 deviazioni, tutte confermate da entrambi i canali, sono: 2026-12-26 TIFERNATI SRL N.3 (base PASCUCCI); 2027-03-29 base CIMA (atteso TIFERNATI SRL N.3); 2027-04-05 base TIFERNATI SRL N.3 (atteso PASCUCCI); 2027-04-12 base BONDI (atteso CIMA); 2027-04-19 base PASCUCCI (atteso TIFERNATI SRL N.3); 2027-04-26 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-09 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-16 base BONDI (atteso CIMA); 2027-08-23 base CIMA (atteso TIFERNATI SRL N.3); 2027-12-25 CIMA (base PASCUCCI). Valori pubblicati come da fonte, senza reimpostare il ciclo.
+
+- Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`, `FARMACIA CIMA` e `FARMACIA PASCUCCI`, uniformate al vocabolario chiuso usato nel 2026; TIFERNATI SRL N.3 è la ragione sociale stampata nel 2026 e verificata sul web. Le letture SONDI, TIPERNATI e PASCUCO dell'OCR integrale sono errori di riconoscimento: zoom del vocabolario e canali mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o valore è stato interpolato.
