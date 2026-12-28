@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   turniPerGiorno, raggruppaPerTipo, titleCase, mapsUrl, telUrl,
-  formattaData, toISO, oggiISO, TIPI,
+  formattaData, toISO, oggiISO, TIPI, etichettaBreve, statoDaUrl, urlPerStato,
 } from '../src/turni.js'
 import dataset from '../data/turni.json' with { type: 'json' }
 
@@ -357,4 +357,36 @@ test('TIPI: solo chiavi ASCII e ordine univoco', () => {
   const ordini = Object.values(TIPI).map((t) => t.ordine)
   assert.equal(new Set(ordini).size, ordini.length)
   for (const k of Object.keys(TIPI)) assert.match(k, /^[\x00-\x7F]+$/)
+})
+
+test('etichettaBreve: zone multi-comune compatte, nomi descrittivi intatti', () => {
+  const per = (id) => dataset.ambiti.find((a) => a.id === id)
+  assert.equal(etichettaBreve(per('assisi-et-altri')), 'Assisi +3')
+  assert.equal(etichettaBreve(per('bevagna')), 'Bevagna')
+  assert.equal(etichettaBreve(per('citta-di-castello-sud')), 'Città di Castello — zona sud')
+  assert.equal(etichettaBreve(per('fascia-appenninica')), 'Fascia Appenninica')
+  assert.equal(etichettaBreve(per('san-terenziano-et-altri')), 'San Terenziano +3')
+  for (const a of dataset.ambiti) {
+    assert.ok(etichettaBreve(a).length <= a.nome.length, `etichetta piu lunga del nome: ${a.id}`)
+  }
+})
+
+test('statoDaUrl: parametri validi, non validi e assenti', () => {
+  assert.deepEqual(statoDaUrl('?zona=narni&data=2026-05-09', dataset),
+    { ambitoId: 'narni', dataISO: '2026-05-09' })
+  assert.deepEqual(statoDaUrl('?zona=atlantide&data=2026-05-09', dataset),
+    { ambitoId: dataset.ambiti[0].id, dataISO: '2026-05-09' })
+  const dataInvalida = statoDaUrl('?zona=narni&data=2026-02-30', dataset)
+  assert.equal(dataInvalida.ambitoId, 'narni')
+  assert.match(dataInvalida.dataISO, /^\d{4}-\d{2}-\d{2}$/)
+  assert.equal(statoDaUrl('', dataset).ambitoId, dataset.ambiti[0].id)
+  const malevolo = statoDaUrl('?zona=<script>&data=" onmouseover="x', dataset)
+  assert.equal(malevolo.ambitoId, dataset.ambiti[0].id)
+  assert.match(malevolo.dataISO, /^\d{4}-\d{2}-\d{2}$/)
+})
+
+test('urlPerStato: round-trip con statoDaUrl', () => {
+  const stato = { ambitoId: 'narni', dataISO: '2026-05-09' }
+  assert.deepEqual(statoDaUrl(urlPerStato(stato.ambitoId, stato.dataISO), dataset), stato)
+  assert.equal(urlPerStato('narni', '2026-05-09'), '?zona=narni&data=2026-05-09')
 })

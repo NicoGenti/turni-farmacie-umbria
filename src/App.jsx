@@ -1,34 +1,81 @@
-import { useMemo, useState } from 'react'
-import dataset from '../data/turni.json'
+import { useEffect, useMemo, useState } from 'react'
 import SearchPanel from './components/SearchPanel.jsx'
 import Results from './components/Results.jsx'
 import Calendar from './components/Calendar.jsx'
 import AmbitoDetails from './components/AmbitoDetails.jsx'
-import { turniPerGiorno, oggiISO } from './turni.js'
+import { turniPerGiorno, statoDaUrl, urlPerStato } from './turni.js'
+
+function Header() {
+  return (
+    <header className="bg-brand-800 text-white">
+      <div className="mx-auto max-w-3xl px-4 py-6">
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-200">
+          Servizio di pubblica utilità · Dati Federfarma Umbria
+        </p>
+        <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Farmacie di turno in Umbria</h1>
+        <p className="mt-2 max-w-xl text-brand-50">
+          Scopri subito quale farmacia è aperta nel tuo comune, oggi o in un altro giorno.
+        </p>
+      </div>
+    </header>
+  )
+}
+
+function Caricamento() {
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-6">
+      <div role="status" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
+        <p className="font-semibold">Caricamento dei turni in corso…</p>
+        <div className="mt-4 space-y-3 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+          <div className="h-11 rounded-lg bg-gray-100" />
+          <div className="h-11 rounded-lg bg-gray-100" />
+          <div className="h-32 rounded-lg bg-gray-100" />
+        </div>
+      </div>
+    </main>
+  )
+}
 
 export default function App() {
-  const [ambitoId, setAmbitoId] = useState(dataset.ambiti[0].id)
-  const [dataISO, setDataISO] = useState(oggiISO())
+  const [dataset, setDataset] = useState(null)
+  const [ambitoId, setAmbitoId] = useState(null)
+  const [dataISO, setDataISO] = useState(null)
 
-  const ambito = dataset.ambiti.find((a) => a.id === ambitoId)
+  useEffect(() => {
+    let attivo = true
+    import('../data/turni.json').then((mod) => {
+      if (!attivo) return
+      const stato = statoDaUrl(window.location.search, mod.default)
+      setDataset(mod.default)
+      setAmbitoId(stato.ambitoId)
+      setDataISO(stato.dataISO)
+    })
+    return () => { attivo = false }
+  }, [])
+
+  useEffect(() => {
+    if (!dataset || !ambitoId || !dataISO) return
+    window.history.replaceState(null, '', urlPerStato(ambitoId, dataISO))
+  }, [dataset, ambitoId, dataISO])
+
+  const ambito = dataset?.ambiti.find((a) => a.id === ambitoId)
   const turni = useMemo(
-    () => turniPerGiorno(dataset, ambitoId, dataISO),
-    [ambitoId, dataISO],
+    () => (dataset && ambitoId && dataISO ? turniPerGiorno(dataset, ambitoId, dataISO) : []),
+    [dataset, ambitoId, dataISO],
   )
+
+  if (!dataset || !ambito || !dataISO) {
+    return (
+      <div className="min-h-screen">
+        <Header />
+        <Caricamento />
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen">
-      <header className="bg-brand-800 text-white">
-        <div className="mx-auto max-w-3xl px-4 py-6">
-          <p className="text-sm font-semibold uppercase tracking-wide text-brand-200">
-            Servizio di pubblica utilità · Dati Federfarma Umbria
-          </p>
-          <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Farmacie di turno in Umbria</h1>
-          <p className="mt-2 max-w-xl text-brand-50">
-            Scopri subito quale farmacia è aperta nel tuo comune, oggi o in un altro giorno.
-          </p>
-        </div>
-      </header>
+      <Header />
 
       <main className="mx-auto max-w-3xl px-4 py-6">
         <SearchPanel
@@ -53,13 +100,12 @@ export default function App() {
 
       <footer className="mt-10 border-t border-gray-200 bg-white">
         <div className="mx-auto max-w-3xl px-4 py-6 text-sm text-gray-600">
-          <p>{dataset.meta.disclaimer}</p>
-          <p className="mt-2">
-            Dati estratti dai PDF ufficiali del sito{' '}
+          <p>
+            Dati estratti automaticamente dai PDF ufficiali del sito{' '}
             <a className="font-semibold text-brand-800 underline" href={dataset.meta.fonte} target="_blank" rel="noreferrer">
               Federfarma Umbria
             </a>
-            {' '}(aggiornati al {dataset.meta.generatoIl}).
+            {' '}(aggiornati al {dataset.meta.generatoIl}): in caso di dubbio fa sempre fede il documento ufficiale.
             Per emergenze sanitarie chiama il <strong>118</strong>; per la guardia medica contatta il servizio del tuo ambito.
           </p>
         </div>

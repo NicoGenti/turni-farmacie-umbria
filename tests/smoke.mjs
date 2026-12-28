@@ -351,7 +351,21 @@ try {
   await listaSuggerimenti.first().click()
   await page.waitForTimeout(200)
   check('Ricerca: click sul suggerimento seleziona la zona',
-    (await page.locator('main').innerText()).includes('Zona selezionata:'))
+    (await page.locator('#risultati-titolo').innerText()).includes('Foligno'))
+  check('Ricerca: suggerimenti chiusi dopo la selezione',
+    await listaSuggerimenti.count() === 0)
+  check('Ricerca: campo comune svuotato dopo la selezione',
+    await page.locator('#comune').inputValue() === '')
+
+  // Deep linking: lo stato è nell'URL e un apertura diretta lo ripristina
+  check('Deep link: URL aggiornato con zona e data',
+    page.url().includes('zona=foligno') && /data=\d{4}-\d{2}-\d{2}/.test(page.url()))
+  const pageDeep = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await pageDeep.goto(`${BASE}/?zona=narni&data=2026-05-09`, { waitUntil: 'networkidle' })
+  const corpoDeep = await pageDeep.locator('main').innerText()
+  check('Deep link: apertura diretta ripristina zona e data',
+    corpoDeep.includes('Carducci') && corpoDeep.includes('9 maggio 2026'))
+  await pageDeep.close()
 
   // Sicurezza DOM: ogni link esterno ha rel=noreferrer
   const linkSenzaRel = await page.locator('a[target="_blank"]:not([rel*="noreferrer"])').count()
@@ -368,6 +382,9 @@ try {
   await page.screenshot({ path: '/tmp/turni/screenshot-mobile.png', fullPage: true })
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.waitForTimeout(200)
+  const larghezzaCella = await page.locator('div[role="group"][aria-label^="Giorni"] button').first()
+    .evaluate((el) => el.getBoundingClientRect().width)
+  check('Calendario desktop: celle non stirate (<= 56px)', larghezzaCella <= 56)
   await page.screenshot({ path: '/tmp/turni/screenshot-desktop.png', fullPage: true })
 
   await browser.close()
