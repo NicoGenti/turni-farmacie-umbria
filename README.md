@@ -62,7 +62,7 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 |---|---|
 | `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), equivalenza dei chunk con il dataset canonico, integrità, formattazione date, copertura annuale |
 | `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, fonti solo su host ufficiale, nessuna risorsa remota in `index.html`, scan dei segreti e di prompt injection |
-| `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
+| `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, suddivisione per anno oltre soglia, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
 | `tests/test_importa_turni.py` | Tool di import amministrato (issue #25): formati canonici JSON/CSV, migrazione ID, preview del diff, conferma atomica, concorrenza, idempotenza, ripristino, round-trip |
 | `tests/smoke.mjs` | Rendering mobile/desktop, flussi di ricerca, caricamento del solo chunk di zona, payload < 500 KB, stato `solo_pdf`, calendario, zero richieste esterne, zero errori JS |
@@ -72,7 +72,7 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 | File | Contenuto |
 |---|---|
 | `data/turni.json` | Dataset canonico: 36 ambiti, ~11.400 turni strutturati (ognuno con `id` UUID persistente e `annoRiferimento`), fonti PDF, note |
-| `data/indice.json`, `data/ambiti/` | Indice e chunk per zona generati da `scripts/dividi_dataset.py`; gitignored e rigenerati prima di dev, test e build |
+| `data/indice.json`, `data/ambiti/` | Indice e chunk per zona generati da `scripts/dividi_dataset.py` (le zone oltre 400 KB sono suddivise per anno); gitignored e rigenerati prima di dev, test e build |
 | `data/report.md` | Report di estrazione: copertura per ambito, righe non parsate, validazioni, correzioni di refusi delle fonti |
 | `data/importi/storico.json` | Storico degli import amministrati: file, hash SHA-256, conteggi e diff prima/dopo per record |
 | `scripts/` | Pipeline riproducibile di download ed estrazione dai PDF + tool CLI di import amministrato |
