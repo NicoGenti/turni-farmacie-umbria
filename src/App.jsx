@@ -57,6 +57,7 @@ export default function App() {
   const [errore, setErrore] = useState(false)
   const [erroreZona, setErroreZona] = useState(false)
   const [tentativo, setTentativo] = useState(0)
+  const [retryEsaurito, setRetryEsaurito] = useState(false)
   const focusIniziale = useRef(true)
   const dataset = useMemo(() => (
     indice && chunk?.ambitoId === ambitoId ? { ...indice, turni: chunk.turni } : null
@@ -80,11 +81,18 @@ export default function App() {
     if (!indice || !ambitoId) return
     let attivo = true
     setErroreZona(false)
-    import(`../data/ambiti/${ambitoId}.json`).then((mod) => {
-      if (attivo) setChunk({ ambitoId, turni: mod.default })
-    }).catch(() => {
-      if (attivo) setErroreZona(true)
-    })
+    setRetryEsaurito(false)
+    const ambito = indice.ambiti.find((a) => a.id === ambitoId)
+    const fileChunk = ambito?.chunk ?? [ambitoId]
+    Promise.all(fileChunk.map((nome) => import(`../data/ambiti/${nome}.json`)))
+      .then((mods) => {
+        if (attivo) setChunk({ ambitoId, turni: mods.flatMap((m) => m.default) })
+      })
+      .catch(() => {
+        if (!attivo) return
+        if (tentativo > 0) setRetryEsaurito(true)
+        setErroreZona(true)
+      })
     return () => { attivo = false }
   }, [indice, ambitoId, tentativo])
 
@@ -102,6 +110,12 @@ export default function App() {
     }
     document.getElementById('risultati-titolo')?.focus()
   }, [dataset, ambitoId, dataISO])
+
+  const selezionaAmbito = (id) => {
+    setTentativo(0)
+    setRetryEsaurito(false)
+    setAmbitoId(id)
+  }
 
   const ambito = indice?.ambiti.find((a) => a.id === ambitoId)
   const turni = useMemo(
@@ -141,7 +155,7 @@ export default function App() {
         <SearchPanel
           dataset={indice}
           ambitoId={ambitoId}
-          setAmbitoId={setAmbitoId}
+          setAmbitoId={selezionaAmbito}
           dataISO={dataISO}
           setDataISO={setDataISO}
         />
@@ -157,12 +171,21 @@ export default function App() {
             />
           </>
         ) : erroreZona ? (
-          <RetryAlert
-            messaggio="Controlla la connessione e riprova."
-            etichettaPulsante="Riprova"
-            onRetry={() => setTentativo((t) => t + 1)}
-            className="mt-6"
-          />
+          retryEsaurito ? (
+            <RetryAlert
+              messaggio="Ricarica la pagina per ottenere la versione più recente."
+              etichettaPulsante="Ricarica"
+              onRetry={() => window.location.reload()}
+              className="mt-6"
+            />
+          ) : (
+            <RetryAlert
+              messaggio="Controlla la connessione e riprova."
+              etichettaPulsante="Riprova"
+              onRetry={() => setTentativo((t) => t + 1)}
+              className="mt-6"
+            />
+          )
         ) : (
           <div className="mt-6">
             <Caricamento />

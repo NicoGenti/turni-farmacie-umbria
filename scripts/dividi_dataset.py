@@ -6,8 +6,10 @@ from collections import defaultdict
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
+SOGLIA_CHUNK_BYTE = 400_000
 
-def dividi_dataset(dataset, repo=REPO):
+
+def dividi_dataset(dataset, repo=REPO, soglia_chunk_byte=SOGLIA_CHUNK_BYTE):
     ids_ambiti = set()
     for ambito in dataset['ambiti']:
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ambito['id']):
@@ -23,17 +25,33 @@ def dividi_dataset(dataset, repo=REPO):
     ambiti_dir = os.path.join(data_dir, 'ambiti')
     os.makedirs(ambiti_dir, exist_ok=True)
 
-    with open(os.path.join(data_dir, 'indice.json'), 'w', encoding='utf-8') as f:
-        json.dump({'meta': dataset['meta'], 'ambiti': dataset['ambiti']},
-                  f, ensure_ascii=False, separators=(',', ':'))
-
     attesi = set()
+    ambiti_indice = []
     for ambito in dataset['ambiti']:
         turni = turni_per_ambito.get(ambito['id'], [])
-        nome = f"{ambito['id']}.json"
-        attesi.add(nome)
-        with open(os.path.join(ambiti_dir, nome), 'w', encoding='utf-8') as f:
-            json.dump(turni, f, ensure_ascii=False, separators=(',', ':'))
+        contenuto = json.dumps(turni, ensure_ascii=False, separators=(',', ':'))
+        if len(contenuto.encode('utf-8')) > soglia_chunk_byte:
+            per_anno = defaultdict(list)
+            for turno in turni:
+                per_anno[turno['annoRiferimento']].append(turno)
+            chunk = []
+            for anno in sorted(per_anno):
+                nome = f"{ambito['id']}-{anno}"
+                attesi.add(f"{nome}.json")
+                chunk.append(nome)
+                with open(os.path.join(ambiti_dir, f"{nome}.json"), 'w', encoding='utf-8') as f:
+                    json.dump(per_anno[anno], f, ensure_ascii=False, separators=(',', ':'))
+        else:
+            nome = ambito['id']
+            attesi.add(f"{nome}.json")
+            chunk = [nome]
+            with open(os.path.join(ambiti_dir, f"{nome}.json"), 'w', encoding='utf-8') as f:
+                f.write(contenuto)
+        ambiti_indice.append({**ambito, 'chunk': chunk})
+
+    with open(os.path.join(data_dir, 'indice.json'), 'w', encoding='utf-8') as f:
+        json.dump({'meta': dataset['meta'], 'ambiti': ambiti_indice},
+                  f, ensure_ascii=False, separators=(',', ':'))
 
     for nome in os.listdir(ambiti_dir):
         if nome.endswith('.json') and nome not in attesi:
