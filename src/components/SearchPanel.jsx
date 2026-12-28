@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { oggiISO, toISO, formattaData } from '../turni.js'
+import { oggiISO, toISO, etichettaBreve } from '../turni.js'
 
 function PinIcon() {
   return (
@@ -32,7 +32,8 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
 
   function selezionaAmbito(id) {
     setAmbitoId(id)
-    setSuggerimento(id)
+    setTestoComune('')
+    setSuggerimento(null)
   }
 
   function cercaComune(e) {
@@ -59,8 +60,6 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
     return toISO(d)
   }
 
-  const ambitoSel = dataset.ambiti.find((a) => a.id === ambitoId)
-
   return (
     <section aria-labelledby="ricerca-titolo" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
       <h2 id="ricerca-titolo" className="text-lg font-semibold">Cerca la farmacia aperta</h2>
@@ -76,7 +75,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
             value={testoComune}
             onChange={(e) => { setTestoComune(e.target.value); setSuggerimento(null) }}
             placeholder="Es. Foligno, Norcia, Orvieto…"
-            className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base"
+            className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base placeholder:text-gray-500"
           />
           <button type="submit" className="min-h-[44px] shrink-0 rounded-lg bg-brand-700 px-4 font-semibold text-white hover:bg-brand-800">
             Trova
@@ -112,7 +111,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
           {['PG', 'TR'].map((prov) => (
             <optgroup key={prov} label={prov === 'PG' ? 'Provincia di Perugia' : 'Provincia di Terni'}>
               {ambitPerProv(prov).map((a) => (
-                <option key={a.id} value={a.id}>{a.nome}</option>
+                <option key={a.id} value={a.id} title={a.nome}>{etichettaBreve(a)}</option>
               ))}
             </optgroup>
           ))}
@@ -149,12 +148,6 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
           className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base sm:w-auto"
         />
       </fieldset>
-
-      {ambitoSel && (
-        <p className="mt-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-900" role="status">
-          Zona selezionata: <strong>{ambitoSel.nome}</strong> · {formattaData(dataISO)}
-        </p>
-      )}
     </section>
   )
 }

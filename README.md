@@ -22,11 +22,14 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 - **Calendario mensile** con indicazione dei giorni coperti da dati strutturati
 - **Fonti ufficiali sempre accessibili**: ogni zona mostra i PDF Federfarma di riferimento
 - Ambiti non digitalizzati contrassegnati **`solo_pdf`**: l'app lo dichiara e rimanda al PDF, senza inventare dati
+- **Link condivisibili**: zona e data sono nell'URL (`?zona=…&data=…`) e un'apertura diretta ripristina la vista
 - Mobile-first, target touch ≥ 44 px, label e `aria-live` per screen reader
 
 ## Stack
 
-React 18 + Vite 5 + Tailwind CSS 3. Dataset statico in `data/turni.json` (importato nel bundle).
+React 18 + Vite 5 + Tailwind CSS 3. Dataset statico in `data/turni.json`, caricato all'avvio
+come **chunk separato** (import dinamico) con skeleton di caricamento: il bundle applicativo resta
+leggero e il dataset è cacheabile indipendentemente dal codice.
 Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessuna richiesta a servizi esterni a runtime.
 
 ## Avvio
@@ -98,8 +101,8 @@ invece di dati non affidabili. Dettagli in `data/report.md`.
 **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
 
 Al primo deploy il sito sarà pubblicato su `https://nicogenti.github.io/turni-farmacie-umbria/`.
-L'app è una SPA statica con asset relativi (`base: './'` in `vite.config.js`) e dataset incluso nel
-bundle: funziona tale e quale sotto il path del repository, senza alcuna configurazione aggiuntiva.
+L'app è una SPA statica con asset relativi (`base: './'` in `vite.config.js`) e dataset in chunk
+separato: funziona tale e quale sotto il path del repository, senza alcuna configurazione aggiuntiva.
 
 > **Attenzione**: il merge su `main` pubblica il sito **in modo pubblico**. Prima di pubblicare
 > verificare i dati contro i PDF ufficiali (vedi disclaimer sopra).
