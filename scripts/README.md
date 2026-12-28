@@ -117,14 +117,15 @@ fedele al PDF. Segmenti, ordini e deviazioni sono documentati in `data/report.md
 
 Le **rotture della rotazione** segnalate dal validatore non sono errori: segnalano
 deviazioni stampate nel PDF e non devono essere corrette automaticamente. Vanno
-pubblicate solo se confermate da almeno due canali; quelle di Gubbio, Umbertide e
-Città di Castello (urbane, zona nord e zona sud) 2026–2027 sono elencate in
-`data/report.md`.
+pubblicate solo se confermate da almeno due canali; quelle di Gubbio, Umbertide,
+San Terenziano e Città di Castello (urbane, zona nord e zona sud) 2026–2027 sono
+elencate in `data/report.md`.
 
 ### Stato degli ambiti `solo_pdf` (verifica 2026–2027)
 
 | Ambito | PDF | Struttura | Note per l'estrazione |
 |---|---|---|---|
+| San Terenziano · Gualdo Cattaneo · Bastardo · Giano | 2 | text layer + raster, turni «notturno e festivo» dal lunedì al lunedì | **estratto** (2026+2027), 79 turni settimanali consecutivi; 14 deviazioni confermate, intestazione 2025/2027 documentata |
 | Gubbio | 2 | vettorizzato ruotato, fam. ALL. A 12/70 | **estratto** (2026+2027), vocabolario 5 farmacie |
 | Umbertide | 2 | vettorizzato ruotato, stesso template | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 3 farmacie, rotazione settimanale, festa locale 08/09 |
 | Fascia Appenninica | 2 | vettorizzato ruotato, fam. ALL. A 11/70 | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 4 farmacie (RENZI, DI SIGILLO, CLEMENTI, DEL SAGITTARIO), rotazione settimanale non ciclica, 7 vigilia di festività con diurno≠notturno |
