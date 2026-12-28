@@ -67,7 +67,7 @@ AMBITI = [
     ('terni', 'Terni', ['Terni'], 'TR', [(53,1),(54,1)]),
     ('orvieto', 'Orvieto', ['Orvieto'], 'TR', [(55,1),(56,1)]),
     ('porano', 'Porano', ['Porano'], 'TR', [(57,1),(58,1)]),
-    ('narni', 'Narni', ['Narni'], 'TR', [(59,0),(60,1)]),
+    ('narni', 'Narni', ['Narni'], 'TR', [(59,1),(60,1)]),
     ('amelia', 'Amelia', ['Amelia'], 'TR', [(61,0),(62,1)]),
     ('acquasparta-et-altri', 'Acquasparta · Avigliano Umbro · Castel dell\'Aquila · Casteltodino · Montecastrilli · Sangemini',
      ['Acquasparta','Avigliano Umbro','Castel dell\'Aquila','Casteltodino','Montecastrilli','Sangemini'], 'TR', [(63,0),(64,1)]),
@@ -389,6 +389,41 @@ lines.append('- Vocabolario chiuso `DRAGONI`. Nei prospetti il campo della farma
              'Dragoni come unica farmacia del comune. Il nome è quindi normalizzato in '
              '`DRAGONI` per entrambi gli anni, senza modificare le date 2027; i documenti '
              'aggiuntivi sono usati solo per il vocabolario, non per importare turni.\n')
+lines.append('\n### Narni — verifica OCR 2026–2027\n')
+lines.append('- **227 record unici**: 105 turni settimanali, 99 seconde farmacie del '
+             'sabato e 23 assegnazioni festive. Le fonti producono 230 assegnazioni '
+             'grezze (114 dalla 59 e 116 dalla 60); sono eliminati tre duplicati identici '
+             'nella sovrapposizione: settimana 28/12/2026, sabato 02/01/2027 e festività '
+             '01/01/2027, conservando il riferimento alla fonte 60.\n')
+lines.append('- Le 105 settimane uniche sono continue dal 29/12/2025 al 03/01/2028 '
+             '(fine esclusa), 735 giorni senza rotture del ciclo `ALBERTI → COMUNALE → '
+             'CARDUCCI → PALLOTTA`. Anche ogni seconda farmacia del sabato è quella '
+             'successiva nel ciclo, senza deviazioni. Le sei celle del sabato vuote nel '
+             'PDF restano senza record diurno: 25/04/2026, 15/08/2026, 26/12/2026, '
+             '01/05/2027, 25/12/2027 e 01/01/2028.\n')
+lines.append('- Nel 2026 tutte le 53 righe settimanali e le 10 righe festive sono '
+             'confermate da OCR integrale e blocchi ritagliati. L\'unico conflitto nasce '
+             'da un bordo sovrapposto sulla riga 04/05/2026: OCR integrale, blocco '
+             'completo e zoom 3x esatto confermano settimanale CARDUCCI e sabato '
+             '09/05/2026 PALLOTTA. Nel 2027 tutte le 53 righe settimanali e le 12 righe '
+             'festive concordano tra text layer, OCR integrale e blocchi.\n')
+lines.append('- Le festività sono range dalle 08:30 del giorno indicato alle 08:30 del '
+             'giorno successivo, con fine esclusa. Il 03/05/2026 sono elencate CARDUCCI '
+             'e PALLOTTA; il 03/05/2027 ALBERTI e COMUNALE. La colonna aggiuntiva non '
+             'ha un\'etichetta di ruolo: sono pubblicate assegnazioni separate, senza '
+             'inventare turno/appoggio. La festività 01/01/2027 è duplicata nelle due '
+             'fonti e pubblicata una sola volta.\n')
+lines.append('- Il refuso della fonte 60 `DAL 20/12/2027 AL 27/01/2027` è corretto in '
+             '`AL 27/12/2027`: text layer, OCR, blocchi e zoom confermano la stampa '
+             'errata, mentre la riga successiva inizia il 27/12/2027 e termina il '
+             '03/01/2028. Il CSV conserva il valore grezzo e il record corregtto porta '
+             'la nota di correzione. Sono inoltre separati i nomi che il parser '
+             'precedente fondeva con date e seconde farmacie, il tipo settimanale non '
+             'è più notturno e le note sui servizi e sugli orari stagionali sono complete.\n')
+lines.append('- Vocabolario chiuso `ALBERTI`, `CARDUCCI`, `COMUNALE`, `PALLOTTA`, '
+             'confermato dalle lettere ufficiali USL Umbria 2 pubblicate '
+             'dall\'Ordine dei Farmacisti di Terni per entrambi gli anni e dai siti '
+             'istituzionali/elenchi delle farmacie di Narni.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

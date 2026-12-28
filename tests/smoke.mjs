@@ -168,6 +168,30 @@ try {
   check('Porano 17/01/2026: fine settimana esclusa e nessun dato interpolato',
     corpoPoranoFineEsclusa.includes('Nessun turno in dati strutturati'))
 
+  await page.selectOption('#ambito', 'narni')
+  await page.fill('#data', '2026-05-09')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoNarniSabato = await page.locator('main').innerText()
+  check('Narni 09/05/2026: settimanale Carducci e seconda farmacia Pallotta',
+    corpoNarniSabato.includes('Carducci') && corpoNarniSabato.includes('Pallotta')
+      && corpoNarniSabato.includes('Turno settimanale')
+      && corpoNarniSabato.includes('Turno diurno'))
+  await page.fill('#data', '2027-05-03')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoNarniFestivo = await page.locator('main').innerText()
+  check('Narni 03/05/2027: due farmacie festive separate e settimanale Carducci',
+    corpoNarniFestivo.includes('Alberti') && corpoNarniFestivo.includes('Comunale')
+      && corpoNarniFestivo.includes('Carducci')
+      && corpoNarniFestivo.includes('Apertura festiva'))
+  await page.fill('#data', '2027-12-25')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoNarniSabatoVuoto = await page.locator('main').innerText()
+  check('Narni 25/12/2027: cella seconda farmacia vuota non interpolata',
+    !corpoNarniSabatoVuoto.includes('Turno diurno'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

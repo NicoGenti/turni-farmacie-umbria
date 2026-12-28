@@ -451,6 +451,145 @@ def parse_porano_settimanale_ocr():
           f"{conteggi[57]} nel 2026 e {conteggi[58]} nel 2027")
 
 # ---------------------------------------------------------------------------
+NARNI_CICLO = ['ALBERTI', 'COMUNALE', 'CARDUCCI', 'PALLOTTA']
+NARNI_ORARIO_SETTIMANALE = '08:30-08:30 (da lunedì a lunedì)'
+NARNI_ORARIO_SABATO = '16:00-20:00 (2ª farmacia del sabato)'
+NARNI_ORARIO_FESTIVO = '08:30-08:30 (dalla festa infrasettimanale al giorno successivo)'
+NARNI_NOTA_DOPPIA = 'Il PDF elenca due farmacie nella stessa riga festiva, senza specificare ruoli.'
+
+def parse_narni_settimanale_ocr():
+    """File 59 e 60: turni settimanali, seconde farmacie del sabato e festività."""
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'narni.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {59: [0, 0, 0], 60: [0, 0, 0]}
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine_grezza = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo not in ('settimanale', 'festivo') or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        if r['farmacia'] not in NARNI_CICLO:
+            errori.append(f"{inizio}: farmacia fuori vocabolario: {r['farmacia']}")
+        fine, nota_correzione = correggi_range(fonte, inizio, fine_grezza)
+        sabato = None
+        if tipo == 'settimanale':
+            if inizio.weekday() != 0:
+                errori.append(f"{inizio}: inizio settimanale non di lunedì")
+            if fine != inizio + dt.timedelta(days=7):
+                errori.append(f"{inizio} → {fine}: settimana non di sette giorni")
+            if bool(r['data_sabato']) != bool(r['farmacia_sabato']):
+                errori.append(f"{inizio}: data e farmacia del sabato non accoppiate")
+            elif r['data_sabato']:
+                try:
+                    sabato = dt.date.fromisoformat(r['data_sabato'])
+                except ValueError:
+                    errori.append(f"{inizio}: data sabato non valida: {r['data_sabato']}")
+                if r['farmacia_sabato'] not in NARNI_CICLO:
+                    errori.append(f"{inizio}: farmacia del sabato fuori vocabolario")
+                if sabato and (sabato.weekday() != 5 or not inizio <= sabato < fine):
+                    errori.append(f"{sabato}: sabato fuori dalla settimana {inizio} → {fine}")
+            conteggi[fonte][0] += 1
+            if sabato:
+                conteggi[fonte][1] += 1
+        else:
+            if fine != inizio + dt.timedelta(days=1):
+                errori.append(f"{inizio} → {fine}: festività non fino al giorno successivo")
+            if r['data_sabato'] or r['farmacia_sabato']:
+                errori.append(f"{inizio}: campi del sabato in una riga festiva")
+            conteggi[fonte][2] += 1
+        preparate.append({'tipo': tipo, 'inizio': inizio, 'fine': fine,
+                          'farmacia': r['farmacia'], 'sabato': sabato,
+                          'farmacia_sabato': r['farmacia_sabato'], 'fonte': fonte,
+                          'nota_correzione': nota_correzione})
+    attesi = {59: (53, 50, 11), 60: (53, 50, 13)}
+    for fonte, valori_attesi in attesi.items():
+        if tuple(conteggi[fonte]) != valori_attesi:
+            errori.append(f"fonte {fonte}: conteggi {conteggi[fonte]}, attesi {valori_attesi}")
+    if len(righe) != 130:
+        errori.append(f"attese 130 righe sorgenti, lette {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Narni fallita:\n' + '\n'.join(errori))
+    uniche = {}
+    for p in (p for p in preparate if p['tipo'] == 'settimanale'):
+        precedente = uniche.get(p['inizio'])
+        if precedente and any(precedente[k] != p[k] for k in
+                              ('fine', 'farmacia', 'sabato', 'farmacia_sabato')):
+            errori.append(f"{p['inizio']}: sovrapposizione non identica tra le fonti")
+        uniche[p['inizio']] = p
+    settimane = sorted(uniche.values(), key=lambda p: p['inizio'])
+    if len(settimane) != 105:
+        errori.append(f"attese 105 settimane uniche, lette {len(settimane)}")
+    rotture = 0
+    rotture_sabato = 0
+    for i, p in enumerate(settimane):
+        if i:
+            precedente = settimane[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: settimana mancante")
+            attesa = NARNI_CICLO[(NARNI_CICLO.index(precedente['farmacia']) + 1) % 4]
+            if p['farmacia'] != attesa:
+                rotture += 1
+        if p['sabato']:
+            attesa_sabato = NARNI_CICLO[(NARNI_CICLO.index(p['farmacia']) + 1) % 4]
+            if p['farmacia_sabato'] != attesa_sabato:
+                rotture_sabato += 1
+    if settimane and (settimane[0]['inizio'] != dt.date(2025, 12, 29)
+                      or settimane[-1]['inizio'] != dt.date(2027, 12, 27)):
+        errori.append('estremi delle settimane non corretti')
+    festive = [p for p in preparate if p['tipo'] == 'festivo']
+    if len({(p['inizio'], p['farmacia']) for p in festive}) != 23:
+        errori.append('attese 23 assegnazioni festive uniche')
+    per_riga = {}
+    for p in festive:
+        chiave = (p['fonte'], p['inizio'])
+        per_riga[chiave] = per_riga.get(chiave, 0) + 1
+    doppie = {chiave for chiave, n in per_riga.items() if n > 1}
+    doppie_attese = {(59, dt.date(2026, 5, 3)), (60, dt.date(2027, 5, 3))}
+    if doppie != doppie_attese:
+        errori.append(f"righe festive doppie inattese: {sorted(doppie)}")
+    if errori:
+        raise SystemExit('Validazione Narni fallita:\n' + '\n'.join(errori))
+    note('narni',
+         'LA FARMACIA IN TURNO SETTIMANALE ASSICURA IL SERVIZIO DURANTE LA CHIUSURA '
+         'POMERIDIANA, IL SABATO POMERIGGIO, LA DOMENICA E LA REPERIBILITÀ NOTTURNA '
+         'SECONDO GLI ORARI STAGIONALI DI APERTURA E CHIUSURA')
+    note('narni', 'DALLE 8.30 DELLA FESTA INFRASETTIMANALE ALLE 8.30 DEL GIORNO SUCCESSIVO')
+    note('narni',
+         'Il 03/05/2026 e il 03/05/2027 il PDF elenca due farmacie nella riga festiva, '
+         'senza specificare ruoli: sono pubblicate come assegnazioni separate.')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'], p['tipo'])):
+        fonte = url(p['fonte'])
+        if p['tipo'] == 'settimanale':
+            add('narni', p['inizio'], p['fine'], 'settimanale',
+                [{'nome': p['farmacia']}], orario=NARNI_ORARIO_SETTIMANALE,
+                note=p['nota_correzione'], fonte=fonte, fine_inclusiva=False)
+            if p['sabato']:
+                add('narni', p['sabato'], p['sabato'], 'diurno',
+                    [{'nome': p['farmacia_sabato']}], orario=NARNI_ORARIO_SABATO,
+                    fonte=fonte, fine_inclusiva=True)
+        else:
+            nota = NARNI_NOTA_DOPPIA if (p['fonte'], p['inizio']) in doppie else ''
+            add('narni', p['inizio'], p['fine'], 'festivo',
+                [{'nome': p['farmacia']}], orario=NARNI_ORARIO_FESTIVO,
+                note=nota, fonte=fonte, fine_inclusiva=False)
+    report(59, 'narni_settimanale_ocr', sum(conteggi[59]), [])
+    report(60, 'narni_settimanale_ocr', sum(conteggi[60]), [])
+    print(f"  Narni: {len(settimane)} settimane, "
+          f"{sum(conteggi[f][1] for f in conteggi)} sabati grezzi, "
+          f"{len(festive)} festività grezze; rotture rotazione {rotture}, "
+          f"sabato {rotture_sabato}")
+
+# ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
     n0 = len(OUT_TURN); skipped = []
@@ -971,13 +1110,14 @@ def main():
          ['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'localita')
     parse_san_terenziano_settimanale_ocr()
     parse_porano_settimanale_ocr()
+    parse_narni_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(60,'narni'),(62,'amelia'),(64,'acquasparta-et-altri'),
+    for i, amb in [(62,'amelia'),(64,'acquasparta-et-altri'),
                    (66,'arrone-et-altri'),(68,'baschi-et-altri'),(70,'alviano-et-altri'),
                    (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:

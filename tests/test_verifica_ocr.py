@@ -815,6 +815,159 @@ class TestPoranoDataset(unittest.TestCase):
             self.assertNotIn(escluso, copertura)
 
 
+class TestNarniStaging(unittest.TestCase):
+    VOCAB = ['ALBERTI', 'COMUNALE', 'CARDUCCI', 'PALLOTTA']
+    SABATI_VUOTI = {
+        '2026-04-25', '2026-08-15', '2026-12-26',
+        '2027-05-01', '2027-12-25', '2028-01-01',
+    }
+
+    def test_csv_narni_calendario_rotazione_e_celle_vuote(self):
+        from collections import Counter
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'narni.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 130)
+        conteggi = Counter((int(r['fonte']), r['tipo']) for r in righe)
+        self.assertEqual(conteggi, {
+            (59, 'settimanale'): 53, (59, 'festivo'): 11,
+            (60, 'settimanale'): 53, (60, 'festivo'): 13,
+        })
+        sabati_fonte = Counter(int(r['fonte']) for r in righe if r['data_sabato'])
+        self.assertEqual(sabati_fonte, {59: 50, 60: 50})
+        uniche = {}
+        for r in righe:
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+            self.assertIn(r['farmacia'], self.VOCAB)
+            if r['tipo'] == 'festivo':
+                self.assertEqual(fine, inizio + dt.timedelta(days=1))
+                self.assertFalse(r['data_sabato'] or r['farmacia_sabato'])
+                continue
+            self.assertEqual(r['tipo'], 'settimanale')
+            self.assertEqual(inizio.weekday(), 0)
+            if fonte == 60 and inizio == dt.date(2027, 12, 20):
+                self.assertEqual(fine, dt.date(2027, 1, 27))
+                fine = dt.date(2027, 12, 27)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            valore = (fine, r['farmacia'], r['data_sabato'], r['farmacia_sabato'])
+            if inizio in uniche:
+                self.assertEqual(uniche[inizio], valore)
+            uniche[inizio] = valore
+            if r['data_sabato']:
+                sabato = dt.date.fromisoformat(r['data_sabato'])
+                self.assertEqual(sabato.weekday(), 5)
+                self.assertTrue(inizio <= sabato < fine)
+                self.assertIn(r['farmacia_sabato'], self.VOCAB)
+                attesa = self.VOCAB[(self.VOCAB.index(r['farmacia']) + 1) % 4]
+                self.assertEqual(r['farmacia_sabato'], attesa)
+            else:
+                self.assertFalse(r['farmacia_sabato'])
+        self.assertEqual(len(uniche), 105)
+        ordinate = sorted(uniche.items())
+        self.assertEqual(ordinate[0][0], dt.date(2025, 12, 29))
+        self.assertEqual(ordinate[-1][0], dt.date(2027, 12, 27))
+        for (_, prec), (inizio, corrente) in zip(ordinate, ordinate[1:]):
+            self.assertEqual(inizio, prec[0])
+            attesa = self.VOCAB[(self.VOCAB.index(prec[1]) + 1) % 4]
+            self.assertEqual(corrente[1], attesa)
+        sabati_presenti = {dt.date.fromisoformat(r['data_sabato'])
+                           for r in righe if r['data_sabato']}
+        self.assertEqual(len(sabati_presenti), 99)
+        tutti_sabati = {inizio + dt.timedelta(days=5) for inizio in uniche}
+        self.assertEqual({d.isoformat() for d in tutti_sabati - sabati_presenti},
+                         self.SABATI_VUOTI)
+        festive = [r for r in righe if r['tipo'] == 'festivo']
+        self.assertEqual(len(festive), 24)
+        self.assertEqual(len({(r['inizio'], r['farmacia']) for r in festive}), 23)
+        self.assertEqual(len({r['inizio'] for r in festive}), 21)
+        per_data = {}
+        for r in festive:
+            per_data.setdefault(r['inizio'], set()).add(r['farmacia'])
+        self.assertEqual(per_data['2026-05-03'], {'CARDUCCI', 'PALLOTTA'})
+        self.assertEqual(per_data['2027-05-03'], {'ALBERTI', 'COMUNALE'})
+        self.assertEqual(sum(r['inizio'] == '2027-01-01' and r['farmacia'] == 'PALLOTTA'
+                             for r in festive), 2)
+
+
+class TestNarniDataset(unittest.TestCase):
+    def test_copertura_e_tipi_narni(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'narni')
+        self.assertEqual(ambito['recordStrutturati'], 227)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        note = ' '.join(ambito['note'])
+        self.assertIn('ORARI STAGIONALI DI APERTURA E CHIUSURA', note)
+        self.assertIn('ALLE 8.30 DEL GIORNO SUCCESSIVO', note)
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'narni']
+        self.assertEqual(len(turni), 227)
+        self.assertEqual(Counter(t['tipo'] for t in turni),
+                         {'settimanale': 105, 'diurno': 99, 'festivo': 23})
+        self.assertTrue(all(len(t['farmacie']) == 1 for t in turni))
+        self.assertTrue({t['farmacie'][0]['nome'] for t in turni} <= set(TestNarniStaging.VOCAB))
+        settimanali = sorted((t for t in turni if t['tipo'] == 'settimanale'),
+                             key=lambda t: t['inizio'])
+        copertura = Counter()
+        for t in settimanali:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(inizio.weekday(), 0)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '08:30-08:30 (da lunedì a lunedì)')
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 735)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 29))
+        self.assertEqual(max(copertura), dt.date(2028, 1, 2))
+        sabati = [t for t in turni if t['tipo'] == 'diurno']
+        self.assertEqual(len({t['inizio'] for t in sabati}), 99)
+        for t in sabati:
+            data = dt.date.fromisoformat(t['inizio'])
+            self.assertEqual(data.weekday(), 5)
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '16:00-20:00 (2ª farmacia del sabato)')
+        date_sabato = {t['inizio'] for t in sabati}
+        self.assertTrue(TestNarniStaging.SABATI_VUOTI.isdisjoint(date_sabato))
+        festive = [t for t in turni if t['tipo'] == 'festivo']
+        for t in festive:
+            self.assertEqual(dt.date.fromisoformat(t['fine']),
+                             dt.date.fromisoformat(t['inizio']) + dt.timedelta(days=1))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'],
+                             '08:30-08:30 (dalla festa infrasettimanale al giorno successivo)')
+
+    def test_casi_limite_narni(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'narni']
+        per_chiave = {(t['inizio'], t['tipo'], t['farmacie'][0]['nome']): t for t in turni}
+        conflitto = per_chiave[('2026-05-04', 'settimanale', 'CARDUCCI')]
+        self.assertEqual(conflitto['fine'], '2026-05-11')
+        self.assertIn(('2026-05-09', 'diurno', 'PALLOTTA'), per_chiave)
+        correzione = per_chiave[('2027-12-20', 'settimanale', 'PALLOTTA')]
+        self.assertEqual(correzione['fine'], '2027-12-27')
+        self.assertIn('Fine corretta', correzione['note'])
+        for data, nome in (('2026-05-03', 'CARDUCCI'), ('2026-05-03', 'PALLOTTA'),
+                           ('2027-05-03', 'ALBERTI'), ('2027-05-03', 'COMUNALE')):
+            record = per_chiave[(data, 'festivo', nome)]
+            self.assertIn('senza specificare ruoli', record['note'])
+        fonte_2027 = next(a for a in dataset['ambiti'] if a['id'] == 'narni')['fonti'][1]['url']
+        for chiave in (('2026-12-28', 'settimanale', 'ALBERTI'),
+                       ('2027-01-02', 'diurno', 'COMUNALE'),
+                       ('2027-01-01', 'festivo', 'PALLOTTA')):
+            self.assertEqual(per_chiave[chiave]['fonte'], fonte_2027)
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {
