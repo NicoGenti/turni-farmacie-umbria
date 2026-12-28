@@ -19,10 +19,10 @@ function CalendarIcon() {
 
 export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, setDataISO }) {
   const [testoComune, setTestoComune] = useState('')
-  const [suggerimento, setSuggerimento] = useState(null)
+  const [nessunRisultato, setNessunRisultato] = useState(false)
   const [indiceAttivo, setIndiceAttivo] = useState(-1)
   const [listaAperta, setListaAperta] = useState(false)
-  const [aperto, setAperto] = useState(() => (
+  const [pannelloAperto, setPannelloAperto] = useState(() => (
     typeof window.matchMedia === 'function'
       ? window.matchMedia('(min-width: 640px)').matches
       : true
@@ -42,7 +42,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
   function selezionaAmbito(id) {
     setAmbitoId(id)
     setTestoComune('')
-    setSuggerimento(null)
+    setNessunRisultato(false)
     setIndiceAttivo(-1)
     setListaAperta(false)
   }
@@ -56,7 +56,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
       a.comuni.some((c) => c.toLowerCase().includes(q)) || a.nome.toLowerCase().includes(q))
     if (trovato) selezionaAmbito(trovato.id)
     else {
-      setSuggerimento('nessuno')
+      setNessunRisultato(true)
       setListaAperta(false)
       setIndiceAttivo(-1)
     }
@@ -102,14 +102,14 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
     <section aria-labelledby="ricerca-titolo" className="rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line sm:p-card-lg">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="ricerca-titolo" className="text-lg font-semibold">Cerca la farmacia aperta</h2>
-        <button type="button" onClick={() => setAperto((v) => !v)}
-          aria-expanded={aperto} aria-controls="pannello-ricerca"
+        <button type="button" onClick={() => setPannelloAperto((v) => !v)}
+          aria-expanded={pannelloAperto} aria-controls="pannello-ricerca"
           className="min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold text-action-strong hover:bg-action-subtle">
-          {aperto ? 'Riduci' : 'Modifica'}
+          {pannelloAperto ? 'Riduci' : 'Modifica'}
         </button>
       </div>
 
-      {!aperto && ambito && (
+      {!pannelloAperto && ambito && (
         <p className="mt-1 text-sm text-content-subtle">
           <span className="font-semibold">{etichettaBreve(ambito)}</span>
           {' · '}
@@ -117,7 +117,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
         </p>
       )}
 
-      {aperto && (
+      {pannelloAperto && (
         <div id="pannello-ricerca">
           <form onSubmit={cercaComune} className="mt-4">
             <label htmlFor="comune" className="block text-sm font-semibold">
@@ -137,7 +137,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
                 value={testoComune}
                 onChange={(e) => {
                   setTestoComune(e.target.value)
-                  setSuggerimento(null)
+                  setNessunRisultato(false)
                   setIndiceAttivo(-1)
                   setListaAperta(true)
                 }}
@@ -177,7 +177,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
                 ))}
               </ul>
             )}
-            {suggerimento === 'nessuno' && (
+            {nessunRisultato && (
               <p role="status" className="mt-2 text-sm text-danger-content">
                 Nessun comune trovato. Prova con il nome della zona dall’elenco qui sotto.
               </p>

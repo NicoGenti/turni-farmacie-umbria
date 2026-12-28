@@ -56,15 +56,14 @@ function FarmCard({ farmacia, turno, ambitoNome }) {
   )
 }
 
-function Condividi({ ambito, dataISO }) {
+function Condividi({ titolo }) {
   const [esito, setEsito] = useState('')
 
   async function condividi() {
     const url = window.location.href
-    const title = `Farmacie di turno — ${ambito.nome}, ${formattaData(dataISO)}`
     if (navigator.share) {
       try {
-        await navigator.share({ title, url })
+        await navigator.share({ title: titolo, url })
         return
       } catch (err) {
         if (err && err.name === 'AbortError') return
@@ -102,7 +101,7 @@ export default function Results({ dataset, ambito, dataISO, turni }) {
           </h2>
           <p className="mt-0.5 text-content-subtle">{formattaData(dataISO)}</p>
         </div>
-        <Condividi ambito={ambito} dataISO={dataISO} />
+        <Condividi titolo={`Farmacie di turno — ${ambito.nome}, ${formattaData(dataISO)}`} />
       </div>
 
       <div aria-live="polite" className="mt-4">
