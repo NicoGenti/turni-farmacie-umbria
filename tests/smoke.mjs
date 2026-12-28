@@ -367,6 +367,14 @@ try {
     corpoDeep.includes('Carducci') && corpoDeep.includes('9 maggio 2026'))
   await pageDeep.close()
 
+  // Caricamento dataset: un errore di rete mostra un messaggio, non uno skeleton eterno
+  const pageErr = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await pageErr.route('**/turni-*.js', (route) => route.abort())
+  await pageErr.goto(BASE, { waitUntil: 'networkidle' })
+  check('Caricamento: errore di rete mostra messaggio di errore',
+    (await pageErr.locator('main').innerText()).includes('Impossibile caricare'))
+  await pageErr.close()
+
   // Sicurezza DOM: ogni link esterno ha rel=noreferrer
   const linkSenzaRel = await page.locator('a[target="_blank"]:not([rel*="noreferrer"])').count()
   check('DOM: nessun link _blank senza rel=noreferrer', linkSenzaRel === 0)
