@@ -3,6 +3,19 @@ import { turniPerGiorno, toISO, oggiISO } from '../turni.js'
 
 const GIORNI_SETTIMANA = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
 
+function dataDomani() {
+  const d = new Date()
+  d.setDate(d.getDate() + 1)
+  return toISO(d)
+}
+
+function dataProssimoSabato() {
+  const d = new Date()
+  const giorniAlSabato = (6 - d.getDay() + 7) % 7 || 7
+  d.setDate(d.getDate() + giorniAlSabato)
+  return toISO(d)
+}
+
 export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
   const [meseVisible, setMeseVisible] = useState(() => dataISO.slice(0, 7))
 
@@ -42,6 +55,34 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
           <span className="min-w-calendar-month text-center text-sm font-semibold capitalize">{etichettaMese}</span>
           <button type="button" onClick={() => spostaMese(1)} aria-label="Mese successivo"
             className="min-h-touch min-w-touch rounded-lg border border-line-strong text-lg hover:bg-surface-subtle">›</button>
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-end gap-2" role="group" aria-label="Scorciatoie data">
+        {[
+          { etichetta: 'Oggi', iso: oggiISO() },
+          { etichetta: 'Domani', iso: dataDomani() },
+          { etichetta: 'Prossimo sabato', iso: dataProssimoSabato() },
+        ].map(({ etichetta, iso }) => (
+          <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
+            aria-pressed={dataISO === iso}
+            className={`min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold ${
+              dataISO === iso
+                ? 'bg-action text-content-inverse hover:bg-action-strong'
+                : 'text-action-strong hover:bg-action-subtle'
+            }`}>
+            {etichetta}
+          </button>
+        ))}
+        <div className="flex items-center gap-2">
+          <label htmlFor="data" className="text-sm font-medium">o scegli una data</label>
+          <input
+            id="data"
+            type="date"
+            value={dataISO}
+            onChange={(e) => { if (e.target.value) setDataISO(e.target.value) }}
+            className="min-h-touch rounded-lg border border-line-strong px-3 text-base sm:w-auto"
+          />
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { oggiISO, toISO, etichettaBreve, formattaData } from '../turni.js'
+import { etichettaBreve, formattaData } from '../turni.js'
 
 function PinIcon() {
   return (
@@ -9,15 +9,7 @@ function PinIcon() {
   )
 }
 
-function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden="true">
-      <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm10 8a1 1 0 100-2 1 1 0 000 2zM5 8a1 1 0 000 2h2a1 1 0 100-2H5z" clipRule="evenodd" />
-    </svg>
-  )
-}
-
-export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, setDataISO }) {
+export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO }) {
   const [testoComune, setTestoComune] = useState('')
   const [nessunRisultato, setNessunRisultato] = useState(false)
   const [indiceAttivo, setIndiceAttivo] = useState(-1)
@@ -104,19 +96,6 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
       if (e.key === 'ArrowDown') return (attuale + 1) % suggerimenti.length
       return attuale <= 0 ? suggerimenti.length - 1 : attuale - 1
     })
-  }
-
-  function dataDomani() {
-    const d = new Date()
-    d.setDate(d.getDate() + 1)
-    return toISO(d)
-  }
-
-  function dataProssimoSabato() {
-    const d = new Date()
-    const giorniAlSabato = (6 - d.getDay() + 7) % 7 || 7
-    d.setDate(d.getDate() + giorniAlSabato)
-    return toISO(d)
   }
 
   return (
@@ -220,36 +199,6 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
             </select>
           </div>
 
-          <fieldset className="mt-4">
-            <legend className="block text-sm font-semibold">
-              <span className="inline-flex items-center gap-1.5"><CalendarIcon /> Quando</span>
-            </legend>
-            <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label="Scorciatoie data">
-              {[
-                { etichetta: 'Oggi', iso: oggiISO() },
-                { etichetta: 'Domani', iso: dataDomani() },
-                { etichetta: 'Prossimo sabato', iso: dataProssimoSabato() },
-              ].map(({ etichetta, iso }) => (
-                <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
-                  aria-pressed={dataISO === iso}
-                  className={`min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold ${
-                    dataISO === iso
-                      ? 'bg-action text-content-inverse hover:bg-action-strong'
-                      : 'text-action-strong hover:bg-action-subtle'
-                  }`}>
-                  {etichetta}
-                </button>
-              ))}
-            </div>
-            <label htmlFor="data" className="mt-3 block text-sm font-medium">o scegli una data</label>
-            <input
-              id="data"
-              type="date"
-              value={dataISO}
-              onChange={(e) => { if (e.target.value) setDataISO(e.target.value) }}
-              className="mt-1.5 min-h-touch w-full rounded-lg border border-line-strong px-3 text-base sm:w-auto"
-            />
-          </fieldset>
         </div>
       )}
     </section>

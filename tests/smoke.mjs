@@ -230,7 +230,6 @@ try {
     payloadCambioZona > 0 && payloadCambioZona < MAX_PAYLOAD)
   check('Focus: il cambio zona sposta il focus ai risultati',
     await page.evaluate(() => document.activeElement?.id === 'risultati-titolo'))
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -271,7 +270,6 @@ try {
   // Gubbio: dati strutturati estratti con OCR assistito dai PDF scannerizzati
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'gubbio')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -282,7 +280,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'umbertide')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -294,7 +291,6 @@ try {
   // Fascia Appenninica: dati strutturati estratti con OCR assistito
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'fascia-appenninica')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -305,7 +301,6 @@ try {
     corpoFasciaAppenninica.match(/Del Sagittario/g)?.length >= 2)
 
   // Fascia Appenninica 24/12/2026: vigilia di Natale, diurno e notturno divergenti
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-12-24')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -317,7 +312,6 @@ try {
   // Città di Castello urbane: dati strutturati estratti con OCR assistito
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'citta-di-castello-urbane')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -330,7 +324,6 @@ try {
   // Città di Castello zona nord: solo diurno, senza notturni inventati
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'citta-di-castello-nord')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-03-30')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -341,7 +334,6 @@ try {
   // Città di Castello zona sud: solo diurno, deviazioni stampate mantenute
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'citta-di-castello-sud')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-12-25')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -354,7 +346,6 @@ try {
   // Gualdo Tadino 2027: diurno e notturno divergenti come nel PDF
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'gualdo-tadino')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-12-24')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -367,7 +358,6 @@ try {
   // San Terenziano: il turno settimanale è visibile anche di mercoledì
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'san-terenziano-et-altri')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-07-07')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -380,14 +370,12 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'porano')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-01-14')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoPorano = await page.locator('main').innerText()
   check('Porano 14/01/2026: turno settimanale Dragoni',
     corpoPorano.includes('Dragoni') && corpoPorano.includes('Turno settimanale'))
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-01-17')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -398,7 +386,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'narni')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-05-09')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -407,7 +394,6 @@ try {
     corpoNarniSabato.includes('Carducci') && corpoNarniSabato.includes('Pallotta')
       && corpoNarniSabato.includes('Turno settimanale')
       && corpoNarniSabato.includes('Turno diurno'))
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-05-03')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -416,7 +402,6 @@ try {
     corpoNarniFestivo.includes('Alberti') && corpoNarniFestivo.includes('Comunale')
       && corpoNarniFestivo.includes('Carducci')
       && corpoNarniFestivo.includes('Apertura festiva'))
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-12-25')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -426,7 +411,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'amelia')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-01-06')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -438,7 +422,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'acquasparta-et-altri')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-01-01')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -451,7 +434,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'arrone-et-altri')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-04-25')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -463,7 +445,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'baschi-et-altri')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-01-01')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -475,7 +456,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'alviano-et-altri')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-01-01')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -489,7 +469,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'fabro-et-altri')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-04-25')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -502,7 +481,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'collescipoli-et-altri')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2027-06-02')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -533,7 +511,6 @@ try {
 
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'orvieto')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2025-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -563,7 +540,6 @@ try {
   check('Area risultati aria-live', await page.locator('[aria-live="polite"]').count() === 1)
 
   // Regressione fix 4: svuotare il campo data non deve crashare la vista
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '')
   await page.waitForTimeout(300)
   check('Data vuota: nessun crash', await page.locator('h1').isVisible()
@@ -629,7 +605,6 @@ try {
   await pageDesktop.close()
 
   // Issue #28 — fix 2: il calendario segue la data selezionata via input
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-03-15')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
@@ -642,7 +617,6 @@ try {
   // Issue #28 — fix 3: la scorciatoia attiva è evidenziata e marcata
   check('Scorciatoie: nessuna attiva con data libera',
     await page.locator('button[aria-pressed="true"]:has-text("Oggi")').count() === 0)
-  await apriPannelloSeChiuso(page)
   await page.click('button:has-text("Oggi")')
   await page.waitForTimeout(200)
   check('Scorciatoie: Oggi attivo dopo il click',
@@ -767,7 +741,6 @@ try {
   // Screenshot per revisione visiva
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'foligno')
-  await apriPannelloSeChiuso(page)
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
