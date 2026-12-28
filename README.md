@@ -19,7 +19,8 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 - **Data libera** con scorciatoie *Oggi / Domani / Prossimo sabato*
 - **Card farmacia** con orario, indirizzo, pulsante **Chiama** (`tel:`) e **Indicazioni stradali** (Maps)
 - Distinzione tra **turno diurno, notturno, festivo, reperibilità, farmacie in appoggio**
-- **Calendario mensile** con indicazione dei giorni coperti da dati strutturati
+- **Calendario mensile** con numero dei turni visibile, indicatori non affidati al solo colore e label accessibili
+- **Web app manifest** con icone locali e theme color per l'aggiunta alla schermata Home
 - **Fonti ufficiali sempre accessibili**: ogni zona mostra i PDF Federfarma di riferimento
 - Ambiti non digitalizzati contrassegnati **`solo_pdf`**: l'app lo dichiara e rimanda al PDF, senza inventare dati
 - **Link condivisibili**: zona e data sono nell'URL (`?zona=…&data=…`) e un'apertura diretta ripristina la vista
@@ -35,6 +36,13 @@ sviluppo, test e build, `scripts/dividi_dataset.py` genera l'indice `data/indice
 per zona in `data/ambiti/` (file generati, non committati). All'avvio l'app scarica solo indice e
 zona selezionata, con skeleton di caricamento e nessuna richiesta esterna a runtime.
 Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessuna richiesta a servizi esterni a runtime.
+
+## Design system
+
+La direzione «civic minimal», i token semantici colore/tipografia/spazi e gli anti-pattern sono
+documentati in [`design-system/turni-farmacie/MASTER.md`](design-system/turni-farmacie/MASTER.md).
+I valori CSS sono in `src/index.css` e le utility Tailwind in `tailwind.config.js`; i componenti
+usano token come `bg-surface`, `text-content`, `bg-action` e `p-card` invece di classi raw.
 
 ## Avvio
 

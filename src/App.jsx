@@ -8,14 +8,14 @@ import { leggiUltimaZona, salvaUltimaZona } from './storage.js'
 
 function Header() {
   return (
-    <header className="bg-brand-800 text-white">
-      <div className="mx-auto max-w-3xl px-4 py-4 sm:py-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-200">
+    <header className="bg-action-strong text-content-inverse">
+      <div className="mx-auto max-w-3xl px-gutter py-gutter sm:py-section">
+        <p className="text-sm font-semibold uppercase tracking-wide text-action-soft">
           <span className="sm:hidden">Dati Federfarma Umbria</span>
           <span className="hidden sm:inline">Servizio di pubblica utilità · Dati Federfarma Umbria</span>
         </p>
         <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Farmacie di turno in Umbria</h1>
-        <p className="mt-2 max-w-xl text-brand-50">
+        <p className="mt-2 max-w-xl text-action-subtle">
           Scopri subito quale farmacia è aperta nel tuo comune, oggi o in un altro giorno.
         </p>
       </div>
@@ -25,12 +25,12 @@ function Header() {
 
 function Caricamento() {
   return (
-    <div role="status" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
+    <div role="status" className="rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line sm:p-card-lg">
       <p className="font-semibold">Caricamento dei turni in corso…</p>
       <div className="mt-4 space-y-3 animate-pulse motion-reduce:animate-none" aria-hidden="true">
-        <div className="h-11 rounded-lg bg-gray-100" />
-        <div className="h-11 rounded-lg bg-gray-100" />
-        <div className="h-32 rounded-lg bg-gray-100" />
+        <div className="h-11 rounded-lg bg-surface-muted" />
+        <div className="h-11 rounded-lg bg-surface-muted" />
+        <div className="h-32 rounded-lg bg-surface-muted" />
       </div>
     </div>
   )
@@ -38,14 +38,14 @@ function Caricamento() {
 
 function ErroreCaricamento() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6">
-      <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6">
-        <p className="font-semibold text-amber-900">Impossibile caricare i dati dei turni.</p>
-        <p className="mt-1 text-sm text-amber-900">
+    <main className="mx-auto max-w-3xl px-gutter py-section">
+      <div role="alert" className="rounded-2xl border border-warning bg-warning-subtle p-card sm:p-card-lg">
+        <p className="font-semibold text-warning-content">Impossibile caricare i dati dei turni.</p>
+        <p className="mt-1 text-sm text-warning-content">
           Controlla la connessione e ricarica la pagina.
         </p>
         <button type="button" onClick={() => window.location.reload()}
-          className="mt-3 min-h-[44px] rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">
+          className="mt-3 min-h-touch rounded-lg bg-action px-4 py-2 text-sm font-semibold text-content-inverse hover:bg-action-strong">
           Ricarica
         </button>
       </div>
@@ -126,7 +126,7 @@ export default function App() {
     return (
       <div className="min-h-screen">
         <Header />
-        <main className="mx-auto max-w-3xl px-4 py-6">
+        <main className="mx-auto max-w-3xl px-gutter py-section">
           <Caricamento />
         </main>
       </div>
@@ -136,12 +136,12 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <a href="#risultati-titolo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-brand-800 focus:shadow-lg">
+        className="sr-only focus:not-sr-only focus:fixed focus:left-gutter focus:top-gutter focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:font-semibold focus:text-action-strong focus:shadow-lg">
         Vai ai risultati
       </a>
       <Header />
 
-      <main className="mx-auto max-w-3xl px-4 py-6">
+      <main className="mx-auto max-w-3xl px-gutter py-section">
         <SearchPanel
           dataset={indice}
           ambitoId={ambitoId}
@@ -161,13 +161,13 @@ export default function App() {
             />
           </>
         ) : erroreZona ? (
-          <div role="alert" className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6">
-            <p className="font-semibold text-amber-900">Impossibile caricare i dati dei turni.</p>
-            <p className="mt-1 text-sm text-amber-900">
+          <div role="alert" className="mt-6 rounded-2xl border border-warning bg-warning-subtle p-card sm:p-card-lg">
+            <p className="font-semibold text-warning-content">Impossibile caricare i dati dei turni.</p>
+            <p className="mt-1 text-sm text-warning-content">
               Controlla la connessione e riprova.
             </p>
             <button type="button" onClick={() => setTentativo((t) => t + 1)}
-              className="mt-3 min-h-[44px] rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">
+              className="mt-3 min-h-touch rounded-lg bg-action px-4 py-2 text-sm font-semibold text-content-inverse hover:bg-action-strong">
               Riprova
             </button>
           </div>
@@ -180,11 +180,11 @@ export default function App() {
         <AmbitoDetails ambito={ambito} />
       </main>
 
-      <footer className="mt-10 border-t border-gray-200 bg-white">
-        <div className="mx-auto max-w-3xl px-4 py-6 text-sm text-gray-600">
+      <footer className="mt-10 border-t border-line bg-surface">
+        <div className="mx-auto max-w-3xl px-gutter py-section text-sm text-content-subtle">
           <p>
             Dati estratti automaticamente dai PDF ufficiali del sito{' '}
-            <a className="font-semibold text-brand-800 underline" href={indice.meta.fonte} target="_blank" rel="noreferrer">
+            <a className="font-semibold text-action-strong underline" href={indice.meta.fonte} target="_blank" rel="noreferrer">
               Federfarma Umbria
             </a>
             {' '}(aggiornati al {indice.meta.generatoIl}): in caso di dubbio fa sempre fede il documento ufficiale.

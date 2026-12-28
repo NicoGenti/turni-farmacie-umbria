@@ -19,36 +19,36 @@ function PhoneIcon() {
 
 function FarmCard({ farmacia, turno, ambitoNome }) {
   return (
-    <li className="rounded-xl border border-gray-200 bg-white p-4">
+    <li className="rounded-xl border border-line bg-surface p-card-sm">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h4 className="text-base font-semibold leading-snug">{titleCase(farmacia.nome)}</h4>
         {farmacia.ruolo && (
           <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${
-            farmacia.ruolo === 'appoggio' ? 'bg-amber-100 text-amber-900' : 'bg-brand-100 text-brand-900'}`}>
+            farmacia.ruolo === 'appoggio' ? 'bg-warning-muted text-warning-content' : 'bg-action-muted text-action-emphasis'}`}>
             {farmacia.ruolo === 'appoggio' ? 'In appoggio' : 'In turno'}
           </span>
         )}
       </div>
 
       {turno.orario && (
-        <p className="mt-2 flex items-center gap-1.5 text-sm text-gray-700">
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-content-muted">
           <ClockIcon /> <span><span className="font-medium">Orario:</span> {turno.orario}</span>
         </p>
       )}
       {farmacia.indirizzo && (
-        <p className="mt-1 text-sm text-gray-700">{farmacia.indirizzo}</p>
+        <p className="mt-1 text-sm text-content-muted">{farmacia.indirizzo}</p>
       )}
-      {turno.note && <p className="mt-1 text-sm text-gray-600">{turno.note}</p>}
+      {turno.note && <p className="mt-1 text-sm text-content-subtle">{turno.note}</p>}
 
       <div className="mt-3 flex flex-wrap gap-2">
         {farmacia.telefono && (
           <a href={telUrl(farmacia.telefono)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-800">
+            className="inline-flex min-h-touch items-center gap-1.5 rounded-lg bg-action px-3 py-2 text-sm font-semibold text-content-inverse hover:bg-action-strong">
             <PhoneIcon /> Chiama {farmacia.telefono}
           </a>
         )}
         <a href={mapsUrl(farmacia, ambitoNome)} target="_blank" rel="noreferrer"
-          className="inline-flex min-h-[44px] items-center rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
+          className="inline-flex min-h-touch items-center rounded-lg border border-action px-3 py-2 text-sm font-semibold text-action-strong hover:bg-action-subtle">
           Indicazioni stradali
         </a>
       </div>
@@ -82,7 +82,7 @@ function Condividi({ ambito, dataISO }) {
   return (
     <>
       <button type="button" onClick={condividi}
-        className="inline-flex min-h-[44px] items-center rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
+        className="inline-flex min-h-touch items-center rounded-lg border border-action px-3 py-2 text-sm font-semibold text-action-strong hover:bg-action-subtle">
         {esito || 'Condividi'}
       </button>
       <span role="status" className="sr-only">{esito}</span>
@@ -100,16 +100,16 @@ export default function Results({ dataset, ambito, dataISO, turni }) {
           <h2 id="risultati-titolo" tabIndex={-1} className="text-xl font-bold leading-snug">
             {ambito.nome}
           </h2>
-          <p className="mt-0.5 text-gray-700">{formattaData(dataISO)}</p>
+          <p className="mt-0.5 text-content-muted">{formattaData(dataISO)}</p>
         </div>
         <Condividi ambito={ambito} dataISO={dataISO} />
       </div>
 
       <div aria-live="polite" className="mt-4">
         {turni.length === 0 && (
-          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
-            <p className="font-semibold text-amber-900">Nessun turno in dati strutturati per questa data.</p>
-            <p className="mt-1 text-sm text-amber-900">
+          <div className="rounded-xl border border-warning bg-warning-subtle p-card-sm">
+            <p className="font-semibold text-warning-content">Nessun turno in dati strutturati per questa data.</p>
+            <p className="mt-1 text-sm text-warning-content">
               {ambito.stato === 'solo_pdf'
                 ? 'Per questa zona non sono disponibili turni in dati strutturati. Apri il documento ufficiale qui sotto e verifica se contiene il dettaglio del turno.'
                 : 'Il turno potrebbe non essere ancora stato digitalizzato oppure la data è fuori dal periodo pubblicato. Controlla il PDF ufficiale qui sotto: fa sempre fede il documento Federfarma.'}
@@ -119,15 +119,15 @@ export default function Results({ dataset, ambito, dataISO, turni }) {
 
         {gruppi.map(([tipo, lista]) => (
           <div key={tipo} className="mb-5">
-            <h3 className="flex items-center gap-2 text-base font-bold text-brand-900">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-brand-600" aria-hidden="true" />
+            <h3 className="flex items-center gap-2 text-base font-bold text-action-emphasis">
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-action-accent" aria-hidden="true" />
               {TIPI[tipo]?.etichetta ?? tipo}
-              <span className="text-sm font-normal text-gray-600">
+              <span className="text-sm font-normal text-content-subtle">
                 ({lista.length} {lista.length === 1 ? 'farmacia' : 'farmacie'})
               </span>
             </h3>
             {lista[0].orario && (
-              <p className="mt-0.5 text-sm text-gray-600">{lista[0].orario}</p>
+              <p className="mt-0.5 text-sm text-content-subtle">{lista[0].orario}</p>
             )}
             <ul className="mt-2 grid gap-3 sm:grid-cols-2">
               {lista.map((t, i) =>

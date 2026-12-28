@@ -33,23 +33,23 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
   const oggi = oggiISO()
 
   return (
-    <section aria-labelledby="calendario-titolo" className="mx-[-1rem] mt-6 rounded-2xl bg-white p-2 shadow-sm ring-1 ring-black/5 sm:mx-0 sm:p-5">
+    <section aria-labelledby="calendario-titolo" className="-mx-gutter mt-6 rounded-2xl bg-surface p-2 shadow-sm ring-1 ring-line sm:mx-0 sm:p-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="calendario-titolo" className="text-lg font-semibold">Calendario dei turni</h2>
         <div className="flex items-center gap-1">
           <button type="button" onClick={() => spostaMese(-1)} aria-label="Mese precedente"
-            className="min-h-[44px] min-w-[44px] rounded-lg border border-gray-300 text-lg hover:bg-gray-50">‹</button>
-          <span className="min-w-[9rem] text-center text-sm font-semibold capitalize">{etichettaMese}</span>
+            className="min-h-touch min-w-touch rounded-lg border border-line-strong text-lg hover:bg-surface-subtle">‹</button>
+          <span className="min-w-calendar-month text-center text-sm font-semibold capitalize">{etichettaMese}</span>
           <button type="button" onClick={() => spostaMese(1)} aria-label="Mese successivo"
-            className="min-h-[44px] min-w-[44px] rounded-lg border border-gray-300 text-lg hover:bg-gray-50">›</button>
+            className="min-h-touch min-w-touch rounded-lg border border-line-strong text-lg hover:bg-surface-subtle">›</button>
         </div>
       </div>
 
       <div className="mx-auto max-w-sm">
-        <div className="mt-3 grid grid-cols-[repeat(7,minmax(44px,1fr))] gap-0 text-center text-sm font-semibold text-gray-600 sm:gap-1" aria-hidden="true">
+        <div className="mt-3 grid grid-cols-calendar gap-0 text-center text-sm font-semibold text-content-subtle sm:gap-1" aria-hidden="true">
           {GIORNI_SETTIMANA.map((g) => <div key={g}>{g}</div>)}
         </div>
-        <div className="mt-1 grid grid-cols-[repeat(7,minmax(44px,1fr))] gap-0 sm:gap-1" role="group" aria-label={`Giorni di ${etichettaMese}`}>
+        <div className="mt-1 grid grid-cols-calendar gap-0 sm:gap-1" role="group" aria-label={`Giorni di ${etichettaMese}`}>
           {celle.map((c, i) => c === null ? <div key={`v${i}`} /> : (
             <button
               key={c.iso}
@@ -57,26 +57,28 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
               onClick={() => setDataISO(c.iso)}
               aria-pressed={c.iso === dataISO}
               aria-label={`${c.giorno}: ${c.n === 0 ? 'nessun dato strutturato' : `${c.n} turni`}`}
-              className={`flex min-h-[44px] min-w-[44px] flex-col items-center justify-center rounded-lg border text-sm ${
+              className={`flex min-h-touch min-w-touch flex-col items-center justify-center rounded-lg border text-sm ${
                 c.iso === dataISO
-                  ? 'border-brand-700 bg-brand-700 font-bold text-white'
+                  ? 'border-action bg-action font-bold text-content-inverse'
                   : c.iso === oggi
-                    ? 'border-brand-500 bg-brand-50 font-semibold'
-                    : 'border-gray-200 hover:bg-gray-50'
+                    ? 'border-action-accent bg-action-subtle font-semibold'
+                    : 'border-line hover:bg-surface-subtle'
               }`}
             >
               <span>{c.giorno}</span>
-              {c.n > 0 ? (
-                <span className={`mt-0.5 h-1.5 w-1.5 rounded-full ${c.iso === dataISO ? 'bg-white' : 'bg-brand-600'}`} aria-hidden="true" />
-              ) : (
-                <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-gray-200" aria-hidden="true" />
-              )}
+              <span className="mt-0.5 flex items-center gap-1 text-sm font-bold leading-none" aria-hidden="true">
+                <span className={`h-1.5 w-1.5 rounded-full ${
+                  c.iso === dataISO ? 'bg-surface' : c.n > 0 ? 'bg-action-accent' : 'bg-line-strong'
+                }`} />
+                <span>{c.n > 0 ? c.n : '—'}</span>
+              </span>
             </button>
           ))}
         </div>
       </div>
-      <p className="mt-2 text-xs text-gray-600">
-        Il punto verde indica i giorni con dati strutturati. Seleziona un giorno per vedere le farmacie.
+      <p className="mt-2 text-xs text-content-subtle">
+        Il numero accanto al punto indica quanti turni sono disponibili; — indica nessun dato strutturato.
+        Seleziona un giorno per vedere le farmacie.
       </p>
     </section>
   )
