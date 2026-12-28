@@ -137,8 +137,8 @@ try {
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoGualdoTadino = await page.locator('main').innerText()
-  check('Gualdo Tadino 24/12/2027: diurno Capecci e notturno Comunale',
-    corpoGualdoTadino.includes('Capecci') && corpoGualdoTadino.includes('Comunale'))
+  check('Gualdo Tadino 24/12/2027: diurno Capeci e notturno Comunale',
+    corpoGualdoTadino.includes('Capeci') && corpoGualdoTadino.includes('Comunale'))
   check('Gualdo Tadino 24/12/2027: entrambi i turni presenti',
     corpoGualdoTadino.includes('Turno diurno') && corpoGualdoTadino.includes('Turno notturno'))
 
