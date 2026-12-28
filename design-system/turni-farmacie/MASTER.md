@@ -76,6 +76,7 @@ Nessuna richiesta a font provider esterni. Il font di fallback è di sistema.
 
 | Token | Mobile | Desktop ≥ 640 px | Utility | Uso |
 |---|---:|---:|---|---|
+| `--font-family-body` | Source Sans 3 | Source Sans 3 | `font-sans` | Font dell'app, fallback di sistema |
 | `--font-size-caption` | 14 px | 14 px | `text-xs` | Legenda del calendario |
 | `--font-size-small` | 15 px | 16 px | `text-sm` | Metadati, badge, azioni |
 | `--font-size-body` | 17 px | 18 px | `text-base` e body | Testo corrente |
