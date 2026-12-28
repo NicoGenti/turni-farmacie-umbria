@@ -477,5 +477,80 @@ class TestCittaDiCastelloUrbaneDataset(unittest.TestCase):
             self.assertEqual(per_giorno[iso]['diurno'], per_giorno[iso]['notturno'], iso)
 
 
+class TestCittaDiCastelloNordStaging(unittest.TestCase):
+    VOCAB = ['TIFERNATI SRL N.1', 'ROSATI', 'EREDI CRISTINI SNC', 'EREDI POLVERINI']
+    ROTAZIONE = VOCAB
+    DEVIAZIONI = {
+        '2026-01-01', '2026-01-06', '2026-04-06', '2026-04-25',
+        '2026-05-01', '2026-06-02', '2026-08-15', '2026-12-25',
+        '2026-12-26', '2027-01-01', '2027-03-29', '2027-05-01',
+        '2027-06-02', '2027-10-04', '2027-11-01', '2027-12-08',
+    }
+
+    def test_csv_citta_di_castello_nord_valido(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'citta-di-castello-nord.csv'
+        righe = carica_csv(str(percorso))
+        self.assertEqual(len(righe), 730)
+        self.assertEqual(righe[0]['data'], dt.date(2026, 1, 1))
+        self.assertEqual(righe[-1]['data'], dt.date(2027, 12, 31))
+        errori, rotture, avvisi = valida(
+            righe, self.VOCAB, rotazione=self.ROTAZIONE,
+            rotazione_settimanale=True, solo_diurno=True)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        self.assertEqual({r.split(':')[0] for r in rotture}, self.DEVIAZIONI)
+        self.assertEqual(sum(1 for r in righe if r['diurno']), 730)
+        self.assertTrue(all(not r['notturno'] for r in righe))
+        recuperati = {r['data'].isoformat(): r['diurno'] for r in righe
+                      if r['data'].isoformat() in {'2027-03-29', '2027-03-30', '2027-03-31'}}
+        self.assertEqual(recuperati, {
+            '2027-03-29': 'EREDI CRISTINI SNC',
+            '2027-03-30': 'ROSATI',
+            '2027-03-31': 'ROSATI',
+        })
+
+
+class TestCittaDiCastelloNordDataset(unittest.TestCase):
+    def test_copertura_citta_di_castello_nord(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti']
+                      if a['id'] == 'citta-di-castello-nord')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 730)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertEqual([f['comune'] for f in ambito['fonti']],
+                         ["CITTA' DI CASTELLO ZONA NORD", "CITTA' DI CASTELLO ZONA NORD"])
+        turni = [t for t in dataset['turni']
+                 if t['ambito'] == 'citta-di-castello-nord']
+        self.assertEqual(len(turni), 730)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'diurno'), 730)
+        self.assertFalse(any(t['tipo'] == 'notturno' for t in turni))
+        per_giorno = {}
+        for t in turni:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertEqual(len(t['farmacie']), 1)
+            per_giorno.setdefault(t['inizio'], {})[t['tipo']] = t['farmacie'][0]['nome']
+        self.assertEqual(len(per_giorno), 730)
+        for anno in (2026, 2027):
+            d = dt.date(anno, 1, 1)
+            while d.year == anno:
+                self.assertEqual(set(per_giorno[d.isoformat()]), {'diurno'}, d)
+                d += dt.timedelta(days=1)
+        nomi = {f['nome'] for t in turni for f in t['farmacie']}
+        self.assertTrue(nomi <= set(TestCittaDiCastelloNordStaging.VOCAB))
+        attesi = {
+            '2026-09-30': 'EREDI POLVERINI',
+            '2026-12-27': 'EREDI POLVERINI',
+            '2027-03-29': 'EREDI CRISTINI SNC',
+            '2027-03-30': 'ROSATI',
+            '2027-03-31': 'ROSATI',
+            '2027-10-04': 'ROSATI',
+        }
+        for iso, nome in attesi.items():
+            self.assertEqual(per_giorno[iso]['diurno'], nome, iso)
+
+
 if __name__ == '__main__':
     unittest.main()
