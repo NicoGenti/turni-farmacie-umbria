@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { oggiISO, toISO, etichettaBreve, formattaData } from '../turni.js'
 
 function PinIcon() {
@@ -28,6 +28,14 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
       : true
   ))
 
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
+    const mq = window.matchMedia('(min-width: 640px)')
+    const handler = (e) => setPannelloAperto(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
+
   const ambitPerProv = (prov) => dataset.ambiti.filter((a) => a.provincia === prov)
   const ambito = dataset.ambiti.find((a) => a.id === ambitoId)
 
@@ -45,6 +53,9 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
     setNessunRisultato(false)
     setIndiceAttivo(-1)
     setListaAperta(false)
+    if (typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 640px)').matches) {
+      setPannelloAperto(false)
+    }
   }
 
   function cercaComune(e) {
@@ -189,7 +200,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
             <select
               id="ambito"
               value={ambitoId}
-              onChange={(e) => setAmbitoId(e.target.value)}
+              onChange={(e) => selezionaAmbito(e.target.value)}
               className="mt-1.5 min-h-touch w-full rounded-lg border border-line-strong bg-surface px-3 text-base"
             >
               {['PG', 'TR'].map((prov) => (
