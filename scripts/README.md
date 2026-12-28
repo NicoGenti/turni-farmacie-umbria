@@ -37,6 +37,70 @@ python3 scripts/assembla_dataset.py
   corretti solo quando la sequenza del documento li rende inequivocabili sono elencati in
   `data/report.md` («Correzioni applicate a refusi dei PDF sorgenti») e nella nota del record.
 
+## Import amministrato dei turni (issue #25)
+
+`importa_turni.py` (solo stdlib) gestisce l'aggiornamento annuale dei turni con il flusso
+**staging → preview → conferma → commit → PR**, senza backend hosted (vedi
+`PROJECT_PROFILE.md` per la decisione e il contratto dati).
+
+```bash
+# 0. (una tantum) assegna id UUID persistenti e annoRiferimento ai record esistenti
+python3 scripts/importa_turni.py migrazione
+
+# 1. template del formato canonico (JSON preferibile, o CSV) con guida sui stderr
+python3 scripts/importa_turni.py template --formato json > turni-2027.json
+python3 scripts/importa_turni.py template --formato csv   > turni-2027.csv
+
+# 2. aiuto: zona da comune (obbligatorio --ambito se il comune è ambiguo) e esistenza dati
+python3 scripts/importa_turni.py ambiti --comune Narni
+python3 scripts/importa_turni.py esistenza --ambito narni --anno 2027
+
+# 3. preview: validazione + diff (aggiunti/modificati/invariati/errori), NESSUNA scrittura
+python3 scripts/importa_turni.py preview --file turni-2027.json --ambito narni --anno 2027
+
+# 4. conferma: commit atomico con controllo di concorrenza (hash del dataset e del
+#    file sorgente rispetto alla preview) e retry idempotente
+python3 scripts/importa_turni.py conferma --preview <ID-preview>
+
+# 5. commit di data/turni.json + data/importi/storico.json e PR; il merge su main
+#    pubblica tramite il workflow Pages esistente
+
+# utilità
+python3 scripts/importa_turni.py esporta --ambito narni --anno 2027 --out narni-2027.json
+python3 scripts/importa_turni.py storico [--dettaglio <ID-import>]
+python3 scripts/importa_turni.py ripristina <ID-import>   # annulla un import errato
+```
+
+### Formato canonico
+
+- **JSON** (preferibile): `{ "ambito": ..., "anno": ..., "turni": [...] }`; ogni turno ha
+  `tipo`, `inizio`, `fine` (date ISO, inizio ≤ fine), `fineInclusiva`, `orario`,
+  `farmacie[]` (nome obbligatorio; indirizzo/telefono/ruolo opzionali, ordine preservato),
+  `note`, `fonte`, e `id` opzionale (UUID persistente da riutilizzare negli aggiornamenti).
+- **CSV**: una riga per farmacia; `id_turno` raggruppa le righe dello stesso turno e
+  `ordine_farmacia` le ordina; `id_turno` diversi mantengono record separati anche con
+  stesse date e tipo. Colonne: `id_turno, ordine_farmacia, tipo, inizio, fine,
+  fine_inclusiva, orario, nome, indirizzo, telefono, ruolo, note, fonte`.
+- `tipo` ammessi: gli stessi di `TIPI` in `src/turni.js` (verificato da test).
+- `fonte` vuota per file locali (provenienza in storico con importId, nome file e hash);
+  se presente solo host `https://www.umbria.federfarma.it/`. Nessun URL inventato.
+
+### Regole di identità e sicurezza
+
+- Match in preview **per `id`**; in sua assenza per chiave naturale (tipo, date,
+  `fineInclusiva`, nomi farmacie) solo come proposta: se ambigua, errore e ID richiesti.
+- Range cross-year: un solo record logico, riconosciuto tra file annuali diversi senza
+  duplicazioni; la preview mostra l'anno di ownership (anno di `inizio`).
+- Nessuna cancellazione automatica; errori in preview bloccano la conferma; scrittura
+  atomica (file temporaneo + replace) con validazione del dataset risultante: in caso di
+  errore nessun cambiamento parziale resta.
+- Staging in `.import_state/` (gitignored, mai pubblicato); storico in
+  `data/importi/storico.json` (committato) con diff prima/dopo per il ripristino.
+- Limiti: 10 MB per file, 20.000 record per import; ID preview validati (no path traversal).
+- I test in `tests/test_importa_turni.py` coprono i criteri di accettazione della issue
+  (reimport senza duplicati, modifica sullo stesso record, cross-year, round-trip
+  Narni/Terni con ruoli preservati, file parziale, rollback, concorrenza, idempotenza).
+
 ## OCR assistito per i PDF scannerizzati
 
 Alcuni PDF di Federfarma sono scansioni prive di text layer. Quelli della famiglia

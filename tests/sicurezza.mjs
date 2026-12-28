@@ -66,6 +66,9 @@ test('index.html: nessuna risorsa remota (script, stylesheet, font)', () => {
 test('tutte le fonti nel dataset sono sul host ufficiale (regressione fix href)', () => {
   const host = 'https://www.umbria.federfarma.it/'
   for (const t of dataset.turni) {
+    // fonte vuota ammessa per import da file locale (issue #25): la provenienza
+    // è in data/importi/storico.json; se presente vale il vincolo di host
+    if (t.fonte === '') continue
     assert.ok(t.fonte.startsWith(host), t.fonte)
     assert.ok(!t.fonte.includes('@'), t.fonte)
   }

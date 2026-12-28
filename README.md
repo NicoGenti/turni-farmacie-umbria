@@ -48,15 +48,27 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 | `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), integrità del dataset, formattazione date (inclusi input invalidi), copertura annuale |
 | `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, fonti solo su host ufficiale, nessuna risorsa remota in `index.html`, scan dei segreti e di prompt injection |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
+| `tests/test_importa_turni.py` | Tool di import amministrato (issue #25): formati canonici JSON/CSV, migrazione ID, preview del diff, conferma atomica, concorrenza, idempotenza, ripristino, round-trip |
 | `tests/smoke.mjs` | Rendering mobile/desktop, flussi di ricerca, stato `solo_pdf`, calendario, data vuota, zero richieste esterne, zero errori JS, link del DOM sicuri |
 
 ## Dati
 
 | File | Contenuto |
 |---|---|
-| `data/turni.json` | Dataset: 36 ambiti, ~6.100 turni strutturati, fonti PDF, note |
+| `data/turni.json` | Dataset: 36 ambiti, ~11.400 turni strutturati (ognuno con `id` UUID persistente e `annoRiferimento`), fonti PDF, note |
 | `data/report.md` | Report di estrazione: copertura per ambito, righe non parsate, validazioni, correzioni di refusi delle fonti |
-| `scripts/` | Pipeline riproducibile di download ed estrazione dai PDF |
+| `data/importi/storico.json` | Storico degli import amministrati: file, hash SHA-256, conteggi e diff prima/dopo per record |
+| `scripts/` | Pipeline riproducibile di download ed estrazione dai PDF + tool CLI di import amministrato |
+
+### Import amministrato dei turni (issue #25)
+
+L'aggiornamento annuale dei turni avviene con il tool CLI `scripts/importa_turni.py`
+(flusso **staging → preview del diff → conferma atomica → commit → PR**), senza backend
+hosted: decisione e contratto dati in [`PROJECT_PROFILE.md`](PROJECT_PROFILE.md).
+Ogni record ha un `id` UUID persistente univoco nell'ambito; `annoRiferimento` è un
+metadato di importazione e non fa parte dell'identità. Nessuna cancellazione automatica:
+un file parziale non elimina i turni esistenti. Dettagli e formato canonico in
+[`scripts/README.md`](scripts/README.md#import-amministrato-dei-turni-issue-25).
 
 ### Come sono stati prodotti i dati
 
