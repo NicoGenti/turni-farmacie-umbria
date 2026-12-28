@@ -43,7 +43,9 @@ issue #25, che restano validi.
   segnala errore e richiede ID espliciti.
 - Un range cross-year è un solo record logico: importato da due file annuali viene
   riconosciuto (per ID o chiave naturale) e aggiornato, mai duplicato. Di default
-  appartiene all'anno di `inizio`.
+  appartiene all'anno di `inizio` (ownership mostrata in preview); `annoRiferimento`
+  dei record nuovi è l'anno del file importato, quello dei record esistenti migrati
+  è l'anno di `inizio`.
 - Nessuna cancellazione automatica: un file parziale non elimina record esistenti.
 - `fonte` può essere vuota (file locale): la provenienza è data da `importId`, nome
   file e hash SHA-256 nello storico (`data/importi/storico.json`). Quando `fonte` è

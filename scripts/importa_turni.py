@@ -381,10 +381,13 @@ def migra_dataset(dataset):
     for record in dataset['turni']:
         r = dict(record)
         ambito = r['ambito']
+        # L'indice di duplicato conta tutti i record con la stessa chiave
+        # naturale in ordine di file, anche quelli con id già assegnato:
+        # mantiene la deterministica anche su dataset in stato misto.
+        chiave = (ambito,) + chiave_naturale(r)
+        indice = visti.get(chiave, 0)
+        visti[chiave] = indice + 1
         if 'id' not in r or not r['id']:
-            chiave = (ambito,) + chiave_naturale(r)
-            indice = visti.get(chiave, 0)
-            visti[chiave] = indice + 1
             r['id'] = _nuovo_id_deterministico(ambito, r, indice)
         if 'annoRiferimento' not in r or r['annoRiferimento'] is None:
             r['annoRiferimento'] = int(r['inizio'][:4])
@@ -518,6 +521,15 @@ def controlla_esistenza(dataset, storico, ambito, anno):
     }
 
 
+def _ricalcola_record_strutturati(dataset, turni, ambito):
+    """Copia gli ambiti ricalcolando recordStrutturati per l'ambito toccato."""
+    ambiti = [dict(a) for a in dataset['ambiti']]
+    for a in ambiti:
+        if a['id'] == ambito:
+            a['recordStrutturati'] = sum(1 for t in turni if t['ambito'] == ambito)
+    return ambiti
+
+
 def applica_azioni(dataset, azioni, ambito, anno):
     """Applica le azioni di preview al dataset in memoria (nessuna I/O).
 
@@ -538,11 +550,7 @@ def applica_azioni(dataset, azioni, ambito, anno):
             aggiornato.update(a['dopo'])
             turni[i] = _ordina_campi_record(aggiornato)
     out['turni'] = turni
-    ambiti = [dict(a) for a in dataset['ambiti']]
-    for a in ambiti:
-        if a['id'] == ambito:
-            a['recordStrutturati'] = sum(1 for t in turni if t['ambito'] == ambito)
-    out['ambiti'] = ambiti
+    out['ambiti'] = _ricalcola_record_strutturati(dataset, turni, ambito)
     return out
 
 
@@ -1067,12 +1075,7 @@ def cmd_ripristina(args, repo):
     turni = [t for i, t in enumerate(turni) if i not in da_rimuovere]
     risultato = dict(dataset)
     risultato['turni'] = turni
-    ambiti = [dict(a) for a in dataset['ambiti']]
-    for a in ambiti:
-        if a['id'] == voce['ambito']:
-            a['recordStrutturati'] = sum(1 for t in turni
-                                         if t['ambito'] == voce['ambito'])
-    risultato['ambiti'] = ambiti
+    risultato['ambiti'] = _ricalcola_record_strutturati(dataset, turni, voce['ambito'])
     risultato['meta'] = dict(risultato.get('meta', {}))
     risultato['meta']['generatoIl'] = _oggi_iso()
     errori = valida_dataset(risultato)

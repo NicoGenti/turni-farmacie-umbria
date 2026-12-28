@@ -247,6 +247,21 @@ class TestMigrazione(unittest.TestCase):
         self.assertEqual(out['turni'][0]['id'], esistente)
         self.assertEqual(out['turni'][0]['annoRiferimento'], 2026)
 
+    def test_stato_misto_id_esistente_e_mancante_stessa_chiave(self):
+        # record A già migrato (indice 0), record B senza id, stessa chiave
+        # naturale: B deve ricevere l'id che una migrazione completa
+        # assegnerebbe (indice 1), senza collisioni
+        ds = dataset_fixture([turno_esistente(orario='13:00-13:00'),
+                              turno_esistente(orario='09:00-09:00')])
+        completo = it.migra_dataset(json.loads(json.dumps(ds)))
+        id_atteso_b = completo['turni'][1]['id']
+        misto = json.loads(json.dumps(ds))
+        misto['turni'][0] = dict(completo['turni'][0])  # A con id già assegnato
+        out = it.migra_dataset(misto)
+        self.assertEqual(out['turni'][1]['id'], id_atteso_b)
+        self.assertEqual(len({t['id'] for t in out['turni']}), 2)
+        self.assertEqual(it.valida_dataset(out), [])
+
     def test_campi_e_ordine_dei_record_preservati(self):
         ds = dataset_fixture([turno_esistente(note='nota', orario='09:00-20:00')])
         out = it.migra_dataset(ds)
