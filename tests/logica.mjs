@@ -129,6 +129,25 @@ test('Amelia: settimanali alternati e festività con diurno e notturno separati'
   assert.deepEqual(duplicato.map((t) => t.tipo).sort(), ['festivo', 'notturno'])
 })
 
+test('Acquasparta e altri: ciclo delle sei farmacie, festività e duplicato', () => {
+  const capodanno = turniPerGiorno(dataset, 'acquasparta-et-altri', '2026-01-01')
+  assert.equal(capodanno.length, 2)
+  assert.deepEqual(capodanno.map((t) => t.tipo).sort(), ['festivo', 'settimanale'])
+  assert.ok(capodanno.every((t) => t.farmacie[0].nome === 'CARINI'))
+  const sabato = turniPerGiorno(dataset, 'acquasparta-et-altri', '2026-01-03')
+  assert.equal(sabato.length, 1)
+  assert.equal(sabato[0].farmacie[0].nome, 'CATASTINI')
+  const epifania2027 = turniPerGiorno(dataset, 'acquasparta-et-altri', '2027-01-06')
+  assert.ok(epifania2027.every((t) => t.farmacie[0].nome === 'BETTELLI MARTA'))
+  const festaRepubblica = turniPerGiorno(dataset, 'acquasparta-et-altri', '2027-06-02')
+  assert.ok(festaRepubblica.every((t) => t.farmacie[0].nome === 'BETTELLI SNC'))
+  const duplicato = dataset.turni.filter((t) => t.ambito === 'acquasparta-et-altri'
+    && t.tipo === 'settimanale' && t.inizio === '2026-12-26')
+  assert.equal(duplicato.length, 1)
+  assert.equal(duplicato[0].fine, '2027-01-02')
+  assert.equal(turniPerGiorno(dataset, 'acquasparta-et-altri', '2028-01-01').length, 0)
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

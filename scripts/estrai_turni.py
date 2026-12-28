@@ -703,6 +703,134 @@ def parse_amelia_settimanale_ocr():
     print(f"  Amelia: {len(settimane)} settimane, {len(festive)} righe festive grezze, "
           f"22 assegnazioni uniche; rotture rotazione {rotture}")
 
+ACQUASPARTA_FARMACIE = {
+    'ACQUASPARTA': 'BRUTTI',
+    'AVIGLIANO': 'BETTELLI SNC',
+    "CASTEL DELL'AQUILA": 'ROTINI',
+    'CASTELTODINO': 'BETTELLI MARTA',
+    'MONTECASTRILLI': 'CATASTINI',
+    'SANGEMINI': 'CARINI',
+}
+ACQUASPARTA_CICLO = [
+    'SANGEMINI', 'MONTECASTRILLI', 'AVIGLIANO', 'ACQUASPARTA',
+    "CASTEL DELL'AQUILA", 'CASTELTODINO',
+]
+ACQUASPARTA_ORARIO_SETTIMANALE = '09:00-09:00 (da sabato a sabato)'
+ACQUASPARTA_ORARIO_FESTIVO = '09:00-20:00'
+
+def parse_acquasparta_settimanale_ocr():
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'acquasparta-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {63: [0, 0], 64: [0, 0]}
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo not in ('settimanale', 'festivo') or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        localita = r['localita']
+        if localita not in ACQUASPARTA_FARMACIE:
+            errori.append(f"{inizio}: località fuori vocabolario: {localita}")
+            continue
+        if r['farmacia'] != ACQUASPARTA_FARMACIE[localita]:
+            errori.append(f"{inizio}: associazione località/farmacia non valida")
+        if tipo == 'settimanale':
+            if inizio.weekday() != 5:
+                errori.append(f"{inizio}: inizio settimanale non di sabato")
+            if fine != inizio + dt.timedelta(days=7):
+                errori.append(f"{inizio} → {fine}: settimana non di sette giorni")
+            conteggi[fonte][0] += 1
+        else:
+            if fine != inizio:
+                errori.append(f"{inizio} → {fine}: festività non di un solo giorno")
+            conteggi[fonte][1] += 1
+        preparate.append({'tipo': tipo, 'inizio': inizio, 'fine': fine,
+                          'localita': localita, 'fonte': fonte})
+    attesi = {63: (53, 11), 64: (53, 10)}
+    for fonte, valori_attesi in attesi.items():
+        if tuple(conteggi[fonte]) != valori_attesi:
+            errori.append(f"fonte {fonte}: conteggi {conteggi[fonte]}, attesi {valori_attesi}")
+    if len(righe) != 127:
+        errori.append(f"attese 127 righe sorgenti, lette {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Acquasparta fallita:\n' + '\n'.join(errori))
+    per_settimana = {}
+    for p in (p for p in preparate if p['tipo'] == 'settimanale'):
+        chiave = (p['inizio'], p['fine'])
+        per_settimana.setdefault(chiave, []).append(p)
+    for chiave, items in per_settimana.items():
+        if len({p['localita'] for p in items}) != 1:
+            errori.append(f"{chiave[0]}: sovrapposizione con località differenti")
+    settimane = sorted((items[0] for items in per_settimana.values()),
+                       key=lambda p: p['inizio'])
+    if len(settimane) != 105:
+        errori.append(f"attese 105 settimane uniche, lette {len(settimane)}")
+    duplicati = {chiave for chiave, items in per_settimana.items() if len(items) > 1}
+    duplicato_atteso = {(dt.date(2026, 12, 26), dt.date(2027, 1, 2))}
+    if duplicati != duplicato_atteso:
+        errori.append(f"duplicati settimanali inattesi: {sorted(duplicati)}")
+    else:
+        items = per_settimana[next(iter(duplicato_atteso))]
+        if {p['fonte'] for p in items} != {63, 64} or len(items) != 2:
+            errori.append('duplicato 26/12/2026 non presente una volta per fonte')
+    rotture = 0
+    for i, p in enumerate(settimane):
+        if i:
+            precedente = settimane[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: settimana mancante")
+            attesa = ACQUASPARTA_CICLO[
+                (ACQUASPARTA_CICLO.index(precedente['localita']) + 1) % 6]
+            if p['localita'] != attesa:
+                rotture += 1
+    if settimane and (settimane[0]['inizio'] != dt.date(2025, 12, 27)
+                      or settimane[-1]['fine'] != dt.date(2028, 1, 1)):
+        errori.append('estremi delle settimane non corretti')
+    if rotture:
+        errori.append(f"rotture di rotazione non documentate: {rotture}")
+    festive = [p for p in preparate if p['tipo'] == 'festivo']
+    if len({(p['inizio'], p['localita']) for p in festive}) != 21:
+        errori.append('attese 21 assegnazioni festive uniche')
+    if len({p['inizio'] for p in festive}) != 21:
+        errori.append('attese 21 date festive uniche')
+    if errori:
+        raise SystemExit('Validazione Acquasparta fallita:\n' + '\n'.join(errori))
+    note('acquasparta-et-altri',
+         'LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA '
+         'DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20. LA DOMENICA E IL NOTTURNO')
+    note('acquasparta-et-altri',
+         'FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20: ACQUASPARTA, '
+         'AVIGLIANO UMBRO, CASTEL DELL\'AQUILA, SANGEMINI E CASTELTODINO — DAL 1° '
+         'GENNAIO AL 31 DICEMBRE')
+    note('acquasparta-et-altri', 'FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20')
+    note('acquasparta-et-altri',
+         'Nei PDF il turno è indicato per località: ACQUASPARTA = BRUTTI; AVIGLIANO = '
+         'BETTELLI SNC; CASTEL DELL\'AQUILA = ROTINI; CASTELTODINO = BETTELLI MARTA; '
+         'MONTECASTRILLI = CATASTINI; SANGEMINI = CARINI.')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'], p['tipo'])):
+        farmacia = {'nome': ACQUASPARTA_FARMACIE[p['localita']]}
+        fonte = url(p['fonte'])
+        if p['tipo'] == 'settimanale':
+            add('acquasparta-et-altri', p['inizio'], p['fine'], 'settimanale', [farmacia],
+                orario=ACQUASPARTA_ORARIO_SETTIMANALE, fonte=fonte, fine_inclusiva=False)
+        else:
+            add('acquasparta-et-altri', p['inizio'], p['inizio'], 'festivo', [farmacia],
+                orario=ACQUASPARTA_ORARIO_FESTIVO, fonte=fonte, fine_inclusiva=True)
+    report(63, 'acquasparta_settimanale_ocr', sum(conteggi[63]), [])
+    report(64, 'acquasparta_settimanale_ocr', sum(conteggi[64]), [])
+    print(f"  Acquasparta e altri: {len(settimane)} settimane uniche, "
+          f"{len(festive)} festività; rotture rotazione {rotture}, duplicati {len(duplicati)}")
+
 # ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
@@ -1226,14 +1354,14 @@ def main():
     parse_porano_settimanale_ocr()
     parse_narni_settimanale_ocr()
     parse_amelia_settimanale_ocr()
+    parse_acquasparta_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(64,'acquasparta-et-altri'),
-                   (66,'arrone-et-altri'),(68,'baschi-et-altri'),(70,'alviano-et-altri'),
+    for i, amb in [(66,'arrone-et-altri'),(68,'baschi-et-altri'),(70,'alviano-et-altri'),
                    (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:
         parse_terni_rurale(i, amb)

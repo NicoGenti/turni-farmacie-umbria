@@ -49,7 +49,7 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
 
 1. **Render e rotazione**: `pymupdf` a 300 dpi, rotazione di 90° solo quando il
    documento la richiede. Le scansioni raster già in orientamento di lettura, come
-   Porano, Narni e Amelia, non vanno ruotate.
+   Porano, Narni, Amelia e Acquasparta, non vanno ruotate.
 2. **Canale A — OCR integrale**: OCR dell'intera pagina; per le griglie mensili,
    12 blocchi con colonne giorno/giorno-settimana/DIURNO e, quando presente, NOTTURNO;
    per i prospetti settimanali, intestazione e tutte le righe con date e farmacia.
@@ -78,7 +78,8 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
 7. **Staging committato**: il dato verificato finisce in `scripts/dati_ocr/<ambito>.csv`
    (`data,diurno,notturno` per le griglie giornaliere; `inizio,fine,nome_fonte,farmacia,fonte`
    per Porano; `tipo,inizio,fine,farmacia,data_sabato,farmacia_sabato,fonte` per Narni;
-   `tipo,inizio,fine,indirizzo,farmacia,fonte` per Amelia)
+   `tipo,inizio,fine,indirizzo,farmacia,fonte` per Amelia;
+   `tipo,inizio,fine,localita,farmacia,fonte` per Acquasparta e altri)
    e viene consumato dal parser dedicato in `estrai_turni.py`, che ri-esegue la
    validazione a ogni run (fallisce in caso di errore).
 
@@ -133,6 +134,12 @@ indirizzo, controlla l'alternanza settimanale del sabato e separa il diurno fest
 del singolo giorno dal notturno fino al giorno successivo. Controlla inoltre il
 duplicato 01/01/2027 tra le due fonti senza pubblicarlo due volte.
 
+Per Acquasparta e altri il parser dedicato mappa le sei località alle farmacie del
+vocabolario chiuso, mantenendo distinte `BETTELLI SNC` e `BETTELLI MARTA`. Controlla
+continuità e ciclo settimanale, le 21 festività e il duplicato della settimana
+26/12/2026–02/01/2027. La nota generale sulle aperture del sabato resta una nota,
+senza generare record giornalieri interpolati.
+
 Le **rotture della rotazione** segnalate dal validatore non sono errori: segnalano
 deviazioni stampate nel PDF e non devono essere corrette automaticamente. Vanno
 pubblicate solo se confermate da almeno due canali; quelle di Gualdo Tadino, Gubbio,
@@ -154,6 +161,7 @@ Umbertide, San Terenziano e Città di Castello (urbane, zona nord e zona sud)
 | Porano | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; turni settimanali da sabato 09:00 al sabato successivo | **estratto** (2026+2027), 15 turni settimanali per 105 giorni: 8 righe 2026 concordanti tra OCR integrale e ritagli di riga, 7 righe 2027 concordanti tra text layer e OCR; `PORANO` normalizzato a `DRAGONI` con riscontro ufficiale; intervalli non interpolati, nota Orvieto completa |
 | Narni | 2 | 2026 raster in nove fasce per pagina; 2027 con text layer; turno lunedì→lunedì, seconda farmacia del sabato e festività | **estratto** (2026+2027), 227 record unici: 105 settimane continue/735 giorni, 99 sabati e 23 assegnazioni festive; rotazione senza deviazioni, 6 celle del sabato vuote, un conflitto risolto con zoom 3x e refuso di fine 2027 documentato |
 | Amelia | 2 | 2026 raster senza text layer; 2027 con text layer; settimane del sabato e festività con diurno/notturno | **estratto** (2026+2027), 150 record unici: 106 settimane continue/742 giorni e 22 festività con 22 diurni + 22 notturni; doppia/tripla lettura concordante, nessun conflitto o deviazione, duplicato 01/01/2027 deduplicato; due sedi `BONANNI` e `BONANNI ALTA` con nomi e indirizzi |
+| Acquasparta e altri | 2 | 2026 raster in nove fasce senza text layer; 2027 con text layer; settimane del sabato e festività diurne | **estratto** (2026+2027), 126 record unici: 105 settimane continue/735 giorni e 21 festività; doppia/tripla lettura concordante, zero conflitti o deviazioni, duplicato 26/12/2026 deduplicato; sei località mappate a `BRUTTI`, `BETTELLI SNC`, `ROTINI`, `BETTELLI MARTA`, `CATASTINI` e `CARINI` |
 | Fornole · Nera Montoro | 2 | una pagina ciascuno: 2026 raster; 2027 con header testuale e resto vuoto | **nessun turno estraibile**: solo intestazione e reperibilità generale, senza tabella, date o farmacie; resta `solo_pdf` |
 
 Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in
