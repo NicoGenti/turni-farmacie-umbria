@@ -82,7 +82,7 @@ AMBITI = [
     ('collescipoli-et-altri', 'Collescipoli · Stroncone · Vasciano',
      ['Collescipoli','Stroncone','Vasciano'], 'TR', [(73,1),(74,1)]),
     ('allerona-et-altri', 'Allerona · Castelgiorgio · Castelviscardo',
-     ['Allerona','Castelgiorgio','Castelviscardo'], 'TR', [(75,0),(76,1)]),
+     ['Allerona','Castelgiorgio','Castelviscardo'], 'TR', [(75,1),(76,1)]),
     ('calvi-otricoli', 'Calvi dell\'Umbria · Otricoli', ['Calvi dell\'Umbria','Otricoli'], 'TR', [(77,1),(78,1)]),
     ('fornole-nera-montoro', 'Fornole · Nera Montoro', ['Fornole','Nera Montoro'], 'TR', [(79,0),(80,0)]),
     ('trasimeno', 'Trasimeno', [], 'PG', [(81,1),(82,1)]),
@@ -644,6 +644,30 @@ lines.append('- I range DAL/AL sono pubblicati con `fineInclusiva=true` perché 
 lines.append('- L\'header del PDF precisa che il turno diurno Domenicale e festivo è '
              'assicurato dalla farmacia in turno a NARNI: questa indicazione è conservata '
              'come nota dell\'ambito, senza generare record interpolati per Narni.\n')
+lines.append('\n### Allerona · Castelgiorgio · Castelviscardo — verifica OCR 2026\n')
+lines.append('- **53 range settimanali 2026** (fonte 75): da 27/12/2025 a 02/01/2027, '
+             'continuità senza gap. Il PDF 2026 è scansione raster pura (2 pagine, '
+             '9 immagini/pagina, 0 text layer): ogni riga è confermata da due canali '
+             'indipendenti (OCR pagine intere a 300 dpi + OCR dei ritagli di riga).\n')
+lines.append('- **Rotazione non ciclica con 20 deviazioni** dal ciclo iniziale '
+             '`CASTEL GIORGIO → ALLERONA → CASTELVISCARDO`: il ciclo si inverte a '
+             'fine marzo 2026 e further deviazioni ad agosto 2026 per ferie stampate. '
+             'Tutte le deviazioni sono confermate da entrambi i canali di lettura e '
+             'pubblicate come stampate, senza correzioni automatiche. Profilo delle '
+             'transizioni validato nel parser.\n')
+lines.append('- **Due range di durata non standard** documentati dalla nota ***: '
+             '22/08→24/08/2026 (2 giorni, CASTEL GIORGIO) e 24/08→05/09/2026 '
+             '(12 giorni, ALLERONA). La nota *** stampa: «Castel Giorgio aperto solo '
+             '22-23/08, poi ferie dal 24 al 31/08 compresi, dalle ore 09:00 del 24/08 '
+             'copre Allerona».\n')
+lines.append("- **Orario**: l'header di entrambi i PDF (2026 e 2027) stampa «DA SABATO "
+             "ORE 13 AL SABATO SUCCESSIVO ORE 13». Il 2026 usa `13:00-13:00`; il 2027 "
+             "(text layer, parser generico `parse_terni_rurale`) usa `09:00-09:00` per "
+             "default: differenza documentata, il dato 2027 non è stato modificato.\n")
+lines.append("- **Nomi normalizzati**: `CASTELGIORGIO` → `CASTEL GIORGIO`, "
+             "`CASTEL VISCARDO` → `CASTELVISCARDO`; gli asterischi delle note ferie "
+             "(*, **, ***, ****) non sono inclusi nel nome della farmacia ma "
+             "documentati come nota dell'ambito.\n")
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

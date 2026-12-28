@@ -2222,5 +2222,144 @@ class TestCalviDataset(unittest.TestCase):
             self.assertFalse(t['fineInclusiva'])
 
 
+class TestAlleronaStaging(unittest.TestCase):
+    ATTESI = [
+        ('2025-12-27', '2026-01-03', 'CASTEL GIORGIO'),
+        ('2026-01-03', '2026-01-10', 'ALLERONA'),
+        ('2026-01-10', '2026-01-17', 'CASTELVISCARDO'),
+        ('2026-01-17', '2026-01-24', 'CASTEL GIORGIO'),
+        ('2026-01-24', '2026-01-31', 'ALLERONA'),
+        ('2026-01-31', '2026-02-07', 'CASTELVISCARDO'),
+        ('2026-02-07', '2026-02-14', 'CASTEL GIORGIO'),
+        ('2026-02-14', '2026-02-21', 'ALLERONA'),
+        ('2026-02-21', '2026-02-28', 'CASTELVISCARDO'),
+        ('2026-02-28', '2026-03-07', 'CASTEL GIORGIO'),
+        ('2026-03-07', '2026-03-14', 'ALLERONA'),
+        ('2026-03-14', '2026-03-21', 'CASTELVISCARDO'),
+        ('2026-03-21', '2026-03-28', 'CASTEL GIORGIO'),
+        ('2026-03-28', '2026-04-04', 'CASTELVISCARDO'),
+        ('2026-04-04', '2026-04-11', 'ALLERONA'),
+        ('2026-04-11', '2026-04-18', 'CASTEL GIORGIO'),
+        ('2026-04-18', '2026-04-25', 'CASTELVISCARDO'),
+        ('2026-04-25', '2026-05-02', 'ALLERONA'),
+        ('2026-05-02', '2026-05-09', 'CASTEL GIORGIO'),
+        ('2026-05-09', '2026-05-16', 'CASTELVISCARDO'),
+        ('2026-05-16', '2026-05-23', 'ALLERONA'),
+        ('2026-05-23', '2026-05-30', 'CASTEL GIORGIO'),
+        ('2026-05-30', '2026-06-06', 'CASTELVISCARDO'),
+        ('2026-06-06', '2026-06-13', 'ALLERONA'),
+        ('2026-06-13', '2026-06-20', 'CASTEL GIORGIO'),
+        ('2026-06-20', '2026-06-27', 'CASTELVISCARDO'),
+        ('2026-06-27', '2026-07-04', 'ALLERONA'),
+        ('2026-07-04', '2026-07-11', 'CASTEL GIORGIO'),
+        ('2026-07-11', '2026-07-18', 'ALLERONA'),
+        ('2026-07-18', '2026-07-25', 'CASTEL GIORGIO'),
+        ('2026-07-25', '2026-08-01', 'CASTELVISCARDO'),
+        ('2026-08-01', '2026-08-08', 'ALLERONA'),
+        ('2026-08-08', '2026-08-15', 'CASTEL GIORGIO'),
+        ('2026-08-15', '2026-08-22', 'CASTELVISCARDO'),
+        ('2026-08-22', '2026-08-24', 'CASTEL GIORGIO'),
+        ('2026-08-24', '2026-09-05', 'ALLERONA'),
+        ('2026-09-05', '2026-09-12', 'CASTELVISCARDO'),
+        ('2026-09-12', '2026-09-19', 'CASTEL GIORGIO'),
+        ('2026-09-19', '2026-09-26', 'ALLERONA'),
+        ('2026-09-26', '2026-10-03', 'CASTELVISCARDO'),
+        ('2026-10-03', '2026-10-10', 'CASTEL GIORGIO'),
+        ('2026-10-10', '2026-10-17', 'ALLERONA'),
+        ('2026-10-17', '2026-10-24', 'CASTELVISCARDO'),
+        ('2026-10-24', '2026-10-31', 'CASTEL GIORGIO'),
+        ('2026-10-31', '2026-11-07', 'ALLERONA'),
+        ('2026-11-07', '2026-11-14', 'CASTELVISCARDO'),
+        ('2026-11-14', '2026-11-21', 'CASTEL GIORGIO'),
+        ('2026-11-21', '2026-11-28', 'ALLERONA'),
+        ('2026-11-28', '2026-12-05', 'CASTELVISCARDO'),
+        ('2026-12-05', '2026-12-12', 'CASTEL GIORGIO'),
+        ('2026-12-12', '2026-12-19', 'ALLERONA'),
+        ('2026-12-19', '2026-12-26', 'CASTELVISCARDO'),
+        ('2026-12-26', '2027-01-02', 'CASTEL GIORGIO'),
+    ]
+    ECCEZIONI = {
+        ('2026-08-22', '2026-08-24'): 'CASTEL GIORGIO',
+        ('2026-08-24', '2026-09-05'): 'ALLERONA',
+    }
+
+    def carica(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'allerona-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            return list(csv.DictReader(f))
+
+    def test_csv_allerona_53_settimane_continue(self):
+        righe = self.carica()
+        self.assertEqual(len(righe), 53)
+        attesi = [(r['inizio'], r['fine'], r['nome_fonte']) for r in righe]
+        self.assertEqual(attesi, self.ATTESI)
+        for r in righe:
+            self.assertEqual(r['fonte'], '75')
+            self.assertEqual(r['farmacia'], r['nome_fonte'])
+            self.assertIn(r['nome_fonte'], ('ALLERONA', 'CASTEL GIORGIO', 'CASTELVISCARDO'))
+
+    def test_csv_allerona_continuita_e_eccezioni(self):
+        righe = self.carica()
+        date_righe = sorted(
+            (dt.date.fromisoformat(r['inizio']), dt.date.fromisoformat(r['fine']),
+             r['nome_fonte']) for r in righe)
+        self.assertEqual(date_righe[0][0], dt.date(2025, 12, 27))
+        self.assertEqual(date_righe[-1][1], dt.date(2027, 1, 2))
+        for (i0, f0, _), (i1, f1, _) in zip(date_righe, date_righe[1:]):
+            self.assertEqual(i1, f0)
+        for (inizio, fine), nome in self.ECCEZIONI.items():
+            d1 = dt.date.fromisoformat(inizio)
+            d2 = dt.date.fromisoformat(fine)
+            trovata = [r for r in date_righe if r[0] == d1 and r[1] == d2]
+            self.assertEqual(len(trovata), 1)
+            self.assertEqual(trovata[0][2], nome)
+
+    def test_csv_allerona_profilo_rotazione(self):
+        from collections import Counter
+        righe = self.carica()
+        nomi = [r['nome_fonte'] for r in righe]
+        ciclo = ['CASTEL GIORGIO', 'ALLERONA', 'CASTELVISCARDO']
+        rotture = sum(
+            1 for a, b in zip(nomi, nomi[1:])
+            if b != ciclo[(ciclo.index(a) + 1) % 3])
+        self.assertEqual(rotture, 20)
+        transizioni = Counter((a, b) for a, b in zip(nomi, nomi[1:]))
+        self.assertEqual(dict(transizioni), {
+            ('ALLERONA', 'CASTEL GIORGIO'): 7,
+            ('ALLERONA', 'CASTELVISCARDO'): 10,
+            ('CASTEL GIORGIO', 'ALLERONA'): 11,
+            ('CASTEL GIORGIO', 'CASTELVISCARDO'): 7,
+            ('CASTELVISCARDO', 'ALLERONA'): 6,
+            ('CASTELVISCARDO', 'CASTEL GIORGIO'): 11,
+        })
+
+
+class TestAlleronaDataset(unittest.TestCase):
+    def test_dataset_allerona_2026_settimanale(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'allerona-et-altri')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertEqual(ambito['recordStrutturati'], 108)
+        note = ' '.join(ambito['note'])
+        self.assertIn('ORE 13', note)
+        self.assertIn('ferie', note)
+        turni_2026 = [t for t in dataset['turni']
+                      if t['ambito'] == 'allerona-et-altri'
+                      and t['fonte'].endswith('ALLERONA-(4).pdf.aspx')]
+        self.assertEqual(len(turni_2026), 53)
+        for t in turni_2026:
+            self.assertEqual(t['tipo'], 'settimanale')
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '13:00-13:00 (da sabato a sabato)')
+            self.assertEqual(len(t['farmacie']), 1)
+            self.assertIn(t['farmacie'][0]['nome'],
+                          ('ALLERONA', 'CASTEL GIORGIO', 'CASTELVISCARDO'))
+        attesi = [(t['inizio'], t['fine'], t['farmacie'][0]['nome']) for t in turni_2026]
+        self.assertEqual(attesi, TestAlleronaStaging.ATTESI)
+
+
 if __name__ == '__main__':
     unittest.main()
