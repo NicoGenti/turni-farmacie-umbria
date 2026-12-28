@@ -256,6 +256,18 @@ try {
       && corpoFabro.includes('Turno settimanale') && corpoFabro.includes('20:00-20:00')
       && corpoFabro.includes('09:00-20:00') && corpoFabro.includes('20:00-09:00'))
 
+  await page.selectOption('#ambito', 'collescipoli-et-altri')
+  await page.fill('#data', '2027-06-02')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoCollescipoli = await page.locator('main').innerText()
+  check('Collescipoli 02/06/2027: notturno Brancali e festivo Grilli',
+    corpoCollescipoli.includes('Brancali') && corpoCollescipoli.includes('Grilli')
+      && corpoCollescipoli.includes('Turno notturno')
+      && corpoCollescipoli.includes('Apertura festiva')
+      && corpoCollescipoli.includes('20:00-09:00')
+      && corpoCollescipoli.includes('09:00-20:00'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

@@ -1390,6 +1390,147 @@ def parse_fabro_settimanale_ocr():
           f"uniche; rotazione non ciclica {rotture} cambi, eccezioni calendario "
           f"{len(eccezioni_viste)}, duplicati {len(duplicati_festivi)}")
 
+COLLESCIPOLI_FARMACIE = {
+    'COLLESCIPOLI': 'COCCHI',
+    'STRONCONE': 'BRANCALI',
+    'VASCIGLIANO': 'BONIFAZI',
+    'MODERNA': 'MODERNA',
+    'COMUNALE 6': 'COMUNALE 6',
+    'OSPEDALE 2': 'OSPEDALE 2',
+    'GRILLI': 'GRILLI',
+    'SABBIONE': 'SABBIONE',
+    'PROPERZI': 'PROPERZI',
+}
+COLLESCIPOLI_CICLO_NOTTURNO = ['COLLESCIPOLI', 'VASCIGLIANO', 'STRONCONE']
+COLLESCIPOLI_ORARIO_NOTTURNO = '20:00-09:00 (da lunedì a lunedì)'
+COLLESCIPOLI_ORARIO_FESTIVO = '09:00-20:00'
+
+def parse_collescipoli_notturno_ocr():
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'collescipoli-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {73: [0, 0], 74: [0, 0]}
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo not in ('notturno', 'festivo') or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        nome_fonte = r['nome_fonte']
+        if nome_fonte not in COLLESCIPOLI_FARMACIE:
+            errori.append(f"{inizio}: nome fuori vocabolario: {nome_fonte}")
+            continue
+        if r['farmacia'] != COLLESCIPOLI_FARMACIE[nome_fonte]:
+            errori.append(f"{inizio}: associazione nome/farmacia non valida")
+        nota_correzione = ''
+        if tipo == 'notturno':
+            fine, nota_correzione = correggi_range(fonte, inizio, fine)
+            if inizio.weekday() != 0:
+                errori.append(f"{inizio}: inizio notturno non di lunedì")
+            if fine != inizio + dt.timedelta(days=7):
+                errori.append(f"{inizio} → {fine}: notte non di sette giorni")
+            conteggi[fonte][0] += 1
+        else:
+            if fine != inizio:
+                errori.append(f"{inizio} → {fine}: festività non di un solo giorno")
+            if inizio == dt.date(2027, 1, 1):
+                errori.append('01/01/2027: conflitto tra fonti non pubblicato')
+            conteggi[fonte][1] += 1
+        preparate.append({'tipo': tipo, 'inizio': inizio, 'fine': fine,
+                          'nome_fonte': nome_fonte, 'fonte': fonte,
+                          'nota_correzione': nota_correzione})
+    attesi = {73: (53, 10), 74: (53, 9)}
+    for fonte, valori_attesi in attesi.items():
+        if tuple(conteggi[fonte]) != valori_attesi:
+            errori.append(f"fonte {fonte}: conteggi {conteggi[fonte]}, attesi {valori_attesi}")
+    if len(righe) != 125:
+        errori.append(f"attese 125 righe sorgenti, lette {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Collescipoli fallita:\n' + '\n'.join(errori))
+    per_notte = {}
+    for p in (p for p in preparate if p['tipo'] == 'notturno'):
+        chiave = (p['inizio'], p['fine'])
+        per_notte.setdefault(chiave, []).append(p)
+    for chiave, items in per_notte.items():
+        if len({p['nome_fonte'] for p in items}) != 1:
+            errori.append(f"{chiave[0]}: sovrapposizione notturna con nomi differenti")
+    notti = sorted((items[0] for items in per_notte.values()), key=lambda p: p['inizio'])
+    if len(notti) != 105:
+        errori.append(f"attese 105 notti uniche, lette {len(notti)}")
+    duplicati = {chiave for chiave, items in per_notte.items() if len(items) > 1}
+    duplicato_atteso = {(dt.date(2026, 12, 28), dt.date(2027, 1, 4))}
+    if duplicati != duplicato_atteso:
+        errori.append(f"duplicati notturni inattesi: {sorted(duplicati)}")
+    else:
+        items = per_notte[next(iter(duplicato_atteso))]
+        if ({p['fonte'] for p in items} != {73, 74} or len(items) != 2
+                or {p['nome_fonte'] for p in items} != {'VASCIGLIANO'}):
+            errori.append('duplicato notte 28/12/2026 VASCIGLIANO non presente per fonte')
+    rotture = 0
+    for i, p in enumerate(notti):
+        if i:
+            precedente = notti[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: notte mancante")
+            attesa = COLLESCIPOLI_CICLO_NOTTURNO[
+                (COLLESCIPOLI_CICLO_NOTTURNO.index(precedente['nome_fonte']) + 1) % 3]
+            if p['nome_fonte'] != attesa:
+                rotture += 1
+                errori.append(f"{p['inizio']}: deviazione notturna non documentata {p['nome_fonte']}")
+    if notti and (notti[0]['inizio'] != dt.date(2025, 12, 29)
+                  or notti[-1]['fine'] != dt.date(2028, 1, 3)):
+        errori.append('estremi delle notti non corretti')
+    festive = [p for p in preparate if p['tipo'] == 'festivo']
+    if len(festive) != 19 or len({p['inizio'] for p in festive}) != 19:
+        errori.append('attese 19 festività uniche pubblicabili')
+    if errori:
+        raise SystemExit('Validazione Collescipoli fallita:\n' + '\n'.join(errori))
+    note('collescipoli-et-altri',
+         'DIURNI DA LUNEDÌ A VENERDÌ DALLE 13 ALLE 16: MODERNA, COMUNALE 6, OSPEDALE 2 '
+         '(elenchi senza date, nessun record generato)')
+    note('collescipoli-et-altri',
+         'SABATO: NEL 2026 DALLE 13 ALLE 16, NEL 2027 DALLE 13 ALLE 20: COMUNALE 6, '
+         'OSPEDALE 2 (elenchi senza date)')
+    note('collescipoli-et-altri',
+         'SEZIONE 2026 SABATO POMERIGGIO E DOMENICA / 2027 DOMENICA: i range settimanali '
+         'non sono convertiti in record perché il PDF non stampa l’orario e la UI non '
+         'rappresenta la ricorrenza senza derivare nuove date; consultare i PDF.')
+    note('collescipoli-et-altri', 'FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20')
+    note('collescipoli-et-altri',
+         'SERVIZIO NOTTURNO DALLE ORE 20 DEL LUNEDÌ ALLE ORE 9 DEL LUNEDÌ SUCCESSIVO')
+    note('collescipoli-et-altri',
+         'Corrispondenza dei nomi stampati: COLLESCIPOLI = COCCHI; STRONCONE = BRANCALI; '
+         'VASCIGLIANO = BONIFAZI; MODERNA = MODERNA; COMUNALE 6 = COMUNALE 6; '
+         'OSPEDALE 2 = OSPEDALE 2; GRILLI = GRILLI; SABBIONE = SABBIONE; PROPERZI = PROPERZI.')
+    note('collescipoli-et-altri',
+         '01/01/2027: il PDF 73 assegna VASCIGLIANO (BONIFAZI), il PDF 74 COMUNALE 6; '
+         'conflitto irrisolto, nessuna assegnazione festiva pubblicata per quella data.')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'], p['tipo'])):
+        farmacia = {'nome': COLLESCIPOLI_FARMACIE[p['nome_fonte']]}
+        if p['tipo'] == 'notturno':
+            add('collescipoli-et-altri', p['inizio'], p['fine'], 'notturno', [farmacia],
+                orario=COLLESCIPOLI_ORARIO_NOTTURNO, note=p['nota_correzione'],
+                fonte=url(p['fonte']), fine_inclusiva=False)
+        else:
+            add('collescipoli-et-altri', p['inizio'], p['inizio'], 'festivo', [farmacia],
+                orario=COLLESCIPOLI_ORARIO_FESTIVO, fonte=url(p['fonte']), fine_inclusiva=True)
+    report(73, 'collescipoli_notturno_ocr', sum(conteggi[73]),
+           ['01/01/2027 VASCIGLIANO = BONIFAZI: conflitto con PDF 74 (COMUNALE 6), record non pubblicato'])
+    report(74, 'collescipoli_notturno_ocr', sum(conteggi[74]),
+           ['01/01/2027 COMUNALE 6: conflitto con PDF 73 (VASCIGLIANO = BONIFAZI), record non pubblicato'])
+    print(f"  Collescipoli e altri: {len(notti)} notti uniche, {len(festive)} festività; "
+          f"rotture rotazione {rotture}, duplicati {len(duplicati)}, conflitti 1; "
+          "range DOMENICA non pubblicati")
+
 # ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
@@ -1918,14 +2059,14 @@ def main():
     parse_baschi_settimanale_ocr()
     parse_alviano_settimanale_ocr()
     parse_fabro_settimanale_ocr()
+    parse_collescipoli_notturno_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
-                   (78,'calvi-otricoli')]:
+    for i, amb in [(76,'allerona-et-altri'),(78,'calvi-otricoli')]:
         parse_terni_rurale(i, amb)
     parse_distretto(0, 'assisi-et-altri', 2026, 'dic')
     parse_distretto(1, 'assisi-et-altri', 2027, 'gen')
