@@ -968,6 +968,128 @@ class TestNarniDataset(unittest.TestCase):
             self.assertEqual(per_chiave[chiave]['fonte'], fonte_2027)
 
 
+class TestAmeliaStaging(unittest.TestCase):
+    MAPPING = {
+        'VIA DELLA REPUBBLICA 11': 'BONANNI',
+        'VIA RIMEMBRANZE 38': 'BONANNI ALTA',
+    }
+
+    def test_csv_amelia_settimane_e_rotazione(self):
+        from collections import Counter
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'amelia.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 129)
+        conteggi = Counter((int(r['fonte']), r['tipo']) for r in righe)
+        self.assertEqual(conteggi, {
+            (61, 'settimanale'): 53, (61, 'festivo'): 12,
+            (62, 'settimanale'): 53, (62, 'festivo'): 11,
+        })
+        uniche = {}
+        for r in righe:
+            self.assertEqual(self.MAPPING[r['indirizzo']], r['farmacia'])
+            if r['tipo'] != 'settimanale':
+                continue
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            valore = (fine, r['indirizzo'])
+            if inizio in uniche:
+                self.assertEqual(uniche[inizio], valore)
+            uniche[inizio] = valore
+        self.assertEqual(len(uniche), 106)
+        ordinate = sorted(uniche.items())
+        self.assertEqual(ordinate[0][0], dt.date(2025, 12, 27))
+        self.assertEqual(ordinate[-1][0], dt.date(2028, 1, 1))
+        for (_, precedente), (inizio, corrente) in zip(ordinate, ordinate[1:]):
+            self.assertEqual(inizio, precedente[0])
+            self.assertNotEqual(corrente[1], precedente[1])
+
+    def test_csv_amelia_festivita_e_duplicato(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'amelia.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            festive = [r for r in csv.DictReader(f) if r['tipo'] == 'festivo']
+        self.assertEqual(len(festive), 23)
+        for r in festive:
+            inizio = dt.date.fromisoformat(r['inizio'])
+            self.assertEqual(dt.date.fromisoformat(r['fine']),
+                             inizio + dt.timedelta(days=1))
+            self.assertEqual(self.MAPPING[r['indirizzo']], r['farmacia'])
+        chiavi = [(r['inizio'], r['indirizzo']) for r in festive]
+        self.assertEqual(len(set(chiavi)), 22)
+        self.assertEqual(len({r['inizio'] for r in festive}), 22)
+        self.assertEqual(chiavi.count(('2027-01-01', 'VIA RIMEMBRANZE 38')), 2)
+
+
+class TestAmeliaDataset(unittest.TestCase):
+    def test_copertura_orari_e_corrispondenza_sedi_amelia(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'amelia')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 150)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'amelia']
+        self.assertEqual(len(turni), 150)
+        self.assertEqual(Counter(t['tipo'] for t in turni),
+                         {'settimanale': 106, 'festivo': 22, 'notturno': 22})
+        mapping = TestAmeliaStaging.MAPPING
+        for t in turni:
+            self.assertEqual(len(t['farmacie']), 1)
+            farmacia = t['farmacie'][0]
+            self.assertEqual(mapping[farmacia['indirizzo'].upper()], farmacia['nome'])
+        settimanali = sorted((t for t in turni if t['tipo'] == 'settimanale'),
+                             key=lambda t: t['inizio'])
+        copertura = Counter()
+        for t in settimanali:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '08:30-08:30 (da sabato a sabato)')
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 742)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 27))
+        self.assertEqual(max(copertura), dt.date(2028, 1, 7))
+        for precedente, corrente in zip(settimanali, settimanali[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            self.assertNotEqual(corrente['farmacie'][0]['nome'],
+                                precedente['farmacie'][0]['nome'])
+        festive = [t for t in turni if t['tipo'] == 'festivo']
+        notturne = [t for t in turni if t['tipo'] == 'notturno']
+        for t in festive:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-20:00')
+        for t in notturne:
+            self.assertEqual(dt.date.fromisoformat(t['fine']),
+                             dt.date.fromisoformat(t['inizio']) + dt.timedelta(days=1))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '20:00-09:00 (fino al giorno successivo)')
+        self.assertEqual({(t['inizio'], t['farmacie'][0]['nome']) for t in festive},
+                         {(t['inizio'], t['farmacie'][0]['nome']) for t in notturne})
+
+    def test_duplicato_amelia_pubblicato_una_sola_volta(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'amelia')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'amelia'
+                 and t['inizio'] == '2027-01-01'
+                 and t['farmacie'][0]['nome'] == 'BONANNI ALTA']
+        self.assertEqual({t['tipo'] for t in turni}, {'festivo', 'notturno'})
+        self.assertEqual(len(turni), 2)
+        self.assertTrue(all(t['fonte'] == ambito['fonti'][1]['url'] for t in turni))
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {

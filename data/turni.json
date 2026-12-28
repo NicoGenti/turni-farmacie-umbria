@@ -773,17 +773,17 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 64,
+   "recordStrutturati": 150,
    "note": [
-    "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA",
-    "POMERIDIANA, IL SABATO POMERIGGIO, LA DOMENICA E IL NOTTURNO",
-    "NOTTURNO DALLE 20 ALLE 9 DEL GIORNO SUCCESSIVO"
+    "LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA, IL SABATO POMERIGGIO, LA DOMENICA E IL NOTTURNO",
+    "FESTE INFRASETTIMANALI DALLE ORE 9 ALLE ORE 20 E NOTTURNO DALLE 20 ALLE 9 DEL GIORNO SUCCESSIVO",
+    "Nel PDF le sedi sono indicate per indirizzo: VIA DELLA REPUBBLICA 11 è BONANNI (Maria Cristina); VIA RIMEMBRANZE 38 è BONANNI ALTA (Daniela)."
    ],
    "fonti": [
     {
      "etichetta": "AMELIA FINO A DICEMBRE 2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -3908,13 +3908,1214 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2025-12-27",
+   "fine": "2026-01-03",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-01",
+   "fine": "2026-01-01",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-01",
+   "fine": "2026-01-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-03",
+   "fine": "2026-01-10",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-06",
+   "fine": "2026-01-06",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-06",
+   "fine": "2026-01-07",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-10",
+   "fine": "2026-01-17",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-17",
+   "fine": "2026-01-24",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-24",
+   "fine": "2026-01-31",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-01-31",
+   "fine": "2026-02-07",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-02-07",
+   "fine": "2026-02-14",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-02-14",
+   "fine": "2026-02-21",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-02-21",
+   "fine": "2026-02-28",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-02-28",
+   "fine": "2026-03-07",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-03-07",
+   "fine": "2026-03-14",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-03-14",
+   "fine": "2026-03-21",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-03-21",
+   "fine": "2026-03-28",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-03-28",
+   "fine": "2026-04-04",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-04",
+   "fine": "2026-04-11",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-06",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-07",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-11",
+   "fine": "2026-04-18",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-18",
+   "fine": "2026-04-25",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-25",
+   "fine": "2026-04-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-25",
+   "fine": "2026-04-26",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-04-25",
+   "fine": "2026-05-02",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-05-01",
+   "fine": "2026-05-01",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-05-01",
+   "fine": "2026-05-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-05-02",
+   "fine": "2026-05-09",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-05-09",
+   "fine": "2026-05-16",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-05-16",
+   "fine": "2026-05-23",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-05-23",
+   "fine": "2026-05-30",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-05-30",
+   "fine": "2026-06-06",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-06-02",
+   "fine": "2026-06-02",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-06-02",
+   "fine": "2026-06-03",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-06-06",
+   "fine": "2026-06-13",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-06-13",
+   "fine": "2026-06-20",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-06-20",
+   "fine": "2026-06-27",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-06-27",
+   "fine": "2026-07-04",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-07-04",
+   "fine": "2026-07-11",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-07-11",
+   "fine": "2026-07-18",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-07-18",
+   "fine": "2026-07-25",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-07-25",
+   "fine": "2026-08-01",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-08-01",
+   "fine": "2026-08-08",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-08-08",
+   "fine": "2026-08-15",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-15",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-16",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-22",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-08-22",
+   "fine": "2026-08-29",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-08-29",
+   "fine": "2026-09-05",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-09-05",
+   "fine": "2026-09-12",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-09-12",
+   "fine": "2026-09-19",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-09-19",
+   "fine": "2026-09-26",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-09-26",
+   "fine": "2026-10-03",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-10-03",
+   "fine": "2026-10-10",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-10-10",
+   "fine": "2026-10-17",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-10-17",
+   "fine": "2026-10-24",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-10-24",
+   "fine": "2026-10-31",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-10-31",
+   "fine": "2026-11-07",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-11-07",
+   "fine": "2026-11-14",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-11-14",
+   "fine": "2026-11-21",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-11-21",
+   "fine": "2026-11-28",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-11-24",
+   "fine": "2026-11-24",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-11-24",
+   "fine": "2026-11-25",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-11-28",
+   "fine": "2026-12-05",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-05",
+   "fine": "2026-12-12",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-08",
+   "fine": "2026-12-08",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-08",
+   "fine": "2026-12-09",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-12",
+   "fine": "2026-12-19",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-19",
+   "fine": "2026-12-26",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-25",
+   "fine": "2026-12-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-25",
+   "fine": "2026-12-26",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-26",
+   "fine": "2026-12-26",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-26",
+   "fine": "2026-12-27",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2026-12-26",
+   "fine": "2027-01-02",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA-(8).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-01-01",
    "fine": "2027-01-01",
    "tipo": "festivo",
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -3923,13 +5124,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-01-01",
+   "fine": "2027-01-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-01-02",
    "fine": "2027-01-09",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -3944,7 +5162,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -3953,13 +5172,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-01-06",
+   "fine": "2027-01-07",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-01-09",
    "fine": "2027-01-16",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -3971,10 +5207,11 @@
    "inizio": "2027-01-16",
    "fine": "2027-01-23",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -3986,10 +5223,11 @@
    "inizio": "2027-01-23",
    "fine": "2027-01-30",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4001,10 +5239,11 @@
    "inizio": "2027-01-30",
    "fine": "2027-02-06",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4016,10 +5255,11 @@
    "inizio": "2027-02-06",
    "fine": "2027-02-13",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4031,10 +5271,11 @@
    "inizio": "2027-02-13",
    "fine": "2027-02-20",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4046,10 +5287,11 @@
    "inizio": "2027-02-20",
    "fine": "2027-02-27",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4061,10 +5303,11 @@
    "inizio": "2027-02-27",
    "fine": "2027-03-06",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4076,10 +5319,11 @@
    "inizio": "2027-03-06",
    "fine": "2027-03-13",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4091,10 +5335,11 @@
    "inizio": "2027-03-13",
    "fine": "2027-03-20",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4106,10 +5351,11 @@
    "inizio": "2027-03-20",
    "fine": "2027-03-27",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4121,10 +5367,11 @@
    "inizio": "2027-03-27",
    "fine": "2027-04-03",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4139,7 +5386,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4148,13 +5396,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-03-29",
+   "fine": "2027-03-30",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-04-03",
    "fine": "2027-04-10",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4166,10 +5431,11 @@
    "inizio": "2027-04-10",
    "fine": "2027-04-17",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4181,10 +5447,11 @@
    "inizio": "2027-04-17",
    "fine": "2027-04-24",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4196,10 +5463,11 @@
    "inizio": "2027-04-24",
    "fine": "2027-05-01",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4214,7 +5482,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4224,12 +5493,29 @@
   {
    "ambito": "amelia",
    "inizio": "2027-05-01",
-   "fine": "2027-05-08",
-   "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "fine": "2027-05-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2027-05-01",
+   "fine": "2027-05-08",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4241,10 +5527,11 @@
    "inizio": "2027-05-08",
    "fine": "2027-05-15",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4256,10 +5543,11 @@
    "inizio": "2027-05-15",
    "fine": "2027-05-22",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4271,10 +5559,11 @@
    "inizio": "2027-05-22",
    "fine": "2027-05-29",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4286,10 +5575,11 @@
    "inizio": "2027-05-29",
    "fine": "2027-06-05",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4304,7 +5594,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4313,13 +5604,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-06-02",
+   "fine": "2027-06-03",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-06-05",
    "fine": "2027-06-12",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4331,10 +5639,11 @@
    "inizio": "2027-06-12",
    "fine": "2027-06-19",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4346,10 +5655,11 @@
    "inizio": "2027-06-19",
    "fine": "2027-06-26",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4361,10 +5671,11 @@
    "inizio": "2027-06-26",
    "fine": "2027-07-03",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4376,10 +5687,11 @@
    "inizio": "2027-07-03",
    "fine": "2027-07-10",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4391,10 +5703,11 @@
    "inizio": "2027-07-10",
    "fine": "2027-07-17",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4406,10 +5719,11 @@
    "inizio": "2027-07-17",
    "fine": "2027-07-24",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4421,10 +5735,11 @@
    "inizio": "2027-07-24",
    "fine": "2027-07-31",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4436,10 +5751,11 @@
    "inizio": "2027-07-31",
    "fine": "2027-08-07",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4451,10 +5767,11 @@
    "inizio": "2027-08-07",
    "fine": "2027-08-14",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4466,10 +5783,11 @@
    "inizio": "2027-08-14",
    "fine": "2027-08-21",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4481,10 +5799,11 @@
    "inizio": "2027-08-21",
    "fine": "2027-08-28",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4496,10 +5815,11 @@
    "inizio": "2027-08-28",
    "fine": "2027-09-04",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4511,10 +5831,11 @@
    "inizio": "2027-09-04",
    "fine": "2027-09-11",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4526,10 +5847,11 @@
    "inizio": "2027-09-11",
    "fine": "2027-09-18",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4541,10 +5863,11 @@
    "inizio": "2027-09-18",
    "fine": "2027-09-25",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4556,10 +5879,11 @@
    "inizio": "2027-09-25",
    "fine": "2027-10-02",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4571,10 +5895,11 @@
    "inizio": "2027-10-02",
    "fine": "2027-10-09",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4589,7 +5914,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4598,13 +5924,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-10-04",
+   "fine": "2027-10-05",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-10-09",
    "fine": "2027-10-16",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4616,10 +5959,11 @@
    "inizio": "2027-10-16",
    "fine": "2027-10-23",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4631,10 +5975,11 @@
    "inizio": "2027-10-23",
    "fine": "2027-10-30",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4646,10 +5991,11 @@
    "inizio": "2027-10-30",
    "fine": "2027-11-06",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4664,7 +6010,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4673,13 +6020,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-11-01",
+   "fine": "2027-11-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-11-06",
    "fine": "2027-11-13",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4691,10 +6055,11 @@
    "inizio": "2027-11-13",
    "fine": "2027-11-20",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4706,10 +6071,11 @@
    "inizio": "2027-11-20",
    "fine": "2027-11-27",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4724,7 +6090,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4733,13 +6100,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-11-24",
+   "fine": "2027-11-25",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-11-27",
    "fine": "2027-12-04",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4751,10 +6135,11 @@
    "inizio": "2027-12-04",
    "fine": "2027-12-11",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4769,7 +6154,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4778,13 +6164,30 @@
   },
   {
    "ambito": "amelia",
+   "inizio": "2027-12-08",
+   "fine": "2027-12-09",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
    "inizio": "2027-12-11",
    "fine": "2027-12-18",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4796,10 +6199,11 @@
    "inizio": "2027-12-18",
    "fine": "2027-12-25",
    "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "orario": "08:30-08:30 (da sabato a sabato)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4814,7 +6218,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",
@@ -4824,12 +6229,29 @@
   {
    "ambito": "amelia",
    "inizio": "2027-12-25",
-   "fine": "2028-01-01",
-   "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "fine": "2027-12-26",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2027-12-25",
+   "fine": "2028-01-01",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4844,7 +6266,8 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VIA DELLA REPUBBLICA 11"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
     }
    ],
    "note": "",
@@ -4854,12 +6277,29 @@
   {
    "ambito": "amelia",
    "inizio": "2028-01-01",
-   "fine": "2028-01-08",
-   "tipo": "settimanale",
-   "orario": "09:00-09:00 (da sabato a sabato)",
+   "fine": "2028-01-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (fino al giorno successivo)",
    "farmacie": [
     {
-     "nome": "VIA RIMEMBRANZE 38"
+     "nome": "BONANNI",
+     "indirizzo": "Via della Repubblica 11"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/AMELIA2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "amelia",
+   "inizio": "2028-01-01",
+   "fine": "2028-01-08",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da sabato a sabato)",
+   "farmacie": [
+    {
+     "nome": "BONANNI ALTA",
+     "indirizzo": "Via Rimembranze 38"
     }
    ],
    "note": "",

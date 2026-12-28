@@ -590,6 +590,120 @@ def parse_narni_settimanale_ocr():
           f"sabato {rotture_sabato}")
 
 # ---------------------------------------------------------------------------
+AMELIA_FARMACIE = {
+    'VIA DELLA REPUBBLICA 11': {'nome': 'BONANNI', 'indirizzo': 'Via della Repubblica 11'},
+    'VIA RIMEMBRANZE 38': {'nome': 'BONANNI ALTA', 'indirizzo': 'Via Rimembranze 38'},
+}
+AMELIA_ORARIO_SETTIMANALE = '08:30-08:30 (da sabato a sabato)'
+AMELIA_ORARIO_FESTIVO = '09:00-20:00'
+AMELIA_ORARIO_NOTTURNO = '20:00-09:00 (fino al giorno successivo)'
+
+def parse_amelia_settimanale_ocr():
+    """File 61 e 62: settimane del sabato e festività con diurno e notturno."""
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'amelia.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {61: [0, 0], 62: [0, 0]}
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo not in ('settimanale', 'festivo') or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        if r['indirizzo'] not in AMELIA_FARMACIE:
+            errori.append(f"{inizio}: indirizzo fuori vocabolario: {r['indirizzo']}")
+            continue
+        if r['farmacia'] != AMELIA_FARMACIE[r['indirizzo']]['nome']:
+            errori.append(f"{inizio}: associazione indirizzo/farmacia non valida")
+        if tipo == 'settimanale':
+            if inizio.weekday() != 5:
+                errori.append(f"{inizio}: inizio settimanale non di sabato")
+            if fine != inizio + dt.timedelta(days=7):
+                errori.append(f"{inizio} → {fine}: settimana non di sette giorni")
+            conteggi[fonte][0] += 1
+        else:
+            if fine != inizio + dt.timedelta(days=1):
+                errori.append(f"{inizio} → {fine}: notturno non fino al giorno successivo")
+            conteggi[fonte][1] += 1
+        preparate.append({'tipo': tipo, 'inizio': inizio, 'fine': fine,
+                          'indirizzo': r['indirizzo'], 'fonte': fonte})
+    attesi = {61: (53, 12), 62: (53, 11)}
+    for fonte, valori_attesi in attesi.items():
+        if tuple(conteggi[fonte]) != valori_attesi:
+            errori.append(f"fonte {fonte}: conteggi {conteggi[fonte]}, attesi {valori_attesi}")
+    if len(righe) != 129:
+        errori.append(f"attese 129 righe sorgenti, lette {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Amelia fallita:\n' + '\n'.join(errori))
+    uniche = {}
+    for p in (p for p in preparate if p['tipo'] == 'settimanale'):
+        precedente = uniche.get(p['inizio'])
+        if precedente and (precedente['fine'] != p['fine']
+                           or precedente['indirizzo'] != p['indirizzo']):
+            errori.append(f"{p['inizio']}: sovrapposizione non identica")
+        uniche[p['inizio']] = p
+    settimane = sorted(uniche.values(), key=lambda p: p['inizio'])
+    if len(settimane) != 106:
+        errori.append(f"attese 106 settimane, lette {len(settimane)}")
+    rotture = 0
+    for i, p in enumerate(settimane):
+        if i:
+            precedente = settimane[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: settimana mancante")
+            if p['indirizzo'] == precedente['indirizzo']:
+                rotture += 1
+    if settimane and (settimane[0]['inizio'] != dt.date(2025, 12, 27)
+                      or settimane[-1]['inizio'] != dt.date(2028, 1, 1)):
+        errori.append('estremi delle settimane non corretti')
+    festive = [p for p in preparate if p['tipo'] == 'festivo']
+    if len({(p['inizio'], p['indirizzo']) for p in festive}) != 22:
+        errori.append('attese 22 assegnazioni festive uniche')
+    per_assegnazione = {}
+    for p in festive:
+        chiave = (p['inizio'], p['indirizzo'])
+        per_assegnazione[chiave] = per_assegnazione.get(chiave, 0) + 1
+    duplicati = {chiave for chiave, n in per_assegnazione.items() if n > 1}
+    duplicato_atteso = {(dt.date(2027, 1, 1), 'VIA RIMEMBRANZE 38')}
+    if duplicati != duplicato_atteso:
+        errori.append(f"duplicati festivi inattesi: {sorted(duplicati)}")
+    if errori:
+        raise SystemExit('Validazione Amelia fallita:\n' + '\n'.join(errori))
+    note('amelia',
+         'LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA, '
+         'IL SABATO POMERIGGIO, LA DOMENICA E IL NOTTURNO')
+    note('amelia',
+         'FESTE INFRASETTIMANALI DALLE ORE 9 ALLE ORE 20 E NOTTURNO DALLE 20 ALLE 9 '
+         'DEL GIORNO SUCCESSIVO')
+    note('amelia',
+         'Nel PDF le sedi sono indicate per indirizzo: VIA DELLA REPUBBLICA 11 è '
+         'BONANNI (Maria Cristina); VIA RIMEMBRANZE 38 è BONANNI ALTA (Daniela).')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'], p['tipo'])):
+        farmacia = dict(AMELIA_FARMACIE[p['indirizzo']])
+        fonte = url(p['fonte'])
+        if p['tipo'] == 'settimanale':
+            add('amelia', p['inizio'], p['fine'], 'settimanale', [farmacia],
+                orario=AMELIA_ORARIO_SETTIMANALE, fonte=fonte, fine_inclusiva=False)
+        else:
+            add('amelia', p['inizio'], p['inizio'], 'festivo', [dict(farmacia)],
+                orario=AMELIA_ORARIO_FESTIVO, fonte=fonte, fine_inclusiva=True)
+            add('amelia', p['inizio'], p['fine'], 'notturno', [farmacia],
+                orario=AMELIA_ORARIO_NOTTURNO, fonte=fonte, fine_inclusiva=False)
+    report(61, 'amelia_settimanale_ocr', conteggi[61][0] + 2 * conteggi[61][1], [])
+    report(62, 'amelia_settimanale_ocr', conteggi[62][0] + 2 * conteggi[62][1], [])
+    print(f"  Amelia: {len(settimane)} settimane, {len(festive)} righe festive grezze, "
+          f"22 assegnazioni uniche; rotture rotazione {rotture}")
+
+# ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
     n0 = len(OUT_TURN); skipped = []
@@ -1111,13 +1225,14 @@ def main():
     parse_san_terenziano_settimanale_ocr()
     parse_porano_settimanale_ocr()
     parse_narni_settimanale_ocr()
+    parse_amelia_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(62,'amelia'),(64,'acquasparta-et-altri'),
+    for i, amb in [(64,'acquasparta-et-altri'),
                    (66,'arrone-et-altri'),(68,'baschi-et-altri'),(70,'alviano-et-altri'),
                    (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:

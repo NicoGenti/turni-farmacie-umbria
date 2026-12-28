@@ -109,6 +109,26 @@ test('Narni: turni settimanali, sabati e festività separati', () => {
   assert.ok(sabatoVuoto.some((t) => t.tipo === 'settimanale' && t.farmacie[0].nome === 'PALLOTTA'))
 })
 
+test('Amelia: settimanali alternati e festività con diurno e notturno separati', () => {
+  const epifania = turniPerGiorno(dataset, 'amelia', '2026-01-06')
+  assert.equal(epifania.length, 3)
+  const perTipo = Object.fromEntries(epifania.map((t) => [t.tipo, t.farmacie[0].nome]))
+  assert.deepEqual(perTipo, {
+    settimanale: 'BONANNI ALTA', festivo: 'BONANNI', notturno: 'BONANNI',
+  })
+  assert.ok(epifania.find((t) => t.tipo === 'festivo').fineInclusiva)
+  const giornoSuccessivo = turniPerGiorno(dataset, 'amelia', '2026-01-07')
+  assert.ok(!giornoSuccessivo.some((t) => t.tipo === 'notturno' && t.inizio === '2026-01-06'))
+  const sabatoSuccessivo = turniPerGiorno(dataset, 'amelia', '2026-01-10')
+  assert.equal(sabatoSuccessivo.length, 1)
+  assert.equal(sabatoSuccessivo[0].farmacie[0].nome, 'BONANNI')
+  assert.equal(sabatoSuccessivo[0].orario, '08:30-08:30 (da sabato a sabato)')
+  assert.equal(turniPerGiorno(dataset, 'amelia', '2028-01-08').length, 0)
+  const duplicato = dataset.turni.filter((t) => t.ambito === 'amelia'
+    && t.inizio === '2027-01-01' && t.farmacie[0].nome === 'BONANNI ALTA')
+  assert.deepEqual(duplicato.map((t) => t.tipo).sort(), ['festivo', 'notturno'])
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

@@ -68,7 +68,7 @@ AMBITI = [
     ('orvieto', 'Orvieto', ['Orvieto'], 'TR', [(55,1),(56,1)]),
     ('porano', 'Porano', ['Porano'], 'TR', [(57,1),(58,1)]),
     ('narni', 'Narni', ['Narni'], 'TR', [(59,1),(60,1)]),
-    ('amelia', 'Amelia', ['Amelia'], 'TR', [(61,0),(62,1)]),
+    ('amelia', 'Amelia', ['Amelia'], 'TR', [(61,1),(62,1)]),
     ('acquasparta-et-altri', 'Acquasparta · Avigliano Umbro · Castel dell\'Aquila · Casteltodino · Montecastrilli · Sangemini',
      ['Acquasparta','Avigliano Umbro','Castel dell\'Aquila','Casteltodino','Montecastrilli','Sangemini'], 'TR', [(63,0),(64,1)]),
     ('arrone-et-altri', 'Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco',
@@ -424,6 +424,30 @@ lines.append('- Vocabolario chiuso `ALBERTI`, `CARDUCCI`, `COMUNALE`, `PALLOTTA`
              'confermato dalle lettere ufficiali USL Umbria 2 pubblicate '
              'dall\'Ordine dei Farmacisti di Terni per entrambi gli anni e dai siti '
              'istituzionali/elenchi delle farmacie di Narni.\n')
+lines.append('\n### Amelia — verifica OCR 2026–2027\n')
+lines.append('- **150 record unici**: 106 turni settimanali e 22 festività, ciascuna '
+             'scomposta nel diurno 09:00–20:00 del singolo giorno (fine inclusa) e nel '
+             'notturno 20:00–09:00 fino al giorno successivo (fine esclusa). Le fonti '
+             'producono 152 record grezzi (77 dalla 61 e 75 dalla 62); il 01/01/2027 '
+             'VIA RIMEMBRANZE 38 è identico in entrambe e viene pubblicato una sola volta '
+             'per tipo, conservando il riferimento alla fonte 62.\n')
+lines.append('- Le 106 settimane uniche sono continue dal 27/12/2025 al 08/01/2028 '
+             '(fine esclusa), 742 giorni, con orario stampato 08:30–08:30 da sabato a '
+             'sabato. Le due sedi si alternano a ogni settimana senza rotture: VIA DELLA '
+             'REPUBBLICA 11 e VIA RIMEMBRANZE 38. Non sono stati interpolati giorni o '
+             'celle assenti.\n')
+lines.append('- Nel 2026 tutte le 53 righe settimanali e le 12 festive concordano tra '
+             'OCR integrale a 300 dpi e OCR dei blocchi ritagliati. Nel 2027 tutte le 53 '
+             'righe settimanali e le 11 festive concordano tra text layer, OCR integrale '
+             'e blocchi. Il confronto cella per cella non ha prodotto conflitti; calendario '
+             'e alternazione settimanale non segnalano deviazioni.\n')
+lines.append('- Vocabolario chiuso con due sedi distinte, non fuse in un\'unica farmacia: '
+             '`BONANNI`, Via della Repubblica 11 (Maria Cristina), e `BONANNI ALTA`, Via '
+             'Rimembranze 38 (Daniela). I PDF indicano le sedi per indirizzo; la '
+             'corrispondenza con i nomi è confermata dalle lettere ufficiali USL Umbria 2 '
+             'pubblicate dall\'Ordine dei Farmacisti di Terni e dagli elenchi pubblici '
+             'delle farmacie. I documenti aggiuntivi sono usati solo per il vocabolario, '
+             'non per importare turni.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '
