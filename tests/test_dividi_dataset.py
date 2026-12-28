@@ -43,6 +43,16 @@ class TestDividiDataset(unittest.TestCase):
             dividi_dataset(dataset, tmp)
             self.assertFalse(obsoleto.exists())
 
+    def test_rifiuta_un_turno_con_ambito_sconosciuto(self):
+        dataset = {
+            'meta': {},
+            'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
+            'turni': [{'ambito': 'atlantide', 'id': 'turno-1'}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                dividi_dataset(dataset, tmp)
+
     def test_rifiuta_un_id_ambito_non_valido(self):
         dataset = {
             'meta': {},
