@@ -23,31 +23,40 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
 
   const ambitPerProv = (prov) => dataset.ambiti.filter((a) => a.provincia === prov)
 
+  const qComune = testoComune.trim().toLowerCase()
+  const suggerimenti = qComune.length >= 3
+    ? dataset.ambiti.filter((a) =>
+        a.comuni.some((c) => c.toLowerCase().includes(qComune)) ||
+        a.nome.toLowerCase().includes(qComune))
+    : []
+
+  function selezionaAmbito(id) {
+    setAmbitoId(id)
+    setSuggerimento(id)
+  }
+
   function cercaComune(e) {
     e.preventDefault()
-    const q = testoComune.trim().toLowerCase()
+    if (suggerimenti.length > 0) return selezionaAmbito(suggerimenti[0].id)
+    const q = qComune
     if (q.length < 3) return
     const trovato = dataset.ambiti.find((a) =>
       a.comuni.some((c) => c.toLowerCase().includes(q)) || a.nome.toLowerCase().includes(q))
-    if (trovato) {
-      setAmbitoId(trovato.id)
-      setSuggerimento(trovato.id)
-    } else {
-      setSuggerimento('nessuno')
-    }
+    if (trovato) selezionaAmbito(trovato.id)
+    else setSuggerimento('nessuno')
   }
 
-  function impostaDomani() {
+  function dataDomani() {
     const d = new Date()
     d.setDate(d.getDate() + 1)
-    setDataISO(toISO(d))
+    return toISO(d)
   }
 
-  function impostaWeekend() {
+  function dataProssimoSabato() {
     const d = new Date()
     const giorniAlSabato = (6 - d.getDay() + 7) % 7 || 7
     d.setDate(d.getDate() + giorniAlSabato)
-    setDataISO(toISO(d))
+    return toISO(d)
   }
 
   const ambitoSel = dataset.ambiti.find((a) => a.id === ambitoId)
@@ -73,6 +82,18 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
             Trova
           </button>
         </div>
+        {suggerimenti.length > 0 && (
+          <ul className="mt-2 space-y-1" aria-label="Suggerimenti di ricerca">
+            {suggerimenti.map((a) => (
+              <li key={a.id}>
+                <button type="button" onClick={() => selezionaAmbito(a.id)}
+                  className="min-h-[44px] w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm hover:bg-brand-50">
+                  {a.nome}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         {suggerimento === 'nessuno' && (
           <p role="status" className="mt-2 text-sm text-red-700">
             Nessun comune trovato. Prova con il nome della zona dall’elenco qui sotto.
@@ -103,18 +124,21 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
           <span className="inline-flex items-center gap-1.5"><CalendarIcon /> Quando</span>
         </legend>
         <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label="Scorciatoie data">
-          <button type="button" onClick={() => setDataISO(oggiISO())}
-            className="min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
-            Oggi
-          </button>
-          <button type="button" onClick={impostaDomani}
-            className="min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
-            Domani
-          </button>
-          <button type="button" onClick={impostaWeekend}
-            className="min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
-            Prossimo sabato
-          </button>
+          {[
+            { etichetta: 'Oggi', iso: oggiISO() },
+            { etichetta: 'Domani', iso: dataDomani() },
+            { etichetta: 'Prossimo sabato', iso: dataProssimoSabato() },
+          ].map(({ etichetta, iso }) => (
+            <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
+              aria-pressed={dataISO === iso}
+              className={`min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold ${
+                dataISO === iso
+                  ? 'bg-brand-700 text-white hover:bg-brand-800'
+                  : 'text-brand-800 hover:bg-brand-50'
+              }`}>
+              {etichetta}
+            </button>
+          ))}
         </div>
         <label htmlFor="data" className="mt-3 block text-sm font-medium">o scegli una data</label>
         <input

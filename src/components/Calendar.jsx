@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { turniPerGiorno, toISO, oggiISO } from '../turni.js'
 
 const GIORNI_SETTIMANA = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
 
 export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
   const [meseVisible, setMeseVisible] = useState(() => dataISO.slice(0, 7))
+
+  useEffect(() => { setMeseVisible(dataISO.slice(0, 7)) }, [dataISO])
 
   const celle = useMemo(() => {
     const [anno, mese] = meseVisible.split('-').map(Number)
@@ -32,7 +34,7 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
 
   return (
     <section aria-labelledby="calendario-titolo" className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="calendario-titolo" className="text-lg font-semibold">Calendario dei turni</h2>
         <div className="flex items-center gap-1">
           <button type="button" onClick={() => spostaMese(-1)} aria-label="Mese precedente"

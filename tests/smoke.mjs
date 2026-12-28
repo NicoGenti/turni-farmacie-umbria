@@ -317,6 +317,42 @@ try {
   check('Calendario: selezione giorno aggiorna i risultati',
     (await page.locator('#risultati-titolo + p').innerText()).includes('15'))
 
+  // Issue #28 — fix 1: nessun overflow orizzontale a 320px
+  const page320 = await browser.newPage({ viewport: { width: 320, height: 800 } })
+  await page320.goto(BASE, { waitUntil: 'networkidle' })
+  check('320px: nessun overflow orizzontale',
+    await page320.evaluate(() =>
+      document.documentElement.scrollWidth <= document.documentElement.clientWidth))
+  await page320.close()
+
+  // Issue #28 — fix 2: il calendario segue la data selezionata via input
+  await page.fill('#data', '2026-03-15')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const meseSincronizzato = await page.locator('#calendario-titolo + div span').innerText()
+  check('Calendario: mostra il mese della data scelta via input',
+    meseSincronizzato.toLowerCase().includes('marzo 2026'))
+  check('Calendario: giorno scelto marcato aria-pressed',
+    await page.locator('button[aria-pressed="true"][aria-label^="15:"]').count() === 1)
+
+  // Issue #28 — fix 3: la scorciatoia attiva è evidenziata e marcata
+  check('Scorciatoie: nessuna attiva con data libera',
+    await page.locator('button[aria-pressed="true"]:has-text("Oggi")').count() === 0)
+  await page.click('button:has-text("Oggi")')
+  await page.waitForTimeout(200)
+  check('Scorciatoie: Oggi attivo dopo il click',
+    await page.locator('button[aria-pressed="true"]:has-text("Oggi")').count() === 1)
+
+  // Issue #28 — fix 4: suggerimenti live durante la digitazione
+  await page.fill('#comune', 'foli')
+  await page.waitForTimeout(200)
+  const listaSuggerimenti = page.locator('[aria-label="Suggerimenti di ricerca"] button')
+  check('Ricerca: suggerimenti live presenti', await listaSuggerimenti.count() > 0)
+  await listaSuggerimenti.first().click()
+  await page.waitForTimeout(200)
+  check('Ricerca: click sul suggerimento seleziona la zona',
+    (await page.locator('main').innerText()).includes('Zona selezionata:'))
+
   // Sicurezza DOM: ogni link esterno ha rel=noreferrer
   const linkSenzaRel = await page.locator('a[target="_blank"]:not([rel*="noreferrer"])').count()
   check('DOM: nessun link _blank senza rel=noreferrer', linkSenzaRel === 0)
