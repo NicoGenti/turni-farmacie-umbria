@@ -736,5 +736,87 @@ class TestSanTerenzianoDataset(unittest.TestCase):
         self.assertIn('Festività: CAPODANNO', per_inizio['2026-12-28']['note'])
 
 
+class TestGualdoTadino2027Staging(unittest.TestCase):
+    VOCAB = ['CAPECI', 'COMUNALE']
+    DEVIAZIONI_DIURNO = {
+        '2027-01-01', '2027-01-06', '2027-01-15', '2027-03-29',
+        '2027-09-10', '2027-09-11', '2027-09-12', '2027-09-25',
+        '2027-09-26', '2027-10-01', '2027-10-02', '2027-10-03',
+        '2027-10-04', '2027-10-15', '2027-10-16', '2027-10-17',
+        '2027-12-25',
+    }
+    DEVIAZIONI_NOTTURNO = DEVIAZIONI_DIURNO | {
+        '2027-01-05', '2027-01-14', '2027-12-24', '2027-12-31',
+    }
+    DIVERGENTI = {
+        '2027-01-05': ('CAPECI', 'COMUNALE'),
+        '2027-01-14': ('COMUNALE', 'CAPECI'),
+        '2027-12-24': ('CAPECI', 'COMUNALE'),
+        '2027-12-31': ('COMUNALE', 'CAPECI'),
+    }
+
+    def test_csv_gualdo_tadino_2027_valido(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'gualdo-tadino-2027.csv'
+        righe = carica_csv(str(percorso))
+        self.assertEqual(len(righe), 365)
+        self.assertEqual(righe[0]['data'], dt.date(2027, 1, 1))
+        self.assertEqual(righe[-1]['data'], dt.date(2027, 12, 31))
+        errori, rotture_notturno, avvisi = valida(
+            righe, self.VOCAB, rotazione=self.VOCAB,
+            diurno_quotidiano=True, rotazione_settimanale=True)
+        solo_diurno = [{'data': r['data'], 'diurno': r['diurno'], 'notturno': ''}
+                       for r in righe]
+        errori_diurno, rotture_diurno, avvisi_diurno = valida(
+            solo_diurno, self.VOCAB, rotazione=self.VOCAB,
+            rotazione_settimanale=True, solo_diurno=True)
+        self.assertFalse(errori + errori_diurno)
+        self.assertFalse(avvisi + avvisi_diurno)
+        self.assertEqual({r.split(':')[0] for r in rotture_diurno}, self.DEVIAZIONI_DIURNO)
+        self.assertEqual({r.split(':')[0] for r in rotture_notturno}, self.DEVIAZIONI_NOTTURNO)
+        self.assertEqual(len(rotture_diurno), 17)
+        self.assertEqual(len(rotture_notturno), 21)
+        divergenti = {r['data'].isoformat(): (r['diurno'], r['notturno'])
+                      for r in righe if r['diurno'] != r['notturno']}
+        self.assertEqual(divergenti, self.DIVERGENTI)
+
+
+class TestGualdoTadino2027Dataset(unittest.TestCase):
+    def test_copertura_gualdo_tadino_2027(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'gualdo-tadino')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 1460)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'gualdo-tadino']
+        self.assertEqual(len(turni), 1460)
+        per_giorno = {}
+        for t in turni:
+            anno = t['inizio'][:4]
+            indice_fonte = 0 if anno == '2026' else 1
+            self.assertEqual(t['fonte'], ambito['fonti'][indice_fonte]['url'])
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(len(t['farmacie']), 1)
+            per_giorno.setdefault(t['inizio'], {})[t['tipo']] = t['farmacie'][0]['nome']
+        for anno in (2026, 2027):
+            turni_anno = [t for t in turni if t['inizio'].startswith(str(anno))]
+            self.assertEqual(len(turni_anno), 730)
+            self.assertEqual(sum(1 for t in turni_anno if t['tipo'] == 'diurno'), 365)
+            self.assertEqual(sum(1 for t in turni_anno if t['tipo'] == 'notturno'), 365)
+            d = dt.date(anno, 1, 1)
+            while d.year == anno:
+                self.assertEqual(set(per_giorno[d.isoformat()]), {'diurno', 'notturno'})
+                d += dt.timedelta(days=1)
+        nomi = {f['nome'] for t in turni for f in t['farmacie']}
+        self.assertTrue(nomi <= set(TestGualdoTadino2027Staging.VOCAB))
+        for iso, (diurno, notturno) in TestGualdoTadino2027Staging.DIVERGENTI.items():
+            self.assertEqual(per_giorno[iso]['diurno'], diurno, iso)
+            self.assertEqual(per_giorno[iso]['notturno'], notturno, iso)
+        self.assertEqual(per_giorno['2027-10-27'], {'diurno': 'CAPECI', 'notturno': 'CAPECI'})
+        self.assertEqual(per_giorno['2027-12-02'], {'diurno': 'COMUNALE', 'notturno': 'COMUNALE'})
+
+
 if __name__ == '__main__':
     unittest.main()
