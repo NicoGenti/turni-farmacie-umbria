@@ -198,8 +198,9 @@ try {
   await page.waitForTimeout(300)
   const corpoAmelia = await page.locator('main').innerText()
   check('Amelia 06/01/2026: settimanale Bonanni Alta e festività Bonanni diurna/notturna',
-    corpoAmelia.includes('Bonanni Alta') && corpoAmelia.includes('Apertura festiva')
-      && corpoAmelia.includes('Notturno 20:00-09:00'))
+    corpoAmelia.includes('Bonanni Alta') && corpoAmelia.includes('Via della Repubblica 11')
+      && corpoAmelia.includes('Apertura festiva') && corpoAmelia.includes('Turno notturno')
+      && corpoAmelia.includes('20:00-09:00 (fino al giorno successivo)'))
 
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
