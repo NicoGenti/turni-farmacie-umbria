@@ -126,7 +126,7 @@ try {
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
   const manifestHref = await page.evaluate(() =>
     document.querySelector('link[rel="manifest"]')?.getAttribute('href') ?? null)
-  check('Manifest: collegato dalla pagina con URL relativo', Boolean(manifestHref) && !manifestHref.startsWith('/'))
+  check('Manifest: collegato dalla pagina con URL relativo', manifestHref?.startsWith('./') ?? false)
   if (manifestHref) {
     const manifestUrl = new URL(manifestHref, page.url()).href
     const manifestResponse = await page.request.get(manifestUrl)
