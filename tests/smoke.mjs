@@ -131,14 +131,20 @@ try {
   check('Città di Castello zona sud: dati strutturati presenti',
     !corpoCittaDiCastelloSud.includes('Nessun turno in dati strutturati'))
 
-  // Fornole · Nera Montoro: ancora solo PDF, la UI rimanda al documento ufficiale
+  // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)
   const corpoFornole = await page.locator('main').innerText()
   check('Fornole · Nera Montoro: avviso dati solo PDF',
     corpoFornole.includes('Nessun turno in dati strutturati'))
+  check('Fornole · Nera Montoro: nessun turno promesso nel PDF',
+    !corpoFornole.includes('i turni sono pubblicati solo in PDF'))
   check('Fornole · Nera Montoro: link Apri PDF presente',
     await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
+  await page.click('summary:has-text("Informazioni sul turno in questa zona")')
+  const corpoFornoleNota = await page.locator('main').innerText()
+  check('Fornole · Nera Montoro: assenza del calendario documentata',
+    corpoFornoleNota.includes('non è presente alcuna tabella dei turni'))
 
   // Ricerca per comune
   await page.fill('#comune', 'Norcia')

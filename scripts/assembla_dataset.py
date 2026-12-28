@@ -11,6 +11,10 @@ LINKS = json.load(open(f'{WORK}/links_full.json'))
 TURNI = json.load(open(f'{WORK}/turni_raw.json'))
 NOTE = json.load(open(f'{WORK}/note_raw.json'))
 REPORT = json.load(open(f'{WORK}/report_raw.json'))
+NOTE.setdefault('fornole-nera-montoro', []).append(
+    'Nei PDF ufficiali 2026–2027 non è presente alcuna tabella dei turni: contengono '
+    'solo intestazione e dichiarazione di reperibilità diurna e notturna, senza date '
+    'o nomi delle farmacie; nessun dettaglio giornaliero è estraibile.')
 for i in (85, 86):
     LINKS[i]['comune_guess'] = 'UMBERTIDE'
 for i in (14, 15):
@@ -307,6 +311,16 @@ lines.append('- Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`,
              'integrale sono errori di riconoscimento: zoom del vocabolario e canali '
              'mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o '
              'valore è stato interpolato.\n')
+lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
+lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
+             'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '
+             'di reperibilità diurna e notturna. Non sono presenti tabella, date, nomi '
+             'delle farmacie o indicazione della farmacia in turno.\n')
+lines.append('- Il 2026 è una scansione raster divisa in nove fasce; il 2027 ha header '
+             'testuale e il resto della pagina vuoto. Ispezione visiva del render a 300 dpi '
+             'e OCR concordano; per il 2027 conferma anche il text layer. Non risultano '
+             'allegati incorporati né altri allegati Fornole nella pagina ufficiale. '
+             'L\'ambito resta `solo_pdf` e nessun valore è stato interpolato.\n')
 open(REPO + '/data/report.md', 'w').write('\n'.join(lines))
 
 print('Ambiti:', len(ambiti_out), '| Turni:', len(turni_out))

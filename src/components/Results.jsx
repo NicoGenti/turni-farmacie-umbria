@@ -71,7 +71,7 @@ export default function Results({ dataset, ambito, dataISO, turni }) {
             <p className="font-semibold text-amber-900">Nessun turno in dati strutturati per questa data.</p>
             <p className="mt-1 text-sm text-amber-900">
               {ambito.stato === 'solo_pdf'
-                ? 'Per questa zona i turni sono pubblicati solo in PDF: apri il documento ufficiale qui sotto per verificare la farmacia di turno.'
+                ? 'Per questa zona non sono disponibili turni in dati strutturati. Apri il documento ufficiale qui sotto e verifica se contiene il dettaglio del turno.'
                 : 'Il turno potrebbe non essere ancora stato digitalizzato oppure la data è fuori dal periodo pubblicato. Controlla il PDF ufficiale qui sotto: fa sempre fede il documento Federfarma.'}
             </p>
           </div>

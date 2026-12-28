@@ -1060,7 +1060,9 @@
    "provincia": "TR",
    "stato": "solo_pdf",
    "recordStrutturati": 0,
-   "note": [],
+   "note": [
+    "Nei PDF ufficiali 2026–2027 non è presente alcuna tabella dei turni: contengono solo intestazione e dichiarazione di reperibilità diurna e notturna, senza date o nomi delle farmacie; nessun dettaglio giornaliero è estraibile."
+   ],
    "fonti": [
     {
      "etichetta": "FORNOLE E NERA MONTORO FINO AL 31/12/2026",

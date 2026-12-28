@@ -50,6 +50,16 @@ test('ambito solo_pdf: nessun record ma fonti PDF presenti', () => {
   }
 })
 
+test('Fornole: PDF senza calendario documentati, nessun record inventato', () => {
+  const ambito = dataset.ambiti.find((a) => a.id === 'fornole-nera-montoro')
+  assert.equal(ambito.stato, 'solo_pdf')
+  assert.equal(ambito.recordStrutturati, 0)
+  assert.ok(ambito.fonti.every((f) => !f.strutturato))
+  assert.match(ambito.note.join(' '), /non è presente alcuna tabella dei turni/)
+  assert.match(ambito.note.join(' '), /nessun dettaglio giornaliero è estraibile/)
+  assert.equal(turniPerGiorno(dataset, ambito.id, '2027-12-31').length, 0)
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

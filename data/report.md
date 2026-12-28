@@ -331,3 +331,10 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Rotazione settimanale non unica, validata nei tre segmenti effettivamente stampati: dal 01/01 al 31/05/2026 `BONDI → CIMA → PASCUCCI → TIFERNATI SRL N.3`, senza deviazioni; dal 01/06/2026 `BONDI → CIMA → TIFERNATI SRL N.3 → PASCUCCI`; nel 2027 `BONDI → TIFERNATI SRL N.3 → CIMA → PASCUCCI`. Le 10 deviazioni, tutte confermate da entrambi i canali, sono: 2026-12-26 TIFERNATI SRL N.3 (base PASCUCCI); 2027-03-29 base CIMA (atteso TIFERNATI SRL N.3); 2027-04-05 base TIFERNATI SRL N.3 (atteso PASCUCCI); 2027-04-12 base BONDI (atteso CIMA); 2027-04-19 base PASCUCCI (atteso TIFERNATI SRL N.3); 2027-04-26 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-09 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-16 base BONDI (atteso CIMA); 2027-08-23 base CIMA (atteso TIFERNATI SRL N.3); 2027-12-25 CIMA (base PASCUCCI). Valori pubblicati come da fonte, senza reimpostare il ciclo.
 
 - Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`, `FARMACIA CIMA` e `FARMACIA PASCUCCI`, uniformate al vocabolario chiuso usato nel 2026; TIFERNATI SRL N.3 è la ragione sociale stampata nel 2026 e verificata sul web. Le letture SONDI, TIPERNATI e PASCUCO dell'OCR integrale sono errori di riconoscimento: zoom del vocabolario e canali mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o valore è stato interpolato.
+
+
+### Fornole · Nera Montoro — verifica OCR 2026–2027
+
+- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione di reperibilità diurna e notturna. Non sono presenti tabella, date, nomi delle farmacie o indicazione della farmacia in turno.
+
+- Il 2026 è una scansione raster divisa in nove fasce; il 2027 ha header testuale e il resto della pagina vuoto. Ispezione visiva del render a 300 dpi e OCR concordano; per il 2027 conferma anche il text layer. Non risultano allegati incorporati né altri allegati Fornole nella pagina ufficiale. L'ambito resta `solo_pdf` e nessun valore è stato interpolato.
