@@ -44,6 +44,11 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
   const etichettaMese = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' })
     .format(new Date(`${meseVisible}-01T12:00:00`))
   const oggi = oggiISO()
+  const scorciatoie = [
+    { etichetta: 'Oggi', iso: oggiISO() },
+    { etichetta: 'Domani', iso: dataDomani() },
+    { etichetta: 'Prossimo sabato', iso: dataProssimoSabato() },
+  ]
 
   return (
     <section aria-labelledby="calendario-titolo" className="-mx-gutter mt-6 rounded-2xl bg-surface p-2 shadow-sm ring-1 ring-line sm:mx-0 sm:p-card">
@@ -59,11 +64,7 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-end gap-2" role="group" aria-label="Scorciatoie data">
-        {[
-          { etichetta: 'Oggi', iso: oggiISO() },
-          { etichetta: 'Domani', iso: dataDomani() },
-          { etichetta: 'Prossimo sabato', iso: dataProssimoSabato() },
-        ].map(({ etichetta, iso }) => (
+        {scorciatoie.map(({ etichetta, iso }) => (
           <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
             aria-pressed={dataISO === iso}
             className={`min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold ${
@@ -81,7 +82,7 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
             type="date"
             value={dataISO}
             onChange={(e) => { if (e.target.value) setDataISO(e.target.value) }}
-            className="min-h-touch rounded-lg border border-line-strong px-3 text-base sm:w-auto"
+            className="min-h-touch w-full rounded-lg border border-line-strong px-3 text-base sm:w-auto"
           />
         </div>
       </div>
