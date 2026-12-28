@@ -23,6 +23,9 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 - **Fonti ufficiali sempre accessibili**: ogni zona mostra i PDF Federfarma di riferimento
 - Ambiti non digitalizzati contrassegnati **`solo_pdf`**: l'app lo dichiara e rimanda al PDF, senza inventare dati
 - **Link condivisibili**: zona e data sono nell'URL (`?zona=…&data=…`) e un'apertura diretta ripristina la vista
+- **Prima la risposta** (issue #31): su mobile il pannello di ricerca è compatto e collassabile (riepilogo «zona · data» con pulsante *Modifica*), così i risultati sono visibili senza scroll; su desktop resta esteso di default
+- **Condividi**: pulsante accanto ai risultati che usa `navigator.share` con fallback copia dell'URL negli appunti
+- **Ultima zona ricordata**: la zona visualizzata è salvata in `localStorage` (solo chiave `ultimaZona`, wrapper isolato in `src/storage.js`) ed è il default quando l'URL non ha parametri
 - Mobile-first, target touch ≥ 44 px, label e `aria-live` per screen reader
 
 ## Stack
