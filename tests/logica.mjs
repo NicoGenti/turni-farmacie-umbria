@@ -60,6 +60,20 @@ test('Fornole: PDF senza calendario documentati, nessun record inventato', () =>
   assert.equal(turniPerGiorno(dataset, ambito.id, '2027-12-31').length, 0)
 })
 
+test('San Terenziano: il turno settimanale copre anche i giorni infrasettimanali', () => {
+  const mercoledi = turniPerGiorno(dataset, 'san-terenziano-et-altri', '2027-07-07')
+  assert.equal(mercoledi.length, 1)
+  assert.equal(mercoledi[0].tipo, 'settimanale')
+  assert.equal(mercoledi[0].inizio, '2027-07-05')
+  assert.equal(mercoledi[0].fine, '2027-07-12')
+  assert.equal(mercoledi[0].farmacie[0].nome, 'Farchioni Bastardo')
+  const domenica = turniPerGiorno(dataset, 'san-terenziano-et-altri', '2027-07-11')
+  assert.deepEqual(domenica, mercoledi)
+  const lunedìSuccessivo = turniPerGiorno(dataset, 'san-terenziano-et-altri', '2027-07-12')
+  assert.equal(lunedìSuccessivo.length, 1)
+  assert.equal(lunedìSuccessivo[0].farmacie[0].nome, 'Pontini Ponte di Ferro G.Cattaneo')
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

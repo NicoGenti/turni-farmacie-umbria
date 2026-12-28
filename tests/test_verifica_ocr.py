@@ -8,6 +8,7 @@ errori prima di essere consumato da estrai_turni.py.
 Uso: npm run test:py  (python3 -m unittest discover -s tests -p 'test_*.py' -v)
 """
 import datetime as dt
+import csv
 import unittest
 from pathlib import Path
 import sys
@@ -644,6 +645,95 @@ class TestCittaDiCastelloSudDataset(unittest.TestCase):
         self.assertTrue(nomi <= set(TestCittaDiCastelloSudStaging.VOCAB))
         for iso, nome in TestCittaDiCastelloSudStaging.ATTESI.items():
             self.assertEqual(per_giorno[iso], nome, iso)
+
+
+class TestSanTerenzianoStaging(unittest.TestCase):
+    VOCAB = [
+        'Comunale Giano', 'Farchioni Bastardo',
+        'Pontini Ponte di Ferro G.Cattaneo', 'Graziani S.Terenziano']
+    DEVIAZIONI = {
+        '2026-07-27', '2026-08-03', '2026-08-10', '2026-08-17',
+        '2026-08-24', '2027-01-04', '2027-01-11', '2027-01-18',
+        '2027-08-02', '2027-08-09', '2027-08-16', '2027-11-01',
+        '2027-11-08', '2027-11-15',
+    }
+
+    def test_csv_san_terenziano_settimane_valide(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'san-terenziano-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 79)
+        inizi = [dt.date.fromisoformat(r['inizio']) for r in righe]
+        self.assertEqual(inizi[0], dt.date(2026, 6, 29))
+        self.assertEqual(inizi[-1], dt.date(2027, 12, 27))
+        self.assertTrue(all(d.weekday() == 0 for d in inizi))
+        self.assertTrue(all(b == a + dt.timedelta(days=7)
+                            for a, b in zip(inizi, inizi[1:])))
+        self.assertEqual(sum(1 for r in righe if r['fonte'] == '18'), 53)
+        self.assertEqual(sum(1 for r in righe if r['fonte'] == '19'), 26)
+        self.assertTrue({r['farmacia'] for r in righe} <= set(self.VOCAB))
+        self.assertTrue(all(not r['festivita'] for r in righe if r['fonte'] == '19'))
+        deviazioni = set()
+        for prec, succ in zip(righe, righe[1:]):
+            atteso = self.VOCAB[(self.VOCAB.index(prec['farmacia']) + 1) % len(self.VOCAB)]
+            if succ['farmacia'] != atteso:
+                deviazioni.add(succ['inizio'])
+        self.assertEqual(deviazioni, self.DEVIAZIONI)
+
+
+class TestSanTerenzianoDataset(unittest.TestCase):
+    def test_copertura_settimanale_san_terenziano(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti']
+                      if a['id'] == 'san-terenziano-et-altri')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 79)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        turni = [t for t in dataset['turni']
+                 if t['ambito'] == 'san-terenziano-et-altri']
+        self.assertEqual(len(turni), 79)
+        copertura = Counter()
+        per_inizio = {}
+        for t in turni:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(t['tipo'], 'settimanale')
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(inizio.weekday(), 0)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertEqual(len(t['farmacie']), 1)
+            self.assertIn(t['farmacie'][0]['nome'], TestSanTerenzianoStaging.VOCAB)
+            self.assertIn('Notturno 20:00-24:00', t['orario'])
+            self.assertIn('festivo 09:00-13:00', t['orario'])
+            self.assertIn('Farmacia Bartoli', t['note'])
+            indice_fonte = 0 if inizio <= dt.date(2027, 6, 28) else 1
+            self.assertEqual(t['fonte'], ambito['fonti'][indice_fonte]['url'])
+            per_inizio[t['inizio']] = t
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 553)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2026, 6, 29))
+        self.assertEqual(max(copertura), dt.date(2028, 1, 2))
+        attesi = {
+            '2026-06-29': ('2026-07-06', 'Comunale Giano'),
+            '2026-07-27': ('2026-08-03', 'Pontini Ponte di Ferro G.Cattaneo'),
+            '2027-06-28': ('2027-07-05', 'Comunale Giano'),
+            '2027-07-05': ('2027-07-12', 'Farchioni Bastardo'),
+            '2027-08-09': ('2027-08-16', 'Farchioni Bastardo'),
+            '2027-12-27': ('2028-01-03', 'Pontini Ponte di Ferro G.Cattaneo'),
+        }
+        for iso, (fine, nome) in attesi.items():
+            self.assertEqual(per_inizio[iso]['fine'], fine, iso)
+            self.assertEqual(per_inizio[iso]['farmacie'][0]['nome'], nome, iso)
+        self.assertIn('Festività: PASQUA', per_inizio['2027-03-22']['note'])
+        self.assertIn('Festività: PASQUETTA', per_inizio['2027-03-29']['note'])
+        self.assertIn('Festività: CAPODANNO', per_inizio['2026-12-28']['note'])
 
 
 if __name__ == '__main__':

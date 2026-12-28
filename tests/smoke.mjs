@@ -131,6 +131,18 @@ try {
   check('Città di Castello zona sud: dati strutturati presenti',
     !corpoCittaDiCastelloSud.includes('Nessun turno in dati strutturati'))
 
+  // San Terenziano: il turno settimanale è visibile anche di mercoledì
+  await page.selectOption('#ambito', 'san-terenziano-et-altri')
+  await page.fill('#data', '2027-07-07')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoSanTerenziano = await page.locator('main').innerText()
+  check('San Terenziano 07/07/2027: turno settimanale Farchioni Bastardo',
+    corpoSanTerenziano.includes('Farchioni Bastardo'))
+  check('San Terenziano 07/07/2027: orario notturno e festivo',
+    corpoSanTerenziano.includes('Turno settimanale')
+      && corpoSanTerenziano.includes('Notturno 20:00-24:00'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)
