@@ -21,6 +21,56 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-canvas: #f7f8f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f9fafb;
+  --color-surface-muted: #f3f4f6;
+  --color-surface-strong: #e5e7eb;
+  --color-content: #1c2b27;
+  --color-content-muted: #374151;
+  --color-content-subtle: #4b5563;
+  --color-content-inverse: #ffffff;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
+  --color-action: #18523e;
+  --color-action-strong: #144233;
+  --color-action-emphasis: #0f362b;
+  --color-action-accent: #1d674c;
+  --color-action-soft: #b0d9c3;
+  --color-action-subtle: #eef7f2;
+  --color-action-muted: #d7ecdf;
+  --color-warning: #fcd34d;
+  --color-warning-subtle: #fffbeb;
+  --color-warning-muted: #fef3c7;
+  --color-warning-content: #78350f;
+  --color-danger-content: #991b1b;
+  --font-family-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-caption: 0.875rem;
+  --font-size-small: 0.9375rem;
+  --font-size-body: 1.0625rem;
+  --font-size-title: 1.25rem;
+  --font-size-heading: 1.5rem;
+  --font-size-display: 1.875rem;
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.375;
+  --line-height-body: 1.5;
+  --size-touch: 44px;
+  --size-calendar-month: 9rem;
+  --space-gutter: 1rem;
+  --space-card-sm: 1rem;
+  --space-card: 1.25rem;
+  --space-card-lg: 1.5rem;
+  --space-section: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --font-size-small: 1rem;
+    --font-size-body: 1.125rem;
+  }
+}
+
 @layer base {
   html {
     @apply scroll-smooth;
@@ -31,9 +81,12 @@
     }
   }
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-canvas text-content antialiased;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-600 ring-offset-2 rounded-sm;
+    @apply outline-none ring-2 ring-action-accent ring-offset-2 rounded-sm;
   }
 }

@@ -124,6 +124,42 @@ try {
 
   await page.goto(BASE, { waitUntil: 'networkidle' })
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
+  const manifestHref = await page.evaluate(() =>
+    document.querySelector('link[rel="manifest"]')?.getAttribute('href') ?? null)
+  check('Manifest: collegato dalla pagina con URL relativo', Boolean(manifestHref) && !manifestHref.startsWith('/'))
+  if (manifestHref) {
+    const manifestUrl = new URL(manifestHref, page.url()).href
+    const manifestResponse = await page.request.get(manifestUrl)
+    check('Manifest: risposta locale valida', manifestResponse.ok())
+    const manifest = await manifestResponse.json()
+    check('Manifest: metadati di installazione italiani',
+      manifest.name === 'Farmacie di turno in Umbria'
+        && manifest.short_name === 'Farmacie Umbria'
+        && manifest.lang === 'it'
+        && manifest.start_url === './'
+        && manifest.scope === './'
+        && manifest.display === 'standalone')
+    check('Manifest: colori coordinati con il design system',
+      manifest.theme_color === '#144233' && manifest.background_color === '#f7f8f6')
+    const icons = Array.isArray(manifest.icons) ? manifest.icons : []
+    check('Manifest: icone PNG 192×192 e 512×512',
+      icons.length === 2 && ['192x192', '512x512'].every((size) =>
+        icons.some((icon) => icon.sizes === size && icon.type === 'image/png')))
+    let iconeValide = icons.length === 2
+    for (const icon of icons) {
+      const response = await page.request.get(new URL(icon.src, manifestUrl).href)
+      if (!response.ok() || response.headers()['content-type'] !== 'image/png') {
+        iconeValide = false
+        continue
+      }
+      const body = await response.body()
+      const [width, height] = icon.sizes.split('x').map(Number)
+      if (body.length < 24 || body.readUInt32BE(16) !== width || body.readUInt32BE(20) !== height) {
+        iconeValide = false
+      }
+    }
+    check('Manifest: icone locali servite con dimensioni reali', iconeValide)
+  }
   const payloadIniziale = await payloadByte(risposteLocali)
   check(`Payload iniziale < 500 KB (${payloadIniziale} byte)`, payloadIniziale < MAX_PAYLOAD)
   check('Dataset monolitico non richiesto', !risposteLocali.some((r) =>
@@ -185,6 +221,10 @@ try {
   check('Foligno 27/12: compare La Paciana', corpo.includes('La Paciana'))
   check('Foligno 27/12: compare Bartoli (notturno)', corpo.includes('Bartoli'))
   check('Sezione calendario presente', corpo.includes('Calendario dei turni'))
+  const giornoConDueTurni = page.locator('button[aria-label="27: 2 turni"]')
+  check('Calendario: aria-label esistente mantenuta', await giornoConDueTurni.count() === 1)
+  check('Calendario: numero di turni visibile oltre al colore',
+    /(?:^|\s)2(?:\s|$)/.test(await giornoConDueTurni.innerText()))
   check('Fonti PDF presenti', corpo.includes('Fonti ufficiali'))
   const fontIntestazioniGiorni = await page.locator('div.grid[aria-hidden="true"] > div')
     .evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)))
@@ -497,6 +537,23 @@ try {
     geometrieCelle320.every((a, i) => geometrieCelle320.slice(i + 1).every((b) =>
       a.left >= b.right || a.right <= b.left || a.top >= b.bottom || a.bottom <= b.top)))
   await page320.close()
+
+  const page360 = await browser.newPage({ viewport: { width: 360, height: 800 } })
+  await page360.goto(`${BASE}/?zona=fornole-nera-montoro&data=2026-12-27`, { waitUntil: 'networkidle' })
+  check('360px: summary delle note presente per il touch audit', await page360.locator('summary').count() === 1)
+  const controlliSotto44 = await page360.locator('button, input, select, summary, a.inline-flex')
+    .evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).map((el) => {
+      const rect = el.getBoundingClientRect()
+      return {
+        elemento: el.tagName.toLowerCase() + (el.id ? `#${el.id}` : ''),
+        testo: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60),
+        width: rect.width,
+        height: rect.height,
+      }
+    }).filter((rect) => rect.width < 44 || rect.height < 44))
+  check('360px: controlli interattivi almeno 44×44px', controlliSotto44.length === 0)
+  if (controlliSotto44.length > 0) console.log(JSON.stringify(controlliSotto44, null, 2))
+  await page360.close()
 
   // Issue #31 — su desktop il pannello di ricerca resta esteso di default
   const pageDesktop = await browser.newPage({ viewport: { width: 1280, height: 900 } })

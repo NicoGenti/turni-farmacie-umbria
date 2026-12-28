@@ -99,18 +99,18 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
   }
 
   return (
-    <section aria-labelledby="ricerca-titolo" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
+    <section aria-labelledby="ricerca-titolo" className="rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line sm:p-card-lg">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="ricerca-titolo" className="text-lg font-semibold">Cerca la farmacia aperta</h2>
         <button type="button" onClick={() => setAperto((v) => !v)}
           aria-expanded={aperto} aria-controls="pannello-ricerca"
-          className="min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
+          className="min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold text-action-strong hover:bg-action-subtle">
           {aperto ? 'Riduci' : 'Modifica'}
         </button>
       </div>
 
       {!aperto && ambito && (
-        <p className="mt-1 text-sm text-gray-700">
+        <p className="mt-1 text-sm text-content-muted">
           <span className="font-semibold">{etichettaBreve(ambito)}</span>
           {' · '}
           {formattaData(dataISO, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
@@ -144,9 +144,9 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
                 onKeyDown={gestisciTastieraComune}
                 onBlur={() => { setListaAperta(false); setIndiceAttivo(-1) }}
                 placeholder="Es. Foligno, Norcia, Orvieto…"
-                className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base placeholder:text-gray-700"
+                className="min-h-touch w-full rounded-lg border border-line-strong px-3 text-base placeholder:text-content-muted"
               />
-              <button type="submit" className="min-h-[44px] shrink-0 rounded-lg bg-brand-700 px-4 font-semibold text-white hover:bg-brand-800">
+              <button type="submit" className="min-h-touch shrink-0 rounded-lg bg-action px-4 font-semibold text-content-inverse hover:bg-action-strong">
                 Trova
               </button>
             </div>
@@ -166,10 +166,10 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
                     onMouseEnter={() => setIndiceAttivo(i)}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => selezionaAmbito(a.id)}
-                    className={`flex min-h-[44px] w-full cursor-pointer items-center rounded-lg border px-3 py-2 text-left text-sm ${
+                    className={`flex min-h-touch w-full cursor-pointer items-center rounded-lg border px-3 py-2 text-left text-sm ${
                       i === indiceAttivo
-                        ? 'border-brand-700 bg-brand-50 text-brand-900'
-                        : 'border-gray-200 bg-white'
+                        ? 'border-action bg-action-subtle text-action-emphasis'
+                        : 'border-line bg-surface'
                     }`}
                   >
                     {a.nome}
@@ -178,7 +178,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
               </ul>
             )}
             {suggerimento === 'nessuno' && (
-              <p role="status" className="mt-2 text-sm text-red-800">
+              <p role="status" className="mt-2 text-sm text-danger-content">
                 Nessun comune trovato. Prova con il nome della zona dall’elenco qui sotto.
               </p>
             )}
@@ -190,7 +190,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
               id="ambito"
               value={ambitoId}
               onChange={(e) => setAmbitoId(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 text-base"
+              className="mt-1.5 min-h-touch w-full rounded-lg border border-line-strong bg-surface px-3 text-base"
             >
               {['PG', 'TR'].map((prov) => (
                 <optgroup key={prov} label={prov === 'PG' ? 'Provincia di Perugia' : 'Provincia di Terni'}>
@@ -214,10 +214,10 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
               ].map(({ etichetta, iso }) => (
                 <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
                   aria-pressed={dataISO === iso}
-                  className={`min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold ${
+                  className={`min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold ${
                     dataISO === iso
-                      ? 'bg-brand-700 text-white hover:bg-brand-800'
-                      : 'text-brand-800 hover:bg-brand-50'
+                      ? 'bg-action text-content-inverse hover:bg-action-strong'
+                      : 'text-action-strong hover:bg-action-subtle'
                   }`}>
                   {etichetta}
                 </button>
@@ -229,7 +229,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
               type="date"
               value={dataISO}
               onChange={(e) => { if (e.target.value) setDataISO(e.target.value) }}
-              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base sm:w-auto"
+              className="mt-1.5 min-h-touch w-full rounded-lg border border-line-strong px-3 text-base sm:w-auto"
             />
           </fieldset>
         </div>
