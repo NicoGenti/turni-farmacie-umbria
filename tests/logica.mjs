@@ -92,6 +92,23 @@ test('Porano: settimane Dragoni, fine esclusa e nessun intervallo interpolato', 
   assert.match(note, /normalizzato in DRAGONI/)
 })
 
+test('Narni: turni settimanali, sabati e festività separati', () => {
+  const sabato = turniPerGiorno(dataset, 'narni', '2026-05-09')
+  assert.equal(sabato.length, 2)
+  const perTipo = Object.fromEntries(sabato.map((t) => [t.tipo, t.farmacie[0].nome]))
+  assert.deepEqual(perTipo, { diurno: 'PALLOTTA', settimanale: 'CARDUCCI' })
+  const doppio = turniPerGiorno(dataset, 'narni', '2027-05-03')
+  const festivi = doppio.filter((t) => t.tipo === 'festivo')
+  assert.deepEqual(festivi.map((t) => t.farmacie[0].nome).sort(), ['ALBERTI', 'COMUNALE'])
+  assert.ok(festivi.every((t) => t.note.includes('senza specificare ruoli')))
+  assert.ok(doppio.some((t) => t.tipo === 'settimanale' && t.farmacie[0].nome === 'CARDUCCI'))
+  const giornoSuccessivo = turniPerGiorno(dataset, 'narni', '2027-01-02')
+  assert.ok(!giornoSuccessivo.some((t) => t.tipo === 'festivo' && t.farmacie[0].nome === 'PALLOTTA'))
+  const sabatoVuoto = turniPerGiorno(dataset, 'narni', '2027-12-25')
+  assert.ok(!sabatoVuoto.some((t) => t.tipo === 'diurno'))
+  assert.ok(sabatoVuoto.some((t) => t.tipo === 'settimanale' && t.farmacie[0].nome === 'PALLOTTA'))
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)
@@ -132,8 +149,8 @@ test('refusi dei PDF sorgenti corretti e documentati (regressione)', () => {
   assert.ok(collescipoli.some((t) => t.tipo === 'notturno' && t.fine === '2028-01-03'
     && t.farmacie[0].nome === 'STRONCONE' && t.note.includes('refuso')))
   const narni = turniPerGiorno(dataset, 'narni', '2027-12-26')
-  assert.ok(narni.some((t) => t.tipo === 'notturno' && t.fine === '2027-12-27'
-    && t.farmacie[0].nome === 'PALLOTTA'))
+  assert.ok(narni.some((t) => t.tipo === 'settimanale' && t.fine === '2027-12-27'
+    && t.farmacie[0].nome === 'PALLOTTA' && t.note.includes('refuso')))
 })
 
 test('integrità dataset: ambiti, date, farmacie e fonti', () => {

@@ -744,16 +744,17 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 65,
+   "recordStrutturati": 227,
    "note": [
-    "LA FARMACIA IN TURNO SETTIMANALE ASSICURA IL SERVIZIO DURANTE LA CHIUSURA",
-    "SECONDO GLI ORARI STAGIONALI DI APERTURA E CHIUSURA"
+    "LA FARMACIA IN TURNO SETTIMANALE ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA, IL SABATO POMERIGGIO, LA DOMENICA E LA REPERIBILITÀ NOTTURNA SECONDO GLI ORARI STAGIONALI DI APERTURA E CHIUSURA",
+    "DALLE 8.30 DELLA FESTA INFRASETTIMANALE ALLE 8.30 DEL GIORNO SUCCESSIVO",
+    "Il 03/05/2026 e il 03/05/2027 il PDF elenca due farmacie nella riga festiva, senza specificare ruoli: sono pubblicate come assegnazioni separate."
    ],
    "fonti": [
     {
      "etichetta": "NARNI FINO AL 31/12/2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -118233,13 +118234,1678 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2026-12-28",
-   "fine": "2027-01-04",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "inizio": "2025-12-29",
+   "fine": "2026-01-05",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "ALBERTI 02/01/2027 COMUNALE"
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-03",
+   "fine": "2026-01-03",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-05",
+   "fine": "2026-01-12",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-06",
+   "fine": "2026-01-07",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-10",
+   "fine": "2026-01-10",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-12",
+   "fine": "2026-01-19",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-17",
+   "fine": "2026-01-17",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-19",
+   "fine": "2026-01-26",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-24",
+   "fine": "2026-01-24",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-26",
+   "fine": "2026-02-02",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-01-31",
+   "fine": "2026-01-31",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-02",
+   "fine": "2026-02-09",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-07",
+   "fine": "2026-02-07",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-09",
+   "fine": "2026-02-16",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-14",
+   "fine": "2026-02-14",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-16",
+   "fine": "2026-02-23",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-21",
+   "fine": "2026-02-21",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-23",
+   "fine": "2026-03-02",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-02-28",
+   "fine": "2026-02-28",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-02",
+   "fine": "2026-03-09",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-07",
+   "fine": "2026-03-07",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-09",
+   "fine": "2026-03-16",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-14",
+   "fine": "2026-03-14",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-16",
+   "fine": "2026-03-23",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-21",
+   "fine": "2026-03-21",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-23",
+   "fine": "2026-03-30",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-28",
+   "fine": "2026-03-28",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-03-30",
+   "fine": "2026-04-06",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-04",
+   "fine": "2026-04-04",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-07",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-13",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-11",
+   "fine": "2026-04-11",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-13",
+   "fine": "2026-04-20",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-18",
+   "fine": "2026-04-18",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-20",
+   "fine": "2026-04-27",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-25",
+   "fine": "2026-04-26",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-04-27",
+   "fine": "2026-05-04",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-01",
+   "fine": "2026-05-02",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-02",
+   "fine": "2026-05-02",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-03",
+   "fine": "2026-05-04",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "Il PDF elenca due farmacie nella stessa riga festiva, senza specificare ruoli.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-03",
+   "fine": "2026-05-04",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "Il PDF elenca due farmacie nella stessa riga festiva, senza specificare ruoli.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-04",
+   "fine": "2026-05-11",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-09",
+   "fine": "2026-05-09",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-11",
+   "fine": "2026-05-18",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-16",
+   "fine": "2026-05-16",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-18",
+   "fine": "2026-05-25",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-23",
+   "fine": "2026-05-23",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-25",
+   "fine": "2026-06-01",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-05-30",
+   "fine": "2026-05-30",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-01",
+   "fine": "2026-06-08",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-02",
+   "fine": "2026-06-03",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-06",
+   "fine": "2026-06-06",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-08",
+   "fine": "2026-06-15",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-13",
+   "fine": "2026-06-13",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-15",
+   "fine": "2026-06-22",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-20",
+   "fine": "2026-06-20",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-22",
+   "fine": "2026-06-29",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-27",
+   "fine": "2026-06-27",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-06-29",
+   "fine": "2026-07-06",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-04",
+   "fine": "2026-07-04",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-06",
+   "fine": "2026-07-13",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-11",
+   "fine": "2026-07-11",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-13",
+   "fine": "2026-07-20",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-18",
+   "fine": "2026-07-18",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-20",
+   "fine": "2026-07-27",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-25",
+   "fine": "2026-07-25",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-07-27",
+   "fine": "2026-08-03",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-01",
+   "fine": "2026-08-01",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-03",
+   "fine": "2026-08-10",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-08",
+   "fine": "2026-08-08",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-10",
+   "fine": "2026-08-17",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-16",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-17",
+   "fine": "2026-08-24",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-22",
+   "fine": "2026-08-22",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-24",
+   "fine": "2026-08-31",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-29",
+   "fine": "2026-08-29",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-08-31",
+   "fine": "2026-09-07",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-05",
+   "fine": "2026-09-05",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-07",
+   "fine": "2026-09-14",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-12",
+   "fine": "2026-09-12",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-14",
+   "fine": "2026-09-21",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-19",
+   "fine": "2026-09-19",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-21",
+   "fine": "2026-09-28",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-26",
+   "fine": "2026-09-26",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-09-28",
+   "fine": "2026-10-05",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-03",
+   "fine": "2026-10-03",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-05",
+   "fine": "2026-10-12",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-10",
+   "fine": "2026-10-10",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-12",
+   "fine": "2026-10-19",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-17",
+   "fine": "2026-10-17",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-19",
+   "fine": "2026-10-26",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-24",
+   "fine": "2026-10-24",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-26",
+   "fine": "2026-11-02",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-10-31",
+   "fine": "2026-10-31",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-02",
+   "fine": "2026-11-09",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-07",
+   "fine": "2026-11-07",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-09",
+   "fine": "2026-11-16",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-14",
+   "fine": "2026-11-14",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-16",
+   "fine": "2026-11-23",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-21",
+   "fine": "2026-11-21",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-23",
+   "fine": "2026-11-30",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-28",
+   "fine": "2026-11-28",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-11-30",
+   "fine": "2026-12-07",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-05",
+   "fine": "2026-12-05",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-07",
+   "fine": "2026-12-14",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-12",
+   "fine": "2026-12-12",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-14",
+   "fine": "2026-12-21",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-19",
+   "fine": "2026-12-19",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-21",
+   "fine": "2026-12-28",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-25",
+   "fine": "2026-12-26",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-26",
+   "fine": "2026-12-27",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI-(7).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2026-12-28",
+   "fine": "2027-01-04",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
     }
    ],
    "note": "",
@@ -118249,12 +119915,27 @@
   {
    "ambito": "narni",
    "inizio": "2027-01-01",
-   "fine": "2027-01-01",
+   "fine": "2027-01-02",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
    "farmacie": [
     {
      "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-01-02",
+   "fine": "2027-01-02",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
     }
    ],
    "note": "",
@@ -118265,11 +119946,11 @@
    "ambito": "narni",
    "inizio": "2027-01-04",
    "fine": "2027-01-11",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COMUNALE 09/01/2027 CARDUCCI"
+     "nome": "COMUNALE"
     }
    ],
    "note": "",
@@ -118279,9 +119960,24 @@
   {
    "ambito": "narni",
    "inizio": "2027-01-06",
-   "fine": "2027-01-06",
+   "fine": "2027-01-07",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-01-09",
+   "fine": "2027-01-09",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
    "farmacie": [
     {
      "nome": "CARDUCCI"
@@ -118295,26 +119991,41 @@
    "ambito": "narni",
    "inizio": "2027-01-11",
    "fine": "2027-01-18",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "CARDUCCI 16/01/2027 PALLOTTA"
+     "nome": "CARDUCCI"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-01-16",
+   "fine": "2027-01-16",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-01-18",
    "fine": "2027-01-25",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "PALLOTTA 23/01/2027 ALBERTI"
+     "nome": "PALLOTTA"
     }
    ],
    "note": "",
@@ -118323,145 +120034,10 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2027-01-25",
-   "fine": "2027-02-01",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 30/01/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-02-01",
-   "fine": "2027-02-08",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 06/02/2027 CARDUCCI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-02-08",
-   "fine": "2027-02-15",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 13/02/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-02-15",
-   "fine": "2027-02-22",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 20/02/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-02-22",
-   "fine": "2027-03-01",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 27/02/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-03-01",
-   "fine": "2027-03-08",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 06/03/2027 CARDUCCI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-03-08",
-   "fine": "2027-03-15",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 13/03/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-03-15",
-   "fine": "2027-03-22",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 20/03/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-03-22",
-   "fine": "2027-03-29",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 27/03/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-03-29",
-   "fine": "2027-03-29",
-   "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "inizio": "2027-01-23",
+   "fine": "2027-01-23",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
    "farmacie": [
     {
      "nome": "ALBERTI"
@@ -118473,58 +120049,388 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2027-03-29",
-   "fine": "2027-04-05",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "inizio": "2027-01-25",
+   "fine": "2027-02-01",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COMUNALE 03/04/2027 CARDUCCI"
+     "nome": "ALBERTI"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-01-30",
+   "fine": "2027-01-30",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-01",
+   "fine": "2027-02-08",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-06",
+   "fine": "2027-02-06",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-08",
+   "fine": "2027-02-15",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-13",
+   "fine": "2027-02-13",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-15",
+   "fine": "2027-02-22",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-20",
+   "fine": "2027-02-20",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-22",
+   "fine": "2027-03-01",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-02-27",
+   "fine": "2027-02-27",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-01",
+   "fine": "2027-03-08",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-06",
+   "fine": "2027-03-06",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-08",
+   "fine": "2027-03-15",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-13",
+   "fine": "2027-03-13",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-15",
+   "fine": "2027-03-22",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-20",
+   "fine": "2027-03-20",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-22",
+   "fine": "2027-03-29",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-27",
+   "fine": "2027-03-27",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-29",
+   "fine": "2027-03-30",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-03-29",
+   "fine": "2027-04-05",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-04-03",
+   "fine": "2027-04-03",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-04-05",
    "fine": "2027-04-12",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "CARDUCCI 10/04/2027 PALLOTTA"
+     "nome": "CARDUCCI"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-04-10",
+   "fine": "2027-04-10",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-04-12",
    "fine": "2027-04-19",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "PALLOTTA 17/04/2027 ALBERTI"
+     "nome": "PALLOTTA"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-04-17",
+   "fine": "2027-04-17",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-04-19",
    "fine": "2027-04-26",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "ALBERTI 24/04/2027 COMUNALE"
+     "nome": "ALBERTI"
     }
    ],
    "note": "",
@@ -118533,10 +120439,25 @@
   },
   {
    "ambito": "narni",
+   "inizio": "2027-04-24",
+   "fine": "2027-04-24",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
    "inizio": "2027-04-26",
    "fine": "2027-05-03",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
      "nome": "COMUNALE"
@@ -118549,9 +120470,9 @@
   {
    "ambito": "narni",
    "inizio": "2027-05-01",
-   "fine": "2027-05-01",
+   "fine": "2027-05-02",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
    "farmacie": [
     {
      "nome": "COMUNALE"
@@ -118559,104 +120480,44 @@
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "narni",
    "inizio": "2027-05-03",
-   "fine": "2027-05-03",
+   "fine": "2027-05-04",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
    "farmacie": [
     {
-     "nome": "ALBERTI COMUNALE"
+     "nome": "ALBERTI"
     }
    ],
-   "note": "",
+   "note": "Il PDF elenca due farmacie nella stessa riga festiva, senza specificare ruoli.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-05-03",
+   "fine": "2027-05-04",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "Il PDF elenca due farmacie nella stessa riga festiva, senza specificare ruoli.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
   },
   {
    "ambito": "narni",
    "inizio": "2027-05-03",
    "fine": "2027-05-10",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 08/05/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-05-10",
-   "fine": "2027-05-17",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 15/05/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-05-17",
-   "fine": "2027-05-24",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 22/05/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-05-24",
-   "fine": "2027-05-31",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 29/05/2027 CARDUCCI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-05-31",
-   "fine": "2027-06-07",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 05/06/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-06-02",
-   "fine": "2027-06-02",
-   "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
      "nome": "CARDUCCI"
@@ -118664,269 +120525,14 @@
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": true
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-06-07",
-   "fine": "2027-06-14",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 12/06/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
   },
   {
    "ambito": "narni",
-   "inizio": "2027-06-14",
-   "fine": "2027-06-21",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 19/06/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-06-21",
-   "fine": "2027-06-28",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 26/06/2027 CARDUCCI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-06-28",
-   "fine": "2027-07-05",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 03/07/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-07-05",
-   "fine": "2027-07-12",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 10/07/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-07-12",
-   "fine": "2027-07-19",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 17/07/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-07-19",
-   "fine": "2027-07-26",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 24/07/2027 CARDUCCI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-07-26",
-   "fine": "2027-08-02",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 31/07/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-08-02",
-   "fine": "2027-08-09",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 07/08/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-08-09",
-   "fine": "2027-08-16",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 14/08/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-08-16",
-   "fine": "2027-08-23",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 21/08/2027 CARDUCCI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-08-23",
-   "fine": "2027-08-30",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 28/08/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-08-30",
-   "fine": "2027-09-06",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 04/09/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-09-06",
-   "fine": "2027-09-13",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "ALBERTI 11/09/2027 COMUNALE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-09-13",
-   "fine": "2027-09-20",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 18/09/2027 CARDUCCI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-09-20",
-   "fine": "2027-09-27",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 25/09/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-09-27",
-   "fine": "2027-10-04",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 02/10/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-10-04",
-   "fine": "2027-10-04",
-   "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "inizio": "2027-05-08",
+   "fine": "2027-05-08",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
    "farmacie": [
     {
      "nome": "PALLOTTA"
@@ -118938,13 +120544,13 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2027-10-04",
-   "fine": "2027-10-11",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "inizio": "2027-05-10",
+   "fine": "2027-05-17",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "ALBERTI 09/10/2027 COMUNALE"
+     "nome": "PALLOTTA"
     }
    ],
    "note": "",
@@ -118953,13 +120559,28 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2027-10-11",
-   "fine": "2027-10-18",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "inizio": "2027-05-15",
+   "fine": "2027-05-15",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
    "farmacie": [
     {
-     "nome": "COMUNALE 16/10/2027 CARDUCCI"
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-05-17",
+   "fine": "2027-05-24",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
     }
    ],
    "note": "",
@@ -118968,40 +120589,10 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2027-10-18",
-   "fine": "2027-10-25",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "CARDUCCI 23/10/2027 PALLOTTA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-10-25",
-   "fine": "2027-11-01",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
-   "farmacie": [
-    {
-     "nome": "PALLOTTA 30/10/2027 ALBERTI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "narni",
-   "inizio": "2027-11-01",
-   "fine": "2027-11-01",
-   "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "inizio": "2027-05-22",
+   "fine": "2027-05-22",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
    "farmacie": [
     {
      "nome": "COMUNALE"
@@ -119013,73 +120604,868 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2027-11-01",
-   "fine": "2027-11-08",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "inizio": "2027-05-24",
+   "fine": "2027-05-31",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "ALBERTI 06/11/2027 COMUNALE"
+     "nome": "COMUNALE"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-05-29",
+   "fine": "2027-05-29",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-05-31",
+   "fine": "2027-06-07",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-02",
+   "fine": "2027-06-03",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-05",
+   "fine": "2027-06-05",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-07",
+   "fine": "2027-06-14",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-12",
+   "fine": "2027-06-12",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-14",
+   "fine": "2027-06-21",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-19",
+   "fine": "2027-06-19",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-21",
+   "fine": "2027-06-28",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-26",
+   "fine": "2027-06-26",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-06-28",
+   "fine": "2027-07-05",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-03",
+   "fine": "2027-07-03",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-05",
+   "fine": "2027-07-12",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-10",
+   "fine": "2027-07-10",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-12",
+   "fine": "2027-07-19",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-17",
+   "fine": "2027-07-17",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-19",
+   "fine": "2027-07-26",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-24",
+   "fine": "2027-07-24",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-26",
+   "fine": "2027-08-02",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-07-31",
+   "fine": "2027-07-31",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-02",
+   "fine": "2027-08-09",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-07",
+   "fine": "2027-08-07",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-09",
+   "fine": "2027-08-16",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-14",
+   "fine": "2027-08-14",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-16",
+   "fine": "2027-08-23",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-21",
+   "fine": "2027-08-21",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-23",
+   "fine": "2027-08-30",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-28",
+   "fine": "2027-08-28",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-08-30",
+   "fine": "2027-09-06",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-04",
+   "fine": "2027-09-04",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-06",
+   "fine": "2027-09-13",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-11",
+   "fine": "2027-09-11",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-13",
+   "fine": "2027-09-20",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-18",
+   "fine": "2027-09-18",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-20",
+   "fine": "2027-09-27",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-25",
+   "fine": "2027-09-25",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-09-27",
+   "fine": "2027-10-04",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-02",
+   "fine": "2027-10-02",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-04",
+   "fine": "2027-10-05",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-04",
+   "fine": "2027-10-11",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-09",
+   "fine": "2027-10-09",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-11",
+   "fine": "2027-10-18",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-16",
+   "fine": "2027-10-16",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-18",
+   "fine": "2027-10-25",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-23",
+   "fine": "2027-10-23",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-25",
+   "fine": "2027-11-01",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-10-30",
+   "fine": "2027-10-30",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-11-01",
+   "fine": "2027-11-02",
+   "tipo": "festivo",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-11-01",
+   "fine": "2027-11-08",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-11-06",
+   "fine": "2027-11-06",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-11-08",
    "fine": "2027-11-15",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COMUNALE 13/11/2027 CARDUCCI"
+     "nome": "COMUNALE"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-11-13",
+   "fine": "2027-11-13",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-11-15",
    "fine": "2027-11-22",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "CARDUCCI 20/11/2027 PALLOTTA"
+     "nome": "CARDUCCI"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-11-20",
+   "fine": "2027-11-20",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-11-22",
    "fine": "2027-11-29",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "PALLOTTA 27/11/2027 ALBERTI"
+     "nome": "PALLOTTA"
     }
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
    "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-11-27",
+   "fine": "2027-11-27",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "ALBERTI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
   },
   {
    "ambito": "narni",
    "inizio": "2027-11-29",
    "fine": "2027-12-06",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "ALBERTI 04/12/2027 COMUNALE"
+     "nome": "ALBERTI"
     }
    ],
    "note": "",
@@ -119088,13 +121474,28 @@
   },
   {
    "ambito": "narni",
-   "inizio": "2027-12-06",
-   "fine": "2027-12-13",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "inizio": "2027-12-04",
+   "fine": "2027-12-04",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
    "farmacie": [
     {
-     "nome": "COMUNALE 11/12/2027 CARDUCCI"
+     "nome": "COMUNALE"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-12-06",
+   "fine": "2027-12-13",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COMUNALE"
     }
    ],
    "note": "",
@@ -119104,9 +121505,24 @@
   {
    "ambito": "narni",
    "inizio": "2027-12-08",
-   "fine": "2027-12-08",
+   "fine": "2027-12-09",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
+   "farmacie": [
+    {
+     "nome": "CARDUCCI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "narni",
+   "inizio": "2027-12-11",
+   "fine": "2027-12-11",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
    "farmacie": [
     {
      "nome": "CARDUCCI"
@@ -119120,11 +121536,11 @@
    "ambito": "narni",
    "inizio": "2027-12-13",
    "fine": "2027-12-20",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "CARDUCCI 18/12/2027 PALLOTTA"
+     "nome": "CARDUCCI"
     }
    ],
    "note": "",
@@ -119133,10 +121549,25 @@
   },
   {
    "ambito": "narni",
+   "inizio": "2027-12-18",
+   "fine": "2027-12-18",
+   "tipo": "diurno",
+   "orario": "16:00-20:00 (2ª farmacia del sabato)",
+   "farmacie": [
+    {
+     "nome": "PALLOTTA"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "narni",
    "inizio": "2027-12-20",
    "fine": "2027-12-27",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
      "nome": "PALLOTTA"
@@ -119149,9 +121580,9 @@
   {
    "ambito": "narni",
    "inizio": "2027-12-25",
-   "fine": "2027-12-25",
+   "fine": "2027-12-26",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
    "farmacie": [
     {
      "nome": "ALBERTI"
@@ -119159,14 +121590,14 @@
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "narni",
    "inizio": "2027-12-26",
-   "fine": "2027-12-26",
+   "fine": "2027-12-27",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
    "farmacie": [
     {
      "nome": "PALLOTTA"
@@ -119174,14 +121605,14 @@
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "narni",
    "inizio": "2027-12-27",
    "fine": "2028-01-03",
-   "tipo": "notturno",
-   "orario": "DA LUNEDÌ ORE 8.30 AL LUNEDÌ SUCCESSIVO ORE 8.30 SABATO ORE 16/20 2° FARMACIA",
+   "tipo": "settimanale",
+   "orario": "08:30-08:30 (da lunedì a lunedì)",
    "farmacie": [
     {
      "nome": "ALBERTI"
@@ -119194,9 +121625,9 @@
   {
    "ambito": "narni",
    "inizio": "2028-01-01",
-   "fine": "2028-01-01",
+   "fine": "2028-01-02",
    "tipo": "festivo",
-   "orario": "20:00-09:00",
+   "orario": "08:30-08:30 (dalla festa infrasettimanale al giorno successivo)",
    "farmacie": [
     {
      "nome": "COMUNALE"
@@ -119204,7 +121635,7 @@
    ],
    "note": "",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/NARNI2027.pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "nocera-valtopina",

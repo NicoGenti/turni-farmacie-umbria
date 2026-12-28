@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **10720**
+Record strutturati totali: **10882**
 
 ## Copertura per ambito
 
@@ -30,7 +30,7 @@ Record strutturati totali: **10720**
 | Terni | strutturato | 180 | 2 |
 | Orvieto | strutturato | 106 | 2 |
 | Porano | strutturato | 15 | 2 |
-| Narni | strutturato | 65 | 2 |
+| Narni | strutturato | 227 | 2 |
 | Amelia | strutturato | 64 | 2 |
 | Acquasparta · Avigliano Umbro · Castel dell'Aquila · Casteltodino · Montecastrilli · Sangemini | strutturato | 63 | 2 |
 | Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco | strutturato | 66 | 2 |
@@ -73,13 +73,14 @@ Record strutturati totali: **10720**
 | 19 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2027 | san_terenziano_settimanale_ocr | 26 | 0 |
 | 57 | TERNI | PORANO FINO AL 31/12/2026 | porano_settimanale_ocr | 8 | 0 |
 | 58 | TERNI | PORANO FINO AL 31/12/2027 | porano_settimanale_ocr | 7 | 0 |
+| 59 | TERNI | NARNI FINO AL 31/12/2026 | narni_settimanale_ocr | 114 | 0 |
+| 60 | TERNI | NARNI FINO AL 31/12/2027 | narni_settimanale_ocr | 116 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
 | 54 | TERNI | TERNI FINO AL 31/12/2027 | terni_urbane | 117 | 0 |
 | 55 | TERNI | ORVIETO FINO AL 31/12/2026 | terni_rurale | 54 | 3 |
 | 56 | TERNI | ORVIETO FINO AL 31/12/2027 | terni_rurale | 54 | 3 |
-| 60 | TERNI | NARNI FINO AL 31/12/2027 | terni_rurale | 65 | 1 |
 | 62 | TERNI | AMELIA FINO A DICEMBRE 2027 | terni_rurale | 64 | 2 |
 | 64 | TERNI | ACQUASPARTA - AVIGLIANO UMBRO - CASTE DELL'AQUILA - CASTEL TODINO - MONTECASTRILLI - SANGEMINI FINO AL 31/12/2027 | terni_rurale | 63 | 4 |
 | 66 | TERNI | ARRONE - COLLESTATTE - FERENTILLO - MARMORE - MONTEFRANCO - PAPIGNO - PIEDILUCO FINO AL 31/12/2027 | terni_rurale | 66 | 4 |
@@ -162,10 +163,6 @@ Record strutturati totali: **10720**
 - `FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO.`
 - `FARMACIE APERTE IL SABATO POMERIGGIO DALLE 16 ALLE 20: BONIFAZI, CAMILLI s.a.s.-`
 - `S.GIUSEPPE, DEL TEATRO, DI CICONIA-MONTALBOLDI s.r.l., SANT’ANDREA s.a.s.`
-
-### File 60 — TERNI / NARNI FINO AL 31/12/2027
-
-- `DALLE 8.30 DELLA FESTA INFRASETTIMANALE ALLE 8.30 DEL GIORNO SUCCESSIVO`
 
 ### File 62 — TERNI / AMELIA FINO A DICEMBRE 2027
 
@@ -367,6 +364,21 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Gli intervalli non elencati non sono stati riempiti: il piè di pagina afferma che negli altri periodi il servizio è assicurato dalle farmacie in turno nel Comune di Orvieto. La nota precedente era tronca prima di «COMUNE DI ORVIETO» ed è stata ripristinata dalla doppia lettura del piè di pagina.
 
 - Vocabolario chiuso `DRAGONI`. Nei prospetti il campo della farmacia riporta `PORANO`, che indica la località; la lettera ufficiale USL Umbria 2 protocollo 297692, pubblicata dall'Ordine dei Farmacisti di Terni, è indirizzata alle farmacie, tra cui `DRAGONI SNC`, e al Comune di Porano. La lettera ufficiale 2024 usa `DRAGONI` e gli elenchi pubblici identificano la Farmacia Dragoni come unica farmacia del comune. Il nome è quindi normalizzato in `DRAGONI` per entrambi gli anni, senza modificare le date 2027; i documenti aggiuntivi sono usati solo per il vocabolario, non per importare turni.
+
+
+### Narni — verifica OCR 2026–2027
+
+- **227 record unici**: 105 turni settimanali, 99 seconde farmacie del sabato e 23 assegnazioni festive. Le fonti producono 230 assegnazioni grezze (114 dalla 59 e 116 dalla 60); sono eliminati tre duplicati identici nella sovrapposizione: settimana 28/12/2026, sabato 02/01/2027 e festività 01/01/2027, conservando il riferimento alla fonte 60.
+
+- Le 105 settimane uniche sono continue dal 29/12/2025 al 03/01/2028 (fine esclusa), 735 giorni senza rotture del ciclo `ALBERTI → COMUNALE → CARDUCCI → PALLOTTA`. Anche ogni seconda farmacia del sabato è quella successiva nel ciclo, senza deviazioni. Le sei celle del sabato vuote nel PDF restano senza record diurno: 25/04/2026, 15/08/2026, 26/12/2026, 01/05/2027, 25/12/2027 e 01/01/2028.
+
+- Nel 2026 tutte le 53 righe settimanali e le 10 righe festive sono confermate da OCR integrale e blocchi ritagliati. L'unico conflitto nasce da un bordo sovrapposto sulla riga 04/05/2026: OCR integrale, blocco completo e zoom 3x esatto confermano settimanale CARDUCCI e sabato 09/05/2026 PALLOTTA. Nel 2027 tutte le 53 righe settimanali e le 12 righe festive concordano tra text layer, OCR integrale e blocchi.
+
+- Le festività sono range dalle 08:30 del giorno indicato alle 08:30 del giorno successivo, con fine esclusa. Il 03/05/2026 sono elencate CARDUCCI e PALLOTTA; il 03/05/2027 ALBERTI e COMUNALE. La colonna aggiuntiva non ha un'etichetta di ruolo: sono pubblicate assegnazioni separate, senza inventare turno/appoggio. La festività 01/01/2027 è duplicata nelle due fonti e pubblicata una sola volta.
+
+- Il refuso della fonte 60 `DAL 20/12/2027 AL 27/01/2027` è corretto in `AL 27/12/2027`: text layer, OCR, blocchi e zoom confermano la stampa errata, mentre la riga successiva inizia il 27/12/2027 e termina il 03/01/2028. Il CSV conserva il valore grezzo e il record corregtto porta la nota di correzione. Sono inoltre separati i nomi che il parser precedente fondeva con date e seconde farmacie, il tipo settimanale non è più notturno e le note sui servizi e sugli orari stagionali sono complete.
+
+- Vocabolario chiuso `ALBERTI`, `CARDUCCI`, `COMUNALE`, `PALLOTTA`, confermato dalle lettere ufficiali USL Umbria 2 pubblicate dall'Ordine dei Farmacisti di Terni per entrambi gli anni e dai siti istituzionali/elenchi delle farmacie di Narni.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027
