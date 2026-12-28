@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **9956**
+Record strutturati totali: **9982**
 
 ## Copertura per ambito
 
@@ -17,7 +17,7 @@ Record strutturati totali: **9956**
 | Città di Castello — zona nord | strutturato | 730 | 2 |
 | Fascia Appenninica (Costacciaro · Fossato · Scheggia · Sigillo) | strutturato | 1460 | 2 |
 | Foligno | strutturato | 124 | 2 |
-| San Terenziano · Gualdo Cattaneo · Bastardo · Giano | strutturato | 53 | 2 |
+| San Terenziano · Gualdo Cattaneo · Bastardo · Giano | strutturato | 79 | 2 |
 | Gualdo Tadino | strutturato | 730 | 2 |
 | Gubbio | strutturato | 854 | 2 |
 | Media Valle del Tevere | strutturato | 41 | 2 |
@@ -68,7 +68,8 @@ Record strutturati totali: **9956**
 | 20 | GUALDO TADINO | 2026 | griglia_diurno_notturno | 730 | 0 |
 | 06 | CERRETO - SCHEGGINO - SELLANO | II semestre 2026 | griglia_localita | 184 | 0 |
 | 07 | CERRETO - SCHEGGINO - SELLANO | 2027 | griglia_localita | 365 | 0 |
-| 18 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2026 - I semestre 2027 | data_localita | 53 | 0 |
+| 18 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2026 - I semestre 2027 | san_terenziano_settimanale_ocr | 53 | 0 |
+| 19 | SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO | II semestre 2027 | san_terenziano_settimanale_ocr | 26 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
@@ -331,6 +332,19 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Rotazione settimanale non unica, validata nei tre segmenti effettivamente stampati: dal 01/01 al 31/05/2026 `BONDI → CIMA → PASCUCCI → TIFERNATI SRL N.3`, senza deviazioni; dal 01/06/2026 `BONDI → CIMA → TIFERNATI SRL N.3 → PASCUCCI`; nel 2027 `BONDI → TIFERNATI SRL N.3 → CIMA → PASCUCCI`. Le 10 deviazioni, tutte confermate da entrambi i canali, sono: 2026-12-26 TIFERNATI SRL N.3 (base PASCUCCI); 2027-03-29 base CIMA (atteso TIFERNATI SRL N.3); 2027-04-05 base TIFERNATI SRL N.3 (atteso PASCUCCI); 2027-04-12 base BONDI (atteso CIMA); 2027-04-19 base PASCUCCI (atteso TIFERNATI SRL N.3); 2027-04-26 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-09 base TIFERNATI SRL N.3 (atteso BONDI); 2027-08-16 base BONDI (atteso CIMA); 2027-08-23 base CIMA (atteso TIFERNATI SRL N.3); 2027-12-25 CIMA (base PASCUCCI). Valori pubblicati come da fonte, senza reimpostare il ciclo.
 
 - Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`, `FARMACIA CIMA` e `FARMACIA PASCUCCI`, uniformate al vocabolario chiuso usato nel 2026; TIFERNATI SRL N.3 è la ragione sociale stampata nel 2026 e verificata sul web. Le letture SONDI, TIPERNATI e PASCUCO dell'OCR integrale sono errori di riconoscimento: zoom del vocabolario e canali mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o valore è stato interpolato.
+
+
+### San Terenziano · Gualdo Cattaneo · Bastardo · Giano — verifica 2026–2027
+
+- **79 turni settimanali**, 53 dalla fonte 18 e 26 dalla fonte 19, con copertura continua dal 29/06/2026 al 03/01/2028 (fine esclusa). Le 53 righe della fonte 18 concordano tra text layer e OCR; le 26 della seconda pagina della fonte 19 concordano tra OCR integrale e quattro blocchi. La prima pagina della fonte 19 duplica 26 righe della fonte 18, senza conflitti, ed è stata esclusa dal conteggio.
+
+- Le intestazioni ufficiali «notturno e festivo» e «dal Lun. al Lun.» confermano turni settimanali: i precedenti 53 record di un solo giorno sono stati corretti in range di sette giorni, con fine al lunedì successivo esclusa. Orari diurni, notturni e rinvio dopo le 24:00 a Farmacia Bartoli sono conservati nel record. Le date di fine derivano solo dalla regola settimanale stampata; nessuna farmacia o festività è stata aggiunta.
+
+- Nella seconda pagina della fonte 19 l'intestazione stampa «2° semestre 2025», ma tutte le date sono del 2027, cadono di lunedì nel 2027 e il link ufficiale etichetta il documento come II semestre 2027: anomalia della fonte documentata, senza modifica silenziosa. Il 09/08/2027 non ha numero progressivo; data e farmacia sono confermate da entrambi i canali e il numero non viene usato.
+
+- Nomi abbreviati uniformati a `Comunale Giano`, `Farchioni Bastardo`, `Pontini Ponte di Ferro G.Cattaneo` e `Graziani S.Terenziano`, forme presenti nel documento ufficiale 2023 usato solo per vocabolario e formato e riscontrate sui siti delle farmacie/comune. Nessun dato 2023 importato.
+
+- Rispetto al ciclo dominante `Comunale Giano → Farchioni Bastardo → Pontini Ponte di Ferro G.Cattaneo → Graziani S.Terenziano`, le 14 deviazioni confermate da entrambi i canali sono: 2026-07-27 Pontini; 2026-08-03 Comunale Giano; 2026-08-10 Graziani; 2026-08-17 Farchioni; 2026-08-24 Comunale Giano; 2027-01-04 Comunale Giano; 2027-01-11 Graziani; 2027-01-18 Farchioni; 2027-08-02 Pontini; 2027-08-09 Farchioni; 2027-08-16 Graziani; 2027-11-01 Graziani; 2027-11-08 Pontini; 2027-11-15 Comunale Giano. Valori pubblicati come da fonte, senza reimpostare il ciclo.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027

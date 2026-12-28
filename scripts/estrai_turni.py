@@ -6,6 +6,7 @@ calendario reale. Le righe non parsate finiscono nel report per revisione.
 """
 import json, re, os, datetime as dt
 from itertools import combinations
+import csv
 
 import os
 WORK = os.environ.get('TURNI_WORK', '/tmp/turni')
@@ -271,19 +272,78 @@ def parse_griglia(i, ambito, anno, mesi_bande, modalita):
     report(i, 'griglia_' + modalita, len(OUT_TURN)-n0, skipped[:14])
 
 # ---------------------------------------------------------------------------
-def parse_data_localita(i, ambito, tipo='festivo', orario='09:00-13:00 e 16:00-20:00'):
-    n0 = len(OUT_TURN)
-    for raw in txt(i).splitlines():
-        m = re.match(r'^(\d{2}/\d{2}/\d{4})\s+([A-ZÀÈÉÌÒÙ\' ]+?)(?:\s{2,}(.+))?$', raw.strip())
-        if m:
-            d = dt.datetime.strptime(m.group(1), '%d/%m/%Y').date()
-            nome = norm(m.group(2))
-            fest = norm(m.group(3)) if m.group(3) else ''
-            if len(nome) < 3: continue
-            add(ambito, d, d, tipo, [{'nome': 'Farmacia di ' + nome.title()}],
-                orario=orario, note=('Festività: ' + fest) if fest else '',
-                fonte=url(i), fine_inclusiva=True)
-    report(i, 'data_localita', len(OUT_TURN)-n0, [])
+SAN_TERENZIANO_VOCABOLARIO = [
+    'Comunale Giano', 'Farchioni Bastardo',
+    'Pontini Ponte di Ferro G.Cattaneo', 'Graziani S.Terenziano']
+SAN_TERENZIANO_ORARIO = (
+    'Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); '
+    'festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo '
+    'di ricetta medica urgente')
+SAN_TERENZIANO_NOTA = (
+    'Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, '
+    'via M. Arcamone 19/21, Foligno, aperta 24 ore.')
+
+def parse_san_terenziano_settimanale_ocr():
+    """File 18 e 19: turni notturni e festivi dal lunedì al lunedì."""
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'san-terenziano-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    precedente = None
+    for r in righe:
+        try:
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fonte = int(r['fonte'])
+        except ValueError:
+            errori.append(f"riga non valida: {r}")
+            continue
+        r['data'] = inizio
+        r['fonte'] = fonte
+        if inizio.weekday() != 0:
+            errori.append(f"{inizio}: inizio non di lunedì")
+        if r['farmacia'] not in SAN_TERENZIANO_VOCABOLARIO:
+            errori.append(f"{inizio}: farmacia fuori vocabolario: {r['farmacia']}")
+        if precedente is not None and inizio != precedente + dt.timedelta(days=7):
+            errori.append(f"{precedente} → {inizio}: settimana mancante o duplicata")
+        fonte_attesa = 18 if inizio <= dt.date(2027, 6, 28) else 19
+        if fonte != fonte_attesa:
+            errori.append(f"{inizio}: fonte {fonte}, attesa {fonte_attesa}")
+        if fonte == 19 and r['festivita']:
+            errori.append(f"{inizio}: festività non presente nella fonte 19")
+        precedente = inizio
+    if len(righe) != 79:
+        errori.append(f"attese 79 settimane, lette {len(righe)}")
+    if righe and (righe[0].get('data') != dt.date(2026, 6, 29)
+                  or righe[-1].get('data') != dt.date(2027, 12, 27)):
+        errori.append('estremi del periodo non corretti')
+    if errori:
+        raise SystemExit('Validazione San Terenziano fallita:\n' + '\n'.join(errori))
+    note('san-terenziano-et-altri',
+         '79 turni settimanali dal lunedì al lunedì, 53 dalla fonte 18 confermati da '
+         'text layer e OCR e 26 dalla fonte 19 confermati da OCR integrale e quattro '
+         'blocchi. La prima pagina della fonte 19 duplica 26 righe già presenti nella '
+         'fonte 18 e non è stata contata due volte. Nell\'intestazione della seconda '
+         'pagina della fonte 19 è stampato 2025, ma date, calendario e link ufficiale '
+         'indicano 2027: anomalia documentata in data/report.md. Nomi abbreviati '
+         'uniformati alle forme complete delle fonti ufficiali. Rotazione dominante '
+         'a quattro farmacie con 14 deviazioni confermate dai due canali; nessun ciclo '
+         'imposto ai dati.')
+    for r in righe:
+        inizio = r['data']
+        fine = inizio + dt.timedelta(days=7)
+        nota_record = SAN_TERENZIANO_NOTA
+        if r['festivita']:
+            nota_record += ' Festività: ' + r['festivita']
+        add('san-terenziano-et-altri', inizio, fine, 'settimanale',
+            [{'nome': r['farmacia']}], orario=SAN_TERENZIANO_ORARIO,
+            note=nota_record, fonte=url(r['fonte']), fine_inclusiva=False)
+    report(18, 'san_terenziano_settimanale_ocr',
+           sum(1 for r in righe if r['fonte'] == 18), [])
+    report(19, 'san_terenziano_settimanale_ocr',
+           sum(1 for r in righe if r['fonte'] == 19), [])
+    print(f'  San Terenziano: {len(righe)} turni settimanali, '
+          f'{sum(1 for r in righe if r["fonte"] == 19)} aggiunti dal II semestre 2027')
 
 # ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
@@ -803,7 +863,7 @@ def main():
     parse_griglia(7, 'cerreto-scheggino-sellano', 2027,
         [['gennaio','febbraio','marzo','aprile','maggio','giugno'],
          ['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'localita')
-    parse_data_localita(18, 'san-terenziano-et-altri')
+    parse_san_terenziano_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
