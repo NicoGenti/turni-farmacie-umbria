@@ -404,7 +404,7 @@ test('statoDaUrl: parametri validi, non validi e assenti', () => {
   assert.match(malevolo.dataISO, /^\d{4}-\d{2}-\d{2}$/)
 })
 
-test('statoDaUrl: senza zona URL valida usa sempre il default (issue #51)', () => {
+test('statoDaUrl: senza zona valida usa il default e ignora un eventuale terzo argomento legacy (issue #51)', () => {
   assert.equal(statoDaUrl('', dataset, 'narni').ambitoId, dataset.ambiti[0].id)
   assert.equal(statoDaUrl('?zona=atlantide', dataset, 'narni').ambitoId, dataset.ambiti[0].id)
   assert.equal(statoDaUrl('?zona=foligno', dataset, 'narni').ambitoId, 'foligno')

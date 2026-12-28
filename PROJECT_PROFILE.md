@@ -92,8 +92,9 @@ attiva il workflow Pages esistente.
   è rimossa. All'avvio `src/main.jsx` chiama una sola volta `rimuoviUltimaZona`; il wrapper
   `src/storage.js` esegue solo `removeItem('ultimaZona')`, senza leggerla, dentro `try/catch`.
 - **Footer:** `src/components/Footer.jsx` è presente negli stati normale, caricamento ed
-  errore. La fonte Federfarma e `indice.meta.generatoIl` sono condizionati alla disponibilità
-  di `indice`; i link relativi Privacy policy e Cookie policy restano sempre visibili.
+  errore. La fonte Federfarma e `dataset.meta.generatoIl` sono condizionati alla
+  disponibilità del dataset (stato `indice` in `App.jsx`); i link relativi Privacy
+  policy e Cookie policy restano sempre visibili.
 - **Inventario empirico (build in `vite preview`):** nessun cookie o storage persistente prima
   dell'interazione e dopo ricerca/cambio zona; nessuna richiesta a terze parti. Google Maps e
   PDF Federfarma sono link attivati dall'utente con `rel="noreferrer"`, non embed. GitHub Pages può registrarne

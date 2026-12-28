@@ -195,7 +195,7 @@ export default function App() {
         <AmbitoDetails ambito={ambito} />
       </main>
 
-      <Footer indice={indice} />
+      <Footer dataset={indice} />
     </div>
   )
 }
