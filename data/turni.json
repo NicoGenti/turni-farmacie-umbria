@@ -975,19 +975,21 @@
    ],
    "provincia": "TR",
    "stato": "strutturato",
-   "recordStrutturati": 116,
+   "recordStrutturati": 124,
    "note": [
-    "Rotazione diurni: MODERNA",
-    "Rotazione diurni: COMUNALE 6",
-    "Rotazione diurni: OSPEDALE 2",
-    "Rotazione sabato: COMUNALE 6",
-    "Rotazione sabato: OSPEDALE 2"
+    "DIURNI DA LUNEDÌ A VENERDÌ DALLE 13 ALLE 16: MODERNA, COMUNALE 6, OSPEDALE 2 (elenchi senza date, nessun record generato)",
+    "SABATO: NEL 2026 DALLE 13 ALLE 16, NEL 2027 DALLE 13 ALLE 20: COMUNALE 6, OSPEDALE 2 (elenchi senza date)",
+    "SEZIONE 2026 SABATO POMERIGGIO E DOMENICA / 2027 DOMENICA: i range settimanali non sono convertiti in record perché il PDF non stampa l’orario e la UI non rappresenta la ricorrenza senza derivare nuove date; consultare i PDF.",
+    "FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20",
+    "SERVIZIO NOTTURNO DALLE ORE 20 DEL LUNEDÌ ALLE ORE 9 DEL LUNEDÌ SUCCESSIVO",
+    "Corrispondenza dei nomi stampati: COLLESCIPOLI = COCCHI; STRONCONE = BRANCALI; VASCIGLIANO = BONIFAZI; MODERNA = MODERNA; COMUNALE 6 = COMUNALE 6; OSPEDALE 2 = OSPEDALE 2; GRILLI = GRILLI; SABBIONE = SABBIONE; PROPERZI = PROPERZI.",
+    "01/01/2027: il PDF 73 assegna VASCIGLIANO (BONIFAZI), il PDF 74 COMUNALE 6; conflitto irrisolto, nessuna assegnazione festiva pubblicata per quella data."
    ],
    "fonti": [
     {
      "etichetta": "COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2026",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "TERNI"
     },
     {
@@ -59369,58 +59371,943 @@
   },
   {
    "ambito": "collescipoli-et-altri",
-   "inizio": "2026-12-28",
-   "fine": "2027-01-04",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2026-12-28",
-   "fine": "2027-01-04",
+   "inizio": "2025-12-29",
+   "fine": "2026-01-05",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
    "fineInclusiva": false
   },
   {
    "ambito": "collescipoli-et-altri",
-   "inizio": "2027-01-01",
-   "fine": "2027-01-01",
+   "inizio": "2026-01-01",
+   "fine": "2026-01-01",
    "tipo": "festivo",
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "COMUNALE 6"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
    "fineInclusiva": true
   },
   {
    "ambito": "collescipoli-et-altri",
-   "inizio": "2027-01-04",
-   "fine": "2027-01-11",
+   "inizio": "2026-01-05",
+   "fine": "2026-01-12",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-01-06",
+   "fine": "2026-01-06",
    "tipo": "festivo",
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-01-12",
+   "fine": "2026-01-19",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-01-19",
+   "fine": "2026-01-26",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-01-26",
+   "fine": "2026-02-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-02-02",
+   "fine": "2026-02-09",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-02-09",
+   "fine": "2026-02-16",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-02-16",
+   "fine": "2026-02-23",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-02-23",
+   "fine": "2026-03-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-03-02",
+   "fine": "2026-03-09",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-03-09",
+   "fine": "2026-03-16",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-03-16",
+   "fine": "2026-03-23",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-03-23",
+   "fine": "2026-03-30",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-03-30",
+   "fine": "2026-04-06",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-06",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-04-06",
+   "fine": "2026-04-13",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-04-13",
+   "fine": "2026-04-20",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-04-20",
+   "fine": "2026-04-27",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-04-25",
+   "fine": "2026-04-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-04-27",
+   "fine": "2026-05-04",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-05-01",
+   "fine": "2026-05-01",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-05-04",
+   "fine": "2026-05-11",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-05-11",
+   "fine": "2026-05-18",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-05-18",
+   "fine": "2026-05-25",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-05-25",
+   "fine": "2026-06-01",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-06-01",
+   "fine": "2026-06-08",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-06-02",
+   "fine": "2026-06-02",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-06-08",
+   "fine": "2026-06-15",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-06-15",
+   "fine": "2026-06-22",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-06-22",
+   "fine": "2026-06-29",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-06-29",
+   "fine": "2026-07-06",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-07-06",
+   "fine": "2026-07-13",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-07-13",
+   "fine": "2026-07-20",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-07-20",
+   "fine": "2026-07-27",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-07-27",
+   "fine": "2026-08-03",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-08-03",
+   "fine": "2026-08-10",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-08-10",
+   "fine": "2026-08-17",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-08-15",
+   "fine": "2026-08-15",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-08-17",
+   "fine": "2026-08-24",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-08-24",
+   "fine": "2026-08-31",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-08-31",
+   "fine": "2026-09-07",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-09-07",
+   "fine": "2026-09-14",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-09-14",
+   "fine": "2026-09-21",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-09-21",
+   "fine": "2026-09-28",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-09-28",
+   "fine": "2026-10-05",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-10-05",
+   "fine": "2026-10-12",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-10-12",
+   "fine": "2026-10-19",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-10-19",
+   "fine": "2026-10-26",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-10-26",
+   "fine": "2026-11-02",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-11-02",
+   "fine": "2026-11-09",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-11-09",
+   "fine": "2026-11-16",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-11-16",
+   "fine": "2026-11-23",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-11-23",
+   "fine": "2026-11-30",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-11-30",
+   "fine": "2026-12-07",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-12-07",
+   "fine": "2026-12-14",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-12-08",
+   "fine": "2026-12-08",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-12-14",
+   "fine": "2026-12-21",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BRANCALI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-12-21",
+   "fine": "2026-12-28",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-12-25",
+   "fine": "2026-12-25",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-12-26",
+   "fine": "2026-12-26",
+   "tipo": "festivo",
+   "orario": "09:00-20:00",
+   "farmacie": [
+    {
+     "nome": "COCCHI"
+    }
+   ],
+   "note": "",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/STRONCONE-(1).pdf.aspx",
+   "fineInclusiva": true
+  },
+  {
+   "ambito": "collescipoli-et-altri",
+   "inizio": "2026-12-28",
+   "fine": "2027-01-04",
+   "tipo": "notturno",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
+   "farmacie": [
+    {
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -59432,10 +60319,10 @@
    "inizio": "2027-01-04",
    "fine": "2027-01-11",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -59461,41 +60348,11 @@
    "ambito": "collescipoli-et-altri",
    "inizio": "2027-01-11",
    "fine": "2027-01-18",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-01-11",
-   "fine": "2027-01-18",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-01-18",
-   "fine": "2027-01-25",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -59507,25 +60364,10 @@
    "inizio": "2027-01-18",
    "fine": "2027-01-25",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-01-25",
-   "fine": "2027-02-01",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -59537,25 +60379,10 @@
    "inizio": "2027-01-25",
    "fine": "2027-02-01",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-02-01",
-   "fine": "2027-02-08",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -59567,25 +60394,10 @@
    "inizio": "2027-02-01",
    "fine": "2027-02-08",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-02-08",
-   "fine": "2027-02-15",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -59597,25 +60409,10 @@
    "inizio": "2027-02-08",
    "fine": "2027-02-15",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-02-15",
-   "fine": "2027-02-22",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -59627,25 +60424,10 @@
    "inizio": "2027-02-15",
    "fine": "2027-02-22",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-02-22",
-   "fine": "2027-03-01",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "MODERNA"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -59657,25 +60439,10 @@
    "inizio": "2027-02-22",
    "fine": "2027-03-01",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-03-01",
-   "fine": "2027-03-08",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -59687,25 +60454,10 @@
    "inizio": "2027-03-01",
    "fine": "2027-03-08",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-03-08",
-   "fine": "2027-03-15",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -59717,25 +60469,10 @@
    "inizio": "2027-03-08",
    "fine": "2027-03-15",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-03-15",
-   "fine": "2027-03-22",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -59747,25 +60484,10 @@
    "inizio": "2027-03-15",
    "fine": "2027-03-22",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-03-22",
-   "fine": "2027-03-29",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -59777,25 +60499,10 @@
    "inizio": "2027-03-22",
    "fine": "2027-03-29",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-03-29",
-   "fine": "2027-04-05",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "GRILLI"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -59810,7 +60517,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "STRONCONE"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -59822,25 +60529,10 @@
    "inizio": "2027-03-29",
    "fine": "2027-04-05",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-04-05",
-   "fine": "2027-04-12",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -59852,25 +60544,10 @@
    "inizio": "2027-04-05",
    "fine": "2027-04-12",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-04-12",
-   "fine": "2027-04-19",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "SABBIONE"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -59882,25 +60559,10 @@
    "inizio": "2027-04-12",
    "fine": "2027-04-19",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-04-19",
-   "fine": "2027-04-26",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -59912,25 +60574,10 @@
    "inizio": "2027-04-19",
    "fine": "2027-04-26",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-04-26",
-   "fine": "2027-05-03",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -59942,10 +60589,10 @@
    "inizio": "2027-04-26",
    "fine": "2027-05-03",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -59960,7 +60607,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -59971,41 +60618,11 @@
    "ambito": "collescipoli-et-altri",
    "inizio": "2027-05-03",
    "fine": "2027-05-10",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-05-03",
-   "fine": "2027-05-10",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-05-10",
-   "fine": "2027-05-17",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "PROPERZI"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60017,25 +60634,10 @@
    "inizio": "2027-05-10",
    "fine": "2027-05-17",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-05-17",
-   "fine": "2027-05-24",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60047,25 +60649,10 @@
    "inizio": "2027-05-17",
    "fine": "2027-05-24",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-05-24",
-   "fine": "2027-05-31",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60077,25 +60664,10 @@
    "inizio": "2027-05-24",
    "fine": "2027-05-31",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-05-31",
-   "fine": "2027-06-07",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "MODERNA"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60107,10 +60679,10 @@
    "inizio": "2027-05-31",
    "fine": "2027-06-07",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60136,41 +60708,11 @@
    "ambito": "collescipoli-et-altri",
    "inizio": "2027-06-07",
    "fine": "2027-06-14",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-06-07",
-   "fine": "2027-06-14",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-06-14",
-   "fine": "2027-06-21",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60182,25 +60724,10 @@
    "inizio": "2027-06-14",
    "fine": "2027-06-21",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-06-21",
-   "fine": "2027-06-28",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60212,25 +60739,10 @@
    "inizio": "2027-06-21",
    "fine": "2027-06-28",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-06-28",
-   "fine": "2027-07-05",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60242,25 +60754,10 @@
    "inizio": "2027-06-28",
    "fine": "2027-07-05",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-07-05",
-   "fine": "2027-07-12",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "GRILLI"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60272,25 +60769,10 @@
    "inizio": "2027-07-05",
    "fine": "2027-07-12",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-07-12",
-   "fine": "2027-07-19",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60302,25 +60784,10 @@
    "inizio": "2027-07-12",
    "fine": "2027-07-19",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-07-19",
-   "fine": "2027-07-26",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "SABBIONE"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60332,25 +60799,10 @@
    "inizio": "2027-07-19",
    "fine": "2027-07-26",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-07-26",
-   "fine": "2027-08-02",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60362,25 +60814,10 @@
    "inizio": "2027-07-26",
    "fine": "2027-08-02",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-08-02",
-   "fine": "2027-08-09",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60392,25 +60829,10 @@
    "inizio": "2027-08-02",
    "fine": "2027-08-09",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-08-09",
-   "fine": "2027-08-16",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60422,25 +60844,10 @@
    "inizio": "2027-08-09",
    "fine": "2027-08-16",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-08-16",
-   "fine": "2027-08-23",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60452,25 +60859,10 @@
    "inizio": "2027-08-16",
    "fine": "2027-08-23",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-08-23",
-   "fine": "2027-08-30",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60482,25 +60874,10 @@
    "inizio": "2027-08-23",
    "fine": "2027-08-30",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-08-30",
-   "fine": "2027-09-06",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60512,25 +60889,10 @@
    "inizio": "2027-08-30",
    "fine": "2027-09-06",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-09-06",
-   "fine": "2027-09-13",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "MODERNA"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60542,25 +60904,10 @@
    "inizio": "2027-09-06",
    "fine": "2027-09-13",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-09-13",
-   "fine": "2027-09-20",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60572,25 +60919,10 @@
    "inizio": "2027-09-13",
    "fine": "2027-09-20",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-09-20",
-   "fine": "2027-09-27",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60602,25 +60934,10 @@
    "inizio": "2027-09-20",
    "fine": "2027-09-27",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-09-27",
-   "fine": "2027-10-04",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60632,25 +60949,10 @@
    "inizio": "2027-09-27",
    "fine": "2027-10-04",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-10-04",
-   "fine": "2027-10-11",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60677,25 +60979,10 @@
    "inizio": "2027-10-04",
    "fine": "2027-10-11",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-10-11",
-   "fine": "2027-10-18",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "GRILLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60707,25 +60994,10 @@
    "inizio": "2027-10-11",
    "fine": "2027-10-18",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-10-18",
-   "fine": "2027-10-25",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60737,25 +61009,10 @@
    "inizio": "2027-10-18",
    "fine": "2027-10-25",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-10-25",
-   "fine": "2027-11-01",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "SABBIONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60767,25 +61024,10 @@
    "inizio": "2027-10-25",
    "fine": "2027-11-01",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-11-01",
-   "fine": "2027-11-08",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60800,7 +61042,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60812,25 +61054,10 @@
    "inizio": "2027-11-01",
    "fine": "2027-11-08",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-11-08",
-   "fine": "2027-11-15",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60842,25 +61069,10 @@
    "inizio": "2027-11-08",
    "fine": "2027-11-15",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-11-15",
-   "fine": "2027-11-22",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60872,25 +61084,10 @@
    "inizio": "2027-11-15",
    "fine": "2027-11-22",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-11-22",
-   "fine": "2027-11-29",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COLLESCIPOLI"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60902,25 +61099,10 @@
    "inizio": "2027-11-22",
    "fine": "2027-11-29",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-11-29",
-   "fine": "2027-12-06",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "VASCIGLIANO"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -60932,25 +61114,10 @@
    "inizio": "2027-11-29",
    "fine": "2027-12-06",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-12-06",
-   "fine": "2027-12-13",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "STRONCONE"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -60962,10 +61129,10 @@
    "inizio": "2027-12-06",
    "fine": "2027-12-13",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
+     "nome": "BRANCALI"
     }
    ],
    "note": "",
@@ -60991,41 +61158,11 @@
    "ambito": "collescipoli-et-altri",
    "inizio": "2027-12-13",
    "fine": "2027-12-20",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "MODERNA"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-12-13",
-   "fine": "2027-12-20",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "COLLESCIPOLI"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-12-20",
-   "fine": "2027-12-27",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "COMUNALE 6"
+     "nome": "COCCHI"
     }
    ],
    "note": "",
@@ -61037,10 +61174,10 @@
    "inizio": "2027-12-20",
    "fine": "2027-12-27",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",
@@ -61066,26 +61203,11 @@
    "ambito": "collescipoli-et-altri",
    "inizio": "2027-12-27",
    "fine": "2028-01-03",
-   "tipo": "festivo",
-   "orario": "09:00-20:00",
-   "farmacie": [
-    {
-     "nome": "OSPEDALE 2"
-    }
-   ],
-   "note": "",
-   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/COLLESCIPOLI2027.pdf.aspx",
-   "fineInclusiva": false
-  },
-  {
-   "ambito": "collescipoli-et-altri",
-   "inizio": "2027-12-27",
-   "fine": "2028-01-03",
    "tipo": "notturno",
-   "orario": "20:00-09:00",
+   "orario": "20:00-09:00 (da lunedì a lunedì)",
    "farmacie": [
     {
-     "nome": "STRONCONE"
+     "nome": "BRANCALI"
     }
    ],
    "note": "Fine corretta da refuso del PDF sorgente (dettagli in data/report.md).",
@@ -61100,7 +61222,7 @@
    "orario": "09:00-20:00",
    "farmacie": [
     {
-     "nome": "VASCIGLIANO"
+     "nome": "BONIFAZI"
     }
    ],
    "note": "",

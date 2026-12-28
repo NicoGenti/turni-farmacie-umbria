@@ -238,6 +238,20 @@ test('Fabro e altri: rotazione stampata, eccezioni e doppio record festivo', () 
   assert.ok(duplicato.every((t) => t.farmacie[0].nome === 'VALERI'))
 })
 
+test('Collescipoli e altri: solo notti e festività univoche, senza range domenicali derivati', () => {
+  const capodanno = turniPerGiorno(dataset, 'collescipoli-et-altri', '2027-01-01')
+  assert.equal(capodanno.length, 1)
+  assert.equal(capodanno[0].tipo, 'notturno')
+  assert.equal(capodanno[0].farmacie[0].nome, 'BONIFAZI')
+  const domenica = turniPerGiorno(dataset, 'collescipoli-et-altri', '2027-01-03')
+  assert.equal(domenica.length, 1)
+  assert.equal(domenica[0].tipo, 'notturno')
+  const festivo = turniPerGiorno(dataset, 'collescipoli-et-altri', '2027-06-02')
+  assert.deepEqual(Object.fromEntries(festivo.map((t) => [t.tipo, t.farmacie[0].nome])), {
+    notturno: 'BRANCALI', festivo: 'GRILLI',
+  })
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)
@@ -276,7 +290,7 @@ test('Gualdo Tadino: copertura di tutti i 365 giorni del 2026', () => {
 test('refusi dei PDF sorgenti corretti e documentati (regressione)', () => {
   const collescipoli = turniPerGiorno(dataset, 'collescipoli-et-altri', '2028-01-02')
   assert.ok(collescipoli.some((t) => t.tipo === 'notturno' && t.fine === '2028-01-03'
-    && t.farmacie[0].nome === 'STRONCONE' && t.note.includes('refuso')))
+    && t.farmacie[0].nome === 'BRANCALI' && t.note.includes('refuso')))
   const narni = turniPerGiorno(dataset, 'narni', '2027-12-26')
   assert.ok(narni.some((t) => t.tipo === 'settimanale' && t.fine === '2027-12-27'
     && t.farmacie[0].nome === 'PALLOTTA' && t.note.includes('refuso')))

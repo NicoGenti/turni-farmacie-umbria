@@ -80,7 +80,7 @@ AMBITI = [
     ('fabro-et-altri', 'Fabro Scalo · Ficulle · Montegabbione · Monteleone d\'Orvieto · Parrano',
      ['Fabro Scalo','Ficulle','Montegabbione','Monteleone d\'Orvieto','Parrano'], 'TR', [(71,1),(72,1)]),
     ('collescipoli-et-altri', 'Collescipoli · Stroncone · Vasciano',
-     ['Collescipoli','Stroncone','Vasciano'], 'TR', [(73,0),(74,1)]),
+     ['Collescipoli','Stroncone','Vasciano'], 'TR', [(73,1),(74,1)]),
     ('allerona-et-altri', 'Allerona · Castelgiorgio · Castelviscardo',
      ['Allerona','Castelgiorgio','Castelviscardo'], 'TR', [(75,0),(76,1)]),
     ('calvi-otricoli', 'Calvi dell\'Umbria · Otricoli', ['Calvi dell\'Umbria','Otricoli'], 'TR', [(77,0),(78,1)]),
@@ -597,6 +597,38 @@ lines.append('- Vocabolario chiuso: `TEDESCHINI` (Fabro), `PROSPERINI` (Ficulle)
              'fonti pubbliche dei Comuni/farmacie. `MONTELEONE` e `MONTELEONE D’ORVIETO` '
              'sono normalizzati alla stessa località. Le note generali sono conservate senza '
              'ulteriori record interpolati.\n')
+lines.append('\n### Collescipoli · Stroncone · Vasciano — verifica OCR 2026–2027\n')
+lines.append('- **124 record unici nell\'ambito concordato dei soli dati univoci**: 105 notti '
+             'settimanali e 19 festività di un solo giorno. Le 125 righe di staging (63 dalla 73 '
+             'e 62 dalla 74) contengono una notte identica in entrambe le fonti, '
+             '28/12/2026–04/01/2027 VASCIGLIANO = BONIFAZI, pubblicata una sola volta con '
+             'riferimento alla fonte 74.\n')
+lines.append('- Le 105 notti sono continue dal 29/12/2025 al 03/01/2028 (fine esclusa), '
+             '735 giorni con ultimo giorno coperto 02/01/2028 e orario stampato 20:00 del '
+             'lunedì–09:00 del lunedì successivo. Il ciclo `COLLESCIPOLI → VASCIGLIANO → '
+             'STRONCONE` non presenta deviazioni. Le 19 festività sono pubblicate solo nel '
+             'singolo giorno stampato, 09:00–20:00 con fine inclusa.\n')
+lines.append('- Nel 2026 tutte le celle canoniche hanno due letture concordanti tra OCR '
+             'integrale e blocchi; nel 2027 hanno tre letture concordanti, con in più il text '
+             'layer. Le letture di bordo non sostenute da entrambi i canali non sono state '
+             'usate. Resta un conflitto tra le due fonti per il 01/01/2027: il PDF 73 assegna '
+             '`VASCIGLIANO` (BONIFAZI), il PDF 74 `COMUNALE 6`; nessuna delle due assegnazioni '
+             'festive è pubblicata.\n')
+lines.append('- La sezione `SABATO POMERIGGIO E DOMENICA` (2026) e `DOMENICA` (2027) '
+             'riporta range settimanali senza orario giornaliero. Non sono convertiti in '
+             'record continui né espansi in sabati/domeniche: restano consultabili nei PDF. '
+             'Anche gli elenchi senza date dei diurni infrasettimanali e del sabato sono '
+             'conservati solo come note.\n')
+lines.append('- Vocabolario chiuso e corrispondenze: `COLLESCIPOLI` = COCCHI, `STRONCONE` = '
+             'BRANCALI, `VASCIGLIANO` = BONIFAZI, `MODERNA` = MODERNA, `COMUNALE 6` = '
+             'COMUNALE 6, `OSPEDALE 2` = OSPEDALE 2, `GRILLI` = GRILLI, `SABBIONE` = '
+             'SABBIONE, `PROPERZI` = PROPERZI. La corrispondenza è verificata con l\'elenco '
+             'ufficiale dell\'Ordine dei Farmacisti di Terni al 01/07/2022 e, per SABBIONE, '
+             'con fonti pubbliche della farmacia.\n')
+lines.append('- Nell\'ultima notte della fonte 74 è corretto solo il refuso inequivocabile '
+             '`AL 03/01/2027` in `AL 03/01/2028`: la riga precedente termina il 27/12/2027 '
+             'e la sezione parallela dello stesso PDF riporta il 03/01/2028. La correzione '
+             'usa il meccanismo documentato `CORREZIONI_FONTE` ed è segnalata nel record.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

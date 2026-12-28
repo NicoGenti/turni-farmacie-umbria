@@ -1879,6 +1879,166 @@ class TestFabroDataset(unittest.TestCase):
         self.assertNotIn('FICULLE __ _', nomi)
 
 
+class TestCollescipoliStaging(unittest.TestCase):
+    MAPPING = {
+        'COLLESCIPOLI': 'COCCHI',
+        'STRONCONE': 'BRANCALI',
+        'VASCIGLIANO': 'BONIFAZI',
+        'MODERNA': 'MODERNA',
+        'COMUNALE 6': 'COMUNALE 6',
+        'OSPEDALE 2': 'OSPEDALE 2',
+        'GRILLI': 'GRILLI',
+        'SABBIONE': 'SABBIONE',
+        'PROPERZI': 'PROPERZI',
+    }
+    CICLO = ['COLLESCIPOLI', 'VASCIGLIANO', 'STRONCONE']
+    FESTIVE = [
+        ('2026-01-01', 'COLLESCIPOLI', 73),
+        ('2026-01-06', 'VASCIGLIANO', 73),
+        ('2026-04-06', 'COLLESCIPOLI', 73),
+        ('2026-04-25', 'VASCIGLIANO', 73),
+        ('2026-05-01', 'STRONCONE', 73),
+        ('2026-06-02', 'VASCIGLIANO', 73),
+        ('2026-08-15', 'STRONCONE', 73),
+        ('2026-12-08', 'VASCIGLIANO', 73),
+        ('2026-12-25', 'COLLESCIPOLI', 73),
+        ('2026-12-26', 'COLLESCIPOLI', 73),
+        ('2027-01-06', 'OSPEDALE 2', 74),
+        ('2027-03-29', 'STRONCONE', 74),
+        ('2027-05-01', 'VASCIGLIANO', 74),
+        ('2027-06-02', 'GRILLI', 74),
+        ('2027-10-04', 'OSPEDALE 2', 74),
+        ('2027-11-01', 'COLLESCIPOLI', 74),
+        ('2027-12-08', 'SABBIONE', 74),
+        ('2027-12-25', 'COMUNALE 6', 74),
+        ('2028-01-01', 'VASCIGLIANO', 74),
+    ]
+
+    def carica(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'collescipoli-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            return list(csv.DictReader(f))
+
+    def test_csv_collescipoli_notti_continue_e_senza_deviazioni(self):
+        from collections import Counter
+        righe = self.carica()
+        self.assertEqual(len(righe), 125)
+        self.assertEqual(Counter((int(r['fonte']), r['tipo']) for r in righe), {
+            (73, 'notturno'): 53, (73, 'festivo'): 10,
+            (74, 'notturno'): 53, (74, 'festivo'): 9,
+        })
+        notti = {}
+        for r in righe:
+            self.assertIn(r['tipo'], ('notturno', 'festivo'))
+            self.assertEqual(self.MAPPING[r['nome_fonte']], r['farmacia'])
+            if r['tipo'] != 'notturno':
+                continue
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.weekday(), 0)
+            if inizio == dt.date(2027, 12, 27):
+                self.assertEqual(fine, dt.date(2027, 1, 3))
+                self.assertEqual(r['fonte'], '74')
+                fine = dt.date(2028, 1, 3)
+            else:
+                self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            notti.setdefault((inizio, fine), []).append(r)
+        self.assertEqual(len(notti), 105)
+        chiavi = sorted(notti)
+        self.assertEqual(chiavi[0][0], dt.date(2025, 12, 29))
+        self.assertEqual(chiavi[-1][1], dt.date(2028, 1, 3))
+        duplicati = [items for items in notti.values() if len(items) > 1]
+        self.assertEqual(len(duplicati), 1)
+        self.assertEqual({int(r['fonte']) for r in duplicati[0]}, {73, 74})
+        self.assertEqual({r['nome_fonte'] for r in duplicati[0]}, {'VASCIGLIANO'})
+        self.assertEqual(duplicati[0][0]['inizio'], '2026-12-28')
+        for precedente, corrente in zip(chiavi, chiavi[1:]):
+            self.assertEqual(corrente[0], precedente[1])
+            a = notti[precedente][0]['nome_fonte']
+            b = notti[corrente][0]['nome_fonte']
+            attesa = self.CICLO[(self.CICLO.index(a) + 1) % 3]
+            self.assertEqual(b, attesa)
+
+    def test_csv_collescipoli_festivita_e_conflitto_escluso(self):
+        righe = self.carica()
+        festive = [r for r in righe if r['tipo'] == 'festivo']
+        attuali = sorted((r['inizio'], r['nome_fonte'], int(r['fonte'])) for r in festive)
+        self.assertEqual(attuali, sorted(self.FESTIVE))
+        self.assertEqual(len({r['inizio'] for r in festive}), 19)
+        self.assertFalse(any(r['inizio'] == '2027-01-01' for r in righe
+                             if r['tipo'] == 'festivo'))
+        for r in festive:
+            self.assertEqual(r['inizio'], r['fine'])
+
+
+class TestCollescipoliDataset(unittest.TestCase):
+    def carica(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'collescipoli-et-altri')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'collescipoli-et-altri']
+        return ambito, turni
+
+    def test_copertura_orari_rotazione_e_solo_dati_univoci(self):
+        from collections import Counter
+        ambito, turni = self.carica()
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 124)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        note = ' '.join(ambito['note'])
+        self.assertIn('DOMENICA', note)
+        self.assertIn('01/01/2027', note)
+        self.assertIn('conflitto', note)
+        self.assertEqual(len(turni), 124)
+        self.assertEqual(Counter(t['tipo'] for t in turni), {'notturno': 105, 'festivo': 19})
+        notti = sorted((t for t in turni if t['tipo'] == 'notturno'), key=lambda t: t['inizio'])
+        copertura = Counter()
+        ciclo = ['COCCHI', 'BONIFAZI', 'BRANCALI']
+        for i, t in enumerate(notti):
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(inizio.weekday(), 0)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '20:00-09:00 (da lunedì a lunedì)')
+            self.assertEqual(t['farmacie'][0]['nome'], ciclo[i % 3])
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 735)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 29))
+        self.assertEqual(max(copertura), dt.date(2028, 1, 2))
+        festive = [t for t in turni if t['tipo'] == 'festivo']
+        self.assertEqual({t['inizio'] for t in festive},
+                         {r[0] for r in TestCollescipoliStaging.FESTIVE})
+        self.assertFalse(any(t['inizio'] == '2027-01-01' for t in festive))
+        for t in festive:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-20:00')
+
+    def test_duplicato_conflitto_e_refuso_collescipoli(self):
+        ambito, turni = self.carica()
+        duplicato = [t for t in turni if t['tipo'] == 'notturno'
+                     and t['inizio'] == '2026-12-28']
+        self.assertEqual(len(duplicato), 1)
+        self.assertEqual(duplicato[0]['fine'], '2027-01-04')
+        self.assertEqual(duplicato[0]['farmacie'][0]['nome'], 'BONIFAZI')
+        self.assertEqual(duplicato[0]['fonte'], ambito['fonti'][1]['url'])
+        self.assertFalse(any(t['tipo'] == 'festivo' and t['inizio'] == '2027-01-01'
+                             for t in turni))
+        ultima = [t for t in turni if t['tipo'] == 'notturno'
+                  and t['inizio'] == '2027-12-27']
+        self.assertEqual(len(ultima), 1)
+        self.assertEqual(ultima[0]['fine'], '2028-01-03')
+        self.assertEqual(ultima[0]['farmacie'][0]['nome'], 'BRANCALI')
+        self.assertIn('refuso', ultima[0]['note'])
+        self.assertFalse(any(t['tipo'] not in ('notturno', 'festivo') for t in turni))
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {
