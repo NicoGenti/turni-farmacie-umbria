@@ -175,6 +175,26 @@ test('Arrone e altri: deviazioni stampate, festività e duplicati', () => {
   assert.equal(duplicati.length, 3)
 })
 
+test('Baschi e altri: ciclo settimanale senza festività inventate', () => {
+  const gennaio = turniPerGiorno(dataset, 'baschi-et-altri', '2026-01-12')
+  assert.equal(gennaio.length, 1)
+  assert.equal(gennaio[0].farmacie[0].nome, 'BARTELLA')
+  const agosto = turniPerGiorno(dataset, 'baschi-et-altri', '2026-08-08')
+  assert.equal(agosto.length, 1)
+  assert.equal(agosto[0].fine, '2026-08-15')
+  assert.equal(agosto[0].farmacie[0].nome, 'BARTELLA')
+  const ferragosto = turniPerGiorno(dataset, 'baschi-et-altri', '2026-08-15')
+  assert.equal(ferragosto.length, 1)
+  assert.equal(ferragosto[0].farmacie[0].nome, 'TROTTA')
+  const capodanno = turniPerGiorno(dataset, 'baschi-et-altri', '2027-01-01')
+  assert.equal(capodanno.length, 1)
+  assert.equal(capodanno[0].tipo, 'settimanale')
+  assert.equal(capodanno[0].farmacie[0].nome, 'BARTELLA')
+  assert.equal(turniPerGiorno(dataset, 'baschi-et-altri', '2028-01-08').length, 0)
+  assert.ok(dataset.turni.filter((t) => t.ambito === 'baschi-et-altri')
+    .every((t) => t.tipo === 'settimanale'))
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

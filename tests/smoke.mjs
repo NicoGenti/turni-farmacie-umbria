@@ -223,6 +223,16 @@ try {
       && corpoArrone.includes('Apertura festiva') && corpoArrone.includes('Turno settimanale')
       && corpoArrone.includes('09:00-20:00'))
 
+  await page.selectOption('#ambito', 'baschi-et-altri')
+  await page.fill('#data', '2027-01-01')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoBaschi = await page.locator('main').innerText()
+  check('Baschi 01/01/2027: solo settimanale Bartella, nessun festivo inventato',
+    corpoBaschi.includes('Bartella') && corpoBaschi.includes('Turno settimanale')
+      && !corpoBaschi.includes('Apertura festiva')
+      && corpoBaschi.includes('09:00-09:00 (da sabato a sabato)'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

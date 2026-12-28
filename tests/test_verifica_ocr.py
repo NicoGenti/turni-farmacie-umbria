@@ -1405,6 +1405,107 @@ class TestArroneDataset(unittest.TestCase):
             self.assertEqual(festivi[0]['fonte'], ambito['fonti'][1]['url'])
 
 
+class TestBaschiStaging(unittest.TestCase):
+    MAPPING = {
+        'BASCHI': 'BARTELLA',
+        'GUARDEA': 'TRIPPETTA',
+        'CIVITELLA DEL LAGO': 'SCUDERO',
+        'MONTECCHIO': 'PASSERI',
+        'MORRE': 'TROTTA',
+    }
+    CICLO = ['CIVITELLA DEL LAGO', 'GUARDEA', 'BASCHI', 'MORRE', 'MONTECCHIO']
+
+    def test_csv_baschi_settimane_ciclo_e_duplicato(self):
+        from collections import Counter
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'baschi-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 107)
+        self.assertEqual(Counter(int(r['fonte']) for r in righe), {67: 53, 68: 54})
+        self.assertTrue(all(r['tipo'] == 'settimanale' for r in righe))
+        per_settimana = {}
+        for r in righe:
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            per_settimana.setdefault((r['inizio'], r['fine']), []).append(r)
+        self.assertEqual(len(per_settimana), 106)
+        duplicati = {k: v for k, v in per_settimana.items() if len(v) > 1}
+        self.assertEqual(set(duplicati), {('2026-12-26', '2027-01-02')})
+        items = duplicati[('2026-12-26', '2027-01-02')]
+        self.assertEqual({int(r['fonte']) for r in items}, {67, 68})
+        self.assertEqual({r['localita'] for r in items}, {'BASCHI'})
+        ordinate = sorted((items[0] for items in per_settimana.values()),
+                          key=lambda r: r['inizio'])
+        self.assertEqual(ordinate[0]['inizio'], '2025-12-27')
+        self.assertEqual(ordinate[-1]['fine'], '2028-01-08')
+        for precedente, corrente in zip(ordinate, ordinate[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = self.CICLO[(self.CICLO.index(precedente['localita']) + 1) % 5]
+            self.assertEqual(corrente['localita'], attesa)
+
+
+class TestBaschiDataset(unittest.TestCase):
+    def test_copertura_e_ciclo_baschi_senza_festivita_inventate(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'baschi-et-altri')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 106)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        note = ' '.join(ambito['note'])
+        self.assertIn('FESTIVITÀ INFRASETTIMANALI RICADENTI NELL’INTERVALLO', note)
+        self.assertIn('BASCHI = BARTELLA', note)
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'baschi-et-altri']
+        self.assertEqual(len(turni), 106)
+        self.assertEqual(Counter(t['tipo'] for t in turni), {'settimanale': 106})
+        mapping = TestBaschiStaging.MAPPING
+        self.assertTrue({t['farmacie'][0]['nome'] for t in turni} <= set(mapping.values()))
+        settimanali = sorted(turni, key=lambda t: t['inizio'])
+        copertura = Counter()
+        for t in settimanali:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-09:00 (da sabato a sabato)')
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 742)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 27))
+        self.assertEqual(max(copertura), dt.date(2028, 1, 7))
+        ciclo = [mapping[loc] for loc in TestBaschiStaging.CICLO]
+        for precedente, corrente in zip(settimanali, settimanali[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = ciclo[(ciclo.index(precedente['farmacie'][0]['nome']) + 1) % 5]
+            self.assertEqual(corrente['farmacie'][0]['nome'], attesa)
+
+    def test_duplicato_e_boundary_baschi(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'baschi-et-altri')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'baschi-et-altri']
+        duplicato = [t for t in turni if t['inizio'] == '2026-12-26']
+        self.assertEqual(len(duplicato), 1)
+        self.assertEqual(duplicato[0]['farmacie'][0]['nome'], 'BARTELLA')
+        self.assertEqual(duplicato[0]['fonte'], ambito['fonti'][1]['url'])
+        boundary = [t for t in turni if t['inizio'] == '2026-08-08']
+        self.assertEqual(len(boundary), 1)
+        self.assertEqual(boundary[0]['fine'], '2026-08-15')
+        self.assertEqual(boundary[0]['farmacie'][0]['nome'], 'BARTELLA')
+        self.assertFalse(any(t['inizio'] == '2026-08-05' or t['fine'] == '2026-08-18'
+                             for t in turni))
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {
