@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { TIPI, raggruppaPerTipo, titleCase, mapsUrl, telUrl, formattaData } from '../turni.js'
 
 function ClockIcon() {
@@ -55,15 +56,54 @@ function FarmCard({ farmacia, turno, ambitoNome }) {
   )
 }
 
+function Condividi({ ambito, dataISO }) {
+  const [esito, setEsito] = useState('')
+
+  async function condividi() {
+    const url = window.location.href
+    const title = `Farmacie di turno — ${ambito.nome}, ${formattaData(dataISO)}`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url })
+        return
+      } catch (err) {
+        if (err && err.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setEsito('Link copiato')
+    } catch {
+      setEsito('Copia non riuscita')
+    }
+    setTimeout(() => setEsito(''), 2500)
+  }
+
+  return (
+    <>
+      <button type="button" onClick={condividi}
+        className="inline-flex min-h-[44px] items-center rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
+        {esito || 'Condividi'}
+      </button>
+      <span role="status" className="sr-only">{esito}</span>
+    </>
+  )
+}
+
 export default function Results({ dataset, ambito, dataISO, turni }) {
   const gruppi = raggruppaPerTipo(turni)
 
   return (
     <section aria-labelledby="risultati-titolo" className="mt-6">
-      <h2 id="risultati-titolo" className="text-xl font-bold leading-snug">
-        {ambito.nome}
-      </h2>
-      <p className="mt-0.5 text-gray-700">{formattaData(dataISO)}</p>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 id="risultati-titolo" className="text-xl font-bold leading-snug">
+            {ambito.nome}
+          </h2>
+          <p className="mt-0.5 text-gray-700">{formattaData(dataISO)}</p>
+        </div>
+        <Condividi ambito={ambito} dataISO={dataISO} />
+      </div>
 
       <div aria-live="polite" className="mt-4">
         {turni.length === 0 && (

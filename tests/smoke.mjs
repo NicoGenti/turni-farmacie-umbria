@@ -49,6 +49,23 @@ try {
   await page.goto(BASE, { waitUntil: 'networkidle' })
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
 
+  // Issue #31 — pannello di ricerca compatto su mobile: la risposta è subito visibile
+  const toggleRicerca = page.locator('button[aria-controls="pannello-ricerca"]')
+  check('Mobile: pannello di ricerca compatto all’avvio',
+    await page.locator('#ambito').count() === 0)
+  check('Mobile: toggle con aria-expanded=false',
+    await toggleRicerca.getAttribute('aria-expanded') === 'false')
+  check('Mobile: risultati visibili senza espandere la ricerca',
+    await page.locator('#risultati-titolo').isVisible())
+  const testoPannelloCompatto = await page.locator('section[aria-labelledby="ricerca-titolo"]').innerText()
+  check('Mobile: riepilogo compatto con zona e data',
+    testoPannelloCompatto.includes('·') && !testoPannelloCompatto.includes('oppure scegli la zona'))
+  await toggleRicerca.click()
+  await page.waitForTimeout(200)
+  check('Mobile: il toggle espande il pannello di ricerca',
+    await page.locator('#ambito').isVisible()
+      && await toggleRicerca.getAttribute('aria-expanded') === 'true')
+
   // Seleziona Foligno e imposta una data nota
   await page.selectOption('#ambito', 'foligno')
   await page.fill('#data', '2026-12-27')
@@ -60,6 +77,18 @@ try {
   check('Foligno 27/12: compare Bartoli (notturno)', corpo.includes('Bartoli'))
   check('Sezione calendario presente', corpo.includes('Calendario dei turni'))
   check('Fonti PDF presenti', corpo.includes('Fonti ufficiali'))
+
+  // Issue #31 — Condividi: navigator.share assente su desktop, fallback negli appunti
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE })
+  const btnCondividi = page.locator('button', { hasText: 'Condividi' })
+  check('Condividi: pulsante presente vicino ai risultati', await btnCondividi.count() === 1)
+  await btnCondividi.click()
+  await page.waitForTimeout(300)
+  check('Condividi: feedback «Link copiato»',
+    await page.locator('button', { hasText: 'Link copiato' }).count() === 1)
+  const appunti = await page.evaluate(() => navigator.clipboard.readText())
+  check('Condividi: negli appunti l’URL con zona e data',
+    appunti.includes('zona=foligno') && /data=\d{4}-\d{2}-\d{2}/.test(appunti))
 
   // Gubbio: dati strutturati estratti con OCR assistito dai PDF scannerizzati
   await page.selectOption('#ambito', 'gubbio')
@@ -325,6 +354,13 @@ try {
       document.documentElement.scrollWidth <= document.documentElement.clientWidth))
   await page320.close()
 
+  // Issue #31 — su desktop il pannello di ricerca resta esteso di default
+  const pageDesktop = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  await pageDesktop.goto(BASE, { waitUntil: 'networkidle' })
+  check('Desktop: pannello di ricerca esteso di default',
+    await pageDesktop.locator('#ambito').isVisible())
+  await pageDesktop.close()
+
   // Issue #28 — fix 2: il calendario segue la data selezionata via input
   await page.fill('#data', '2026-03-15')
   await page.locator('#data').dispatchEvent('change')
@@ -365,6 +401,10 @@ try {
   const corpoDeep = await pageDeep.locator('main').innerText()
   check('Deep link: apertura diretta ripristina zona e data',
     corpoDeep.includes('Carducci') && corpoDeep.includes('9 maggio 2026'))
+  // Issue #31 — la zona vista viene ricordata: senza parametri URL riparte da lì
+  await pageDeep.goto(BASE, { waitUntil: 'networkidle' })
+  check('Ultima zona: senza parametri URL ripristina la zona salvata',
+    (await pageDeep.locator('#risultati-titolo').innerText()).includes('Narni'))
   await pageDeep.close()
 
   // Caricamento dataset: un errore di rete mostra un messaggio, non uno skeleton eterno

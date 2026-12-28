@@ -64,11 +64,14 @@ export function titleCase(nome) {
   }).join('')
 }
 
-export function statoDaUrl(search, dataset) {
+export function statoDaUrl(search, dataset, ultimaZona = null) {
   const params = new URLSearchParams(search)
   const zona = params.get('zona')
   const data = params.get('data')
-  const ambitoId = dataset.ambiti.some((a) => a.id === zona) ? zona : dataset.ambiti[0].id
+  const valida = (id) => dataset.ambiti.some((a) => a.id === id)
+  const ambitoId = valida(zona) ? zona
+    : valida(ultimaZona) ? ultimaZona
+      : dataset.ambiti[0].id
   const dataISO = data && formattaData(data) ? data : oggiISO()
   return { ambitoId, dataISO }
 }

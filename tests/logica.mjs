@@ -385,6 +385,15 @@ test('statoDaUrl: parametri validi, non validi e assenti', () => {
   assert.match(malevolo.dataISO, /^\d{4}-\d{2}-\d{2}$/)
 })
 
+test('statoDaUrl: ultima zona salvata come default solo se valida (issue #31)', () => {
+  assert.equal(statoDaUrl('', dataset, 'narni').ambitoId, 'narni')
+  assert.equal(statoDaUrl('', dataset, 'atlantide').ambitoId, dataset.ambiti[0].id)
+  assert.equal(statoDaUrl('?zona=foligno', dataset, 'narni').ambitoId, 'foligno')
+  assert.equal(statoDaUrl('?zona=atlantide', dataset, 'narni').ambitoId, 'narni')
+  assert.equal(statoDaUrl('', dataset).ambitoId, dataset.ambiti[0].id)
+  assert.equal(statoDaUrl('', dataset, null).ambitoId, dataset.ambiti[0].id)
+})
+
 test('urlPerStato: round-trip con statoDaUrl', () => {
   const stato = { ambitoId: 'narni', dataISO: '2026-05-09' }
   assert.deepEqual(statoDaUrl(urlPerStato(stato.ambitoId, stato.dataISO), dataset), stato)

@@ -4,13 +4,15 @@ import Results from './components/Results.jsx'
 import Calendar from './components/Calendar.jsx'
 import AmbitoDetails from './components/AmbitoDetails.jsx'
 import { turniPerGiorno, statoDaUrl, urlPerStato } from './turni.js'
+import { leggiUltimaZona, salvaUltimaZona } from './storage.js'
 
 function Header() {
   return (
     <header className="bg-brand-800 text-white">
-      <div className="mx-auto max-w-3xl px-4 py-6">
+      <div className="mx-auto max-w-3xl px-4 py-4 sm:py-6">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-200">
-          Servizio di pubblica utilità · Dati Federfarma Umbria
+          <span className="sm:hidden">Dati Federfarma Umbria</span>
+          <span className="hidden sm:inline">Servizio di pubblica utilità · Dati Federfarma Umbria</span>
         </p>
         <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Farmacie di turno in Umbria</h1>
         <p className="mt-2 max-w-xl text-brand-50">
@@ -63,7 +65,7 @@ export default function App() {
     let attivo = true
     import('../data/turni.json').then((mod) => {
       if (!attivo) return
-      const stato = statoDaUrl(window.location.search, mod.default)
+      const stato = statoDaUrl(window.location.search, mod.default, leggiUltimaZona())
       setDataset(mod.default)
       setAmbitoId(stato.ambitoId)
       setDataISO(stato.dataISO)
@@ -76,6 +78,7 @@ export default function App() {
   useEffect(() => {
     if (!dataset || !ambitoId || !dataISO) return
     window.history.replaceState(null, '', urlPerStato(ambitoId, dataISO))
+    salvaUltimaZona(ambitoId)
   }, [dataset, ambitoId, dataISO])
 
   const ambito = dataset?.ambiti.find((a) => a.id === ambitoId)

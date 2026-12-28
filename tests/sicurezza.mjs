@@ -41,10 +41,22 @@ test('mapsUrl: scheme costante e query sempre codificata', () => {
 })
 
 test('nessun sink DOM pericoloso nei sorgenti', () => {
-  const pattern = /dangerouslySetInnerHTML|innerHTML\s*=|outerHTML\s*=|document\.write|\beval\s*\(|new Function|localStorage|sessionStorage|postMessage|serviceWorker/
+  const pattern = /dangerouslySetInnerHTML|innerHTML\s*=|outerHTML\s*=|document\.write|\beval\s*\(|new Function|postMessage|serviceWorker/
   for (const [path, contenuto] of sorgentiJS) {
     assert.ok(!pattern.test(contenuto), `sink pericoloso in ${path}`)
   }
+})
+
+test('localStorage solo nel wrapper src/storage.js e solo per la chiave ultimaZona (issue #31)', () => {
+  const pattern = /localStorage|sessionStorage/
+  for (const [path, contenuto] of sorgentiJS) {
+    if (path.endsWith(join('src', 'storage.js'))) continue
+    assert.ok(!pattern.test(contenuto), `storage fuori dal wrapper in ${path}`)
+  }
+  const wrapper = readFileSync(join(ROOT, 'src', 'storage.js'), 'utf8')
+  const chiavi = [...wrapper.matchAll(/(?:getItem|setItem|removeItem)\(\s*['"]([^'"]+)['"]/g)]
+    .map((m) => m[1])
+  assert.deepEqual([...new Set(chiavi)], ['ultimaZona'])
 })
 
 test('ogni link target=_blank ha rel=noreferrer', () => {

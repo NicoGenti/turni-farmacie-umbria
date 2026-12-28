@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { oggiISO, toISO, etichettaBreve } from '../turni.js'
+import { oggiISO, toISO, etichettaBreve, formattaData } from '../turni.js'
 
 function PinIcon() {
   return (
@@ -20,8 +20,14 @@ function CalendarIcon() {
 export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, setDataISO }) {
   const [testoComune, setTestoComune] = useState('')
   const [suggerimento, setSuggerimento] = useState(null)
+  const [aperto, setAperto] = useState(() => (
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 640px)').matches
+      : true
+  ))
 
   const ambitPerProv = (prov) => dataset.ambiti.filter((a) => a.provincia === prov)
+  const ambito = dataset.ambiti.find((a) => a.id === ambitoId)
 
   const qComune = testoComune.trim().toLowerCase()
   const suggerimenti = qComune.length >= 3
@@ -62,92 +68,111 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
 
   return (
     <section aria-labelledby="ricerca-titolo" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
-      <h2 id="ricerca-titolo" className="text-lg font-semibold">Cerca la farmacia aperta</h2>
-
-      <form onSubmit={cercaComune} className="mt-4">
-        <label htmlFor="comune" className="block text-sm font-semibold">
-          <span className="inline-flex items-center gap-1.5"><PinIcon /> Cerca per comune</span>
-        </label>
-        <div className="mt-1.5 flex gap-2">
-          <input
-            id="comune"
-            type="text"
-            value={testoComune}
-            onChange={(e) => { setTestoComune(e.target.value); setSuggerimento(null) }}
-            placeholder="Es. Foligno, Norcia, Orvieto…"
-            className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base placeholder:text-gray-500"
-          />
-          <button type="submit" className="min-h-[44px] shrink-0 rounded-lg bg-brand-700 px-4 font-semibold text-white hover:bg-brand-800">
-            Trova
-          </button>
-        </div>
-        {suggerimenti.length > 0 && (
-          <ul className="mt-2 space-y-1" aria-label="Suggerimenti di ricerca">
-            {suggerimenti.map((a) => (
-              <li key={a.id}>
-                <button type="button" onClick={() => selezionaAmbito(a.id)}
-                  className="min-h-[44px] w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm hover:bg-brand-50">
-                  {a.nome}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {suggerimento === 'nessuno' && (
-          <p role="status" className="mt-2 text-sm text-red-700">
-            Nessun comune trovato. Prova con il nome della zona dall’elenco qui sotto.
-          </p>
-        )}
-      </form>
-
-      <div className="mt-4">
-        <label htmlFor="ambito" className="block text-sm font-semibold">oppure scegli la zona</label>
-        <select
-          id="ambito"
-          value={ambitoId}
-          onChange={(e) => setAmbitoId(e.target.value)}
-          className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 text-base"
-        >
-          {['PG', 'TR'].map((prov) => (
-            <optgroup key={prov} label={prov === 'PG' ? 'Provincia di Perugia' : 'Provincia di Terni'}>
-              {ambitPerProv(prov).map((a) => (
-                <option key={a.id} value={a.id} title={a.nome}>{etichettaBreve(a)}</option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="ricerca-titolo" className="text-lg font-semibold">Cerca la farmacia aperta</h2>
+        <button type="button" onClick={() => setAperto((v) => !v)}
+          aria-expanded={aperto} aria-controls="pannello-ricerca"
+          className="min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
+          {aperto ? 'Riduci' : 'Modifica'}
+        </button>
       </div>
 
-      <fieldset className="mt-4">
-        <legend className="block text-sm font-semibold">
-          <span className="inline-flex items-center gap-1.5"><CalendarIcon /> Quando</span>
-        </legend>
-        <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label="Scorciatoie data">
-          {[
-            { etichetta: 'Oggi', iso: oggiISO() },
-            { etichetta: 'Domani', iso: dataDomani() },
-            { etichetta: 'Prossimo sabato', iso: dataProssimoSabato() },
-          ].map(({ etichetta, iso }) => (
-            <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
-              aria-pressed={dataISO === iso}
-              className={`min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold ${
-                dataISO === iso
-                  ? 'bg-brand-700 text-white hover:bg-brand-800'
-                  : 'text-brand-800 hover:bg-brand-50'
-              }`}>
-              {etichetta}
-            </button>
-          ))}
+      {!aperto && ambito && (
+        <p className="mt-1 text-sm text-gray-700">
+          <span className="font-semibold">{etichettaBreve(ambito)}</span>
+          {' · '}
+          {formattaData(dataISO, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
+        </p>
+      )}
+
+      {aperto && (
+        <div id="pannello-ricerca">
+          <form onSubmit={cercaComune} className="mt-4">
+            <label htmlFor="comune" className="block text-sm font-semibold">
+              <span className="inline-flex items-center gap-1.5"><PinIcon /> Cerca per comune</span>
+            </label>
+            <div className="mt-1.5 flex gap-2">
+              <input
+                id="comune"
+                type="text"
+                value={testoComune}
+                onChange={(e) => { setTestoComune(e.target.value); setSuggerimento(null) }}
+                placeholder="Es. Foligno, Norcia, Orvieto…"
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base placeholder:text-gray-500"
+              />
+              <button type="submit" className="min-h-[44px] shrink-0 rounded-lg bg-brand-700 px-4 font-semibold text-white hover:bg-brand-800">
+                Trova
+              </button>
+            </div>
+            {suggerimenti.length > 0 && (
+              <ul className="mt-2 space-y-1" aria-label="Suggerimenti di ricerca">
+                {suggerimenti.map((a) => (
+                  <li key={a.id}>
+                    <button type="button" onClick={() => selezionaAmbito(a.id)}
+                      className="min-h-[44px] w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm hover:bg-brand-50">
+                      {a.nome}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {suggerimento === 'nessuno' && (
+              <p role="status" className="mt-2 text-sm text-red-700">
+                Nessun comune trovato. Prova con il nome della zona dall’elenco qui sotto.
+              </p>
+            )}
+          </form>
+
+          <div className="mt-4">
+            <label htmlFor="ambito" className="block text-sm font-semibold">oppure scegli la zona</label>
+            <select
+              id="ambito"
+              value={ambitoId}
+              onChange={(e) => setAmbitoId(e.target.value)}
+              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 text-base"
+            >
+              {['PG', 'TR'].map((prov) => (
+                <optgroup key={prov} label={prov === 'PG' ? 'Provincia di Perugia' : 'Provincia di Terni'}>
+                  {ambitPerProv(prov).map((a) => (
+                    <option key={a.id} value={a.id} title={a.nome}>{etichettaBreve(a)}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+
+          <fieldset className="mt-4">
+            <legend className="block text-sm font-semibold">
+              <span className="inline-flex items-center gap-1.5"><CalendarIcon /> Quando</span>
+            </legend>
+            <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label="Scorciatoie data">
+              {[
+                { etichetta: 'Oggi', iso: oggiISO() },
+                { etichetta: 'Domani', iso: dataDomani() },
+                { etichetta: 'Prossimo sabato', iso: dataProssimoSabato() },
+              ].map(({ etichetta, iso }) => (
+                <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
+                  aria-pressed={dataISO === iso}
+                  className={`min-h-[44px] rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold ${
+                    dataISO === iso
+                      ? 'bg-brand-700 text-white hover:bg-brand-800'
+                      : 'text-brand-800 hover:bg-brand-50'
+                  }`}>
+                  {etichetta}
+                </button>
+              ))}
+            </div>
+            <label htmlFor="data" className="mt-3 block text-sm font-medium">o scegli una data</label>
+            <input
+              id="data"
+              type="date"
+              value={dataISO}
+              onChange={(e) => { if (e.target.value) setDataISO(e.target.value) }}
+              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base sm:w-auto"
+            />
+          </fieldset>
         </div>
-        <label htmlFor="data" className="mt-3 block text-sm font-medium">o scegli una data</label>
-        <input
-          id="data"
-          type="date"
-          value={dataISO}
-          onChange={(e) => { if (e.target.value) setDataISO(e.target.value) }}
-          className="mt-1.5 min-h-[44px] w-full rounded-lg border border-gray-300 px-3 text-base sm:w-auto"
-        />
-      </fieldset>
+      )}
     </section>
   )
 }
