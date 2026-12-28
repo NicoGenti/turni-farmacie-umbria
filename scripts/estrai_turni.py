@@ -272,6 +272,48 @@ def parse_griglia(i, ambito, anno, mesi_bande, modalita):
     report(i, 'griglia_' + modalita, len(OUT_TURN)-n0, skipped[:14])
 
 # ---------------------------------------------------------------------------
+GUALDO_TADINO_VOCABOLARIO = ['CAPECI', 'COMUNALE']
+GUALDO_TADINO_ROTAZIONE = GUALDO_TADINO_VOCABOLARIO
+
+def parse_gualdo_tadino_2027_ocr():
+    """File 21: griglia 2027 con diurno e notturno quotidiani."""
+    from verifica_ocr import carica_csv, valida
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'gualdo-tadino-2027.csv')
+    righe = carica_csv(percorso)
+    errori, rotture_notturno, avvisi = valida(
+        righe, GUALDO_TADINO_VOCABOLARIO, rotazione=GUALDO_TADINO_ROTAZIONE,
+        diurno_quotidiano=True, rotazione_settimanale=True)
+    solo_diurno = [{'data': r['data'], 'diurno': r['diurno'], 'notturno': ''}
+                   for r in righe]
+    errori_diurno, rotture_diurno, avvisi_diurno = valida(
+        solo_diurno, GUALDO_TADINO_VOCABOLARIO, rotazione=GUALDO_TADINO_ROTAZIONE,
+        rotazione_settimanale=True, solo_diurno=True)
+    errori.extend(errori_diurno)
+    avvisi.extend(avvisi_diurno)
+    if errori:
+        raise SystemExit('Validazione OCR Gualdo Tadino 2027 fallita:\n' + '\n'.join(errori))
+    note('gualdo-tadino',
+         'PDF 2027 scannerizzato vettorizzato senza text layer: 365 giorni e 730 record, '
+         'con diurno e notturno quotidiani. 1.093 celle su 1.095 concordanti tra OCR '
+         'integrale e blocchi mensili; tutte le 730 celle farmacia concordano. I weekday '
+         'del 27/10 e del 02/12, letti in modo errato dall\'OCR integrale, sono confermati '
+         'da blocco mensile, calendario e zoom 3x. Base settimanale alternata CAPECI/COMUNALE: '
+         f'{len(rotture_diurno)} deviazioni diurne e {len(rotture_notturno)} notturne, '
+         'tutte confermate dai due canali. Diurno e notturno divergono il 05/01, 14/01, '
+         '24/12 e 31/12/2027, come stampato. Nessun orario inventato.')
+    for r in righe:
+        iso = r['data'].isoformat()
+        add('gualdo-tadino', iso, iso, 'diurno', [{'nome': r['diurno']}],
+            fonte=url(21), fine_inclusiva=True)
+        add('gualdo-tadino', iso, iso, 'notturno', [{'nome': r['notturno']}],
+            fonte=url(21), fine_inclusiva=True)
+    report(21, 'gualdo_tadino_2027_ocr', 2 * len(righe), [])
+    print(f'  OCR Gualdo Tadino 2027: {len(righe)} giorni, {2 * len(righe)} record, '
+          f'deviazioni diurne {len(rotture_diurno)}, notturne {len(rotture_notturno)}, '
+          f'avvisi {len(avvisi)}')
+
+# ---------------------------------------------------------------------------
 SAN_TERENZIANO_VOCABOLARIO = [
     'Comunale Giano', 'Farchioni Bastardo',
     'Pontini Ponte di Ferro G.Cattaneo', 'Graziani S.Terenziano']
@@ -858,6 +900,7 @@ def main():
     parse_griglia(20, 'gualdo-tadino', 2026,
         [['gennaio','febbraio','marzo','aprile','maggio','giugno'],
          ['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'diurno_notturno')
+    parse_gualdo_tadino_2027_ocr()
     parse_griglia(6, 'cerreto-scheggino-sellano', 2026,
         [['luglio','agosto','settembre','ottobre','novembre','dicembre']], 'localita')
     parse_griglia(7, 'cerreto-scheggino-sellano', 2027,

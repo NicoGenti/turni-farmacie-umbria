@@ -54,7 +54,7 @@ AMBITI = [
     ('foligno', 'Foligno', ['Foligno'], 'PG', [(16,1),(17,1)]),
     ('san-terenziano-et-altri', 'San Terenziano · Gualdo Cattaneo · Bastardo · Giano',
      ['San Terenziano','Gualdo Cattaneo','Bastardo','Giano dell\'Umbria'], 'PG', [(18,1),(19,1)]),
-    ('gualdo-tadino', 'Gualdo Tadino', ['Gualdo Tadino'], 'PG', [(20,1),(21,0)]),
+    ('gualdo-tadino', 'Gualdo Tadino', ['Gualdo Tadino'], 'PG', [(20,1),(21,1)]),
     ('gubbio', 'Gubbio', ['Gubbio'], 'PG', [(22,1),(23,1)]),
     ('media-valle-del-tevere', 'Media Valle del Tevere', [], 'PG', [(24,1),(25,1)]),
     ('montefalco', 'Montefalco · Madonna della Stella', ['Montefalco','Madonna della Stella'], 'PG', [(26,1),(27,1)]),
@@ -311,6 +311,32 @@ lines.append('- Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`,
              'integrale sono errori di riconoscimento: zoom del vocabolario e canali '
              'mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o '
              'valore è stato interpolato.\n')
+lines.append('\n### Gualdo Tadino — verifica OCR 2027\n')
+lines.append('- **365 giorni, 730 record** (365 diurni + 365 notturni) per il 2027, '
+             'senza modificare i 730 record del 2026. Le 1.095 '
+             'celle giorno/weekday/farmacie danno 1.093 concordanze tra OCR integrale e '
+             'blocchi mensili; tutte le 730 celle farmacia concordano. Nessuna data '
+             'mancante, invalida o duplicata. Vocabolario chiuso CAPECI/COMUNALE: la '
+             'grafia CAPECI con una sola C è confermata da zoom e sito ufficiale, '
+             'COMUNALE dal Comune.\n')
+lines.append('- Le uniche due celle in conflitto sono weekday: il 27/10/2027 l\'OCR '
+             'integrale legge MAR, mentre blocco mensile, calendario e zoom 3x confermano '
+             'MER; il 02/12/2027 legge MER, mentre gli stessi controlli confermano GIO. '
+             'Nessuna cella farmacia è stata risolta per interpolazione.\n')
+lines.append('- Base settimanale alternata `CAPECI → COMUNALE → CAPECI`, senza rotture '
+             'tra le basi dei lunedì. Le 21 deviazioni notturne interne alle settimane, '
+             'tutte confermate dai due canali, sono: 2027-01-01 CAPECI (base COMUNALE); '
+             '01-05 e 01-06 COMUNALE (base CAPECI); 01-14 e 01-15 CAPECI (base COMUNALE); '
+             '03-29 COMUNALE (base CAPECI); 09-10, 09-11, 09-12, 09-25 e 09-26 CAPECI '
+             '(base COMUNALE); 10-01, 10-02 e 10-03 COMUNALE (base CAPECI); 10-04 CAPECI '
+             '(base COMUNALE); 10-15, 10-16 e 10-17 COMUNALE (base CAPECI); 12-24 e '
+             '12-25 COMUNALE (base CAPECI); 12-31 CAPECI (base COMUNALE). Le 17 '
+             'deviazioni diurne occorrono negli stessi giorni, eccetto 05/01, 14/01, 24/12 e '
+             '31/12. Valori pubblicati come da fonte.\n')
+lines.append('- Diurno e notturno divergono in quattro giorni, concordi nei due canali: '
+             '05/01/2027 D=CAPECI N=COMUNALE; 14/01/2027 D=COMUNALE N=CAPECI; '
+             '24/12/2027 D=CAPECI N=COMUNALE; 31/12/2027 D=COMUNALE N=CAPECI. '
+             'Il PDF non indica orari: nessun orario è stato inventato.\n')
 lines.append('\n### San Terenziano · Gualdo Cattaneo · Bastardo · Giano — verifica 2026–2027\n')
 lines.append('- **79 turni settimanali**, 53 dalla fonte 18 e 26 dalla fonte 19, con '
              'copertura continua dal 29/06/2026 al 03/01/2028 (fine esclusa). Le 53 '
