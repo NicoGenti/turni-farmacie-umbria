@@ -744,6 +744,17 @@ try {
   check('Caricamento: errore di rete mostra messaggio di errore',
     (await pageErr.locator('main').innerText()).includes('Impossibile caricare'))
   await verificaContrasto(pageErr, 'errore caricamento')
+
+  // Issue #42 — dopo un retry fallito il pulsante diventa «Ricarica» (reload completo)
+  check('Retry: primo errore mostra il pulsante «Riprova»',
+    await pageErr.locator('button', { hasText: 'Riprova' }).count() === 1)
+  await pageErr.locator('button', { hasText: 'Riprova' }).click()
+  await pageErr.waitForTimeout(300)
+  check('Retry: dopo il retry fallito il pulsante diventa «Ricarica»',
+    await pageErr.locator('button', { hasText: 'Ricarica' }).count() === 1
+      && await pageErr.locator('button', { hasText: 'Riprova' }).count() === 0)
+  check('Retry: il messaggio suggerisce il reload della pagina',
+    (await pageErr.locator('main').innerText()).includes('Ricarica la pagina'))
   await pageErr.close()
 
   // Sicurezza DOM: ogni link esterno ha rel=noreferrer

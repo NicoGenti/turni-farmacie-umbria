@@ -10,15 +10,18 @@ import {
 import indice from '../data/indice.json' with { type: 'json' }
 
 const chunkPerAmbito = new Map(await Promise.all(indice.ambiti.map(async (a) => {
-  const mod = await import(`../data/ambiti/${a.id}.json`, { with: { type: 'json' } })
-  return [a.id, mod.default]
+  const mods = await Promise.all(a.chunk.map((nome) =>
+    import(`../data/ambiti/${nome}.json`, { with: { type: 'json' } })))
+  return [a.id, mods.flatMap((m) => m.default)]
 })))
 const dataset = { ...indice, turni: [...chunkPerAmbito.values()].flat() }
 const ambiti = new Map(dataset.ambiti.map((a) => [a.id, a]))
 
 test('chunk statici: indice e turni corrispondono al dataset canonico', () => {
   const canonico = JSON.parse(readFileSync(new URL('../data/turni.json', import.meta.url), 'utf8'))
-  assert.deepEqual(indice, { meta: canonico.meta, ambiti: canonico.ambiti })
+  const ambitiSenzaChunk = indice.ambiti.map(({ chunk, ...resto }) => resto)
+  assert.deepEqual({ meta: indice.meta, ambiti: ambitiSenzaChunk },
+    { meta: canonico.meta, ambiti: canonico.ambiti })
   assert.equal('turni' in indice, false)
   assert.equal(dataset.turni.length, canonico.turni.length)
   for (const a of canonico.ambiti) {
