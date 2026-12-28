@@ -213,6 +213,16 @@ try {
       && corpoAcquasparta.includes('09:00-09:00 (da sabato a sabato)')
       && corpoAcquasparta.includes('09:00-20:00'))
 
+  await page.selectOption('#ambito', 'arrone-et-altri')
+  await page.fill('#data', '2026-04-25')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  const corpoArrone = await page.locator('main').innerText()
+  check('Arrone 25/04/2026: festivo Montefranco e settimanale Marchetti',
+    corpoArrone.includes('Montefranco') && corpoArrone.includes('Marchetti')
+      && corpoArrone.includes('Apertura festiva') && corpoArrone.includes('Turno settimanale')
+      && corpoArrone.includes('09:00-20:00'))
+
   // Fornole · Nera Montoro: PDF senza calendario, nessun turno promesso o inventato
   await page.selectOption('#ambito', 'fornole-nera-montoro')
   await page.waitForTimeout(300)

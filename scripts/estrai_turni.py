@@ -831,6 +831,158 @@ def parse_acquasparta_settimanale_ocr():
     print(f"  Acquasparta e altri: {len(settimane)} settimane uniche, "
           f"{len(festive)} festività; rotture rotazione {rotture}, duplicati {len(duplicati)}")
 
+ARRONE_FARMACIE = {
+    'ARRONE': 'ANGELICI',
+    'COLLESTATTE': 'FATATI',
+    'FERENTILLO': 'CASCELLI',
+    'MARMORE': 'COMUNALE 3',
+    'MONTEFRANCO': 'MONTEFRANCO',
+    'PAPIGNO': 'MARCHETTI',
+    'PIEDILUCO': 'LE NAIADI',
+}
+ARRONE_CICLO = [
+    'MONTEFRANCO', 'ARRONE', 'COLLESTATTE', 'PAPIGNO',
+    'MARMORE', 'PIEDILUCO', 'FERENTILLO',
+]
+ARRONE_DEVIAZIONI_CONFERMATE = {
+    dt.date(2026, 1, 3): 'PAPIGNO',
+    dt.date(2026, 1, 10): 'COLLESTATTE',
+    dt.date(2026, 1, 17): 'ARRONE',
+    dt.date(2026, 1, 24): 'MARMORE',
+}
+ARRONE_ORARIO_SETTIMANALE = '09:00-09:00 (da sabato a sabato)'
+ARRONE_ORARIO_FESTIVO = '09:00-20:00'
+
+def parse_arrone_settimanale_ocr():
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'arrone-et-altri.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    preparate = []
+    conteggi = {65: [0, 0], 66: [0, 0]}
+    for r in righe:
+        try:
+            tipo = r['tipo']
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if tipo not in ('settimanale', 'festivo') or fonte not in conteggi:
+            errori.append(f"riga non riconosciuta: {r}")
+            continue
+        localita = r['localita']
+        if localita not in ARRONE_FARMACIE:
+            errori.append(f"{inizio}: località fuori vocabolario: {localita}")
+            continue
+        if r['farmacia'] != ARRONE_FARMACIE[localita]:
+            errori.append(f"{inizio}: associazione località/farmacia non valida")
+        if tipo == 'settimanale':
+            if inizio.weekday() != 5:
+                errori.append(f"{inizio}: inizio settimanale non di sabato")
+            if fine != inizio + dt.timedelta(days=7):
+                errori.append(f"{inizio} → {fine}: settimana non di sette giorni")
+            conteggi[fonte][0] += 1
+        else:
+            if fine != inizio:
+                errori.append(f"{inizio} → {fine}: festività non di un solo giorno")
+            conteggi[fonte][1] += 1
+        preparate.append({'tipo': tipo, 'inizio': inizio, 'fine': fine,
+                          'localita': localita, 'fonte': fonte})
+    attesi = {65: (53, 11), 66: (54, 12)}
+    for fonte, valori_attesi in attesi.items():
+        if tuple(conteggi[fonte]) != valori_attesi:
+            errori.append(f"fonte {fonte}: conteggi {conteggi[fonte]}, attesi {valori_attesi}")
+    if len(righe) != 130:
+        errori.append(f"attese 130 righe sorgenti, lette {len(righe)}")
+    if errori:
+        raise SystemExit('Validazione Arrone fallita:\n' + '\n'.join(errori))
+    per_settimana = {}
+    for p in (p for p in preparate if p['tipo'] == 'settimanale'):
+        chiave = (p['inizio'], p['fine'])
+        per_settimana.setdefault(chiave, []).append(p)
+    for chiave, items in per_settimana.items():
+        if len({p['localita'] for p in items}) != 1:
+            errori.append(f"{chiave[0]}: sovrapposizione con località differenti")
+    settimane = sorted((items[0] for items in per_settimana.values()),
+                       key=lambda p: p['inizio'])
+    if len(settimane) != 106:
+        errori.append(f"attese 106 settimane uniche, lette {len(settimane)}")
+    duplicati = {chiave for chiave, items in per_settimana.items() if len(items) > 1}
+    duplicato_atteso = {(dt.date(2026, 12, 26), dt.date(2027, 1, 2))}
+    if duplicati != duplicato_atteso:
+        errori.append(f"duplicati settimanali inattesi: {sorted(duplicati)}")
+    else:
+        items = per_settimana[next(iter(duplicato_atteso))]
+        if {p['fonte'] for p in items} != {65, 66} or len(items) != 2:
+            errori.append('duplicato 26/12/2026 non presente una volta per fonte')
+    rotture = 0
+    for i, p in enumerate(settimane):
+        if i:
+            precedente = settimane[i - 1]
+            if p['inizio'] != precedente['fine']:
+                errori.append(f"{precedente['inizio']} → {p['inizio']}: settimana mancante")
+            attesa = ARRONE_CICLO[(ARRONE_CICLO.index(precedente['localita']) + 1) % 7]
+            if p['localita'] != attesa:
+                rotture += 1
+                if ARRONE_DEVIAZIONI_CONFERMATE.get(p['inizio']) != p['localita']:
+                    errori.append(f"{p['inizio']}: deviazione non documentata {p['localita']}")
+            elif p['inizio'] in ARRONE_DEVIAZIONI_CONFERMATE:
+                errori.append(f"{p['inizio']}: deviazione documentata non più presente")
+    if settimane and (settimane[0]['inizio'] != dt.date(2025, 12, 27)
+                      or settimane[-1]['fine'] != dt.date(2028, 1, 8)):
+        errori.append('estremi delle settimane non corretti')
+    per_festivita = {}
+    for p in (p for p in preparate if p['tipo'] == 'festivo'):
+        chiave = (p['inizio'], p['localita'])
+        per_festivita.setdefault(chiave, []).append(p)
+    if len(per_festivita) != 21:
+        errori.append(f"attese 21 assegnazioni festive uniche, lette {len(per_festivita)}")
+    if len({p['inizio'] for p in preparate if p['tipo'] == 'festivo'}) != 21:
+        errori.append('attese 21 date festive uniche')
+    duplicati_festivi = {chiave for chiave, items in per_festivita.items() if len(items) > 1}
+    duplicati_festivi_attesi = {
+        (dt.date(2026, 12, 26), 'MONTEFRANCO'),
+        (dt.date(2027, 1, 1), 'PIEDILUCO'),
+    }
+    if duplicati_festivi != duplicati_festivi_attesi:
+        errori.append(f"duplicati festivi inattesi: {sorted(duplicati_festivi)}")
+    else:
+        for chiave in duplicati_festivi_attesi:
+            items = per_festivita[chiave]
+            if {p['fonte'] for p in items} != {65, 66} or len(items) != 2:
+                errori.append(f"duplicato festivo {chiave} non presente una volta per fonte")
+    if errori:
+        raise SystemExit('Validazione Arrone fallita:\n' + '\n'.join(errori))
+    note('arrone-et-altri',
+         'LA FARMACIA IN TURNO ASSICURA IL SERVIZIO DURANTE LA CHIUSURA POMERIDIANA '
+         'DALLE 13 ALLE 16, IL SABATO DALLE 13 ALLE 20. LA DOMENICA DALLE 9 ALLE 20 '
+         'E IL NOTTURNO')
+    note('arrone-et-altri',
+         'FARMACIE APERTE IL SABATO (FERIALE) DALLE ORE 16 ALLE ORE 20: ARRONE, '
+         'COLLESTATTE, FERENTILLO, MONTEFRANCO, PIEDILUCO, MARMORE E PAPIGNO')
+    note('arrone-et-altri', 'FESTE INFRASETTIMANALI DALLE ORE 09 ALLE ORE 20')
+    note('arrone-et-altri',
+         'Nei PDF il turno è indicato per località: ARRONE = ANGELICI; COLLESTATTE = '
+         'FATATI; FERENTILLO = CASCELLI; MARMORE = COMUNALE 3; MONTEFRANCO = '
+         'MONTEFRANCO; PAPIGNO = MARCHETTI; PIEDILUCO = LE NAIADI.')
+    for p in sorted(preparate, key=lambda p: (p['inizio'], -p['fonte'], p['tipo'])):
+        farmacia = {'nome': ARRONE_FARMACIE[p['localita']]}
+        fonte = url(p['fonte'])
+        if p['tipo'] == 'settimanale':
+            add('arrone-et-altri', p['inizio'], p['fine'], 'settimanale', [farmacia],
+                orario=ARRONE_ORARIO_SETTIMANALE, fonte=fonte, fine_inclusiva=False)
+        else:
+            add('arrone-et-altri', p['inizio'], p['inizio'], 'festivo', [farmacia],
+                orario=ARRONE_ORARIO_FESTIVO, fonte=fonte, fine_inclusiva=True)
+    report(65, 'arrone_settimanale_ocr', sum(conteggi[65]), [])
+    report(66, 'arrone_settimanale_ocr', sum(conteggi[66]), [])
+    print(f"  Arrone e altri: {len(settimane)} settimane uniche, "
+          f"{len(per_festivita)} festività uniche; rotture rotazione {rotture} confermate, "
+          f"duplicati {len(duplicati) + len(duplicati_festivi)}")
+
 # ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
@@ -1355,13 +1507,14 @@ def main():
     parse_narni_settimanale_ocr()
     parse_amelia_settimanale_ocr()
     parse_acquasparta_settimanale_ocr()
+    parse_arrone_settimanale_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')
     parse_terni_urbane(54, 'terni')
     parse_terni_rurale(55, 'orvieto', due_colonne=True)
     parse_terni_rurale(56, 'orvieto', due_colonne=True)
-    for i, amb in [(66,'arrone-et-altri'),(68,'baschi-et-altri'),(70,'alviano-et-altri'),
+    for i, amb in [(68,'baschi-et-altri'),(70,'alviano-et-altri'),
                    (72,'fabro-et-altri'),(74,'collescipoli-et-altri'),(76,'allerona-et-altri'),
                    (78,'calvi-otricoli')]:
         parse_terni_rurale(i, amb)

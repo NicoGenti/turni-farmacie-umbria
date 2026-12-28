@@ -148,6 +148,33 @@ test('Acquasparta e altri: ciclo delle sei farmacie, festività e duplicato', ()
   assert.equal(turniPerGiorno(dataset, 'acquasparta-et-altri', '2028-01-01').length, 0)
 })
 
+test('Arrone e altri: deviazioni stampate, festività e duplicati', () => {
+  const deviazioni = {
+    '2026-01-03': 'MARCHETTI',
+    '2026-01-10': 'FATATI',
+    '2026-01-17': 'ANGELICI',
+    '2026-01-24': 'COMUNALE 3',
+  }
+  for (const [data, nome] of Object.entries(deviazioni)) {
+    const turni = turniPerGiorno(dataset, 'arrone-et-altri', data)
+    assert.equal(turni.length, 1, data)
+    assert.equal(turni[0].farmacie[0].nome, nome, data)
+  }
+  const venticinqueAprile = turniPerGiorno(dataset, 'arrone-et-altri', '2026-04-25')
+  assert.deepEqual(Object.fromEntries(venticinqueAprile.map((t) => [t.tipo, t.farmacie[0].nome])), {
+    festivo: 'MONTEFRANCO', settimanale: 'MARCHETTI',
+  })
+  const gennaio2028 = turniPerGiorno(dataset, 'arrone-et-altri', '2028-01-06')
+  assert.deepEqual(Object.fromEntries(gennaio2028.map((t) => [t.tipo, t.farmacie[0].nome])), {
+    festivo: 'COMUNALE 3', settimanale: 'MONTEFRANCO',
+  })
+  assert.equal(turniPerGiorno(dataset, 'arrone-et-altri', '2028-01-08').length, 0)
+  const duplicati = dataset.turni.filter((t) => t.ambito === 'arrone-et-altri'
+    && ((t.tipo === 'settimanale' && t.inizio === '2026-12-26')
+      || (t.tipo === 'festivo' && ['2026-12-26', '2027-01-01'].includes(t.inizio))))
+  assert.equal(duplicati.length, 3)
+})
+
 test('Terni: festivo con farmacia in turno e in appoggio', () => {
   const turni = turniPerGiorno(dataset, 'terni', '2026-12-27')
   assert.equal(turni.length, 1)

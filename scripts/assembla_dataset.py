@@ -72,7 +72,7 @@ AMBITI = [
     ('acquasparta-et-altri', 'Acquasparta · Avigliano Umbro · Castel dell\'Aquila · Casteltodino · Montecastrilli · Sangemini',
      ['Acquasparta','Avigliano Umbro','Castel dell\'Aquila','Casteltodino','Montecastrilli','Sangemini'], 'TR', [(63,1),(64,1)]),
     ('arrone-et-altri', 'Arrone · Collestatte · Ferentillo · Marmore · Montefranco · Papigno · Piediluco',
-     ['Arrone','Collestatte','Ferentillo','Marmore','Montefranco','Papigno','Piediluco'], 'TR', [(65,0),(66,1)]),
+     ['Arrone','Collestatte','Ferentillo','Marmore','Montefranco','Papigno','Piediluco'], 'TR', [(65,1),(66,1)]),
     ('baschi-et-altri', 'Baschi · Guardea · Civitella del Lago · Montecchio · Morre',
      ['Baschi','Guardea','Civitella del Lago','Montecchio','Morre'], 'TR', [(67,0),(68,1)]),
     ('alviano-et-altri', 'Alviano · Attigliano · Giove · Lugnano in Teverina · Penna in Teverina',
@@ -475,6 +475,43 @@ lines.append('- La nota generale «farmacie aperte il sabato (feriale) dalle 16 
              'è conservata nelle note dell\'ambito, senza trasformarla in record '
              'giornalieri interpolati. Nessuna cella vuota o data assente è stata '
              'riempita.\n')
+lines.append('\n### Arrone e altri — verifica OCR 2026–2027\n')
+lines.append('- **127 record unici**: 106 turni settimanali e 21 festività diurne. Le '
+             'fonti producono 130 record grezzi (64 dalla 65 e 66 dalla 66). Sono '
+             'deduplicate la settimana 26/12/2026–02/01/2027 PAPIGNO e le festività '
+             '26/12/2026 MONTEFRANCO e 01/01/2027 PIEDILUCO, tutte identiche nelle due '
+             'fonti; per tutti e tre i record è conservato il riferimento alla fonte 66.\n')
+lines.append('- Le 106 settimane uniche sono continue dal 27/12/2025 al 08/01/2028 '
+             '(fine esclusa), 742 giorni, con orario stampato 09:00–09:00 da sabato a '
+             'sabato. Le festività sono pubblicate solo nel singolo giorno indicato, '
+             '09:00–20:00 con fine inclusa; il notturno è già compreso nel turno '
+             'settimanale.\n')
+lines.append('- Il ciclo dominante `MONTEFRANCO → ARRONE → COLLESTATTE → PAPIGNO → '
+             'MARMORE → PIEDILUCO → FERENTILLO` presenta quattro deviazioni stampate '
+             'all\'inizio del 2026: 03/01 PAPIGNO invece di ARRONE; 10/01 COLLESTATTE '
+             'invece di MARMORE; 17/01 ARRONE invece di PAPIGNO; 24/01 MARMORE invece '
+             'di COLLESTATTE. Ogni valore è confermato da OCR integrale e blocco, con '
+             'date e weekday allineati: sono pubblicate come stampate, senza correggere '
+             'il ciclo. Dal 24/01 la rotazione dominante riprende regolarmente.\n')
+lines.append('- Nel 2026 tutte le 53 righe settimanali e le 11 festive concordano tra '
+             'OCR integrale a 300 dpi e blocchi ritagliati. Nel 2027 tutte le 54 righe '
+             'settimanali e le 12 festive concordano tra text layer, OCR integrale e '
+             'blocchi. Un ritaglio parziale aveva troncato il 25/04/2026 in 05/04: '
+             'tabella completa e zoom 3x confermano 25/04/2026 MONTEFRANCO; nessun '
+             'conflitto residuo.\n')
+lines.append('- Vocabolario chiuso: `ANGELICI` (Arrone), `FATATI` (Collestatte), '
+             '`CASCELLI` (Ferentillo), `COMUNALE 3` (Marmore), `MONTEFRANCO` '
+             '(Montefranco), `MARCHETTI` (Papigno) e `LE NAIADI` (Piediluco). I PDF '
+             'indicano la località; la corrispondenza è confermata dall\'elenco '
+             'ufficiale dell\'Ordine dei Farmacisti di Terni al 01/07/2022 e dai '
+             'siti/elenchi pubblici delle farmacie. Le fonti aggiuntive sono usate solo '
+             'per il vocabolario.\n')
+lines.append('- La nota generale sulle farmacie aperte il sabato (feriale) dalle 16 '
+             'alle 20 è conservata nelle note dell\'ambito, senza trasformarla in record '
+             'giornalieri interpolati. Nel 2026 la stampa reca il refuso «FESTE APERTE», '
+             'mentre nel 2027 è «FARMACIE APERTE»: nelle note è usata la forma '
+             'normalizzata «FARMACIE APERTE», senza modificare alcun turno. Nessuna '
+             'cella vuota o data assente è stata riempita.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

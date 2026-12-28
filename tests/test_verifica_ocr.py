@@ -1235,6 +1235,176 @@ class TestAcquaspartaDataset(unittest.TestCase):
         self.assertEqual(turni[0]['fonte'], ambito['fonti'][1]['url'])
 
 
+class TestArroneStaging(unittest.TestCase):
+    MAPPING = {
+        'ARRONE': 'ANGELICI',
+        'COLLESTATTE': 'FATATI',
+        'FERENTILLO': 'CASCELLI',
+        'MARMORE': 'COMUNALE 3',
+        'MONTEFRANCO': 'MONTEFRANCO',
+        'PAPIGNO': 'MARCHETTI',
+        'PIEDILUCO': 'LE NAIADI',
+    }
+    CICLO = [
+        'MONTEFRANCO', 'ARRONE', 'COLLESTATTE', 'PAPIGNO',
+        'MARMORE', 'PIEDILUCO', 'FERENTILLO',
+    ]
+    DEVIAZIONI = {
+        '2026-01-03': 'PAPIGNO',
+        '2026-01-10': 'COLLESTATTE',
+        '2026-01-17': 'ARRONE',
+        '2026-01-24': 'MARMORE',
+    }
+    FESTIVE = [
+        ('2026-01-01', 'ARRONE', 65),
+        ('2026-01-06', 'FERENTILLO', 65),
+        ('2026-04-06', 'MARMORE', 65),
+        ('2026-04-25', 'MONTEFRANCO', 65),
+        ('2026-05-01', 'COLLESTATTE', 65),
+        ('2026-06-02', 'PAPIGNO', 65),
+        ('2026-08-15', 'PIEDILUCO', 65),
+        ('2026-12-08', 'MARMORE', 65),
+        ('2026-12-25', 'COLLESTATTE', 65),
+        ('2026-12-26', 'MONTEFRANCO', 65),
+        ('2027-01-01', 'PIEDILUCO', 65),
+        ('2026-12-26', 'MONTEFRANCO', 66),
+        ('2027-01-01', 'PIEDILUCO', 66),
+        ('2027-01-06', 'COLLESTATTE', 66),
+        ('2027-03-29', 'PAPIGNO', 66),
+        ('2027-05-01', 'MARMORE', 66),
+        ('2027-06-02', 'MONTEFRANCO', 66),
+        ('2027-10-04', 'PAPIGNO', 66),
+        ('2027-11-01', 'PIEDILUCO', 66),
+        ('2027-12-08', 'FERENTILLO', 66),
+        ('2027-12-25', 'MONTEFRANCO', 66),
+        ('2028-01-01', 'FERENTILLO', 66),
+        ('2028-01-06', 'MARMORE', 66),
+    ]
+
+    def test_csv_arrone_settimane_e_deviazioni_confermate(self):
+        from collections import Counter
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'arrone-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 130)
+        conteggi = Counter((int(r['fonte']), r['tipo']) for r in righe)
+        self.assertEqual(conteggi, {
+            (65, 'settimanale'): 53, (65, 'festivo'): 11,
+            (66, 'settimanale'): 54, (66, 'festivo'): 12,
+        })
+        per_settimana = {}
+        for r in righe:
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+            if r['tipo'] != 'settimanale':
+                continue
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            per_settimana.setdefault((r['inizio'], r['fine']), []).append(r)
+        self.assertEqual(len(per_settimana), 106)
+        duplicati = {k: v for k, v in per_settimana.items() if len(v) > 1}
+        self.assertEqual(set(duplicati), {('2026-12-26', '2027-01-02')})
+        items = duplicati[('2026-12-26', '2027-01-02')]
+        self.assertEqual({int(r['fonte']) for r in items}, {65, 66})
+        self.assertEqual({r['localita'] for r in items}, {'PAPIGNO'})
+        ordinate = sorted((items[0] for items in per_settimana.values()),
+                          key=lambda r: r['inizio'])
+        self.assertEqual(ordinate[0]['inizio'], '2025-12-27')
+        self.assertEqual(ordinate[-1]['fine'], '2028-01-08')
+        deviazioni = {}
+        for precedente, corrente in zip(ordinate, ordinate[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            attesa = self.CICLO[(self.CICLO.index(precedente['localita']) + 1) % 7]
+            if corrente['localita'] != attesa:
+                deviazioni[corrente['inizio']] = corrente['localita']
+        self.assertEqual(deviazioni, self.DEVIAZIONI)
+
+    def test_csv_arrone_tutte_le_festivita_e_duplicati(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'arrone-et-altri.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            festive = [r for r in csv.DictReader(f) if r['tipo'] == 'festivo']
+        attuali = sorted((r['inizio'], r['localita'], int(r['fonte'])) for r in festive)
+        self.assertEqual(attuali, sorted(self.FESTIVE))
+        self.assertEqual(len({(r['inizio'], r['localita']) for r in festive}), 21)
+        self.assertEqual(len({r['inizio'] for r in festive}), 21)
+        for r in festive:
+            self.assertEqual(r['inizio'], r['fine'])
+            self.assertEqual(self.MAPPING[r['localita']], r['farmacia'])
+
+
+class TestArroneDataset(unittest.TestCase):
+    def test_copertura_deviazioni_e_festivita_arrone(self):
+        import json
+        from collections import Counter
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'arrone-et-altri')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 127)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        note = ' '.join(ambito['note'])
+        self.assertIn('FARMACIE APERTE IL SABATO (FERIALE)', note)
+        self.assertIn('MARMORE = COMUNALE 3', note)
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'arrone-et-altri']
+        self.assertEqual(len(turni), 127)
+        self.assertEqual(Counter(t['tipo'] for t in turni),
+                         {'settimanale': 106, 'festivo': 21})
+        mapping = TestArroneStaging.MAPPING
+        self.assertTrue({t['farmacie'][0]['nome'] for t in turni} <= set(mapping.values()))
+        settimanali = sorted((t for t in turni if t['tipo'] == 'settimanale'),
+                             key=lambda t: t['inizio'])
+        copertura = Counter()
+        for t in settimanali:
+            inizio = dt.date.fromisoformat(t['inizio'])
+            fine = dt.date.fromisoformat(t['fine'])
+            self.assertEqual(inizio.weekday(), 5)
+            self.assertEqual(fine, inizio + dt.timedelta(days=7))
+            self.assertFalse(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-09:00 (da sabato a sabato)')
+            d = inizio
+            while d < fine:
+                copertura[d] += 1
+                d += dt.timedelta(days=1)
+        self.assertEqual(len(copertura), 742)
+        self.assertEqual(set(copertura.values()), {1})
+        self.assertEqual(min(copertura), dt.date(2025, 12, 27))
+        self.assertEqual(max(copertura), dt.date(2028, 1, 7))
+        ciclo = [mapping[loc] for loc in TestArroneStaging.CICLO]
+        deviazioni = {}
+        for precedente, corrente in zip(settimanali, settimanali[1:]):
+            self.assertEqual(corrente['inizio'], precedente['fine'])
+            nome = corrente['farmacie'][0]['nome']
+            attesa = ciclo[(ciclo.index(precedente['farmacie'][0]['nome']) + 1) % 7]
+            if nome != attesa:
+                deviazioni[corrente['inizio']] = nome
+        attese = {data: mapping[loc]
+                  for data, loc in TestArroneStaging.DEVIAZIONI.items()}
+        self.assertEqual(deviazioni, attese)
+        for t in (t for t in turni if t['tipo'] == 'festivo'):
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertTrue(t['fineInclusiva'])
+            self.assertEqual(t['orario'], '09:00-20:00')
+
+    def test_duplicati_arrone_pubblicati_una_sola_volta(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'arrone-et-altri')
+        turni = [t for t in dataset['turni'] if t['ambito'] == 'arrone-et-altri']
+        settimanali = [t for t in turni if t['tipo'] == 'settimanale'
+                       and t['inizio'] == '2026-12-26']
+        self.assertEqual(len(settimanali), 1)
+        self.assertEqual(settimanali[0]['farmacie'][0]['nome'], 'MARCHETTI')
+        self.assertEqual(settimanali[0]['fonte'], ambito['fonti'][1]['url'])
+        for data, nome in (('2026-12-26', 'MONTEFRANCO'),
+                           ('2027-01-01', 'LE NAIADI')):
+            festivi = [t for t in turni if t['tipo'] == 'festivo' and t['inizio'] == data]
+            self.assertEqual(len(festivi), 1)
+            self.assertEqual(festivi[0]['farmacie'][0]['nome'], nome)
+            self.assertEqual(festivi[0]['fonte'], ambito['fonti'][1]['url'])
+
+
 class TestGualdoTadino2027Staging(unittest.TestCase):
     VOCAB = ['CAPECI', 'COMUNALE']
     DEVIAZIONI_DIURNO = {
