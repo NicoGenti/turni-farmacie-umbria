@@ -552,5 +552,99 @@ class TestCittaDiCastelloNordDataset(unittest.TestCase):
             self.assertEqual(per_giorno[iso]['diurno'], nome, iso)
 
 
+class TestCittaDiCastelloSudStaging(unittest.TestCase):
+    VOCAB = ['BONDI', 'CIMA', 'PASCUCCI', 'TIFERNATI SRL N.3']
+    ROTAZIONI = (
+        (dt.date(2026, 1, 1), dt.date(2026, 5, 31),
+         ('BONDI', 'CIMA', 'PASCUCCI', 'TIFERNATI SRL N.3')),
+        (dt.date(2026, 6, 1), dt.date(2026, 12, 31),
+         ('BONDI', 'CIMA', 'TIFERNATI SRL N.3', 'PASCUCCI')),
+        (dt.date(2027, 1, 1), dt.date(2027, 12, 31),
+         ('BONDI', 'TIFERNATI SRL N.3', 'CIMA', 'PASCUCCI')),
+    )
+    DEVIAZIONI = {
+        '2026-12-26', '2027-03-29', '2027-04-05', '2027-04-12',
+        '2027-04-19', '2027-04-26', '2027-08-09', '2027-08-16',
+        '2027-08-23', '2027-12-25',
+    }
+    ATTESI = {
+        '2026-01-01': 'BONDI',
+        '2026-05-25': 'CIMA',
+        '2026-06-01': 'TIFERNATI SRL N.3',
+        '2026-12-26': 'TIFERNATI SRL N.3',
+        '2026-12-27': 'PASCUCCI',
+        '2027-03-29': 'CIMA',
+        '2027-04-05': 'TIFERNATI SRL N.3',
+        '2027-04-12': 'BONDI',
+        '2027-08-09': 'TIFERNATI SRL N.3',
+        '2027-08-16': 'BONDI',
+        '2027-12-25': 'CIMA',
+        '2027-12-26': 'PASCUCCI',
+    }
+
+    def test_csv_citta_di_castello_sud_valido(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'citta-di-castello-sud.csv'
+        righe = carica_csv(str(percorso))
+        self.assertEqual(len(righe), 730)
+        self.assertEqual(righe[0]['data'], dt.date(2026, 1, 1))
+        self.assertEqual(righe[-1]['data'], dt.date(2027, 12, 31))
+        errori, _, avvisi = valida(righe, self.VOCAB, solo_diurno=True)
+        rotture = []
+        for inizio, fine, rotazione in self.ROTAZIONI:
+            segmento = [r for r in righe if inizio <= r['data'] <= fine]
+            errori_segmento, rotture_segmento, avvisi_segmento = valida(
+                segmento, self.VOCAB, rotazione=rotazione,
+                rotazione_settimanale=True, solo_diurno=True)
+            errori.extend(errori_segmento)
+            rotture.extend(rotture_segmento)
+            avvisi.extend(avvisi_segmento)
+        self.assertFalse(errori)
+        self.assertFalse(avvisi)
+        self.assertEqual(len(rotture), 10)
+        self.assertEqual({r.split(':')[0] for r in rotture}, self.DEVIAZIONI)
+        self.assertEqual(sum(1 for r in righe if r['diurno']), 730)
+        self.assertTrue(all(not r['notturno'] for r in righe))
+        per_giorno = {r['data'].isoformat(): r['diurno'] for r in righe}
+        for iso, nome in self.ATTESI.items():
+            self.assertEqual(per_giorno[iso], nome, iso)
+
+
+class TestCittaDiCastelloSudDataset(unittest.TestCase):
+    def test_copertura_citta_di_castello_sud(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti']
+                      if a['id'] == 'citta-di-castello-sud')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertEqual(ambito['recordStrutturati'], 730)
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertEqual([f['comune'] for f in ambito['fonti']],
+                         ["CITTA' DI CASTELLO ZONA SUD", "CITTA' DI CASTELLO ZONA SUD"])
+        turni = [t for t in dataset['turni']
+                 if t['ambito'] == 'citta-di-castello-sud']
+        self.assertEqual(len(turni), 730)
+        self.assertEqual(sum(1 for t in turni if t['tipo'] == 'diurno'), 730)
+        self.assertFalse(any(t['tipo'] == 'notturno' for t in turni))
+        per_giorno = {}
+        for t in turni:
+            self.assertEqual(t['inizio'], t['fine'])
+            self.assertEqual(len(t['farmacie']), 1)
+            self.assertNotIn(t['inizio'], per_giorno)
+            indice_fonte = 0 if t['inizio'].startswith('2026-') else 1
+            self.assertEqual(t['fonte'], ambito['fonti'][indice_fonte]['url'])
+            per_giorno[t['inizio']] = t['farmacie'][0]['nome']
+        self.assertEqual(len(per_giorno), 730)
+        for anno in (2026, 2027):
+            d = dt.date(anno, 1, 1)
+            while d.year == anno:
+                self.assertIn(d.isoformat(), per_giorno)
+                d += dt.timedelta(days=1)
+        nomi = set(per_giorno.values())
+        self.assertTrue(nomi <= set(TestCittaDiCastelloSudStaging.VOCAB))
+        for iso, nome in TestCittaDiCastelloSudStaging.ATTESI.items():
+            self.assertEqual(per_giorno[iso], nome, iso)
+
+
 if __name__ == '__main__':
     unittest.main()
