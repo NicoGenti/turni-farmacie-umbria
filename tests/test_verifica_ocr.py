@@ -2121,5 +2121,106 @@ class TestGualdoTadino2027Dataset(unittest.TestCase):
         self.assertEqual(per_giorno['2027-12-02'], {'diurno': 'COMUNALE', 'notturno': 'COMUNALE'})
 
 
+class TestCalviStaging(unittest.TestCase):
+    ATTESI = [
+        ('2026-01-01', '2026-01-15', 'GENOVESI'),
+        ('2026-01-16', '2026-01-31', 'DE BELLA'),
+        ('2026-02-01', '2026-02-15', 'GENOVESI'),
+        ('2026-02-16', '2026-02-28', 'DE BELLA'),
+        ('2026-03-01', '2026-03-15', 'GENOVESI'),
+        ('2026-03-16', '2026-03-31', 'DE BELLA'),
+        ('2026-04-01', '2026-04-15', 'GENOVESI'),
+        ('2026-04-16', '2026-04-30', 'DE BELLA'),
+        ('2026-05-01', '2026-05-15', 'GENOVESI'),
+        ('2026-05-16', '2026-05-31', 'DE BELLA'),
+        ('2026-06-01', '2026-06-15', 'GENOVESI'),
+        ('2026-06-16', '2026-06-30', 'DE BELLA'),
+        ('2026-07-01', '2026-07-15', 'GENOVESI'),
+        ('2026-07-16', '2026-07-31', 'DE BELLA'),
+        ('2026-08-01', '2026-08-15', 'GENOVESI'),
+        ('2026-08-16', '2026-08-31', 'DE BELLA'),
+        ('2026-09-01', '2026-09-15', 'GENOVESI'),
+        ('2026-09-16', '2026-09-30', 'DE BELLA'),
+        ('2026-10-01', '2026-10-15', 'GENOVESI'),
+        ('2026-10-16', '2026-10-31', 'DE BELLA'),
+        ('2026-11-01', '2026-11-15', 'GENOVESI'),
+        ('2026-11-16', '2026-11-30', 'DE BELLA'),
+        ('2026-12-01', '2026-12-15', 'GENOVESI'),
+        ('2026-12-16', '2026-12-31', 'DE BELLA'),
+    ]
+
+    def test_csv_calvi_24_range_bisettimanali(self):
+        import calendar
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'calvi-otricoli.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        self.assertEqual(len(righe), 24)
+        attesi = [(r['inizio'], r['fine'], r['nome_fonte']) for r in righe]
+        self.assertEqual(attesi, self.ATTESI)
+        for r in righe:
+            self.assertEqual(r['fonte'], '77')
+            self.assertEqual(r['farmacia'], r['nome_fonte'])
+            self.assertIn(r['nome_fonte'], ('GENOVESI', 'DE BELLA'))
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            self.assertEqual(inizio.year, 2026)
+            self.assertEqual(fine.year, 2026)
+            if r['nome_fonte'] == 'GENOVESI':
+                self.assertEqual(inizio.day, 1)
+                self.assertEqual(fine.day, 15)
+            else:
+                self.assertEqual(inizio.day, 16)
+                self.assertEqual(fine.day, calendar.monthrange(fine.year, fine.month)[1])
+            self.assertEqual(inizio.month, fine.month)
+
+    def test_csv_calvi_continuita_senza_gap(self):
+        percorso = ROOT / 'scripts' / 'dati_ocr' / 'calvi-otricoli.csv'
+        with open(percorso, newline='', encoding='utf-8') as f:
+            righe = list(csv.DictReader(f))
+        date_righe = sorted(
+            (dt.date.fromisoformat(r['inizio']), dt.date.fromisoformat(r['fine']))
+            for r in righe)
+        self.assertEqual(date_righe[0][0], dt.date(2026, 1, 1))
+        self.assertEqual(date_righe[-1][1], dt.date(2026, 12, 31))
+        for (i0, f0), (i1, f1) in zip(date_righe, date_righe[1:]):
+            self.assertEqual(i1, f0 + dt.timedelta(days=1))
+
+
+class TestCalviDataset(unittest.TestCase):
+    def test_dataset_calvi_2026_reperibilita(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        ambito = next(a for a in dataset['ambiti'] if a['id'] == 'calvi-otricoli')
+        self.assertEqual(ambito['stato'], 'strutturato')
+        self.assertTrue(all(f['strutturato'] for f in ambito['fonti']))
+        self.assertEqual(ambito['recordStrutturati'], 48)
+        note = ' '.join(ambito['note'])
+        self.assertIn('NARNI', note)
+        self.assertIn('reperibilità', note.lower())
+        turni_2026 = [t for t in dataset['turni']
+                      if t['ambito'] == 'calvi-otricoli' and t['inizio'].startswith('2026-')]
+        self.assertEqual(len(turni_2026), 24)
+        for t in turni_2026:
+            self.assertEqual(t['tipo'], 'reperibilita')
+            self.assertTrue(t['fineInclusiva'])
+            self.assertIn('Narni', t['orario'])
+            self.assertEqual(len(t['farmacie']), 1)
+            self.assertIn(t['farmacie'][0]['nome'], ('GENOVESI', 'DE BELLA'))
+        attesi = [(t['inizio'], t['fine'], t['farmacie'][0]['nome']) for t in turni_2026]
+        self.assertEqual(attesi, TestCalviStaging.ATTESI)
+
+    def test_dataset_calvi_2027_invariato(self):
+        import json
+        with open(ROOT / 'data' / 'turni.json') as f:
+            dataset = json.load(f)
+        turni_2027 = [t for t in dataset['turni']
+                      if t['ambito'] == 'calvi-otricoli' and t['inizio'].startswith('2027-')]
+        self.assertEqual(len(turni_2027), 24)
+        for t in turni_2027:
+            self.assertEqual(t['tipo'], 'settimanale')
+            self.assertFalse(t['fineInclusiva'])
+
+
 if __name__ == '__main__':
     unittest.main()

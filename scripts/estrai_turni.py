@@ -1532,6 +1532,88 @@ def parse_collescipoli_notturno_ocr():
           "range DOMENICA non pubblicati")
 
 # ---------------------------------------------------------------------------
+CALVI_VOCABOLARIO = {'GENOVESI', 'DE BELLA'}
+CALVI_ORARIO = ('Reperibilità diurna e notturna durante tutto il periodo; '
+                'turno diurno Domenicale e festivo assicurato dalla farmacia in turno a Narni')
+
+def parse_calvi_reperibilita_ocr():
+    """File 77 (2026): prospetto reperibilità Calvi e Otricoli, rotazione bisettimanale."""
+    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'dati_ocr', 'calvi-otricoli.csv')
+    with open(percorso, newline='', encoding='utf-8') as f:
+        righe = list(csv.DictReader(f))
+    errori = []
+    if len(righe) != 24:
+        errori.append(f"attese 24 righe, lette {len(righe)}")
+    preparate = []
+    for r in righe:
+        try:
+            inizio = dt.date.fromisoformat(r['inizio'])
+            fine = dt.date.fromisoformat(r['fine'])
+            fonte = int(r['fonte'])
+        except (KeyError, ValueError):
+            errori.append(f"riga non valida: {r}")
+            continue
+        if fonte != 77:
+            errori.append(f"{inizio}: fonte inattesa {fonte}")
+            continue
+        nome = r['nome_fonte']
+        if nome not in CALVI_VOCABOLARIO:
+            errori.append(f"{inizio}: nome fuori vocabolario: {nome}")
+            continue
+        if r['farmacia'] != nome:
+            errori.append(f"{inizio}: farmacia {r['farmacia']} != nome_fonte {nome}")
+        if inizio.year != 2026 or fine.year != 2026:
+            errori.append(f"{inizio} → {fine}: anno non 2026")
+        if fine < inizio:
+            errori.append(f"{inizio} → {fine}: range invertito")
+        if nome == 'GENOVESI':
+            if inizio.day != 1 or fine.day != 15 or inizio.month != fine.month:
+                errori.append(f"{inizio} → {fine}: GENOVESI atteso 1-15 dello stesso mese")
+        else:
+            if inizio.day != 16 or inizio.month != fine.month:
+                errori.append(f"{inizio} → {fine}: DE BELLA atteso 16-fine dello stesso mese")
+            import calendar
+            if fine.day != calendar.monthrange(fine.year, fine.month)[1]:
+                errori.append(f"{inizio} → {fine}: DE BELLA fine non è ultimo giorno del mese")
+        preparate.append({'inizio': inizio, 'fine': fine, 'farmacia': nome})
+    preparate.sort(key=lambda p: p['inizio'])
+    for prec, succ in zip(preparate, preparate[1:]):
+        atteso = prec['fine'] + dt.timedelta(days=1)
+        if succ['inizio'] != atteso:
+            errori.append(f"{prec['fine']} → {succ['inizio']}: gap o sovrapposizione (atteso {atteso})")
+    if preparate:
+        if preparate[0]['inizio'] != dt.date(2026, 1, 1):
+            errori.append(f"inizio inatteso: {preparate[0]['inizio']}")
+        if preparate[-1]['fine'] != dt.date(2026, 12, 31):
+            errori.append(f"fine inattesa: {preparate[-1]['fine']}")
+    for i, p in enumerate(preparate):
+        atteso = 'GENOVESI' if i % 2 == 0 else 'DE BELLA'
+        if p['farmacia'] != atteso:
+            errori.append(f"{p['inizio']}: attesa {atteso}, letta {p['farmacia']}")
+    if errori:
+        raise SystemExit('Validazione Calvi fallita:\n' + '\n'.join(errori))
+    note('calvi-otricoli',
+         'LE FARMACIE EFFETTUANO REPERIBILITÀ DIURNA E NOTTURNA DURANTE TUTTO IL PERIODO, '
+         'AD ECCEZIONE DEL TURNO DIURNO DOMENICALE E FESTIVO CHE È ASSICURATO DALLA FARMACIA '
+         'IN TURNO A NARNI')
+    note('calvi-otricoli',
+         'Prospetto reperibilità 2026 estratto da scansione raster con OCR assistito a due '
+         'canali indipendenti (pagina intera e ritagli di riga), 24 range concordanti. '
+         'Rotazione bisettimanale: GENOVESI 1-15 di ogni mese, DE BELLA 16-fine mese. '
+         'I range DAL/AL sono pubblicati con estremi inclusivi (fineInclusiva=true). '
+         'Il PDF 2027 (text layer) usa tipo=settimanale e fineInclusiva=false dal parser '
+         'generico parse_terni_rurale: i due anni hanno codifica diversa, documentata in '
+         'data/report.md.')
+    for p in preparate:
+        add('calvi-otricoli', p['inizio'], p['fine'], 'reperibilita',
+            [{'nome': p['farmacia']}], orario=CALVI_ORARIO,
+            fonte=url(77), fine_inclusiva=True)
+    report(77, 'calvi_reperibilita_ocr', len(preparate), [])
+    print(f"  Calvi e Otricoli: {len(preparate)} range di reperibilità 2026 "
+          f"(GENOVESI/DE BELLA bisettimanale)")
+
+# ---------------------------------------------------------------------------
 def parse_terni_rurale(i, ambito, due_colonne=False):
     """File ASL Umbria 2 (Terni, Orvieto e comuni rurali): parser a sezioni."""
     n0 = len(OUT_TURN); skipped = []
@@ -2060,6 +2142,7 @@ def main():
     parse_alviano_settimanale_ocr()
     parse_fabro_settimanale_ocr()
     parse_collescipoli_notturno_ocr()
+    parse_calvi_reperibilita_ocr()
     parse_cascia(4, 'cascia-monteleone')
     parse_cascia(5, 'cascia-monteleone')
     parse_terni_urbane(53, 'terni')

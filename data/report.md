@@ -2,7 +2,7 @@
 
 Data generazione: 2026-12-28
 
-Record strutturati totali: **11300**
+Record strutturati totali: **11324**
 
 ## Copertura per ambito
 
@@ -39,7 +39,7 @@ Record strutturati totali: **11300**
 | Fabro Scalo · Ficulle · Montegabbione · Monteleone d'Orvieto · Parrano | strutturato | 149 | 2 |
 | Collescipoli · Stroncone · Vasciano | strutturato | 124 | 2 |
 | Allerona · Castelgiorgio · Castelviscardo | strutturato | 55 | 2 |
-| Calvi dell'Umbria · Otricoli | strutturato | 24 | 2 |
+| Calvi dell'Umbria · Otricoli | strutturato | 48 | 2 |
 | Fornole · Nera Montoro | solo_pdf | 0 | 2 |
 | Trasimeno | strutturato | 81 | 2 |
 | Trevi | strutturato | 122 | 2 |
@@ -89,6 +89,7 @@ Record strutturati totali: **11300**
 | 72 | TERNI | FABRO SCALO - FICULLE - MONTEGABBIONE - MONTELEONE D'ORVIETO - PARRANO FINO AL 31/12/2027 | fabro_settimanale_ocr | 74 | 0 |
 | 73 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2026 | collescipoli_notturno_ocr | 63 | 1 |
 | 74 | TERNI | COLLESCIPOLI - STRONCONE - VASCIGLIANO FINO AL 31/12/2027 | collescipoli_notturno_ocr | 62 | 1 |
+| 77 | TERNI | CALVI DELL'UMBRIA E OTRICOLI FINO AL 31/12/2026 | calvi_reperibilita_ocr | 24 | 0 |
 | 04 | CASCIA - MONTELEONE | 2026 | cascia | 1 | 0 |
 | 05 | CASCIA - MONTELEONE | 2027 | cascia | 1 | 0 |
 | 53 | TERNI | TERNI FINO AL 31/12/2026 | terni_urbane | 65 | 0 |
@@ -452,6 +453,15 @@ I PDF della famiglia «ALL. A 11/12-70» (Gubbio, Umbertide, Fascia Appenninica,
 - Vocabolario chiuso e corrispondenze: `COLLESCIPOLI` = COCCHI, `STRONCONE` = BRANCALI, `VASCIGLIANO` = BONIFAZI, `MODERNA` = MODERNA, `COMUNALE 6` = COMUNALE 6, `OSPEDALE 2` = OSPEDALE 2, `GRILLI` = GRILLI, `SABBIONE` = SABBIONE, `PROPERZI` = PROPERZI. La corrispondenza è verificata con l'elenco ufficiale dell'Ordine dei Farmacisti di Terni al 01/07/2022 e, per SABBIONE, con fonti pubbliche della farmacia.
 
 - Nell'ultima notte della fonte 74 è corretto solo il refuso inequivocabile `AL 03/01/2027` in `AL 03/01/2028`: la riga precedente termina il 27/12/2027 e la sezione parallela dello stesso PDF riporta il 03/01/2028. La correzione usa il meccanismo documentato `CORREZIONI_FONTE` ed è segnalata nel record.
+
+
+### Calvi dell'Umbria · Otricoli — verifica OCR 2026
+
+- **24 range di reperibilità 2026** (fonte 77): rotazione bisettimanale GENOVESI 1–15 di ogni mese, DE BELLA 16–fine mese, da 01/01/2026 a 31/12/2026 senza gap né sovrapposizioni. Il PDF 2026 è scansione raster pura (9 immagini, 0 text layer): ogni riga è confermata da due canali indipendenti (OCR pagina intera a 300 dpi + OCR dei ritagli di riga).
+
+- I range DAL/AL sono pubblicati con `fineInclusiva=true` perché il PDF stampa estremi inclusivi (es. «DAL 01/01/2026 AL 15/01/2026»). Il PDF 2027 (fonte 78, text layer) è parsato dal parser generico `parse_terni_rurale` che usa `tipo=settimanale` e `fineInclusiva=false`: i due anni hanno codifica diversa. Il 2026 usa `tipo=reperibilita` perché l'header del PDF dichiara «REPERIBILITÀ DIURNA E NOTTURNA DURANTE TUTTO IL PERIODO».
+
+- L'header del PDF precisa che il turno diurno Domenicale e festivo è assicurato dalla farmacia in turno a NARNI: questa indicazione è conservata come nota dell'ambito, senza generare record interpolati per Narni.
 
 
 ### Fornole · Nera Montoro — verifica OCR 2026–2027
