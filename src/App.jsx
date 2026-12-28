@@ -3,6 +3,7 @@ import SearchPanel from './components/SearchPanel.jsx'
 import Results from './components/Results.jsx'
 import Calendar from './components/Calendar.jsx'
 import AmbitoDetails from './components/AmbitoDetails.jsx'
+import RetryAlert from './components/RetryAlert.jsx'
 import { turniPerGiorno, statoDaUrl, urlPerStato } from './turni.js'
 import { leggiUltimaZona, salvaUltimaZona } from './storage.js'
 
@@ -39,16 +40,11 @@ function Caricamento() {
 function ErroreCaricamento() {
   return (
     <main className="mx-auto max-w-3xl px-gutter py-section">
-      <div role="alert" className="rounded-2xl border border-warning bg-warning-subtle p-card sm:p-card-lg">
-        <p className="font-semibold text-warning-content">Impossibile caricare i dati dei turni.</p>
-        <p className="mt-1 text-sm text-warning-content">
-          Controlla la connessione e ricarica la pagina.
-        </p>
-        <button type="button" onClick={() => window.location.reload()}
-          className="mt-3 min-h-touch rounded-lg bg-action px-4 py-2 text-sm font-semibold text-content-inverse hover:bg-action-strong">
-          Ricarica
-        </button>
-      </div>
+      <RetryAlert
+        messaggio="Controlla la connessione e ricarica la pagina."
+        etichettaPulsante="Ricarica"
+        onRetry={() => window.location.reload()}
+      />
     </main>
   )
 }
@@ -161,16 +157,12 @@ export default function App() {
             />
           </>
         ) : erroreZona ? (
-          <div role="alert" className="mt-6 rounded-2xl border border-warning bg-warning-subtle p-card sm:p-card-lg">
-            <p className="font-semibold text-warning-content">Impossibile caricare i dati dei turni.</p>
-            <p className="mt-1 text-sm text-warning-content">
-              Controlla la connessione e riprova.
-            </p>
-            <button type="button" onClick={() => setTentativo((t) => t + 1)}
-              className="mt-3 min-h-touch rounded-lg bg-action px-4 py-2 text-sm font-semibold text-content-inverse hover:bg-action-strong">
-              Riprova
-            </button>
-          </div>
+          <RetryAlert
+            messaggio="Controlla la connessione e riprova."
+            etichettaPulsante="Riprova"
+            onRetry={() => setTentativo((t) => t + 1)}
+            className="mt-6"
+          />
         ) : (
           <div className="mt-6">
             <Caricamento />
@@ -181,7 +173,7 @@ export default function App() {
       </main>
 
       <footer className="mt-10 border-t border-line bg-surface">
-        <div className="mx-auto max-w-3xl px-gutter py-section text-sm text-content-subtle">
+        <div className="mx-auto max-w-3xl px-gutter py-section text-sm text-content-muted">
           <p>
             Dati estratti automaticamente dai PDF ufficiali del sito{' '}
             <a className="font-semibold text-action-strong underline" href={indice.meta.fonte} target="_blank" rel="noreferrer">

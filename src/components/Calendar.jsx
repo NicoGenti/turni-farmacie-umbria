@@ -46,7 +46,7 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
       </div>
 
       <div className="mx-auto max-w-sm">
-        <div className="mt-3 grid grid-cols-calendar gap-0 text-center text-sm font-semibold text-content-subtle sm:gap-1" aria-hidden="true">
+        <div className="mt-3 grid grid-cols-calendar gap-0 text-center text-sm font-semibold text-content-muted sm:gap-1" aria-hidden="true">
           {GIORNI_SETTIMANA.map((g) => <div key={g}>{g}</div>)}
         </div>
         <div className="mt-1 grid grid-cols-calendar gap-0 sm:gap-1" role="group" aria-label={`Giorni di ${etichettaMese}`}>
@@ -76,7 +76,7 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
           ))}
         </div>
       </div>
-      <p className="mt-2 text-xs text-content-subtle">
+      <p className="mt-2 text-xs text-content-muted">
         Il numero accanto al punto indica quanti turni sono disponibili; — indica nessun dato strutturato.
         Seleziona un giorno per vedere le farmacie.
       </p>

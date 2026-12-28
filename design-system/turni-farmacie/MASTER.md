@@ -47,8 +47,8 @@ singole scale `brand-50`…`brand-900`, ma i token semantici `action` derivati d
 | `--color-surface-muted` / `bg-surface-muted` | `#f3f4f6` | Skeleton e riempimenti neutri |
 | `--color-surface-strong` / `bg-surface-strong` | `#e5e7eb` | Badge neutri |
 | `--color-content` / `text-content` | `#1c2b27` | Testo primario |
-| `--color-content-muted` / `text-content-muted` | `#374151` | Testo secondario e placeholder |
-| `--color-content-subtle` / `text-content-subtle` | `#4b5563` | Metadati e note |
+| `--color-content-subtle` / `text-content-subtle` | `#374151` | Testo secondario e placeholder |
+| `--color-content-muted` / `text-content-muted` | `#4b5563` | Metadati e note |
 | `--color-content-inverse` / `text-content-inverse` | `#ffffff` | Testo su azione o header verde |
 | `--color-line` / `border-line`, `ring-line` | `#e5e7eb` | Bordi e separatori |
 | `--color-line-strong` / `border-line-strong` | `#d1d5db` | Bordi dei controlli |
@@ -86,6 +86,12 @@ Nessuna richiesta a font provider esterni. Il font di fallback è di sistema.
 Line height: `--line-height-body: 1.5` per il testo corrente, `--line-height-snug: 1.375`
 per titoli compatti, `--line-height-tight: 1.2` per il titolo principale. Lunghezza delle
 righe target: 60–75 caratteri; i paragrafi usano `max-w-xl` quando necessario.
+
+**Nota su `text-lg` e `text-xl`**: entrambe le utility mappano sullo stesso token
+`--font-size-title` (20 px). Non esiste un gradino tipografico intermedio tra il testo
+corrente (17–18 px) e i titoli di sezione (20 px): chi cerca «un passo più grande» di
+`text-lg` deve usare `text-2xl` (24 px, titolo dell'app). L'aliasing è intenzionale e
+mantiene la scala tipografica volutamente ridotta.
 
 ## Spazi, controlli e forme
 

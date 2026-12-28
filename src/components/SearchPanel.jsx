@@ -110,7 +110,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
       </div>
 
       {!aperto && ambito && (
-        <p className="mt-1 text-sm text-content-muted">
+        <p className="mt-1 text-sm text-content-subtle">
           <span className="font-semibold">{etichettaBreve(ambito)}</span>
           {' · '}
           {formattaData(dataISO, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
@@ -144,7 +144,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
                 onKeyDown={gestisciTastieraComune}
                 onBlur={() => { setListaAperta(false); setIndiceAttivo(-1) }}
                 placeholder="Es. Foligno, Norcia, Orvieto…"
-                className="min-h-touch w-full rounded-lg border border-line-strong px-3 text-base placeholder:text-content-muted"
+                className="min-h-touch w-full rounded-lg border border-line-strong px-3 text-base placeholder:text-content-subtle"
               />
               <button type="submit" className="min-h-touch shrink-0 rounded-lg bg-action px-4 font-semibold text-content-inverse hover:bg-action-strong">
                 Trova
