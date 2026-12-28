@@ -398,6 +398,15 @@ try {
   const corpoFornoleNota = await page.locator('main').innerText()
   check('Fornole · Nera Montoro: assenza del calendario documentata',
     corpoFornoleNota.includes('non è presente alcuna tabella dei turni'))
+  await verificaContrasto(page, 'badge solo PDF')
+
+  await page.selectOption('#ambito', 'orvieto')
+  await page.fill('#data', '2025-12-27')
+  await page.locator('#data').dispatchEvent('change')
+  await page.waitForTimeout(300)
+  check('Orvieto 27/12/2025: badge in appoggio presente',
+    await page.getByText('In appoggio', { exact: true }).count() > 0)
+  await verificaContrasto(page, 'badge in appoggio')
 
   // Ricerca per comune
   await page.fill('#comune', 'Norcia')
