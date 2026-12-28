@@ -157,7 +157,6 @@ export default function App() {
           ambitoId={ambitoId}
           setAmbitoId={selezionaAmbito}
           dataISO={dataISO}
-          setDataISO={setDataISO}
         />
 
         {dataset ? (
