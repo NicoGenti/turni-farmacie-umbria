@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { oggiISO, toISO, etichettaBreve, formattaData } from '../turni.js'
 
 function PinIcon() {
@@ -22,6 +22,8 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
   const [nessunRisultato, setNessunRisultato] = useState(false)
   const [indiceAttivo, setIndiceAttivo] = useState(-1)
   const [listaAperta, setListaAperta] = useState(false)
+  const [annuncio, setAnnuncio] = useState('')
+  const eraApertaRef = useRef(false)
   const [pannelloAperto, setPannelloAperto] = useState(() => (
     typeof window.matchMedia === 'function'
       ? window.matchMedia('(min-width: 640px)').matches
@@ -46,6 +48,14 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
         a.nome.toLowerCase().includes(qComune))
     : []
   const mostraSuggerimenti = listaAperta && suggerimenti.length > 0
+
+  useEffect(() => {
+    if (mostraSuggerimenti === eraApertaRef.current) return
+    eraApertaRef.current = mostraSuggerimenti
+    setAnnuncio(mostraSuggerimenti
+      ? `${suggerimenti.length} ${suggerimenti.length === 1 ? 'suggerimento' : 'suggerimenti'}`
+      : '')
+  }, [mostraSuggerimenti, suggerimenti.length])
 
   function selezionaAmbito(id) {
     setAmbitoId(id)
@@ -81,9 +91,9 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
       return
     }
     if (suggerimenti.length === 0) return
-    if (e.key === 'Enter' && mostraSuggerimenti && indiceAttivo >= 0) {
+    if (e.key === 'Enter' && mostraSuggerimenti) {
       e.preventDefault()
-      selezionaAmbito(suggerimenti[indiceAttivo].id)
+      selezionaAmbito(suggerimenti[indiceAttivo >= 0 ? indiceAttivo : 0].id)
       return
     }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
@@ -140,6 +150,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
                 type="text"
                 role="combobox"
                 aria-autocomplete="list"
+                aria-haspopup="listbox"
                 aria-expanded={mostraSuggerimenti}
                 aria-controls="suggerimenti-comune"
                 aria-activedescendant={mostraSuggerimenti && indiceAttivo >= 0
@@ -161,11 +172,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO, s
                 Trova
               </button>
             </div>
-            <p role="status" className="sr-only">
-              {mostraSuggerimenti
-                ? `${suggerimenti.length} ${suggerimenti.length === 1 ? 'suggerimento' : 'suggerimenti'}`
-                : ''}
-            </p>
+            <p role="status" className="sr-only">{annuncio}</p>
             {mostraSuggerimenti && (
               <ul id="suggerimenti-comune" role="listbox" className="mt-2 space-y-1" aria-label="Suggerimenti di ricerca">
                 {suggerimenti.map((a, i) => (

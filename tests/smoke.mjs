@@ -657,11 +657,19 @@ try {
   check('Combobox: semantica e lista associata',
     await combobox.getAttribute('role') === 'combobox'
       && await combobox.getAttribute('aria-expanded') === 'true'
+      && await combobox.getAttribute('aria-haspopup') === 'listbox'
       && await combobox.getAttribute('aria-controls') === 'suggerimenti-comune'
       && await page.locator('#suggerimenti-comune[role="listbox"]').count() === 1)
   check('Combobox: tre opzioni e annuncio del conteggio',
     await opzioni.count() === 3
       && await page.getByRole('status').filter({ hasText: '3 suggerimenti' }).count() === 1)
+  // Issue #41 — l'annuncio non si riattiva a ogni tasto: resta fermo finché la lista è aperta
+  await page.fill('#comune', 'castell')
+  await page.waitForTimeout(200)
+  check('Combobox: annuncio non ripetuto mentre la lista resta aperta',
+    await page.getByRole('status').filter({ hasText: '3 suggerimenti' }).count() === 1)
+  await page.fill('#comune', 'castello')
+  await page.waitForTimeout(200)
   await combobox.press('ArrowDown')
   check('Combobox: freccia giù attiva la prima opzione',
     await combobox.getAttribute('aria-activedescendant') === await opzioni.nth(0).getAttribute('id')
@@ -684,6 +692,18 @@ try {
   await page.waitForTimeout(200)
   await apriPannelloSeChiuso(page)
   check('Combobox: Invio seleziona l’opzione attiva',
+    (await page.locator('#risultati-titolo').innerText()).includes('farmacie urbane')
+      && await combobox.inputValue() === ''
+      && await page.getByRole('listbox').count() === 0)
+
+  // Issue #41 — Invio con lista aperta e nessuna opzione attiva seleziona la prima
+  await apriPannelloSeChiuso(page)
+  await page.fill('#comune', 'castello')
+  await page.waitForTimeout(200)
+  await combobox.press('Enter')
+  await page.waitForTimeout(200)
+  await apriPannelloSeChiuso(page)
+  check('Combobox: Invio senza opzione attiva seleziona la prima',
     (await page.locator('#risultati-titolo').innerText()).includes('farmacie urbane')
       && await combobox.inputValue() === ''
       && await page.getByRole('listbox').count() === 0)
