@@ -30,6 +30,7 @@ for r in REPORT:
 
 
 from fonti_util import url_fonte
+from dividi_dataset import dividi_dataset
 
 def url(i):
     return url_fonte(BASE, LINKS[i]['url'])
@@ -128,6 +129,7 @@ dataset = {
 import os
 os.makedirs(REPO + '/data', exist_ok=True)
 json.dump(dataset, open(REPO + '/data/turni.json', 'w'), indent=1, ensure_ascii=False)
+dividi_dataset(dataset, REPO)
 
 # report markdown
 lines = []

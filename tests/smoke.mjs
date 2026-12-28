@@ -7,6 +7,7 @@ import { openSync, readFileSync } from 'node:fs'
 const PORTA = 4173
 const BASE = `http://127.0.0.1:${PORTA}`
 const LOG_SERVER = '/tmp/vite-preview.log'
+const MAX_PAYLOAD = 500 * 1000
 
 // Bind esplicito su IPv4 di loopback: 'localhost' puo' risolversi in ::1 sulla CI
 const logFd = openSync(LOG_SERVER, 'w')
@@ -31,6 +32,14 @@ let falliti = 0
 function check(nome, cond) {
   console.log((cond ? 'OK  ' : 'FAIL') + ' ' + nome)
   if (!cond) falliti++
+}
+
+async function payloadByte(risposte) {
+  let totale = 0
+  for (const risposta of risposte) {
+    try { totale += (await risposta.body()).length } catch {}
+  }
+  return totale
 }
 
 function luminanza(rgb) {
@@ -105,11 +114,20 @@ try {
     const host = new URL(r.url()).hostname
     if (host !== '127.0.0.1' && host !== 'localhost') richiesteEsterne.push(host)
   })
+  const risposteLocali = []
+  page.on('response', (r) => {
+    const host = new URL(r.url()).hostname
+    if (host === '127.0.0.1' || host === 'localhost') risposteLocali.push(r)
+  })
   const erroriJS = []
   page.on('pageerror', (e) => erroriJS.push(e.message))
 
   await page.goto(BASE, { waitUntil: 'networkidle' })
   check('Titolo visibile', await page.locator('h1').innerText() === 'Farmacie di turno in Umbria')
+  const payloadIniziale = await payloadByte(risposteLocali)
+  check(`Payload iniziale < 500 KB (${payloadIniziale} byte)`, payloadIniziale < MAX_PAYLOAD)
+  check('Dataset monolitico non richiesto', !risposteLocali.some((r) =>
+    /\/assets\/turni-.*\.js$/.test(new URL(r.url()).pathname)))
 
   const skipLink = page.getByRole('link', { name: 'Vai ai risultati' })
   await page.keyboard.press('Tab')
@@ -139,8 +157,14 @@ try {
       && await toggleRicerca.getAttribute('aria-expanded') === 'true')
 
   // Seleziona Foligno e imposta una data nota
+  risposteLocali.length = 0
   await page.selectOption('#ambito', 'foligno')
   await page.waitForTimeout(200)
+  const scriptCambioZona = risposteLocali.filter((r) => r.request().resourceType() === 'script')
+  check('Cambio zona: un solo chunk script caricato', scriptCambioZona.length === 1)
+  const payloadCambioZona = await payloadByte(scriptCambioZona)
+  check(`Chunk della zona < 500 KB (${payloadCambioZona} byte)`,
+    payloadCambioZona > 0 && payloadCambioZona < MAX_PAYLOAD)
   check('Focus: il cambio zona sposta il focus ai risultati',
     await page.evaluate(() => document.activeElement?.id === 'risultati-titolo'))
   await page.fill('#data', '2026-12-27')
@@ -196,10 +220,14 @@ try {
     corpoUmbertide.match(/Comunale 1/g)?.length >= 2)
 
   // Fascia Appenninica: dati strutturati estratti con OCR assistito
+  risposteLocali.length = 0
   await page.selectOption('#ambito', 'fascia-appenninica')
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
+  const payloadFascia = await payloadByte(risposteLocali.filter((r) => r.request().resourceType() === 'script'))
+  check(`Chunk Fascia Appenninica < 500 KB (${payloadFascia} byte)`,
+    payloadFascia > 0 && payloadFascia < MAX_PAYLOAD)
   const corpoFasciaAppenninica = await page.locator('main').innerText()
   check('Fascia Appenninica 27/12/2026: turno Del Sagittario',
     corpoFasciaAppenninica.includes('Del Sagittario'))
@@ -558,8 +586,8 @@ try {
 
   // Caricamento dataset: un errore di rete mostra un messaggio, non uno skeleton eterno
   const pageErr = await browser.newPage({ viewport: { width: 390, height: 844 } })
-  await pageErr.route('**/turni-*.js', (route) => route.abort())
-  await pageErr.goto(BASE, { waitUntil: 'networkidle' })
+  await pageErr.route('**/foligno-*.js', (route) => route.abort())
+  await pageErr.goto(`${BASE}/?zona=foligno&data=2026-12-27`, { waitUntil: 'networkidle' })
   check('Caricamento: errore di rete mostra messaggio di errore',
     (await pageErr.locator('main').innerText()).includes('Impossibile caricare'))
   await verificaContrasto(pageErr, 'errore caricamento')

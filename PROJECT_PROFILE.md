@@ -5,8 +5,8 @@ requisiti non dichiarati: quando si risolvono, la decisione va registrata qui.
 
 ## Profilo attuale: Static
 
-- SPA React + Vite pubblicata su GitHub Pages; dataset statico in `data/turni.json`
-  importato nel bundle.
+- SPA React + Vite pubblicata su GitHub Pages; `data/turni.json` resta il dataset canonico,
+  mentre build e dev generano un indice statico e un chunk per zona caricato solo se selezionato.
 - Nessuna API, nessun database, nessuna richiesta esterna a runtime (vincolo verificato
   dai test di sicurezza e smoke).
 - Pipeline di estrazione Python riproducibile in `scripts/` (solo stdlib nei test).

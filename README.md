@@ -30,9 +30,10 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 
 ## Stack
 
-React 18 + Vite 5 + Tailwind CSS 3. Dataset statico in `data/turni.json`, caricato all'avvio
-come **chunk separato** (import dinamico) con skeleton di caricamento: il bundle applicativo resta
-leggero e il dataset è cacheabile indipendentemente dal codice.
+React 18 + Vite 5 + Tailwind CSS 3. Il dataset canonico resta in `data/turni.json`; prima di
+sviluppo, test e build, `scripts/dividi_dataset.py` genera l'indice `data/indice.json` e un chunk
+per zona in `data/ambiti/` (file generati, non committati). All'avvio l'app scarica solo indice e
+zona selezionata, con skeleton di caricamento e nessuna richiesta esterna a runtime.
 Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessuna richiesta a servizi esterni a runtime.
 
 ## Avvio
@@ -51,17 +52,19 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 
 | File | Cosa copre |
 |---|---|
-| `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), integrità del dataset, formattazione date (inclusi input invalidi), copertura annuale |
+| `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), equivalenza dei chunk con il dataset canonico, integrità, formattazione date, copertura annuale |
 | `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, fonti solo su host ufficiale, nessuna risorsa remota in `index.html`, scan dei segreti e di prompt injection |
+| `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
 | `tests/test_importa_turni.py` | Tool di import amministrato (issue #25): formati canonici JSON/CSV, migrazione ID, preview del diff, conferma atomica, concorrenza, idempotenza, ripristino, round-trip |
-| `tests/smoke.mjs` | Rendering mobile/desktop, flussi di ricerca, stato `solo_pdf`, calendario, data vuota, zero richieste esterne, zero errori JS, link del DOM sicuri |
+| `tests/smoke.mjs` | Rendering mobile/desktop, flussi di ricerca, caricamento del solo chunk di zona, payload < 500 KB, stato `solo_pdf`, calendario, zero richieste esterne, zero errori JS |
 
 ## Dati
 
 | File | Contenuto |
 |---|---|
-| `data/turni.json` | Dataset: 36 ambiti, ~11.400 turni strutturati (ognuno con `id` UUID persistente e `annoRiferimento`), fonti PDF, note |
+| `data/turni.json` | Dataset canonico: 36 ambiti, ~11.400 turni strutturati (ognuno con `id` UUID persistente e `annoRiferimento`), fonti PDF, note |
+| `data/indice.json`, `data/ambiti/` | Indice e chunk per zona generati da `scripts/dividi_dataset.py`; gitignored e rigenerati prima di dev, test e build |
 | `data/report.md` | Report di estrazione: copertura per ambito, righe non parsate, validazioni, correzioni di refusi delle fonti |
 | `data/importi/storico.json` | Storico degli import amministrati: file, hash SHA-256, conteggi e diff prima/dopo per record |
 | `scripts/` | Pipeline riproducibile di download ed estrazione dai PDF + tool CLI di import amministrato |
@@ -104,8 +107,9 @@ invece di dati non affidabili. Dettagli in `data/report.md`.
 **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
 
 Al primo deploy il sito sarà pubblicato su `https://nicogenti.github.io/turni-farmacie-umbria/`.
-L'app è una SPA statica con asset relativi (`base: './'` in `vite.config.js`) e dataset in chunk
-separato: funziona tale e quale sotto il path del repository, senza alcuna configurazione aggiuntiva.
+L'app è una SPA statica con asset relativi (`base: './'` in `vite.config.js`) e dataset diviso in
+indice e chunk per zona generati durante la build: funziona sotto il path del repository senza
+alcuna configurazione aggiuntiva.
 
 > **Attenzione**: il merge su `main` pubblica il sito **in modo pubblico**. Prima di pubblicare
 > verificare i dati contro i PDF ufficiali (vedi disclaimer sopra).

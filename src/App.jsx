@@ -25,16 +25,14 @@ function Header() {
 
 function Caricamento() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6">
-      <div role="status" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
-        <p className="font-semibold">Caricamento dei turni in corso…</p>
-        <div className="mt-4 space-y-3 animate-pulse motion-reduce:animate-none" aria-hidden="true">
-          <div className="h-11 rounded-lg bg-gray-100" />
-          <div className="h-11 rounded-lg bg-gray-100" />
-          <div className="h-32 rounded-lg bg-gray-100" />
-        </div>
+    <div role="status" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
+      <p className="font-semibold">Caricamento dei turni in corso…</p>
+      <div className="mt-4 space-y-3 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+        <div className="h-11 rounded-lg bg-gray-100" />
+        <div className="h-11 rounded-lg bg-gray-100" />
+        <div className="h-32 rounded-lg bg-gray-100" />
       </div>
-    </main>
+    </div>
   )
 }
 
@@ -56,18 +54,22 @@ function ErroreCaricamento() {
 }
 
 export default function App() {
-  const [dataset, setDataset] = useState(null)
+  const [indice, setIndice] = useState(null)
+  const [chunk, setChunk] = useState(null)
   const [ambitoId, setAmbitoId] = useState(null)
   const [dataISO, setDataISO] = useState(null)
   const [errore, setErrore] = useState(false)
   const focusIniziale = useRef(true)
+  const dataset = useMemo(() => (
+    indice && chunk?.ambitoId === ambitoId ? { ...indice, turni: chunk.turni } : null
+  ), [indice, chunk, ambitoId])
 
   useEffect(() => {
     let attivo = true
-    import('../data/turni.json').then((mod) => {
+    import('../data/indice.json').then((mod) => {
       if (!attivo) return
       const stato = statoDaUrl(window.location.search, mod.default, leggiUltimaZona())
-      setDataset(mod.default)
+      setIndice(mod.default)
       setAmbitoId(stato.ambitoId)
       setDataISO(stato.dataISO)
     }).catch(() => {
@@ -75,6 +77,17 @@ export default function App() {
     })
     return () => { attivo = false }
   }, [])
+
+  useEffect(() => {
+    if (!indice || !ambitoId) return
+    let attivo = true
+    import(`../data/ambiti/${ambitoId}.json`).then((mod) => {
+      if (attivo) setChunk({ ambitoId, turni: mod.default })
+    }).catch(() => {
+      if (attivo) setErrore(true)
+    })
+    return () => { attivo = false }
+  }, [indice, ambitoId])
 
   useEffect(() => {
     if (!dataset || !ambitoId || !dataISO) return
@@ -91,7 +104,7 @@ export default function App() {
     document.getElementById('risultati-titolo')?.focus()
   }, [dataset, ambitoId, dataISO])
 
-  const ambito = dataset?.ambiti.find((a) => a.id === ambitoId)
+  const ambito = indice?.ambiti.find((a) => a.id === ambitoId)
   const turni = useMemo(
     () => (dataset && ambitoId && dataISO ? turniPerGiorno(dataset, ambitoId, dataISO) : []),
     [dataset, ambitoId, dataISO],
@@ -106,11 +119,13 @@ export default function App() {
     )
   }
 
-  if (!dataset || !ambito || !dataISO) {
+  if (!indice || !ambito || !dataISO) {
     return (
       <div className="min-h-screen">
         <Header />
-        <Caricamento />
+        <main className="mx-auto max-w-3xl px-4 py-6">
+          <Caricamento />
+        </main>
       </div>
     )
   }
@@ -125,21 +140,28 @@ export default function App() {
 
       <main className="mx-auto max-w-3xl px-4 py-6">
         <SearchPanel
-          dataset={dataset}
+          dataset={indice}
           ambitoId={ambitoId}
           setAmbitoId={setAmbitoId}
           dataISO={dataISO}
           setDataISO={setDataISO}
         />
 
-        <Results dataset={dataset} ambito={ambito} dataISO={dataISO} turni={turni} />
-
-        <Calendar
-          dataset={dataset}
-          ambitoId={ambitoId}
-          dataISO={dataISO}
-          setDataISO={setDataISO}
-        />
+        {dataset ? (
+          <>
+            <Results dataset={dataset} ambito={ambito} dataISO={dataISO} turni={turni} />
+            <Calendar
+              dataset={dataset}
+              ambitoId={ambitoId}
+              dataISO={dataISO}
+              setDataISO={setDataISO}
+            />
+          </>
+        ) : (
+          <div className="mt-6">
+            <Caricamento />
+          </div>
+        )}
 
         <AmbitoDetails ambito={ambito} />
       </main>
@@ -148,10 +170,10 @@ export default function App() {
         <div className="mx-auto max-w-3xl px-4 py-6 text-sm text-gray-600">
           <p>
             Dati estratti automaticamente dai PDF ufficiali del sito{' '}
-            <a className="font-semibold text-brand-800 underline" href={dataset.meta.fonte} target="_blank" rel="noreferrer">
+            <a className="font-semibold text-brand-800 underline" href={indice.meta.fonte} target="_blank" rel="noreferrer">
               Federfarma Umbria
             </a>
-            {' '}(aggiornati al {dataset.meta.generatoIl}): in caso di dubbio fa sempre fede il documento ufficiale.
+            {' '}(aggiornati al {indice.meta.generatoIl}): in caso di dubbio fa sempre fede il documento ufficiale.
             Per emergenze sanitarie chiama il <strong>118</strong>; per la guardia medica contatta il servizio del tuo ambito.
           </p>
         </div>

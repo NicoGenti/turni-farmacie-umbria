@@ -2,13 +2,28 @@
 // Uso: npm test  (node --test, nessuna dipendenza aggiuntiva)
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
   turniPerGiorno, raggruppaPerTipo, titleCase, mapsUrl, telUrl,
   formattaData, toISO, oggiISO, TIPI, etichettaBreve, statoDaUrl, urlPerStato,
 } from '../src/turni.js'
-import dataset from '../data/turni.json' with { type: 'json' }
+import indice from '../data/indice.json' with { type: 'json' }
 
+const chunkPerAmbito = new Map(await Promise.all(indice.ambiti.map(async (a) => {
+  const mod = await import(`../data/ambiti/${a.id}.json`, { with: { type: 'json' } })
+  return [a.id, mod.default]
+})))
+const dataset = { ...indice, turni: [...chunkPerAmbito.values()].flat() }
 const ambiti = new Map(dataset.ambiti.map((a) => [a.id, a]))
+
+test('chunk statici: indice e turni corrispondono al dataset canonico', () => {
+  const canonico = JSON.parse(readFileSync(new URL('../data/turni.json', import.meta.url), 'utf8'))
+  assert.deepEqual(indice, { meta: canonico.meta, ambiti: canonico.ambiti })
+  assert.equal('turni' in indice, false)
+  for (const a of canonico.ambiti) {
+    assert.deepEqual(chunkPerAmbito.get(a.id), canonico.turni.filter((t) => t.ambito === a.id), a.id)
+  }
+})
 
 test('Foligno 27/12/2026: diurno LA PACIANA e notturno BARTOLI', () => {
   const turni = turniPerGiorno(dataset, 'foligno', '2026-12-27')
