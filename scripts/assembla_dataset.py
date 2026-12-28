@@ -53,7 +53,7 @@ AMBITI = [
      ['Costacciaro','Fossato di Vico','Scheggia e Pascelupo','Sigillo'], 'PG', [(14,1),(15,1)]),
     ('foligno', 'Foligno', ['Foligno'], 'PG', [(16,1),(17,1)]),
     ('san-terenziano-et-altri', 'San Terenziano · Gualdo Cattaneo · Bastardo · Giano',
-     ['San Terenziano','Gualdo Cattaneo','Bastardo','Giano dell\'Umbria'], 'PG', [(18,1),(19,0)]),
+     ['San Terenziano','Gualdo Cattaneo','Bastardo','Giano dell\'Umbria'], 'PG', [(18,1),(19,1)]),
     ('gualdo-tadino', 'Gualdo Tadino', ['Gualdo Tadino'], 'PG', [(20,1),(21,0)]),
     ('gubbio', 'Gubbio', ['Gubbio'], 'PG', [(22,1),(23,1)]),
     ('media-valle-del-tevere', 'Media Valle del Tevere', [], 'PG', [(24,1),(25,1)]),
@@ -311,6 +311,38 @@ lines.append('- Nel 2027 il PDF stampa `FARMACIA BONDI`, `FARMACIE TIFERNATI 3`,
              'integrale sono errori di riconoscimento: zoom del vocabolario e canali '
              'mensili confermano BONDI, TIFERNATI e PASCUCCI. Nessun notturno, data o '
              'valore è stato interpolato.\n')
+lines.append('\n### San Terenziano · Gualdo Cattaneo · Bastardo · Giano — verifica 2026–2027\n')
+lines.append('- **79 turni settimanali**, 53 dalla fonte 18 e 26 dalla fonte 19, con '
+             'copertura continua dal 29/06/2026 al 03/01/2028 (fine esclusa). Le 53 '
+             'righe della fonte 18 concordano tra text layer e OCR; le 26 della seconda '
+             'pagina della fonte 19 concordano tra OCR integrale e quattro blocchi. '
+             'La prima pagina della fonte 19 duplica 26 righe della fonte 18, senza '
+             'conflitti, ed è stata esclusa dal conteggio.\n')
+lines.append('- Le intestazioni ufficiali «notturno e festivo» e «dal Lun. al Lun.» '
+             'confermano turni settimanali: i precedenti 53 record di un solo giorno '
+             'sono stati corretti in range di sette giorni, con fine al lunedì successivo '
+             'esclusa. Orari diurni, notturni e rinvio dopo le 24:00 a Farmacia Bartoli '
+             'sono conservati nel record. Le date di fine derivano solo dalla regola '
+             'settimanale stampata; nessuna farmacia o festività è stata aggiunta.\n')
+lines.append('- Nella seconda pagina della fonte 19 l\'intestazione stampa «2° semestre '
+             '2025», ma tutte le date sono del 2027, cadono di lunedì nel 2027 e il link '
+             'ufficiale etichetta il documento come II semestre 2027: anomalia della fonte '
+             'documentata, senza modifica silenziosa. Il 09/08/2027 non ha numero '
+             'progressivo; data e farmacia sono confermate da entrambi i canali e il '
+             'numero non viene usato.\n')
+lines.append('- Nomi abbreviati uniformati a `Comunale Giano`, `Farchioni Bastardo`, '
+             '`Pontini Ponte di Ferro G.Cattaneo` e `Graziani S.Terenziano`, forme '
+             'presenti nel documento ufficiale 2023 usato solo per vocabolario e formato '
+             'e riscontrate sui siti delle farmacie/comune. Nessun dato 2023 importato.\n')
+lines.append('- Rispetto al ciclo dominante `Comunale Giano → Farchioni Bastardo → '
+             'Pontini Ponte di Ferro G.Cattaneo → Graziani S.Terenziano`, le 14 '
+             'deviazioni confermate da entrambi i canali sono: 2026-07-27 Pontini; '
+             '2026-08-03 Comunale Giano; 2026-08-10 Graziani; 2026-08-17 Farchioni; '
+             '2026-08-24 Comunale Giano; 2027-01-04 Comunale Giano; 2027-01-11 Graziani; '
+             '2027-01-18 Farchioni; 2027-08-02 Pontini; 2027-08-09 Farchioni; '
+             '2027-08-16 Graziani; 2027-11-01 Graziani; 2027-11-08 Pontini; '
+             '2027-11-15 Comunale Giano. Valori pubblicati come da fonte, senza '
+             'reimpostare il ciclo.\n')
 lines.append('\n### Fornole · Nera Montoro — verifica OCR 2026–2027\n')
 lines.append('- **0 giorni estraibili, 0 record**: i PDF 79 (2026) e 80 (2027) hanno '
              'una sola pagina ciascuno e contengono soltanto intestazione e dichiarazione '

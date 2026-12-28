@@ -263,8 +263,10 @@
    ],
    "provincia": "PG",
    "stato": "strutturato",
-   "recordStrutturati": 53,
-   "note": [],
+   "recordStrutturati": 79,
+   "note": [
+    "79 turni settimanali dal lunedì al lunedì, 53 dalla fonte 18 confermati da text layer e OCR e 26 dalla fonte 19 confermati da OCR integrale e quattro blocchi. La prima pagina della fonte 19 duplica 26 righe già presenti nella fonte 18 e non è stata contata due volte. Nell'intestazione della seconda pagina della fonte 19 è stampato 2025, ma date, calendario e link ufficiale indicano 2027: anomalia documentata in data/report.md. Nomi abbreviati uniformati alle forme complete delle fonti ufficiali. Rotazione dominante a quattro farmacie con 14 deviazioni confermate dai due canali; nessun ciclo imposto ai dati."
+   ],
    "fonti": [
     {
      "etichetta": "II semestre 2026 - I semestre 2027",
@@ -275,7 +277,7 @@
     {
      "etichetta": "II semestre 2027",
      "url": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
-     "strutturato": false,
+     "strutturato": true,
      "comune": "SAN TERENZIANO - GUALDO CATTANEO - BASTARDO - GIANO"
     }
    ]
@@ -120740,797 +120742,1187 @@
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-06-29",
-   "fine": "2026-06-29",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-07-06",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-07-06",
-   "fine": "2026-07-06",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-07-13",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-07-13",
-   "fine": "2026-07-13",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-07-20",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-07-20",
-   "fine": "2026-07-20",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-07-27",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-07-27",
-   "fine": "2026-07-27",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-08-03",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-08-03",
-   "fine": "2026-08-03",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-08-10",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-08-10",
-   "fine": "2026-08-10",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-08-17",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "Festività: FERRAGOSTO",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: FERRAGOSTO",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-08-17",
-   "fine": "2026-08-17",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-08-24",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-08-24",
-   "fine": "2026-08-24",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-08-31",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-08-31",
-   "fine": "2026-08-31",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-09-07",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-09-07",
-   "fine": "2026-09-07",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-09-14",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-09-14",
-   "fine": "2026-09-14",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-09-21",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-09-21",
-   "fine": "2026-09-21",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-09-28",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-09-28",
-   "fine": "2026-09-28",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-10-05",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-10-05",
-   "fine": "2026-10-05",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-10-12",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-10-12",
-   "fine": "2026-10-12",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-10-19",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-10-19",
-   "fine": "2026-10-19",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-10-26",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-10-26",
-   "fine": "2026-10-26",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-11-02",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-11-02",
-   "fine": "2026-11-02",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-11-09",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-11-09",
-   "fine": "2026-11-09",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-11-16",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-11-16",
-   "fine": "2026-11-16",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-11-23",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-11-23",
-   "fine": "2026-11-23",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-11-30",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-11-30",
-   "fine": "2026-11-30",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-12-07",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-12-07",
-   "fine": "2026-12-07",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-12-14",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "Festività: MADONNA",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: MADONNA",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-12-14",
-   "fine": "2026-12-14",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-12-21",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-12-21",
-   "fine": "2026-12-21",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2026-12-28",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "Festività: NATALE S.STEFANO",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: NATALE S.STEFANO",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2026-12-28",
-   "fine": "2026-12-28",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-01-04",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "Festività: CAPODANNO",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: CAPODANNO",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-01-04",
-   "fine": "2027-01-04",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-01-11",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "Festività: BEFANA",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: BEFANA",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-01-11",
-   "fine": "2027-01-11",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-01-18",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-01-18",
-   "fine": "2027-01-18",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-01-25",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-01-25",
-   "fine": "2027-01-25",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-02-01",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-02-01",
-   "fine": "2027-02-01",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-02-08",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-02-08",
-   "fine": "2027-02-08",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-02-15",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-02-15",
-   "fine": "2027-02-15",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-02-22",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-02-22",
-   "fine": "2027-02-22",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-03-01",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-03-01",
-   "fine": "2027-03-01",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-03-08",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-03-08",
-   "fine": "2027-03-08",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-03-15",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-03-15",
-   "fine": "2027-03-15",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-03-22",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-03-22",
-   "fine": "2027-03-22",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-03-29",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "Festività: PASQUA",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: PASQUA",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-03-29",
-   "fine": "2027-03-29",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-04-05",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "Festività: PASQUETTA",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: PASQUETTA",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-04-05",
-   "fine": "2027-04-05",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-04-12",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-04-12",
-   "fine": "2027-04-12",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-04-19",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-04-19",
-   "fine": "2027-04-19",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-04-26",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "Festività: LIBERAZIONE",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: LIBERAZIONE",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-04-26",
-   "fine": "2027-04-26",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-05-03",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "Festività: F.LAVORATORI",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: F.LAVORATORI",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-05-03",
-   "fine": "2027-05-03",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-05-10",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-05-10",
-   "fine": "2027-05-10",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-05-17",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-05-17",
-   "fine": "2027-05-17",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-05-24",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-05-24",
-   "fine": "2027-05-24",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-05-31",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-05-31",
-   "fine": "2027-05-31",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-06-07",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "Festività: F.REPUBBLICA",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore. Festività: F.REPUBBLICA",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-06-07",
-   "fine": "2027-06-07",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-06-14",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Bastardo"
+     "nome": "Farchioni Bastardo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-06-14",
-   "fine": "2027-06-14",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-06-21",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Pontini"
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-06-21",
-   "fine": "2027-06-21",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-06-28",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di San Terenziano"
+     "nome": "Graziani S.Terenziano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
   },
   {
    "ambito": "san-terenziano-et-altri",
    "inizio": "2027-06-28",
-   "fine": "2027-06-28",
-   "tipo": "festivo",
-   "orario": "09:00-13:00 e 16:00-20:00",
+   "fine": "2027-07-05",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
    "farmacie": [
     {
-     "nome": "Farmacia di Giano"
+     "nome": "Comunale Giano"
     }
    ],
-   "note": "",
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
    "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/turni-definitivi-2026-2027-(1)-(1).pdf.aspx",
-   "fineInclusiva": true
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-07-05",
+   "fine": "2027-07-12",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Farchioni Bastardo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-07-12",
+   "fine": "2027-07-19",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-07-19",
+   "fine": "2027-07-26",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Graziani S.Terenziano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-07-26",
+   "fine": "2027-08-02",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Comunale Giano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-08-02",
+   "fine": "2027-08-09",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-08-09",
+   "fine": "2027-08-16",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Farchioni Bastardo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-08-16",
+   "fine": "2027-08-23",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Graziani S.Terenziano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-08-23",
+   "fine": "2027-08-30",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Comunale Giano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-08-30",
+   "fine": "2027-09-06",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Farchioni Bastardo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-09-06",
+   "fine": "2027-09-13",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-09-13",
+   "fine": "2027-09-20",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Graziani S.Terenziano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-09-20",
+   "fine": "2027-09-27",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Comunale Giano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-09-27",
+   "fine": "2027-10-04",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Farchioni Bastardo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-10-04",
+   "fine": "2027-10-11",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-10-11",
+   "fine": "2027-10-18",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Graziani S.Terenziano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-10-18",
+   "fine": "2027-10-25",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Comunale Giano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-10-25",
+   "fine": "2027-11-01",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Farchioni Bastardo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-11-01",
+   "fine": "2027-11-08",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Graziani S.Terenziano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-11-08",
+   "fine": "2027-11-15",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-11-15",
+   "fine": "2027-11-22",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Comunale Giano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-11-22",
+   "fine": "2027-11-29",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Farchioni Bastardo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-11-29",
+   "fine": "2027-12-06",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-12-06",
+   "fine": "2027-12-13",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Graziani S.Terenziano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-12-13",
+   "fine": "2027-12-20",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Comunale Giano"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-12-20",
+   "fine": "2027-12-27",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Farchioni Bastardo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
+  },
+  {
+   "ambito": "san-terenziano-et-altri",
+   "inizio": "2027-12-27",
+   "fine": "2028-01-03",
+   "tipo": "settimanale",
+   "orario": "Notturno 20:00-24:00 su ricetta medica urgente (reperibilità entro 30 minuti); festivo 09:00-13:00 e 16:00-20:00, 13:00-16:00 su chiamata con obbligo di ricetta medica urgente",
+   "farmacie": [
+    {
+     "nome": "Pontini Ponte di Ferro G.Cattaneo"
+    }
+   ],
+   "note": "Turno notturno e festivo dal lunedì al lunedì. Dopo le 24:00: Farmacia Bartoli, via M. Arcamone 19/21, Foligno, aperta 24 ore.",
+   "fonte": "https://www.umbria.federfarma.it/getattachment/Home/Servizi-al-cittadino/Turni-farmacie/Turni-comprensorio-Gualdo-C-Giano-d-Umbria-2027.pdf.aspx",
+   "fineInclusiva": false
   },
   {
    "ambito": "spello",
