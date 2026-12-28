@@ -50,7 +50,7 @@ nomi inaffidabili; il flusso qui sotto rende l'estrazione verificabile.
 1. **Render e rotazione**: `pymupdf` a 300 dpi, rotazione di 90° per riportare la
    tabella in orientamento di lettura.
 2. **Canale A — OCR integrale**: OCR dell'intera pagina ruotata; 12 blocchi mensili
-   con colonne giorno/giorno-settimana/DIURNO/NOTTURNO.
+   con colonne giorno/giorno-settimana/DIURNO e, quando presente, NOTTURNO.
 3. **Canale B — OCR per blocco**: OCR dei singoli blocchi mensili ritagliati
    (attenzione: l'ultimo mese di ogni fascia, giugno e dicembre, occupa un
    "settimo slot" più a destra della pagina, oltre la griglia dei primi cinque).
@@ -104,13 +104,22 @@ python3 scripts/verifica_ocr.py scripts/dati_ocr/citta-di-castello-nord.csv \
     --vocabolario "TIFERNATI SRL N.1" ROSATI "EREDI CRISTINI SNC" "EREDI POLVERINI" \
     --solo-diurno --rotazione-settimanale \
     --rotazione "TIFERNATI SRL N.1" ROSATI "EREDI CRISTINI SNC" "EREDI POLVERINI"
+
+# esempio: controlli comuni del CSV di Città di Castello zona sud (solo diurno)
+python3 scripts/verifica_ocr.py scripts/dati_ocr/citta-di-castello-sud.csv \
+    --vocabolario BONDI CIMA PASCUCCI "TIFERNATI SRL N.3" --solo-diurno
 ```
 
-Le **rotture della rotazione** segnalate dal validatore non sono errori: il PDF
-interrompe la rotazione in coincidenza dei festivi (la farmacia del festivo copre
-giorno e notte, o un turno viene saltato). Vanno pubblicate solo se confermate da
-almeno due canali; quelle di Gubbio, Umbertide e Città di Castello
-(urbane e zona nord) 2026–2027 sono elencate in `data/report.md`.
+Per Città di Castello zona sud il parser applica anche `--rotazione-settimanale`
+nei tre segmenti con ordine ciclico effettivamente stampato (01/01–31/05/2026,
+01/06–31/12/2026 e anno 2027): un unico ciclo su tutti i 730 giorni sarebbe non
+fedele al PDF. Segmenti, ordini e deviazioni sono documentati in `data/report.md`.
+
+Le **rotture della rotazione** segnalate dal validatore non sono errori: segnalano
+deviazioni stampate nel PDF e non devono essere corrette automaticamente. Vanno
+pubblicate solo se confermate da almeno due canali; quelle di Gubbio, Umbertide e
+Città di Castello (urbane, zona nord e zona sud) 2026–2027 sono elencate in
+`data/report.md`.
 
 ### Stato degli ambiti `solo_pdf` (verifica 2026–2027)
 
@@ -121,7 +130,7 @@ almeno due canali; quelle di Gubbio, Umbertide e Città di Castello
 | Fascia Appenninica | 2 | vettorizzato ruotato, fam. ALL. A 11/70 | **estratto** (2026+2027), 730 diurni + 730 notturni; vocabolario 4 farmacie (RENZI, DI SIGILLO, CLEMENTI, DEL SAGITTARIO), rotazione settimanale non ciclica, 7 vigilia di festività con diurno≠notturno |
 | Città di Castello urbane | 2 | vettorizzato ruotato, fam. ALL. A 5/70 | **estratto** (2026+2027), 224 diurni + 730 notturni; vocabolario 6 farmacie, diurno nei weekend e festivi, rotazione giornaliera con 28 deviazioni confermate |
 | Città di Castello zona nord | 2 | vettorizzato ruotato, fam. ALL. A 4/70 | **estratto** (2026+2027), 730 diurni e nessun notturno (colonna assente nel PDF); vocabolario 4 farmacie, rotazione settimanale con 16 deviazioni confermate |
-| Città di Castello zona sud | 2 | vettorizzato ruotato, stessa famiglia grafica | da verificare blocco per blocco |
+| Città di Castello zona sud | 2 | vettorizzato ruotato, fam. ALL. A 6/70 | **estratto** (2026+2027), 730 diurni e nessun notturno (colonna assente nel PDF); vocabolario 4 farmacie, tre segmenti di rotazione settimanale con 10 deviazioni confermate |
 | Fornole · Nera Montoro | 2 | 2026: scan raster puro; 2027: raster con header testuale | flusso OCR classico su immagine, non vettorizzato |
 
 Per aggiungere un ambito: seguire il flusso sopra, committare il CSV in

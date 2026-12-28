@@ -120,13 +120,24 @@ try {
   check('Città di Castello zona nord 30/03/2027: diurno Rosati',
     corpoCittaDiCastelloNord.includes('Rosati'))
 
-  // Città di Castello (zona sud): ancora solo PDF, la UI rimanda al documento ufficiale
+  // Città di Castello zona sud: solo diurno, deviazioni stampate mantenute
   await page.selectOption('#ambito', 'citta-di-castello-sud')
+  await page.fill('#data', '2027-12-25')
+  await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
   const corpoCittaDiCastelloSud = await page.locator('main').innerText()
-  check('Città di Castello zona sud: avviso dati solo PDF',
-    corpoCittaDiCastelloSud.includes('Nessun turno in dati strutturati'))
-  check('Città di Castello zona sud: link Apri PDF presente',
+  check('Città di Castello zona sud 25/12/2027: diurno Cima',
+    corpoCittaDiCastelloSud.includes('Cima'))
+  check('Città di Castello zona sud: dati strutturati presenti',
+    !corpoCittaDiCastelloSud.includes('Nessun turno in dati strutturati'))
+
+  // Fornole · Nera Montoro: ancora solo PDF, la UI rimanda al documento ufficiale
+  await page.selectOption('#ambito', 'fornole-nera-montoro')
+  await page.waitForTimeout(300)
+  const corpoFornole = await page.locator('main').innerText()
+  check('Fornole · Nera Montoro: avviso dati solo PDF',
+    corpoFornole.includes('Nessun turno in dati strutturati'))
+  check('Fornole · Nera Montoro: link Apri PDF presente',
     await page.locator('a', { hasText: 'Apri PDF' }).count() > 0)
 
   // Ricerca per comune
