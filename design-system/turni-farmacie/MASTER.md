@@ -124,8 +124,10 @@ niente gradienti, glassmorphism o ombre decorative.
   visibile dei turni. Il trattino `—` indica assenza di dati strutturati. Il giorno selezionato
   usa anche `aria-pressed`, non soltanto lo sfondo.
 - **Icone**: solo SVG con `aria-hidden="true"` quando decorative; niente emoji come icone.
-- **Manifest**: `public/manifest.webmanifest`, URL relativi, `theme_color: #144233`,
+- **Manifest**: `public/manifest.webmanifest`, URL relativi al manifest, `theme_color: #144233`,
   `background_color: #f7f8f6`, icone PNG locali opache 192×192 e 512×512, `any maskable`.
+  Il collegamento dalla pagina usa il percorso assoluto (`/manifest.webmanifest`), perché dal
+  pre-rendering le pagine vivono a profondità diverse (`/turni/<zona>/`, issue #55).
 
 ## Anti-pattern
 

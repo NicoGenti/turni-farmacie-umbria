@@ -4,8 +4,7 @@ import Results from './components/Results.jsx'
 import Calendar from './components/Calendar.jsx'
 import AmbitoDetails from './components/AmbitoDetails.jsx'
 import RetryAlert from './components/RetryAlert.jsx'
-import Footer from './components/Footer.jsx'
-import Header from './components/Header.jsx'
+import Pagina from './components/Pagina.jsx'
 import ElencoZone from './components/ElencoZone.jsx'
 import { turniPerGiorno, oggiISO } from './turni.js'
 import { ambitoIniziale, statoDaUrl, titoloPagina, urlPerStato } from './percorsi.js'
@@ -22,18 +21,6 @@ function Caricamento() {
         <div className="h-32 rounded-lg bg-surface-muted" />
       </div>
     </div>
-  )
-}
-
-function ErroreCaricamento() {
-  return (
-    <main className="mx-auto max-w-3xl px-gutter py-section">
-      <RetryAlert
-        messaggio="Controlla la connessione e ricarica la pagina."
-        etichettaPulsante="Ricarica"
-        onRetry={() => window.location.reload()}
-      />
-    </main>
   )
 }
 
@@ -125,85 +112,71 @@ export default function App({ datiIniziali = null }) {
     [dataset, ambitoId, dataISO],
   )
   const titolo = rotta && indice ? titoloPagina(rotta, indice) : undefined
-  const intestazione = (
-    <Header titolo={titolo} sottotitolo={rotta?.tipo === 'ambito' ? SOTTOTITOLO_AMBITO : undefined} />
-  )
+  const sottotitolo = rotta?.tipo === 'ambito' ? SOTTOTITOLO_AMBITO : undefined
 
   if (errore) {
     return (
-      <div className="min-h-screen">
-        {intestazione}
-        <ErroreCaricamento />
-        <Footer />
-      </div>
+      <Pagina titolo={titolo}>
+        <RetryAlert
+          messaggio="Controlla la connessione e ricarica la pagina."
+          etichettaPulsante="Ricarica"
+          onRetry={() => window.location.reload()}
+        />
+      </Pagina>
     )
   }
 
   if (!indice || !ambito || !dataISO) {
     return (
-      <div className="min-h-screen">
-        {intestazione}
-        <main className="mx-auto max-w-3xl px-gutter py-section">
-          <Caricamento />
-        </main>
-        <Footer />
-      </div>
+      <Pagina titolo={titolo} dataset={indice}>
+        <Caricamento />
+      </Pagina>
     )
   }
 
   return (
-    <div className="min-h-screen">
-      <a href="#risultati-titolo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-gutter focus:top-gutter focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:font-semibold focus:text-action-strong focus:shadow-lg">
-        Vai ai risultati
-      </a>
-      {intestazione}
+    <Pagina titolo={titolo} sottotitolo={sottotitolo} dataset={indice} saltoAlContenuto>
+      <SearchPanel
+        dataset={indice}
+        ambitoId={ambitoId}
+        setAmbitoId={selezionaAmbito}
+        dataISO={dataISO}
+      />
 
-      <main className="mx-auto max-w-3xl px-gutter py-section">
-        <SearchPanel
-          dataset={indice}
-          ambitoId={ambitoId}
-          setAmbitoId={selezionaAmbito}
-          dataISO={dataISO}
-        />
-
-        {dataset ? (
-          <>
-            <Results dataset={dataset} ambito={ambito} dataISO={dataISO} turni={turni} />
-            <Calendar
-              dataset={dataset}
-              ambitoId={ambitoId}
-              dataISO={dataISO}
-              setDataISO={setDataISO}
-            />
-          </>
-        ) : erroreZona ? (
-          retryEsaurito ? (
-            <RetryAlert
-              messaggio="Ricarica la pagina per ottenere la versione più recente."
-              etichettaPulsante="Ricarica"
-              onRetry={() => window.location.reload()}
-              className="mt-6"
-            />
-          ) : (
-            <RetryAlert
-              messaggio="Controlla la connessione e riprova."
-              etichettaPulsante="Riprova"
-              onRetry={() => setTentativo((t) => t + 1)}
-              className="mt-6"
-            />
-          )
+      {dataset ? (
+        <>
+          <Results dataset={dataset} ambito={ambito} dataISO={dataISO} turni={turni} />
+          <Calendar
+            dataset={dataset}
+            ambitoId={ambitoId}
+            dataISO={dataISO}
+            setDataISO={setDataISO}
+          />
+        </>
+      ) : erroreZona ? (
+        retryEsaurito ? (
+          <RetryAlert
+            messaggio="Ricarica la pagina per ottenere la versione più recente."
+            etichettaPulsante="Ricarica"
+            onRetry={() => window.location.reload()}
+            className="mt-6"
+          />
         ) : (
-          <div className="mt-6">
-            <Caricamento />
-          </div>
-        )}
+          <RetryAlert
+            messaggio="Controlla la connessione e riprova."
+            etichettaPulsante="Riprova"
+            onRetry={() => setTentativo((t) => t + 1)}
+            className="mt-6"
+          />
+        )
+      ) : (
+        <div className="mt-6">
+          <Caricamento />
+        </div>
+      )}
 
-        <AmbitoDetails ambito={ambito} />
-        <ElencoZone indice={indice} />
-      </main>
-
-      <Footer dataset={indice} />
-    </div>
+      <AmbitoDetails ambito={ambito} />
+      <ElencoZone indice={indice} />
+    </Pagina>
   )
 }

@@ -1,15 +1,15 @@
 import { PROVINCE, ambitiProvincia, percorsoAmbito, percorsoProvincia } from '../percorsi.js'
 import { etichettaBreve } from '../turni.js'
 
-export default function ElencoZone({ indice, provincia = null, titoloId = 'zone-titolo' }) {
+export default function ElencoZone({ indice, provincia = null }) {
   const gruppi = PROVINCE
     .filter((p) => !provincia || p.sigla === provincia)
     .map((p) => ({ ...p, ambiti: ambitiProvincia(indice, p.sigla) }))
     .filter((g) => g.ambiti.length > 0)
 
   return (
-    <section aria-labelledby={titoloId} className="mt-6 rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line">
-      <h2 id={titoloId} className="text-lg font-semibold">
+    <section aria-labelledby="zone-titolo" className="mt-6 rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line">
+      <h2 id="zone-titolo" className="text-lg font-semibold">
         {provincia ? 'Zone e comuni della provincia' : 'Tutte le zone dell’Umbria'}
       </h2>
       <p className="mt-1 text-sm text-content-muted">
