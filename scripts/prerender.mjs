@@ -1,0 +1,114 @@
+// Pre-rendering delle pagine statiche (issue #55): dopo la build client e SSR
+// genera un HTML per ogni URL canonica, con contenuto, canonical e i dati
+// iniziali usati dall'idratazione del browser.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import {
+  INFORMATIVE, PROVINCE,
+  percorsoAmbito, percorsoInformativa, percorsoProvincia,
+} from '../src/percorsi.js'
+
+const RADICE = fileURLToPath(new URL('..', import.meta.url))
+const DIST = join(RADICE, 'dist')
+const BUNDLE_SSR = join(RADICE, 'dist-ssr', 'entry-server.js')
+
+function oggiARoma() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date())
+}
+
+function dataDiBuild() {
+  const forzata = process.env.PRERENDER_DATA
+  if (!forzata) return oggiARoma()
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(forzata)) {
+    throw new Error(`PRERENDER_DATA non valida: ${forzata}`)
+  }
+  return forzata
+}
+
+function leggiJson(percorso) {
+  return JSON.parse(readFileSync(join(RADICE, percorso), 'utf8'))
+}
+
+function escapeHtml(testo) {
+  return testo
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function componiPagina(modello, { html, titolo, canonico, dati }) {
+  const json = JSON.stringify(dati).replace(/</g, '\\u003c')
+  return modello
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(titolo)}</title>`)
+    .replace('</head>', `${canonico ? `<link rel="canonical" href="${canonico}">\n    ` : ''}</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+    .replace('</body>', `<script id="dati-iniziali" type="application/json">${json}</script>\n  </body>`)
+}
+
+const indice = leggiJson('data/indice.json')
+const dataISO = dataDiBuild()
+const modello = readFileSync(join(DIST, 'index.html'), 'utf8')
+const { renderRoute, SITE_URL, BASE_PATH } = await import(pathToFileURL(BUNDLE_SSR).href)
+
+if (BASE_PATH !== '/') {
+  throw new Error(`BASE_PATH deve essere "/" per le URL pulite pre-renderizzate: ricevuto ${BASE_PATH}`)
+}
+
+const chunkPerAmbito = new Map()
+function turniDi(ambitoId) {
+  if (!chunkPerAmbito.has(ambitoId)) {
+    const ambito = indice.ambiti.find((a) => a.id === ambitoId)
+    chunkPerAmbito.set(ambitoId, ambito.chunk.flatMap((nome) => leggiJson(`data/ambiti/${nome}.json`)))
+  }
+  return chunkPerAmbito.get(ambitoId)
+}
+
+const rotte = [
+  { rotta: { tipo: 'home' }, percorso: '/', ambitoId: indice.ambiti[0].id },
+  ...PROVINCE.map((provincia) => ({
+    rotta: { tipo: 'provincia', provincia: provincia.sigla },
+    percorso: percorsoProvincia(provincia.sigla),
+  })),
+  ...indice.ambiti.map((ambito) => ({
+    rotta: { tipo: 'ambito', ambitoId: ambito.id },
+    percorso: percorsoAmbito(ambito.id),
+    ambitoId: ambito.id,
+  })),
+  ...INFORMATIVE.map((informativa) => ({
+    rotta: { tipo: 'informativa', slug: informativa.slug },
+    percorso: percorsoInformativa(informativa.slug),
+  })),
+]
+
+let scritti = 0
+let byteTotali = 0
+for (const { rotta, percorso, ambitoId } of rotte) {
+  const dati = { rotta, indice }
+  if (ambitoId) {
+    dati.ambitoId = ambitoId
+    dati.dataISO = dataISO
+    dati.chunk = turniDi(ambitoId)
+  }
+  const { html, titolo } = renderRoute(dati)
+  const contenuto = componiPagina(modello, { html, titolo, canonico: `${SITE_URL}${percorso}`, dati })
+  const file = join(DIST, percorso, 'index.html')
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, contenuto)
+  scritti += 1
+  byteTotali += Buffer.byteLength(contenuto)
+}
+
+const datiNonTrovata = { rotta: { tipo: 'non_trovata' }, indice }
+const nonTrovata = renderRoute(datiNonTrovata)
+writeFileSync(
+  join(DIST, '404.html'),
+  componiPagina(modello, {
+    html: nonTrovata.html, titolo: nonTrovata.titolo, canonico: null, dati: datiNonTrovata,
+  }).replace('</head>', '  <meta name="robots" content="noindex">\n  </head>'),
+)
+
+console.log(`Pre-rendering: ${scritti} pagine + 404.html (${Math.round(byteTotali / 1024)} KB) con dati al ${dataISO}`)

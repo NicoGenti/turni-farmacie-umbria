@@ -93,8 +93,8 @@ attiva il workflow Pages esistente.
   `src/storage.js` esegue solo `removeItem('ultimaZona')`, senza leggerla, dentro `try/catch`.
 - **Footer:** `src/components/Footer.jsx` è presente negli stati normale, caricamento ed
   errore. La fonte Federfarma e `dataset.meta.generatoIl` sono condizionati alla
-  disponibilità del dataset (stato `indice` in `App.jsx`); i link relativi Privacy
-  policy e Cookie policy restano sempre visibili.
+  disponibilità del dataset (stato `indice` in `App.jsx`); i link a Privacy policy e
+  Cookie policy restano sempre visibili (assoluti dalla radice da issue #55).
 - **Inventario empirico (build in `vite preview`):** nessun cookie o storage persistente prima
   dell'interazione e dopo ricerca/cambio zona; nessuna richiesta a terze parti. Google Maps e
   PDF Federfarma sono link attivati dall'utente con `rel="noreferrer"`, non embed. GitHub Pages può registrarne
@@ -109,3 +109,55 @@ attiva il workflow Pages esistente.
   vanno aggiunti insieme ai contenuti approvati.
 - **Verifica residua:** dopo la pubblicazione delle informative, navigazione anonima sul deploy
   pubblicato per cookie tecnici GitHub Pages, deep link, mobile/desktop, focus e overflow a 320 px.
+
+## Issue #55 — Piano SEO/GEO, PR 1: dominio, routing e pre-rendering
+
+### Decisioni registrate
+
+- **URL canoniche.** `/` home, `/turni/perugia/` e `/turni/terni/` province, `/turni/<zona>/`
+  per ognuna delle 36 zone, `/guida/`, `/fonti-e-metodo/`, `/guida-dati/` informative.
+  Lo slug della zona è il suo `id`; **eccezione necessaria**: l'ambito del comune di Terni
+  (`id: terni`) usa `/turni/terni-citta/`, perché `/turni/terni/` è la pagina della provincia.
+  La mappa è in `src/percorsi.js` e i test verificano che gli slug siano univoci.
+- **Data nell'URL solo se serve.** `?data=AAAA-MM-GG` compare soltanto per una data diversa da
+  oggi: l'URL canonica di una zona senza query è quella che la sitemap potrà elencare (PR 2).
+- **Vecchi link.** `?zona=…&data=…` resta supportato: all'avvio viene convertito nell'URL
+  pulita con `history.replaceState`, quindi i link già condivisi non si rompono. Non esiste
+  una pagina di redirect intermedia, così non si introducono catene.
+- **Pre-rendering + idratazione.** `scripts/prerender.mjs` esegue `renderToString` via
+  `src/entry-server.jsx` per ogni rotta e scrive `dist/<percorso>/index.html` con markup,
+  `<title>`, `<link rel="canonical">` e uno `<script id="dati-iniziali" type="application/json">`
+  contenente indice e turni della zona. Il client idrata quel markup (`hydrateRoot`) e usa i
+  dati iniziali al posto del primo chunk; i chunk restano serviti per il cambio zona.
+  Conseguenza misurata: `dist/` passa da ~5 MB a ~12 MB perché i turni della zona vivono sia
+  nell'HTML sia negli asset JSON; il payload della prima visita non cresce, perché il chunk
+  iniziale non viene più richiesto.
+- **`SITE_URL` e `BASE_PATH`.** `src/config.js` espone l'origine canonica
+  `https://www.turnifarmacieumbria.it` (override `VITE_SITE_URL`) e il base path `BASE_PATH`
+  (default `/`, override `VITE_BASE_PATH`). Vite usa `BASE_PATH`; il pre-rendering si interrompe
+  se non è `/`, perché le URL pulite e gli asset assoluti richiedono la radice del dominio.
+  Questo cambia il vincolo della issue #42/#51: gli asset non sono più relativi (`./`), quindi
+  il sito non funziona più sotto `nicogenti.github.io/turni-farmacie-umbria/` con sottopath.
+- **Idratazione deterministica.** `SearchPanel` inizializza il pannello aperto sul server e lo
+  chiude su mobile con `useLayoutEffect` dopo l'idratazione: lo stato iniziale non dipende da
+  `matchMedia`, quindi server e client producono lo stesso markup. La data «oggi» è quella del
+  build (Europe/Rome in `scripts/prerender.mjs`); al montaggio il client la riallinea a quella
+  locale senza mismatch, perché il primo render usa i dati iniziali.
+
+### Verifica di dominio (punto 1 della issue), stato al 2026-12-29
+
+Verifiche eseguite dal sandbox con `curl` e `openssl`:
+
+| Controllo | Esito |
+|---|---|
+| DNS `www.turnifarmacieumbria.it` e apex | entrambi su `185.199.108-111.153` (GitHub Pages) |
+| `http://www.turnifarmacieumbria.it/` | 200 |
+| `https://www.turnifarmacieumbria.it/` | handshake con certificato `CN=*.github.io`: il certificato del dominio non è emesso |
+| Redirect apex → `www` | **assente**: l'apex risolve direttamente su GitHub Pages |
+| Redirect `nicogenti.github.io/turni-farmacie-umbria/` | 301 verso `http://www.turnifarmacieumbria.it/` (un solo salto, ma in HTTP) |
+| `https_enforced` su Pages | `false` |
+
+Conclusione: i punti 2–5 del presupposto della issue non sono ancora soddisfatti nella
+configurazione pubblicata (HTTPS del dominio e redirect apex → `www`). Sono azioni su DNS
+Squarespace e impostazioni Pages, non codice: restano da fare prima di considerare chiuso il
+punto 1. Il redirect dal vecchio indirizzo GitHub Pages esiste già.

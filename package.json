@@ -7,10 +7,11 @@
     "predev": "python3 scripts/dividi_dataset.py",
     "dev": "vite",
     "prebuild": "python3 scripts/dividi_dataset.py",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "pretest": "python3 scripts/dividi_dataset.py",
-    "test": "node --test tests/logica.mjs tests/sicurezza.mjs",
+    "test": "node --test tests/logica.mjs tests/sicurezza.mjs tests/percorsi.mjs",
+    "test:prerender": "node tests/prerender.mjs",
     "test:py": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "test:smoke": "node tests/smoke.mjs"
   },

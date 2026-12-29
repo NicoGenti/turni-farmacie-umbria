@@ -23,10 +23,11 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 - **Web app manifest** con icone locali e theme color per l'aggiunta alla schermata Home
 - **Fonti ufficiali sempre accessibili**: ogni zona mostra i PDF Federfarma di riferimento
 - Ambiti non digitalizzati contrassegnati **`solo_pdf`**: l'app lo dichiara e rimanda al PDF, senza inventare dati
-- **Link condivisibili**: zona e data sono nell'URL (`?zona=…&data=…`) e un'apertura diretta ripristina la vista
+- **URL pulite e condivisibili** (issue #55): ogni zona ha una pagina propria (`/turni/foligno/`), la data resta nell'URL come `?data=AAAA-MM-GG` e un'apertura diretta ripristina la vista; i vecchi link `?zona=…` vengono reindirizzati all'URL canonica
 - **Prima la risposta** (issue #31): su mobile il pannello di ricerca è compatto e collassabile (riepilogo «zona · data» con pulsante *Modifica*), così i risultati sono visibili senza scroll; su desktop resta esteso di default
 - **Condividi**: pulsante accanto ai risultati che usa `navigator.share` con fallback copia dell'URL negli appunti
 - **Nessuno storage persistente** (issue #51): zona e data restano nell'URL; all'avvio la chiave legacy `ultimaZona` viene rimossa senza leggerla. Nessun cookie analytics/marketing e nessun altro `localStorage` o `sessionStorage`
+- **Pagine pre-renderizzate**: home, due province, 36 zone e tre pagine informative sono generate come HTML statico con turni, orari, fonti e canonical già presenti senza JavaScript (issue #55)
 - Mobile-first, target touch ≥ 44 px, label e `aria-live` per screen reader
 
 ## Stack
@@ -35,6 +36,13 @@ React 18 + Vite 5 + Tailwind CSS 3. Il dataset canonico resta in `data/turni.jso
 sviluppo, test e build, `scripts/dividi_dataset.py` genera l'indice `data/indice.json` e un chunk
 per zona in `data/ambiti/` (file generati, non committati). All'avvio l'app scarica solo indice e
 zona selezionata, con skeleton di caricamento e nessuna richiesta esterna a runtime.
+
+La build (`npm run build`) esegue tre passi: build client in `dist/`, build SSR di
+`src/entry-server.jsx` in `dist-ssr/` e pre-rendering con `scripts/prerender.mjs`. Il pre-rendering
+scrive un `index.html` per ogni URL canonica con il markup già renderizzato, il `<title>`, il
+`<link rel="canonical">` e uno `<script id="dati-iniziali" type="application/json">` con i turni
+della zona: il browser idrata quel markup senza richiedere il chunk iniziale, e carica i chunk solo
+quando si cambia zona.
 Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessuna richiesta a servizi esterni a runtime.
 
 ## Privacy e servizi esterni
@@ -66,9 +74,10 @@ npm install
 npm run dev        # sviluppo
 npm run build      # build di produzione in dist/
 
-npm test           # test unitari/di regressione e di sicurezza (node:test, zero dipendenze)
-npm run test:py    # test di sicurezza della pipeline Python (unittest, solo stdlib)
-npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright install chromium)
+npm test             # test unitari, di routing e di sicurezza (node:test, zero dipendenze)
+npm run test:py      # test di sicurezza della pipeline Python (unittest, solo stdlib)
+npm run test:prerender # verifica dell'HTML pre-renderizzato (dopo npm run build)
+npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwright install chromium)
 ```
 
 ## Test
@@ -76,6 +85,8 @@ npm run test:smoke # smoke test Playwright sulla build (richiede npx playwright 
 | File | Cosa copre |
 |---|---|
 | `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), equivalenza dei chunk con il dataset canonico, integrità, formattazione date, copertura annuale |
+| `tests/percorsi.mjs` | Routing: URL canoniche di zone, province e informative, unicità degli slug e dei titoli, compatibilità dei vecchi link `?zona=`, round-trip stato ↔ URL, testi delle informative |
+| `tests/prerender.mjs` | HTML pre-renderizzato: pagine previste generate, canonical e title coerenti, dati iniziali validi, turni e fonti senza JavaScript, assenza di turni inventati per gli ambiti `solo_pdf`, link interni che risolvono a file pubblicati |
 | `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, solo rimozione della chiave legacy nello storage, fonti su host ufficiale, nessuna risorsa remota, scan di segreti e prompt injection |
 | `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, suddivisione per anno oltre soglia, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
@@ -118,11 +129,49 @@ invece di dati non affidabili. Dettagli in `data/report.md`.
 > **Disclaimer**: i dati sono estratti automaticamente dai PDF ufficiali. Prima della pubblicazione
 > verificarli contro le fonti. In caso di dubbio fa sempre fede il PDF Federfarma.
 
+## URL e pagine statiche (issue #55)
+
+| URL | Contenuto |
+|---|---|
+| `/` | Home: ricerca del comune, turni del giorno della zona predefinita, indice delle zone |
+| `/turni/perugia/`, `/turni/terni/` | Provincia: introduzione, comuni serviti ed elenco delle zone |
+| `/turni/<zona>/` | Zona: turni del giorno, calendario del mese, note, fonti PDF, elenco delle altre zone |
+| `/guida/`, `/fonti-e-metodo/`, `/guida-dati/` | Guida, fonti e metodo di estrazione, struttura dei dati |
+| `/?data=AAAA-MM-GG` | Stessa pagina con una data diversa da oggi (mai in sitemap) |
+| `/404.html` | Pagina per gli indirizzi non pubblicati, con `noindex` |
+
+Lo slug della zona è il suo `id` del dataset. Unica eccezione: l'ambito del comune di Terni usa
+`/turni/terni-citta/`, perché `/turni/terni/` è la pagina della provincia.
+
+`SITE_URL` (`src/config.js`, sovrascrivibile con `VITE_SITE_URL`) è l'origine canonica usata per i
+canonical; `BASE_PATH` (default `/`) è il base path di Vite e deve restare `/` per le URL pulite:
+il pre-rendering si interrompe se è diverso. I vecchi link `?zona=…` restano funzionanti: all'avvio
+vengono convertiti nell'URL canonica con `history.replaceState`. GitHub Pages non permette redirect
+server-side, quindi i vecchi indirizzi sotto `/turni-farmacie-umbria/` possono solo reindirizzare
+alla radice del dominio tramite la configurazione del dominio personalizzato.
+
+### Verifica di dominio (punto 1 della issue #55)
+
+Da ripetere dopo ogni modifica di DNS o delle impostazioni Pages:
+
+```bash
+curl -sSI https://www.turnifarmacieumbria.it/            # 200 e certificato del dominio
+curl -sSI https://turnifarmacieumbria.it/                # redirect 301 verso https://www.
+curl -sSI http://www.turnifarmacieumbria.it/             # redirect 301 verso https://
+curl -sSI https://nicogenti.github.io/turni-farmacie-umbria/   # redirect verso il dominio, un solo salto
+curl -sSI https://www.turnifarmacieumbria.it/turni/foligno/    # 200 della pagina pre-renderizzata
+```
+
+Le stesse verifiche valgono per `https_enforced` nelle impostazioni Pages e per il certificato:
+se `openssl s_client -connect www.turnifarmacieumbria.it:443 -servername www.turnifarmacieumbria.it`
+restituisce `CN=*.github.io`, il certificato del dominio non è ancora stato emesso.
+
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` esegue **a ogni push e pull request**: test JS (`npm test`), test Python
-(`npm run test:py`), build di produzione e smoke test Playwright (`npm run test:smoke`), inclusi
-i controlli privacy statici e browser. Permessi minimi (`contents: read`).
+(`npm run test:py`), build di produzione, verifica dell'HTML pre-renderizzato (`npm run test:prerender`)
+e smoke test Playwright (`npm run test:smoke`), inclusi i controlli privacy statici e browser.
+Permessi minimi (`contents: read`).
 
 ## Pubblicazione con GitHub Pages
 
@@ -131,10 +180,11 @@ i controlli privacy statici e browser. Permessi minimi (`contents: read`).
 test Playwright: un loro fallimento blocca il deploy. Per attivarlo serve un'impostazione una tantum:
 **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
 
-Al primo deploy il sito sarà pubblicato su `https://nicogenti.github.io/turni-farmacie-umbria/`.
-L'app è una SPA statica con asset relativi (`base: './'` in `vite.config.js`) e dataset diviso in
-indice e chunk per zona generati durante la build: funziona sotto il path del repository senza
-alcuna configurazione aggiuntiva.
+Il sito è pubblicato sull'origine canonica `https://www.turnifarmacieumbria.it/` (dominio
+personalizzato del repository). Gli asset sono serviti dalla radice (`base: '/'` in
+`vite.config.js`): le URL pulite come `/turni/foligno/` richiedono un sito pubblicato alla radice
+del dominio, non sotto un sottopath. L'artefatto contiene un `index.html` pre-renderizzato per ogni
+pagina, il `404.html` e i chunk delle zone usati quando si cambia zona senza ricaricare.
 
 > **Attenzione**: il merge su `main` pubblica il sito **in modo pubblico**. Prima di pubblicare
 > verificare i dati contro i PDF ufficiali (vedi disclaimer sopra).
@@ -143,12 +193,19 @@ alcuna configurazione aggiuntiva.
 
 ```
 data/            dataset JSON + report di estrazione
-scripts/         pipeline di estrazione (Python)
+scripts/         pipeline di estrazione (Python) e pre-rendering (prerender.mjs)
 src/
-  App.jsx        layout e stato
+  App.jsx        layout e stato della consultazione dei turni
+  main.jsx       entry client: idrata l'HTML pre-renderizzato o monta la SPA
+  entry-server.jsx  entry SSR usato da scripts/prerender.mjs
+  vista.jsx      scelta della vista in base alla rotta (app, provincia, informativa, 404)
+  percorsi.js    routing: URL canoniche, province, ambiti, informative, compatibilità ?zona=
+  config.js      SITE_URL e BASE_PATH
+  contenuti.js   testi delle pagine Guida, Fonti e metodo, Guida ai dati
   turni.js       query sui turni, formattazione, utility
   storage.js     rimozione della sola chiave legacy ultimaZona
-  components/    SearchPanel, Results, Calendar, AmbitoDetails, Footer
-tests/           test unitari, di sicurezza e smoke test
+  components/    SearchPanel, Results, Calendar, AmbitoDetails, Header, Footer, ElencoZone
+  pagine/        PaginaProvincia, PaginaTesto, PaginaNonTrovata
+tests/           test unitari, di routing, di pre-rendering, di sicurezza e smoke test
 .github/workflows/  CI (test a ogni push) e deploy GitHub Pages
 ```

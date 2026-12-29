@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   turniPerGiorno, raggruppaPerTipo, titleCase, mapsUrl, telUrl,
-  formattaData, toISO, oggiISO, TIPI, etichettaBreve, statoDaUrl, urlPerStato,
+  formattaData, toISO, oggiISO, TIPI, etichettaBreve,
 } from '../src/turni.js'
 import indice from '../data/indice.json' with { type: 'json' }
 
@@ -388,31 +388,4 @@ test('etichettaBreve: zone multi-comune compatte, nomi descrittivi intatti', () 
   for (const a of dataset.ambiti) {
     assert.ok(etichettaBreve(a).length <= a.nome.length, `etichetta piu lunga del nome: ${a.id}`)
   }
-})
-
-test('statoDaUrl: parametri validi, non validi e assenti', () => {
-  assert.deepEqual(statoDaUrl('?zona=narni&data=2026-05-09', dataset),
-    { ambitoId: 'narni', dataISO: '2026-05-09' })
-  assert.deepEqual(statoDaUrl('?zona=atlantide&data=2026-05-09', dataset),
-    { ambitoId: dataset.ambiti[0].id, dataISO: '2026-05-09' })
-  const dataInvalida = statoDaUrl('?zona=narni&data=2026-02-30', dataset)
-  assert.equal(dataInvalida.ambitoId, 'narni')
-  assert.match(dataInvalida.dataISO, /^\d{4}-\d{2}-\d{2}$/)
-  assert.equal(statoDaUrl('', dataset).ambitoId, dataset.ambiti[0].id)
-  const malevolo = statoDaUrl('?zona=<script>&data=" onmouseover="x', dataset)
-  assert.equal(malevolo.ambitoId, dataset.ambiti[0].id)
-  assert.match(malevolo.dataISO, /^\d{4}-\d{2}-\d{2}$/)
-})
-
-test('statoDaUrl: senza zona valida usa il default e ignora un eventuale terzo argomento legacy (issue #51)', () => {
-  assert.equal(statoDaUrl('', dataset, 'narni').ambitoId, dataset.ambiti[0].id)
-  assert.equal(statoDaUrl('?zona=atlantide', dataset, 'narni').ambitoId, dataset.ambiti[0].id)
-  assert.equal(statoDaUrl('?zona=foligno', dataset, 'narni').ambitoId, 'foligno')
-  assert.equal(statoDaUrl('', dataset).ambitoId, dataset.ambiti[0].id)
-})
-
-test('urlPerStato: round-trip con statoDaUrl', () => {
-  const stato = { ambitoId: 'narni', dataISO: '2026-05-09' }
-  assert.deepEqual(statoDaUrl(urlPerStato(stato.ambitoId, stato.dataISO), dataset), stato)
-  assert.equal(urlPerStato('narni', '2026-05-09'), '?zona=narni&data=2026-05-09')
 })

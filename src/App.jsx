@@ -5,24 +5,12 @@ import Calendar from './components/Calendar.jsx'
 import AmbitoDetails from './components/AmbitoDetails.jsx'
 import RetryAlert from './components/RetryAlert.jsx'
 import Footer from './components/Footer.jsx'
-import { turniPerGiorno, statoDaUrl, urlPerStato } from './turni.js'
+import Header from './components/Header.jsx'
+import ElencoZone from './components/ElencoZone.jsx'
+import { turniPerGiorno, oggiISO } from './turni.js'
+import { ambitoIniziale, statoDaUrl, titoloPagina, urlPerStato } from './percorsi.js'
 
-function Header() {
-  return (
-    <header className="bg-action-strong text-content-inverse">
-      <div className="mx-auto max-w-3xl px-gutter py-gutter sm:py-section">
-        <p className="text-sm font-semibold uppercase tracking-wide text-action-soft">
-          <span className="sm:hidden">Dati Federfarma Umbria</span>
-          <span className="hidden sm:inline">Servizio di pubblica utilità · Dati Federfarma Umbria</span>
-        </p>
-        <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Farmacie di turno in Umbria</h1>
-        <p className="mt-2 max-w-xl text-action-subtle">
-          Scopri subito quale farmacia è aperta nel tuo comune, oggi o in un altro giorno.
-        </p>
-      </div>
-    </header>
-  )
-}
+const SOTTOTITOLO_AMBITO = 'Turni diurni e notturni, orari e contatti delle farmacie aperte, con il calendario del mese.'
 
 function Caricamento() {
   return (
@@ -49,11 +37,18 @@ function ErroreCaricamento() {
   )
 }
 
-export default function App() {
-  const [indice, setIndice] = useState(null)
-  const [chunk, setChunk] = useState(null)
-  const [ambitoId, setAmbitoId] = useState(null)
-  const [dataISO, setDataISO] = useState(null)
+export default function App({ datiIniziali = null }) {
+  const [indice, setIndice] = useState(datiIniziali?.indice ?? null)
+  const [chunk, setChunk] = useState(() => {
+    const iniziale = datiIniziali?.chunk
+    if (!iniziale) return null
+    return Array.isArray(iniziale)
+      ? { ambitoId: datiIniziali.ambitoId, turni: iniziale }
+      : iniziale
+  })
+  const [rotta, setRotta] = useState(datiIniziali?.rotta ?? null)
+  const [ambitoId, setAmbitoId] = useState(datiIniziali?.ambitoId ?? null)
+  const [dataISO, setDataISO] = useState(datiIniziali?.dataISO ?? null)
   const [errore, setErrore] = useState(false)
   const [erroreZona, setErroreZona] = useState(false)
   const [tentativo, setTentativo] = useState(0)
@@ -64,21 +59,24 @@ export default function App() {
   ), [indice, chunk, ambitoId])
 
   useEffect(() => {
+    if (indice) return
     let attivo = true
-    import('../data/indice.json').then((mod) => {
-      if (!attivo) return
-      const stato = statoDaUrl(window.location.search, mod.default)
-      setIndice(mod.default)
-      setAmbitoId(stato.ambitoId)
-      setDataISO(stato.dataISO)
-    }).catch(() => {
-      if (attivo) setErrore(true)
-    })
+    import('../data/indice.json')
+      .then((mod) => { if (attivo) setIndice(mod.default) })
+      .catch(() => { if (attivo) setErrore(true) })
     return () => { attivo = false }
-  }, [])
+  }, [indice])
 
   useEffect(() => {
-    if (!indice || !ambitoId) return
+    if (!indice) return
+    const stato = statoDaUrl(window.location.pathname, window.location.search, indice)
+    setRotta(stato.rotta)
+    setAmbitoId(ambitoIniziale(stato.rotta, indice))
+    setDataISO(stato.dataISO ?? oggiISO())
+  }, [indice])
+
+  useEffect(() => {
+    if (!indice || !ambitoId || chunk?.ambitoId === ambitoId) return
     let attivo = true
     setErroreZona(false)
     setRetryEsaurito(false)
@@ -94,12 +92,16 @@ export default function App() {
         setErroreZona(true)
       })
     return () => { attivo = false }
-  }, [indice, ambitoId, tentativo])
+  }, [indice, ambitoId, tentativo, chunk])
 
   useEffect(() => {
-    if (!dataset || !ambitoId || !dataISO) return
-    window.history.replaceState(null, '', urlPerStato(ambitoId, dataISO))
-  }, [dataset, ambitoId, dataISO])
+    if (!indice || !rotta || !dataISO) return
+    if (rotta.tipo !== 'home' && rotta.tipo !== 'ambito') return
+    const percorso = urlPerStato(rotta, dataISO, oggiISO())
+    if (`${window.location.pathname}${window.location.search}` !== percorso) {
+      window.history.replaceState(null, '', percorso)
+    }
+  }, [indice, rotta, dataISO])
 
   useEffect(() => {
     if (!dataset || !ambitoId || !dataISO) return
@@ -114,6 +116,7 @@ export default function App() {
     setTentativo(0)
     setRetryEsaurito(false)
     setAmbitoId(id)
+    setRotta({ tipo: 'ambito', ambitoId: id })
   }
 
   const ambito = indice?.ambiti.find((a) => a.id === ambitoId)
@@ -121,11 +124,15 @@ export default function App() {
     () => (dataset && ambitoId && dataISO ? turniPerGiorno(dataset, ambitoId, dataISO) : []),
     [dataset, ambitoId, dataISO],
   )
+  const titolo = rotta && indice ? titoloPagina(rotta, indice) : undefined
+  const intestazione = (
+    <Header titolo={titolo} sottotitolo={rotta?.tipo === 'ambito' ? SOTTOTITOLO_AMBITO : undefined} />
+  )
 
   if (errore) {
     return (
       <div className="min-h-screen">
-        <Header />
+        {intestazione}
         <ErroreCaricamento />
         <Footer />
       </div>
@@ -135,7 +142,7 @@ export default function App() {
   if (!indice || !ambito || !dataISO) {
     return (
       <div className="min-h-screen">
-        <Header />
+        {intestazione}
         <main className="mx-auto max-w-3xl px-gutter py-section">
           <Caricamento />
         </main>
@@ -150,7 +157,7 @@ export default function App() {
         className="sr-only focus:not-sr-only focus:fixed focus:left-gutter focus:top-gutter focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:font-semibold focus:text-action-strong focus:shadow-lg">
         Vai ai risultati
       </a>
-      <Header />
+      {intestazione}
 
       <main className="mx-auto max-w-3xl px-gutter py-section">
         <SearchPanel
@@ -193,6 +200,7 @@ export default function App() {
         )}
 
         <AmbitoDetails ambito={ambito} />
+        <ElencoZone indice={indice} />
       </main>
 
       <Footer dataset={indice} />
