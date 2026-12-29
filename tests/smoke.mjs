@@ -260,6 +260,23 @@ try {
   await apriPannelloSeChiuso(page)
   await page.selectOption('#ambito', 'foligno')
   await page.waitForTimeout(200)
+  const metadataFoligno = await page.evaluate(() => ({
+    titolo: document.title,
+    descrizioni: [...document.querySelectorAll('meta[name="description"]')].map((tag) => tag.content),
+    canonical: [...document.querySelectorAll('link[rel="canonical"]')].map((tag) => tag.href),
+    ogTitolo: document.querySelector('meta[property="og:title"]')?.content,
+    ogDescrizione: document.querySelector('meta[property="og:description"]')?.content,
+    ogUrl: document.querySelector('meta[property="og:url"]')?.content,
+  }))
+  check('Metadata client: il cambio zona aggiorna title, description, canonical e Open Graph',
+    metadataFoligno.titolo === 'Farmacie di turno: Foligno'
+      && metadataFoligno.descrizioni.length === 1
+      && metadataFoligno.descrizioni[0].includes('Foligno')
+      && metadataFoligno.canonical.length === 1
+      && metadataFoligno.canonical[0] === 'https://www.turnifarmacieumbria.it/turni/foligno/'
+      && metadataFoligno.ogTitolo === metadataFoligno.titolo
+      && metadataFoligno.ogDescrizione === metadataFoligno.descrizioni[0]
+      && metadataFoligno.ogUrl === metadataFoligno.canonical[0])
   const scriptCambioZona = risposteLocali.filter((r) => r.request().resourceType() === 'script')
   check('Cambio zona: un solo chunk script caricato', scriptCambioZona.length === 1)
   const payloadCambioZona = await payloadByte(scriptCambioZona)
@@ -270,6 +287,12 @@ try {
   await page.fill('#data', '2026-12-27')
   await page.locator('#data').dispatchEvent('change')
   await page.waitForTimeout(300)
+  check('Metadata client: la data resta nell’URL ma non nel canonical né in og:url',
+    new URL(page.url()).search === '?data=2026-12-27'
+      && await page.evaluate(() => document.querySelector('link[rel="canonical"]')?.href
+        === 'https://www.turnifarmacieumbria.it/turni/foligno/'
+        && document.querySelector('meta[property="og:url"]')?.content
+        === 'https://www.turnifarmacieumbria.it/turni/foligno/'))
   check('Focus: il cambio data sposta il focus ai risultati',
     await page.evaluate(() => document.activeElement?.id === 'risultati-titolo'))
   await verificaStorageVuoto(context, 'dopo ricerca e cambio zona')

@@ -28,6 +28,7 @@ jobs:
       - run: npm run build
       - name: Verifica dell'HTML pre-renderizzato
         run: npm run test:prerender
+      - run: npm run test:seo
 
   smoke:
     name: Smoke test Playwright
@@ -43,5 +44,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:prerender
+      - run: npm run test:seo
       - name: Controlli privacy e smoke test Playwright
         run: npm run test:smoke

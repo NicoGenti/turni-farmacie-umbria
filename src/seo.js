@@ -1,0 +1,89 @@
+import { CONTENUTI } from './contenuti.js'
+import { SITE_URL } from './config.js'
+import { percorsoRotta, provinciaDaSigla, titoloPagina } from './percorsi.js'
+
+const NOME_SITO = 'Farmacie di turno in Umbria'
+const DESCRIZIONE_HOME = 'Trova subito la farmacia di turno aperta oggi nel tuo comune in Umbria. Dati ufficiali Federfarma Umbria.'
+
+function descrizionePagina(rotta, indice) {
+  if (rotta.tipo === 'ambito') {
+    const ambito = indice.ambiti.find((a) => a.id === rotta.ambitoId)
+    if (!ambito) throw new Error(`Ambito senza metadata: ${rotta.ambitoId}`)
+    if (ambito.stato === 'solo_pdf') {
+      return `Farmacie di turno a ${ambito.nome}: dati strutturati non disponibili, note e PDF ufficiale Federfarma Umbria.`
+    }
+    return `Turni delle farmacie a ${ambito.nome}: orari, calendario e fonti ufficiali Federfarma Umbria.`
+  }
+  if (rotta.tipo === 'provincia') {
+    const provincia = provinciaDaSigla(rotta.provincia)
+    if (!provincia) throw new Error(`Provincia senza metadata: ${rotta.provincia}`)
+    return `Farmacie di turno nella provincia di ${provincia.nome}: zone, comuni serviti, orari e PDF ufficiali Federfarma Umbria.`
+  }
+  if (rotta.tipo === 'informativa') {
+    const contenuto = CONTENUTI[rotta.slug]
+    if (!contenuto) throw new Error(`Informativa senza metadata: ${rotta.slug}`)
+    return contenuto.sommario
+  }
+  if (rotta.tipo === 'non_trovata') {
+    return 'La pagina richiesta non è disponibile: torna alla ricerca delle farmacie di turno in Umbria.'
+  }
+  return DESCRIZIONE_HOME
+}
+
+export function metadataPagina(rotta, indice) {
+  const titolo = titoloPagina(rotta, indice)
+  const descrizione = descrizionePagina(rotta, indice)
+  const canonico = rotta.tipo === 'non_trovata' ? null : `${SITE_URL}${percorsoRotta(rotta)}`
+  return {
+    titolo,
+    descrizione,
+    canonico,
+    openGraph: {
+      'og:title': titolo,
+      'og:description': descrizione,
+      'og:url': canonico,
+      'og:type': 'website',
+      'og:locale': 'it_IT',
+      'og:site_name': NOME_SITO,
+      'og:image': `${SITE_URL}/icon-512.png`,
+      'og:image:width': '512',
+      'og:image:height': '512',
+      'og:image:alt': titolo,
+    },
+  }
+}
+
+function impostaMeta(documento, attributo, nome, valore) {
+  const selettore = `meta[${attributo}="${nome}"]`
+  let tag = documento.head.querySelector(selettore)
+  if (valore === null) {
+    tag?.remove()
+    return
+  }
+  if (!tag) {
+    tag = documento.createElement('meta')
+    tag.setAttribute(attributo, nome)
+    documento.head.appendChild(tag)
+  }
+  tag.setAttribute('content', valore)
+}
+
+export function aggiornaMetadataNelDocumento(documento, rotta, indice) {
+  const metadata = metadataPagina(rotta, indice)
+  documento.title = metadata.titolo
+  impostaMeta(documento, 'name', 'description', metadata.descrizione)
+  let canonical = documento.head.querySelector('link[rel="canonical"]')
+  if (metadata.canonico === null) {
+    canonical?.remove()
+  } else {
+    if (!canonical) {
+      canonical = documento.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      documento.head.appendChild(canonical)
+    }
+    canonical.setAttribute('href', metadata.canonico)
+  }
+  for (const [proprieta, valore] of Object.entries(metadata.openGraph)) {
+    impostaMeta(documento, 'property', proprieta, valore)
+  }
+}

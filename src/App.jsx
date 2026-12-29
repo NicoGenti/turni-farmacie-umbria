@@ -8,6 +8,7 @@ import Pagina from './components/Pagina.jsx'
 import ElencoZone from './components/ElencoZone.jsx'
 import { turniPerGiorno, oggiISO } from './turni.js'
 import { ambitoIniziale, statoDaUrl, titoloPagina, urlPerStato } from './percorsi.js'
+import { aggiornaMetadataNelDocumento } from './seo.js'
 
 const SOTTOTITOLO_AMBITO = 'Turni diurni e notturni, orari e contatti delle farmacie aperte, con il calendario del mese.'
 
@@ -89,6 +90,11 @@ export default function App({ datiIniziali = null }) {
       window.history.replaceState(null, '', percorso)
     }
   }, [indice, rotta, dataISO])
+
+  useEffect(() => {
+    if (!indice || !rotta) return
+    aggiornaMetadataNelDocumento(document, rotta, indice)
+  }, [indice, rotta])
 
   useEffect(() => {
     if (!dataset || !ambitoId || !dataISO) return

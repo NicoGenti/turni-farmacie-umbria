@@ -34,6 +34,7 @@ jobs:
       - run: npm run test:py
       - run: npm run build
       - run: npm run test:prerender
+      - run: npm run test:seo
       - run: npx playwright install --with-deps chromium
       - name: Controlli privacy e smoke test prima della pubblicazione
         run: npm run test:smoke

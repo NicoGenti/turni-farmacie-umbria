@@ -161,3 +161,22 @@ Conclusione: i punti 2–5 del presupposto della issue non sono ancora soddisfat
 configurazione pubblicata (HTTPS del dominio e redirect apex → `www`). Sono azioni su DNS
 Squarespace e impostazioni Pages, non codice: restano da fare prima di considerare chiuso il
 punto 1. Il redirect dal vecchio indirizzo GitHub Pages esiste già.
+
+## Issue #55 — Piano SEO/GEO, PR 2: metadata e indicizzazione
+
+### Decisioni registrate
+
+- **Sorgente condivisa.** `src/seo.js` deriva title, description, canonical e Open Graph dalla
+  rotta e dall'indice. `src/entry-server.jsx` usa gli stessi dati nel pre-rendering; `App.jsx`
+  aggiorna il `<head>` quando il cambio zona avviene senza reload. La query `?data=` resta fuori
+  da canonical e `og:url`.
+- **Open Graph senza servizi esterni.** Ogni pagina dichiara title, description, URL, type,
+  locale `it_IT`, site name e l'immagine locale esistente `/icon-512.png` con dimensioni e alt.
+  Non sono state introdotte richieste a terze parti.
+- **Crawl e sitemap.** Il pre-rendering scrive `dist/robots.txt` e `dist/sitemap.xml`. La sitemap
+  contiene esattamente le 42 URL canoniche della PR 1; query, 404 e informative `noindex` sono
+  escluse. `<lastmod>` è omesso perché non esiste una data di modifica reale e affidabile per
+  ogni pagina: non viene riusata la data di build o quella di generazione del dataset.
+- **Verifiche.** `tests/seo.mjs` e `npm run test:seo` coprono metadata, canonical, Open Graph,
+  robots, sitemap, deep link e contenuto iniziale. CI e deploy Pages eseguono il comando dopo la
+  build; lo smoke test copre l'aggiornamento dei metadata durante cambio zona e cambio data.
