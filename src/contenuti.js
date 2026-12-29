@@ -113,6 +113,16 @@ export const CONTENUTI = {
         ],
       },
       {
+        titolo: 'Endpoint pubblico per agenti AI',
+        paragrafi: [
+          'È pubblicato un indice leggibile automaticamente all’indirizzo /dati/v1/indice.json. Contiene i metadati del dataset (data di generazione, fonte, disclaimer), la versione del contratto (v1) e l’elenco delle 36 zone con: identificatore, nome, comuni serviti, provincia, stato (strutturato o solo_pdf), numero di record, note e URL dei PDF ufficiali Federfarma.',
+          'L’indice non contiene i turni strutturati (date, orari, farmacie): quelli sono consultabili nelle pagine del sito, una per zona, e nei PDF ufficiali elencati in fonti.',
+        ],
+        collegamenti: [
+          { testo: 'Indice pubblico /dati/v1/indice.json', href: '/dati/v1/indice.json' },
+        ],
+      },
+      {
         titolo: 'Versioni del dataset',
         paragrafi: [
           'Il contratto dati è versionato: la versione corrente è v1. Il numero di versione fa parte dell’indirizzo di pubblicazione dei file (per esempio /dati/v1/indice.json) e dello schema formale.',
@@ -167,8 +177,8 @@ export const CONTENUTI = {
       {
         titolo: 'Pubblicazione dei dataset scaricabili',
         paragrafi: [
-          'La pubblicazione di file dataset scaricabili (endpoint /dati/v1/) è subordinata alla verifica delle condizioni di riutilizzo e attribuzione dei dati Federfarma Umbria, come previsto dal piano SEO/GEO.',
-          'Finché la verifica non è completata, i turni sono consultabili solo attraverso le pagine del sito e i file dataset non sono pubblicati. Lo schema formale e i test di conformità sono già disponibili nel repository.',
+          'È pubblicato l’indice /dati/v1/indice.json con i metadati delle zone e le fonti ufficiali. I turni strutturati integrali non sono pubblicati come file scaricabili: la pubblicazione di dataset derivati integrali è subordinata alla verifica delle condizioni di riutilizzo dei dati Federfarma Umbria.',
+          'I turni sono consultabili nelle pagine del sito (una per zona, con URL stabili) e nei PDF ufficiali Federfarma elencati nell’indice pubblico. Lo schema formale e i test di conformità sono disponibili nel repository.',
         ],
       },
     ],
