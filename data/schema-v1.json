@@ -191,6 +191,29 @@
         }
       }
     },
+    "indicePubblico": {
+      "type": "object",
+      "required": ["meta", "versione", "nota", "ambiti"],
+      "additionalProperties": false,
+      "properties": {
+        "meta": { "$ref": "#/$defs/meta" },
+        "versione": {
+          "type": "string",
+          "const": "v1",
+          "description": "Versione del contratto dati pubblicato."
+        },
+        "nota": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Spiegazione sulla disponibilità dei dati: i turni strutturati non sono pubblicati come file scaricabili."
+        },
+        "ambiti": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ambito" },
+          "description": "Le zone con i soli metadati (nessun campo chunk, nessun dato di turno)."
+        }
+      }
+    },
     "chunkTurni": {
       "type": "array",
       "items": { "$ref": "#/$defs/turno" },
@@ -200,6 +223,7 @@
   "oneOf": [
     { "$ref": "#/$defs/datasetCanonico" },
     { "$ref": "#/$defs/indice" },
+    { "$ref": "#/$defs/indicePubblico" },
     { "$ref": "#/$defs/chunkTurni" }
   ]
 }

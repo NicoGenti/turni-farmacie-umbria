@@ -247,44 +247,52 @@ Verifica eseguita il 2026-12-29 sul sito `https://www.umbria.federfarma.it`:
 
 **Conclusione:** il sito Federfarma Umbria non pubblica alcuna condizione esplicita di riutilizzo
 e attribuzione dei dati dei turni. In assenza di una licenza o termine di utilizzo dichiarati,
-il riutilizzo e la pubblicazione di dataset derivati non sono autorizzati in modo verificabile.
+il riutilizzo e la pubblicazione di dataset derivati integrali non sono autorizzati in modo
+verificabile.
 
-**Azione richiesta prima di sbloccare la pubblicazione:** contattare Federfarma Umbria
-(`info@federfarmaumbria.it`, tel. 075 5186577) per ottenere conferma scritta delle condizioni
-di riutilizzo e attribuzione, oppure verificare se esiste un accordo già in essere tra il
-titolare del progetto e Federfarma Umbria. Finché il prerequisito non è risolto, i file in
-`/dati/v1/` **non vengono generati né pubblicati**.
+**Decisione del titolare (2026-12-29): soluzione ibrida.** Il titolare del progetto ha valutato
+il rischio residuo e deciso di pubblicare soltanto l'indice con metadati (zone, fonti PDF,
+copertura) senza i turni strutturati integrali. I turni restano consultabili nelle pagine del
+sito e nei PDF ufficiali. La pubblicazione di dataset derivati integrali resta subordinata a
+autorizzazione esplicita di Federfarma Umbria (`info@federfarmaumbria.it`, tel. 075 5186577).
 
-### Decisioni registrate (parte non bloccata)
+### Decisioni registrate
 
 - **JSON Schema v1.** `data/schema-v1.json` (draft 2020-12) è il contratto dati formale:
   definizioni riutilizzabili per `meta`, `ambito`, `ambitoConChunk`, `farmacia`, `turno`,
-  `fontePDF`, `datasetCanonico`, `indice` e `chunkTurni`. Il campo `x-versione-dataset: "v1"`
-  identifica la versione del contratto. L'`$id` canonica è
+  `fontePDF`, `datasetCanonico`, `indice`, `indicePubblico` e `chunkTurni`. Il campo
+  `x-versione-dataset: "v1"` identifica la versione del contratto. L'`$id` canonica è
   `https://www.turnifarmacieumbria.it/dati/v1/schema.json`.
+- **Indice pubblico `/dati/v1/indice.json` (soluzione ibrida).** Generato a ogni build da
+  `scripts/prerender.mjs` in `dist/dati/v1/indice.json`. Contiene: `meta` (generatoIl, fonte,
+  descrizione, disclaimer), `versione: "v1"`, `nota` sulla disponibilità dei dati, e `ambiti`
+  con soli metadati (id, nome, comuni, provincia, stato, recordStrutturati, note, fonti).
+  **Non contiene** il campo `turni`, il campo `chunk` negli ambiti, né alcun dato di turno
+  (date, orari, farmacie). I file chunk in `dist/dati/v1/ambiti/` **non vengono generati**.
 - **Test automatici del contratto.** `tests/schema_dataset.mjs` (in `npm test` e come
   `npm run test:schema`) valida: esistenza e validità dello schema, conformità di meta/ambiti/
   turni del dataset canonico, struttura dell'indice con chunk dichiarati, validità JSON dei
   chunk, coerenza indice+chunk ↔ dataset canonico, esclusione dei riferimenti a file interni
   (storico import, `.import_state/`, `importId`), attribuzione Federfarma in ogni record e
   assenza di turni inventati per gli ambiti `solo_pdf`.
+- **Test indice pubblico.** `tests/dati-pubblici.mjs` (come `npm run test:dati`, dopo build)
+  verifica che `dist/dati/v1/indice.json` esista, sia JSON valido, dichiari la versione v1,
+  non contenga turni né riferimenti a chunk, abbia tutti i metadati delle 36 zone con fonti
+  Federfarma, e che non esistano file in `dist/dati/v1/ambiti/`.
 - **Sitemap: `/dati/` NON entra in `sitemap.xml`.** Le risorse dati JSON non sono pagine HTML
-  indicizzabili: la sitemap elenca solo URL canonici di pagine. Quando gli endpoint `/dati/v1/`
-  saranno pubblicati, resteranno fuori dalla sitemap e saranno scopribili tramite la
-  documentazione in `/guida-dati/`.
+  indicizzabili: la sitemap elenca solo URL canonici di pagine. L'indice pubblico è scopribile
+  tramite la documentazione in `/guida-dati/`.
 - **Consumo app: chunk attuali mantenuti.** L'app continua a consumare `data/indice.json` e
   `data/ambiti/` generati da `scripts/dividi_dataset.py` dalla sorgente canonica
-  `data/turni.json`. Quando gli endpoint pubblici `/dati/v1/` saranno disponibili, saranno
-  generati dalla **stessa pipeline** (estensione di `dividi_dataset.py` o script dedicato che
-  legge `data/turni.json`), senza duplicare sorgenti né copie manuali. Un'unica sorgente di
+  `data/turni.json`. L'indice pubblico è generato dalla **stessa sorgente** in
+  `scripts/prerender.mjs`, senza duplicare sorgenti né copie manuali. Un'unica sorgente di
   verità: `data/turni.json`.
 - **`data/report.md` non pubblicabile.** Il report di estrazione contiene dettagli operativi
   (righe non parsate, correzioni di refusi, diagnostica OCR) utili al maintainer ma non destinati
   al pubblico. Resta nel repository come documento di lavoro; non viene copiato in `dist/`.
 - **File interni esclusi.** `data/importi/storico.json`, `.import_state/` e qualsiasi file non
-  destinato alla pubblicazione sono esclusi dai dati pubblicabili. Il test `schema_dataset.mjs`
-  verifica che indice e chunk non contengano riferimenti a questi file.
-- **Documentazione `/guida-dati/` completata.** Aggiunte sezioni su: versioning (v1 e politica
-  di versioning), schema formale (riferimento a `data/schema-v1.json`), campi `id` UUID e
-  `annoRiferimento` (prima mancanti), stato della pubblicazione dei dataset. Nessun esempio
-  `curl` contro endpoint inesistenti: saranno aggiunti quando `/dati/v1/` sarà pubblicato.
+  destinato alla pubblicazione sono esclusi dai dati pubblicabili. I test `schema_dataset.mjs`
+  e `dati-pubblici.mjs` verificano che indice e chunk non contengano riferimenti a questi file.
+- **Documentazione `/guida-dati/` completata.** Sezioni su: endpoint pubblico per agenti AI
+  (con link a `/dati/v1/indice.json`), versioning (v1 e politica di versioning), schema formale,
+  campi `id` UUID e `annoRiferimento`, stato della pubblicazione (soluzione ibrida).

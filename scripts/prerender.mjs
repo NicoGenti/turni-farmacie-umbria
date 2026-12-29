@@ -164,4 +164,17 @@ const sitemap = [
 ].join('\n')
 writeFileSync(join(DIST, 'sitemap.xml'), `${sitemap}\n`)
 
+const indicePubblico = {
+  meta: indice.meta,
+  versione: 'v1',
+  nota: 'Questo indice descrive le zone e le fonti ufficiali del dataset. I turni strutturati non sono pubblicati come file scaricabili: sono consultabili nelle pagine del sito (es. /turni/foligno/) e nei PDF ufficiali Federfarma Umbria elencati in fonti.',
+  ambiti: indice.ambiti.map(({ chunk, ...ambito }) => ambito),
+}
+const dirDatiPubblici = join(DIST, 'dati', 'v1')
+mkdirSync(dirDatiPubblici, { recursive: true })
+writeFileSync(
+  join(dirDatiPubblici, 'indice.json'),
+  `${JSON.stringify(indicePubblico, null, 2)}\n`,
+)
+
 console.log(`Pre-rendering: ${scritti} pagine + 404.html (${Math.round(byteTotali / 1024)} KB) con dati al ${dataISO}`)

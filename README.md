@@ -77,10 +77,11 @@ npm install
 npm run dev        # sviluppo
 npm run build      # build di produzione in dist/
 
-npm test             # test unitari, di routing e di sicurezza (node:test, zero dipendenze)
+npm test             # test unitari, di routing, sicurezza e contratto dati (node:test, zero dipendenze)
 npm run test:py      # test di sicurezza della pipeline Python (unittest, solo stdlib)
 npm run test:prerender # verifica dell'HTML pre-renderizzato (dopo npm run build)
 npm run test:seo     # canonical, metadata, robots, sitemap e deep link (dopo npm run build)
+npm run test:dati    # verifica dell'indice pubblico /dati/v1/indice.json (dopo npm run build)
 npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwright install chromium)
 ```
 
@@ -93,6 +94,8 @@ npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwrigh
 | `tests/jsonld.mjs` | Builder JSON-LD: grafo per tipo di pagina, URL assolute, BreadcrumbList, ItemList di zone e farmacie, Pharmacy deduplicate, `OpeningHoursSpecification` solo per orari univoci, turni notturni, fine esclusiva/inclusiva, più farmacie, ambiti `solo_pdf`, assenza di Event/FAQ/Review/Organization |
 | `tests/prerender.mjs` | HTML pre-renderizzato: pagine previste generate, canonical e title coerenti, dati iniziali validi, turni e fonti senza JavaScript, assenza di turni inventati per gli ambiti `solo_pdf`, link interni che risolvono a file pubblicati, JSON-LD valido per pagina con WebPage coerente con la canonical e le stesse farmacie del contenuto visibile |
 | `tests/seo.mjs` | Description e Open Graph specifiche per tutte le pagine, `robots.txt`, sitemap con sole URL canoniche indicizzabili, deep link e contenuto nel HTML iniziale |
+| `tests/schema_dataset.mjs` | Contratto dati v1: validità dello schema JSON, conformità di meta/ambiti/turni, coerenza indice+chunk ↔ dataset canonico, esclusione file interni, attribuzione Federfarma, ambiti `solo_pdf` senza turni inventati |
+| `tests/dati-pubblici.mjs` | Indice pubblico `/dati/v1/indice.json`: esistenza, JSON valido, versione v1, soli metadati (nessun turno né chunk), 36 zone con fonti Federfarma, assenza file in `dati/v1/ambiti/` |
 | `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, solo rimozione della chiave legacy nello storage, fonti su host ufficiale, nessuna risorsa remota, scan di segreti e prompt injection |
 | `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, suddivisione per anno oltre soglia, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
@@ -104,6 +107,7 @@ npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwrigh
 | File | Contenuto |
 |---|---|
 | `data/turni.json` | Dataset canonico: 36 ambiti, ~11.400 turni strutturati (ognuno con `id` UUID persistente e `annoRiferimento`), fonti PDF, note |
+| `data/schema-v1.json` | JSON Schema (draft 2020-12) del contratto dati v1: definizioni per meta, ambito, turno, farmacia, fonte, indice, indice pubblico e chunk |
 | `data/indice.json`, `data/ambiti/` | Indice e chunk per zona generati da `scripts/dividi_dataset.py` (le zone oltre 400 KB sono suddivise per anno); gitignored e rigenerati prima di dev, test e build |
 | `data/report.md` | Report di estrazione: copertura per ambito, righe non parsate, validazioni, correzioni di refusi delle fonti |
 | `data/importi/storico.json` | Storico degli import amministrati: file, hash SHA-256, conteggi e diff prima/dopo per record |
@@ -185,6 +189,28 @@ curl -sSI https://www.turnifarmacieumbria.it/turni/foligno/    # 200 della pagin
 Le stesse verifiche valgono per `https_enforced` nelle impostazioni Pages e per il certificato:
 se `openssl s_client -connect www.turnifarmacieumbria.it:443 -servername www.turnifarmacieumbria.it`
 restituisce `CN=*.github.io`, il certificato del dominio non è ancora stato emesso.
+
+### Indice pubblico per agenti AI (issue #55, ramo 4)
+
+È pubblicato un indice leggibile automaticamente all'indirizzo `/dati/v1/indice.json`, generato
+a ogni build da `scripts/prerender.mjs` nella stessa sorgente canonica `data/turni.json`.
+Contiene i metadati del dataset (data di generazione, fonte, disclaimer), la versione del
+contratto (`v1`) e l'elenco delle 36 zone con identificatore, nome, comuni serviti, provincia,
+stato (`strutturato`/`solo_pdf`), numero di record, note e URL dei PDF ufficiali Federfarma.
+
+L'indice **non contiene** i turni strutturati (date, orari, farmacie) né riferimenti a file
+chunk: quelli sono consultabili nelle pagine del sito e nei PDF ufficiali. La pubblicazione di
+dataset derivati integrali è subordinata alla verifica delle condizioni di riutilizzo Federfarma
+(vedi `PROJECT_PROFILE.md`).
+
+Il contratto dati formale è in `data/schema-v1.json` (JSON Schema draft 2020-12). I test
+`tests/schema_dataset.mjs` (in `npm test`) e `tests/dati-pubblici.mjs` (`npm run test:dati`,
+dopo build) verificano conformità allo schema, coerenza con la sorgente canonica ed esclusione
+dei file interni.
+
+```bash
+curl -s https://www.turnifarmacieumbria.it/dati/v1/indice.json | python3 -m jsontool
+```
 
 ## CI (GitHub Actions)
 
