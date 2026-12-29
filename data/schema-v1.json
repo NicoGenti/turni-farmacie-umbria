@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.turnifarmacieumbria.it/dati/v1/schema.json",
+  "title": "Dataset turni farmacie Umbria — versione v1",
+  "description": "Contratto dati pubblico dei turni delle farmacie in Umbria estratti dai PDF ufficiali di Federfarma Umbria. La versione v1 documenta la struttura di dataset canonico, indice e chunk per ambito. Fonte e attribuzione: Federfarma Umbria.",
+  "x-versione-dataset": "v1",
+  "$defs": {
+    "dataISO": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Data in formato AAAA-MM-GG (ISO 8601)."
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Identificatore UUID persistente del record, univoco nell'ambito."
+    },
+    "ambitoId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Identificatore della zona (slug leggibile, solo lettere minuscole, cifre e trattini)."
+    },
+    "urlFederfarma": {
+      "type": "string",
+      "pattern": "^https://www\\.umbria\\.federfarma\\.it/",
+      "description": "URL del documento ufficiale sul sito Federfarma Umbria."
+    },
+    "meta": {
+      "type": "object",
+      "required": ["generatoIl", "fonte", "descrizione", "disclaimer"],
+      "additionalProperties": false,
+      "properties": {
+        "generatoIl": { "$ref": "#/$defs/dataISO", "description": "Data di generazione del dataset." },
+        "fonte": { "$ref": "#/$defs/urlFederfarma", "description": "Pagina ufficiale da cui sono estratti i dati." },
+        "descrizione": { "type": "string", "minLength": 1, "description": "Descrizione del contenuto del dataset." },
+        "disclaimer": { "type": "string", "minLength": 1, "description": "Avviso sul carattere automatico dell'estrazione e sul valore legale del PDF ufficiale." }
+      }
+    },
+    "fontePDF": {
+      "type": "object",
+      "required": ["etichetta", "url", "strutturato", "comune"],
+      "additionalProperties": false,
+      "properties": {
+        "etichetta": { "type": "string", "minLength": 1, "description": "Etichetta del periodo coperto dal PDF (es. «Dicembre 2026»)." },
+        "url": { "$ref": "#/$defs/urlFederfarma" },
+        "strutturato": { "type": "boolean", "description": "true se il PDF è stato letto come dati strutturati, false se solo consultato come documento." },
+        "comune": { "type": "string", "description": "Comune di riferimento indicato nel PDF." }
+      }
+    },
+    "ambito": {
+      "type": "object",
+      "required": ["id", "nome", "comuni", "provincia", "stato", "recordStrutturati", "note", "fonti"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/ambitoId" },
+        "nome": { "type": "string", "minLength": 1, "description": "Nome leggibile della zona (comuni separati da ·)." },
+        "comuni": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Elenco dei comuni serviti dalla zona. Può essere vuoto per aree geografiche che non corrispondono a un singolo comune (es. Media Valle del Tevere)."
+        },
+        "provincia": { "type": "string", "enum": ["PG", "TR"], "description": "Sigla della provincia (PG = Perugia, TR = Terni)." },
+        "stato": {
+          "type": "string",
+          "enum": ["strutturato", "solo_pdf"],
+          "description": "strutturato: turni digitalizzati disponibili; solo_pdf: nessun dato strutturato, consultare il PDF."
+        },
+        "recordStrutturati": { "type": "integer", "minimum": 0, "description": "Numero di record strutturati per la zona (0 per solo_pdf)." },
+        "note": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Annotazioni del documento ufficiale o limiti dichiarati."
+        },
+        "fonti": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/fontePDF" },
+          "minItems": 1,
+          "description": "PDF ufficiali da cui la zona è estratta."
+        }
+      }
+    },
+    "ambitoConChunk": {
+      "type": "object",
+      "required": ["id", "nome", "comuni", "provincia", "stato", "recordStrutturati", "note", "fonti", "chunk"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/ambitoId" },
+        "nome": { "type": "string", "minLength": 1 },
+        "comuni": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "provincia": { "type": "string", "enum": ["PG", "TR"] },
+        "stato": { "type": "string", "enum": ["strutturato", "solo_pdf"] },
+        "recordStrutturati": { "type": "integer", "minimum": 0 },
+        "note": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "fonti": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/fontePDF" },
+          "minItems": 1
+        },
+        "chunk": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ambitoId" },
+          "minItems": 1,
+          "description": "Nomi dei file chunk (senza estensione .json) che contengono i turni della zona. Le zone oltre 400 KB sono suddivise per annoRiferimento."
+        }
+      }
+    },
+    "farmacia": {
+      "type": "object",
+      "required": ["nome"],
+      "additionalProperties": false,
+      "properties": {
+        "nome": { "type": "string", "minLength": 1, "description": "Nome della farmacia come stampato nel PDF." },
+        "indirizzo": { "type": "string", "description": "Indirizzo, quando presente nel PDF." },
+        "telefono": { "type": "string", "description": "Telefono, quando presente nel PDF." },
+        "ruolo": {
+          "type": ["string", "null"],
+          "enum": ["turno", "appoggio", null],
+          "description": "turno: farmacia in turno; appoggio: farmacia di supporto; null/assente: ruolo non distinto nel PDF."
+        }
+      }
+    },
+    "turno": {
+      "type": "object",
+      "required": ["id", "ambito", "annoRiferimento", "inizio", "fine", "fineInclusiva", "tipo", "orario", "farmacie", "note", "fonte"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "ambito": { "$ref": "#/$defs/ambitoId", "description": "Zona a cui appartiene il turno." },
+        "annoRiferimento": {
+          "type": "integer",
+          "minimum": 2020,
+          "maximum": 2100,
+          "description": "Anno del file di importazione. Metadato di importazione, non fa parte dell'identità del record."
+        },
+        "inizio": { "$ref": "#/$defs/dataISO", "description": "Primo giorno coperto dal turno (incluso)." },
+        "fine": { "$ref": "#/$defs/dataISO", "description": "Giorno di fine. Escluso se fineInclusiva è false, incluso se true." },
+        "fineInclusiva": {
+          "type": "boolean",
+          "description": "true: anche il giorno di fine è coperto; false: il giorno di fine è il primo giorno NON coperto."
+        },
+        "tipo": {
+          "type": "string",
+          "enum": ["festivo", "diurno", "settimanale", "diurno_continuato", "diurno_notturno", "reperibilita", "notturno", "supporto"],
+          "description": "Tipologia di servizio come indicata nel PDF."
+        },
+        "orario": { "type": "string", "description": "Orario come stampato nel PDF, senza riformattazioni. Può essere testo libero." },
+        "farmacie": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/farmacia" },
+          "minItems": 1,
+          "description": "Farmacie coinvolte nel turno."
+        },
+        "note": { "type": "string", "description": "Annotazioni del documento ufficiale (può essere vuota)." },
+        "fonte": { "$ref": "#/$defs/urlFederfarma", "description": "URL del PDF da cui il record è stato estratto." }
+      }
+    },
+    "datasetCanonico": {
+      "type": "object",
+      "required": ["meta", "ambiti", "turni"],
+      "additionalProperties": false,
+      "properties": {
+        "meta": { "$ref": "#/$defs/meta" },
+        "ambiti": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ambito" },
+          "description": "Le 36 zone in cui è organizzata l'Umbria per i turni."
+        },
+        "turni": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/turno" },
+          "description": "Tutti i record strutturati di tutte le zone."
+        }
+      }
+    },
+    "indice": {
+      "type": "object",
+      "required": ["meta", "ambiti"],
+      "additionalProperties": false,
+      "properties": {
+        "meta": { "$ref": "#/$defs/meta" },
+        "ambiti": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ambitoConChunk" },
+          "description": "Le zone con l'elenco dei file chunk che contengono i relativi turni."
+        }
+      }
+    },
+    "chunkTurni": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/turno" },
+      "description": "File chunk: array di turni di una singola zona (o di un singolo annoRiferimento per le zone suddivise)."
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/datasetCanonico" },
+    { "$ref": "#/$defs/indice" },
+    { "$ref": "#/$defs/chunkTurni" }
+  ]
+}
