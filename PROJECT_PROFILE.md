@@ -180,3 +180,52 @@ punto 1. Il redirect dal vecchio indirizzo GitHub Pages esiste già.
 - **Verifiche.** `tests/seo.mjs` e `npm run test:seo` coprono metadata, canonical, Open Graph,
   robots, sitemap, deep link e contenuto iniziale. CI e deploy Pages eseguono il comando dopo la
   build; lo smoke test copre l'aggiornamento dei metadata durante cambio zona e cambio data.
+
+## Issue #55 — Piano SEO/GEO, PR 3: contenuti locali e JSON-LD
+
+### Audit dei requisiti già soddisfatti (non riscritti)
+
+- Template distinti per home, province e ambiti (`App.jsx`, `PaginaProvincia.jsx`,
+  `PaginaTesto.jsx`), senza doorway page per comune: le zone raggruppano i comuni.
+- Calendario, contatti telefonici, note, fonti PDF con rimando al documento ufficiale, disclaimer
+  e data di aggiornamento del dataset nel footer di ogni pagina.
+- Pagina `/fonti-e-metodo/` con estrazione, validazione automatica e canale di segnalazione.
+- Nessun turno inventato per gli ambiti `solo_pdf` (già coperto dai test di ramo 1).
+- Nessuna informazione sul titolare pubblicata (ramo 2 di issue #51 ancora bloccato).
+
+### Decisioni registrate
+
+- **Contenuti locali completati.** Ogni pagina di zona mostra ora anche: elenco dei comuni serviti
+  (`AmbitoDetails`), copertura temporale dei dati strutturati calcolata dai record
+  (`coperturaTurni` in `src/turni.js`: dal primo `inizio` all'ultimo giorno coperto, con `fine`
+  esclusiva gestita da `ultimoGiornoCoperto`), e una sezione «Turni del giorno successivo»
+  (`GiornoSuccessivo.jsx`) accanto ai turni del giorno selezionato. Per gli ambiti `solo_pdf` la
+  copertura è dichiarata come non disponibile e il giorno successivo rimanda al PDF, senza date o
+  orari inventati.
+- **Un solo builder JSON-LD.** `src/jsonld.js` esporta `jsonLdPerRotta(dati)`, usato sia da
+  `src/entry-server.jsx` (che lo restituisce insieme al markup) sia da `scripts/prerender.mjs`
+  (che lo inietta nel `<head>` con escape di `<` come per `dati-iniziali`) sia da `App.jsx`
+  (tramite `aggiornaJsonLdNelDocumento` in `src/seo.js`). Title, description e canonical sono
+  riusati da `metadataPagina` in `src/seo.js`: nessuna sorgente duplicata.
+- **Grafo per pagina.** `WebSite` solo in home (`@id` stabile `.../#website`, referenziato da
+  ogni `WebPage.isPartOf`); `WebPage` con URL canonica ovunque tranne la 404 (nessun JSON-LD);
+  `BreadcrumbList` per province, zone e informative (riflette i link interni già presenti);
+  `ItemList` delle zone in home e province e delle farmacie del giorno in home e zone, collegata
+  come `mainEntity` della `WebPage`; nodi `Pharmacy` deduplicati per nome con `@id` stabili
+  derivati dalla canonica della pagina.
+- **OpeningHoursSpecification solo se univoca.** Emessa solo quando il turno copre esattamente il
+  giorno mostrato (`inizio` = data e ultimo giorno coperto = data) e l'orario è nel formato strict
+  HH:MM-HH:MM con apertura precedente alla chiusura. Evidenza sui dati: 744 record festivi
+  single-day idonei, 64 turni a cavallo di mezzanotte e tutti gli orari in testo libero
+  («09:00-09:00 (continuato)», «09:00-13:00 e 16:00-20:00», rotazioni «da sabato a sabato»)
+  esclusi. Nessun `Event`, FAQ, `Review`/`AggregateRating` o `Organization`: il titolare non è
+  verificato e non si inseguono rich result.
+- **Nessun JSON-LD relativo alla zona precedente client-side.** L'effetto in `App.jsx` dipende da rotta, ambito, data e
+  dataset: al cambio zona il grafo viene riscritto subito senza le farmacie della zona precedente
+  (il chunk non è ancora carico) e completato quando arriva il chunk; al cambio data le farmacie
+  del grafo seguono il contenuto visibile. Verificato dallo smoke test.
+- **Test.** `tests/jsonld.mjs` (in `npm test`) copre il builder con dati reali (Foligno,
+  Acquasparta, Fornole) e fixture derivate dal contratto dati documentato in `/guida-dati/`;
+  `tests/prerender.mjs` verifica il JSON-LD statico di tutte le 42 pagine e la coerenza
+  farmacie-JSON-LD ↔ farmacie visibili; `tests/smoke.mjs` copre l'aggiornamento client.
+  `tests/logica.mjs` copre `aggiungiGiorni`, `ultimoGiornoCoperto` e `coperturaTurni`.

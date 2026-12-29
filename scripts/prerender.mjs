@@ -57,15 +57,19 @@ function verificaModello(modello) {
   }
 }
 
-function componiPagina(modello, { html, metadata, dati }) {
+function componiPagina(modello, { html, metadata, jsonLd, dati }) {
   const { titolo, descrizione, canonico, openGraph } = metadata
   const json = JSON.stringify(dati).replace(/</g, '\\u003c')
   const tagOpenGraph = Object.entries(openGraph)
     .filter(([, valore]) => valore !== null)
     .map(([proprieta, valore]) => `<meta property="${proprieta}" content="${escapeHtml(valore)}">`)
+  const jsonLdTag = jsonLd
+    ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`
+    : null
   const tagHead = [
     canonico ? `<link rel="canonical" href="${canonico}">` : null,
     ...tagOpenGraph,
+    jsonLdTag,
   ].filter(Boolean).join('\n    ')
   const description = `<meta name="description" content="${escapeHtml(descrizione)}" />`
   const pagina = modello
@@ -78,6 +82,7 @@ function componiPagina(modello, { html, metadata, dati }) {
     || pagina.includes(`<meta property="${proprieta}" content="${escapeHtml(valore)}">`))
   if (!pagina.includes(html) || !pagina.includes('id="dati-iniziali"')
     || !pagina.includes(description) || !openGraphPresente
+    || (jsonLdTag && !pagina.includes(jsonLdTag))
     || (canonico && !pagina.includes(`href="${canonico}"`))) {
     throw new Error(`Iniezione incompleta per ${canonico ?? '404.html'}: struttura del template inattesa`)
   }
@@ -130,8 +135,8 @@ for (const { rotta, percorso, ambitoId } of rotte) {
     dati.dataISO = dataISO
     dati.chunk = turniDi(ambitoId)
   }
-  const { html, ...metadata } = renderRoute(dati)
-  const contenuto = componiPagina(modello, { html, metadata, dati })
+  const { html, jsonLd, ...metadata } = renderRoute(dati)
+  const contenuto = componiPagina(modello, { html, metadata, jsonLd, dati })
   const file = join(DIST, percorso, 'index.html')
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, contenuto)
@@ -140,11 +145,11 @@ for (const { rotta, percorso, ambitoId } of rotte) {
 }
 
 const datiNonTrovata = { rotta: { tipo: 'non_trovata' }, indice }
-const { html: htmlNonTrovata, ...metadataNonTrovata } = renderRoute(datiNonTrovata)
+const { html: htmlNonTrovata, jsonLd: jsonLdNonTrovata, ...metadataNonTrovata } = renderRoute(datiNonTrovata)
 writeFileSync(
   join(DIST, '404.html'),
   componiPagina(modello, {
-    html: htmlNonTrovata, metadata: metadataNonTrovata, dati: datiNonTrovata,
+    html: htmlNonTrovata, metadata: metadataNonTrovata, jsonLd: jsonLdNonTrovata, dati: datiNonTrovata,
   }).replace('</head>', '  <meta name="robots" content="noindex">\n  </head>'),
 )
 writeFileSync(

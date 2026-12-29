@@ -87,3 +87,17 @@ export function aggiornaMetadataNelDocumento(documento, rotta, indice) {
     impostaMeta(documento, 'property', proprieta, valore)
   }
 }
+
+export function aggiornaJsonLdNelDocumento(documento, jsonLd) {
+  let script = documento.head.querySelector('script[type="application/ld+json"]')
+  if (!jsonLd) {
+    script?.remove()
+    return
+  }
+  if (!script) {
+    script = documento.createElement('script')
+    script.setAttribute('type', 'application/ld+json')
+    documento.head.appendChild(script)
+  }
+  script.textContent = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+}

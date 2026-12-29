@@ -277,6 +277,16 @@ try {
       && metadataFoligno.ogTitolo === metadataFoligno.titolo
       && metadataFoligno.ogDescrizione === metadataFoligno.descrizioni[0]
       && metadataFoligno.ogUrl === metadataFoligno.canonical[0])
+  const jsonLdFoligno = await page.evaluate(() => {
+    const script = document.querySelector('script[type="application/ld+json"]')
+    return script ? JSON.parse(script.textContent) : null
+  })
+  check('JSON-LD client: il cambio zona aggiorna il grafo senza resti della zona precedente',
+    Boolean(jsonLdFoligno)
+      && jsonLdFoligno['@graph'].some((n) => n['@type'] === 'WebPage'
+        && n.url === 'https://www.turnifarmacieumbria.it/turni/foligno/')
+      && !JSON.stringify(jsonLdFoligno).includes('/turni/gubbio/')
+      && await page.evaluate(() => document.querySelectorAll('script[type="application/ld+json"]').length === 1))
   const scriptCambioZona = risposteLocali.filter((r) => r.request().resourceType() === 'script')
   check('Cambio zona: un solo chunk script caricato', scriptCambioZona.length === 1)
   const payloadCambioZona = await payloadByte(scriptCambioZona)
@@ -301,6 +311,17 @@ try {
   const corpo = await page.locator('main').innerText()
   check('Foligno 27/12: compare La Paciana', corpo.includes('La Paciana'))
   check('Foligno 27/12: compare Bartoli (notturno)', corpo.includes('Bartoli'))
+  const farmacieJsonLd = await page.evaluate(() => {
+    const script = document.querySelector('script[type="application/ld+json"]')
+    if (!script) return []
+    return JSON.parse(script.textContent)['@graph']
+      .filter((n) => n['@type'] === 'Pharmacy').map((n) => n.name)
+  })
+  check('JSON-LD client: il cambio data aggiorna le farmacie del grafo come nel contenuto visibile',
+    farmacieJsonLd.some((n) => n.includes('Paciana')) && farmacieJsonLd.some((n) => n.includes('Bartoli')))
+  check('Contenuti locali: comuni serviti, copertura e giorno successivo visibili',
+    corpo.includes('Comuni serviti') && corpo.includes('Copertura temporale')
+      && corpo.includes('Turni del giorno successivo'))
   check('Sezione calendario presente', corpo.includes('Calendario dei turni'))
   const giornoConDueTurni = page.locator('button[aria-label="27: 2 turni"]')
   check('Calendario: aria-label esistente mantenuta', await giornoConDueTurni.count() === 1)

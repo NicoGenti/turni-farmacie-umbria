@@ -29,6 +29,8 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 - **Nessuno storage persistente** (issue #51): zona e data restano nell'URL; all'avvio la chiave legacy `ultimaZona` viene rimossa senza leggerla. Nessun cookie analytics/marketing e nessun altro `localStorage` o `sessionStorage`
 - **Pagine pre-renderizzate**: home, due province, 36 zone e tre pagine informative sono generate come HTML statico con turni, orari, fonti e metadata già presenti senza JavaScript (issue #55)
 - **SEO tecnico**: title, description, canonical e Open Graph specifici per pagina, aggiornati anche durante il cambio zona; `robots.txt` e una sitemap con le sole 42 URL canoniche sono generati a ogni build
+- **Contenuti locali** (issue #55): ogni zona mostra i comuni serviti, i turni del giorno e del giorno successivo, il calendario, la copertura temporale dei dati strutturati, note e fonti; gli ambiti `solo_pdf` dichiarano l'assenza di dati invece di inventarli
+- **Dati strutturati JSON-LD** (issue #55): ogni pagina statica include un grafo schema.org (`WebSite`, `WebPage`, `BreadcrumbList`, `ItemList`, `Pharmacy`) coerente con il contenuto visibile e le URL canoniche, aggiornato anche durante la navigazione client senza resti della zona precedente; `OpeningHoursSpecification` solo per orari univoci (singolo giorno coperto, formato HH:MM-HH:MM nello stesso giorno)
 - Mobile-first, target touch ≥ 44 px, label e `aria-live` per screen reader
 
 ## Stack
@@ -88,13 +90,14 @@ npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwrigh
 |---|---|
 | `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), equivalenza dei chunk con il dataset canonico, integrità, formattazione date, copertura annuale |
 | `tests/percorsi.mjs` | Routing: URL canoniche di zone, province e informative, unicità degli slug e dei titoli, compatibilità dei vecchi link `?zona=`, round-trip stato ↔ URL, testi delle informative |
-| `tests/prerender.mjs` | HTML pre-renderizzato: pagine previste generate, canonical e title coerenti, dati iniziali validi, turni e fonti senza JavaScript, assenza di turni inventati per gli ambiti `solo_pdf`, link interni che risolvono a file pubblicati |
+| `tests/jsonld.mjs` | Builder JSON-LD: grafo per tipo di pagina, URL assolute, BreadcrumbList, ItemList di zone e farmacie, Pharmacy deduplicate, `OpeningHoursSpecification` solo per orari univoci, turni notturni, fine esclusiva/inclusiva, più farmacie, ambiti `solo_pdf`, assenza di Event/FAQ/Review/Organization |
+| `tests/prerender.mjs` | HTML pre-renderizzato: pagine previste generate, canonical e title coerenti, dati iniziali validi, turni e fonti senza JavaScript, assenza di turni inventati per gli ambiti `solo_pdf`, link interni che risolvono a file pubblicati, JSON-LD valido per pagina con WebPage coerente con la canonical e le stesse farmacie del contenuto visibile |
 | `tests/seo.mjs` | Description e Open Graph specifiche per tutte le pagine, `robots.txt`, sitemap con sole URL canoniche indicizzabili, deep link e contenuto nel HTML iniziale |
 | `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, solo rimozione della chiave legacy nello storage, fonti su host ufficiale, nessuna risorsa remota, scan di segreti e prompt injection |
 | `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, suddivisione per anno oltre soglia, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
 | `tests/test_importa_turni.py` | Tool di import amministrato (issue #25): formati canonici JSON/CSV, migrazione ID, preview del diff, conferma atomica, concorrenza, idempotenza, ripristino, round-trip |
-| `tests/smoke.mjs` | Rendering mobile/desktop, ricerca, chunk di zona, payload < 500 KB, `solo_pdf`, calendario, assenza di cookie/storage e richieste esterne, rimozione legacy, deep link, footer in ogni stato, zero errori JS |
+| `tests/smoke.mjs` | Rendering mobile/desktop, ricerca, chunk di zona, payload < 500 KB, `solo_pdf`, calendario, assenza di cookie/storage e richieste esterne, rimozione legacy, deep link, footer in ogni stato, metadata e JSON-LD aggiornati durante cambio zona e cambio data, zero errori JS |
 
 ## Dati
 
@@ -138,7 +141,7 @@ invece di dati non affidabili. Dettagli in `data/report.md`.
 |---|---|
 | `/` | Home: ricerca del comune, turni del giorno della zona predefinita, indice delle zone |
 | `/turni/perugia/`, `/turni/terni/` | Provincia: introduzione, comuni serviti ed elenco delle zone |
-| `/turni/<zona>/` | Zona: turni del giorno, calendario del mese, note, fonti PDF, elenco delle altre zone |
+| `/turni/<zona>/` | Zona: turni del giorno e del giorno successivo, comuni serviti, calendario del mese, copertura temporale, note, fonti PDF, elenco delle altre zone |
 | `/guida/`, `/fonti-e-metodo/`, `/guida-dati/` | Guida, fonti e metodo di estrazione, struttura dei dati |
 | `/?data=AAAA-MM-GG` | Stessa pagina con una data diversa da oggi (mai in sitemap) |
 | `/404.html` | Pagina per gli indirizzi non pubblicati, con `noindex` |
@@ -149,6 +152,16 @@ Lo slug della zona è il suo `id` del dataset. Unica eccezione: l'ambito del com
 `robots.txt` consente la scansione e dichiara `sitemap.xml`; la sitemap contiene le 42 pagine sopra
 elencate, senza query `?data=`, 404 o informative `noindex`. Non viene emesso `<lastmod>`: il
 repository non espone una data di modifica affidabile distinta per ogni contenuto.
+
+Ogni pagina (tranne la 404) include nel `<head>` un blocco JSON-LD con un grafo schema.org generato
+da `src/jsonld.js`: `WebSite` (solo home), `WebPage` con URL canonica, `BreadcrumbList` per province,
+zone e informative, `ItemList` delle zone (home e province) e delle farmacie del giorno mostrato, e
+nodi `Pharmacy` con nome, telefono e indirizzo quando presenti. `OpeningHoursSpecification` è emessa
+solo quando data e orario sono univoci (turno di un solo giorno con orario HH:MM-HH:MM nella stessa
+giornata); turni notturni a cavallo di mezzanotte, rotazioni multi-giorno e orari in testo libero non
+la ricevono. Non vengono mai emessi `Event`, FAQ, recensioni o `Organization` (il titolare non è
+verificato, issue #51). Durante il cambio zona o data senza reload il blocco viene riscritto con gli
+stessi dati del contenuto visibile, senza resti della zona precedente.
 
 `SITE_URL` (`src/config.js`, sovrascrivibile con `VITE_SITE_URL`) è l'origine canonica usata per i
 canonical; `BASE_PATH` (default `/`) è il base path di Vite e deve restare `/` per le URL pulite:
@@ -209,11 +222,12 @@ src/
   vista.jsx      scelta della vista in base alla rotta (app, provincia, informativa, 404)
   percorsi.js    routing: URL canoniche, province, ambiti, informative, compatibilità ?zona=
   seo.js         metadata condivisi tra pre-rendering e navigazione client
+  jsonld.js      builder JSON-LD condiviso tra pre-rendering e navigazione client
   config.js      SITE_URL e BASE_PATH
   contenuti.js   testi delle pagine Guida, Fonti e metodo, Guida ai dati
   turni.js       query sui turni, formattazione, utility
   storage.js     rimozione della sola chiave legacy ultimaZona
-  components/    SearchPanel, Results, Calendar, AmbitoDetails, Header, Footer, ElencoZone
+  components/    SearchPanel, Results, Calendar, GiornoSuccessivo, AmbitoDetails, Header, Footer, ElencoZone
   pagine/        PaginaProvincia, PaginaTesto, PaginaNonTrovata
 tests/           test unitari, di routing, di pre-rendering, di sicurezza e smoke test
 .github/workflows/  CI (test a ogni push) e deploy GitHub Pages
