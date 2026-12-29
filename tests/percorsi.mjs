@@ -21,12 +21,32 @@ test('percorsi: ogni ambito ha uno slug univoco e una rotta che lo rilegge', () 
 })
 
 test('percorsi: le pagine provincia non vengono oscurate dagli ambiti omonimi', () => {
+  for (const provincia of PROVINCE) {
+    assert.match(percorsoProvincia(provincia.sigla), /^\/turni\/[a-z]+\/$/)
+  }
   assert.equal(percorsoProvincia('PG'), '/turni/perugia/')
   assert.equal(percorsoProvincia('TR'), '/turni/terni/')
   assert.deepEqual(rottaDaPercorso('/turni/terni/', indice), { tipo: 'provincia', provincia: 'TR' })
   assert.equal(slugAmbito('terni'), 'terni-citta')
   assert.deepEqual(rottaDaPercorso('/turni/terni-citta/', indice), { tipo: 'ambito', ambitoId: 'terni' })
   assert.equal(percorsoRotta({ tipo: 'ambito', ambitoId: 'terni' }), '/turni/terni-citta/')
+})
+
+test('percorsi: una sigla non valida non degrada in link alla home', () => {
+  assert.equal(percorsoProvincia('XX'), null)
+  assert.equal(percorsoProvincia(''), null)
+  assert.equal(percorsoProvincia('perugia'), null)
+  assert.throws(() => percorsoRotta({ tipo: 'provincia', provincia: 'XX' }), /Provincia senza percorso/)
+  assert.equal(percorsoRotta({ tipo: 'provincia', provincia: 'PG' }), '/turni/perugia/')
+})
+
+test('percorsi: lo slug dedicato si rilegge nell’id originale', () => {
+  assert.equal(slugAmbito('terni'), 'terni-citta')
+  assert.equal(slugAmbito('foligno'), 'foligno')
+  for (const ambito of indice.ambiti) {
+    assert.deepEqual(rottaDaPercorso(`/turni/${slugAmbito(ambito.id)}/`, indice),
+      { tipo: 'ambito', ambitoId: ambito.id })
+  }
 })
 
 test('percorsi: home, informative e URL non pubblicate', () => {
