@@ -64,23 +64,6 @@ export function titleCase(nome) {
   }).join('')
 }
 
-export function statoDaUrl(search, dataset) {
-  const params = new URLSearchParams(search)
-  const zona = params.get('zona')
-  const data = params.get('data')
-  const valida = (id) => dataset.ambiti.some((a) => a.id === id)
-  const ambitoId = valida(zona) ? zona : dataset.ambiti[0].id
-  const dataISO = data && formattaData(data) ? data : oggiISO()
-  return { ambitoId, dataISO }
-}
-
-export function urlPerStato(ambitoId, dataISO) {
-  const params = new URLSearchParams()
-  params.set('zona', ambitoId)
-  params.set('data', dataISO)
-  return `?${params.toString()}`
-}
-
 export function etichettaBreve(ambito) {
   const { nome, comuni } = ambito
   if (comuni.length > 1 && (nome === comuni.join(' · ') || nome.startsWith(`${comuni[0]} · `))) {

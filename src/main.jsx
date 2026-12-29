@@ -1,13 +1,27 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { StrictMode } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { vistaPerRotta } from './vista.jsx'
 import { rimuoviUltimaZona } from './storage.js'
 import './index.css'
 
 rimuoviUltimaZona()
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+function datiPrerenderizzati() {
+  const nodo = document.getElementById('dati-iniziali')
+  if (!nodo) return null
+  try {
+    return JSON.parse(nodo.textContent)
+  } catch {
+    return null
+  }
+}
+
+const contenitore = document.getElementById('root')
+const dati = datiPrerenderizzati()
+
+if (dati) {
+  hydrateRoot(contenitore, <StrictMode>{vistaPerRotta(dati)}</StrictMode>)
+} else {
+  createRoot(contenitore).render(<StrictMode><App /></StrictMode>)
+}

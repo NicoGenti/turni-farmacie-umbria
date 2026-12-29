@@ -42,15 +42,23 @@ async function apriPannelloSeChiuso(page) {
   }
 }
 
+async function apriSenzaDatiIniziali(page, percorso) {
+  await page.route(`**${percorso}`, async (route) => {
+    const risposta = await route.fetch()
+    const html = (await risposta.text()).replace(/<script id="dati-iniziali"[\s\S]*?<\/script>/, '')
+    await route.fulfill({ response: risposta, body: html })
+  })
+}
+
 async function verificaFooter(page, stato, conFonte) {
   const footer = page.locator('footer')
   check(`Footer ${stato}: presente`, await footer.count() === 1)
   const privacy = footer.getByRole('link', { name: 'Privacy policy', exact: true })
   const cookie = footer.getByRole('link', { name: 'Cookie policy', exact: true })
-  check(`Footer ${stato}: Privacy policy con path relativo`,
-    await privacy.count() === 1 && await privacy.getAttribute('href') === './privacy.html')
-  check(`Footer ${stato}: Cookie policy con path relativo`,
-    await cookie.count() === 1 && await cookie.getAttribute('href') === './cookie-policy.html')
+  check(`Footer ${stato}: Privacy policy con URL assoluta dalla radice`,
+    await privacy.count() === 1 && await privacy.getAttribute('href') === '/privacy.html')
+  check(`Footer ${stato}: Cookie policy con URL assoluta dalla radice`,
+    await cookie.count() === 1 && await cookie.getAttribute('href') === '/cookie-policy.html')
   check(`Footer ${stato}: fonte Federfarma ${conFonte ? 'presente' : 'assente'}`,
     await footer.getByRole('link', { name: 'Federfarma Umbria', exact: true }).count() === (conFonte ? 1 : 0))
 }
@@ -161,7 +169,8 @@ try {
   await verificaFooter(page, 'normale', true)
   const manifestHref = await page.evaluate(() =>
     document.querySelector('link[rel="manifest"]')?.getAttribute('href') ?? null)
-  check('Manifest: collegato dalla pagina con URL relativo', manifestHref?.startsWith('./') ?? false)
+  check('Manifest: collegato dalla pagina con URL dalla radice',
+    manifestHref === '/manifest.webmanifest')
   if (manifestHref) {
     const manifestUrl = new URL(manifestHref, page.url()).href
     const manifestResponse = await page.request.get(manifestUrl)
@@ -199,8 +208,9 @@ try {
   check(`Payload iniziale < 500 KB (${payloadIniziale} byte)`, payloadIniziale < MAX_PAYLOAD)
   check('Dataset monolitico non richiesto', !risposteLocali.some((r) =>
     /\/assets\/turni-.*\.js$/.test(new URL(r.url()).pathname)))
-  const idsAmbiti = JSON.parse(readFileSync(new URL('../data/indice.json', import.meta.url), 'utf8'))
-    .ambiti.map((a) => a.id)
+  const indiceDataset = JSON.parse(readFileSync(new URL('../data/indice.json', import.meta.url), 'utf8'))
+  const idsAmbiti = indiceDataset.ambiti.map((a) => a.id)
+  const nomiAmbiti = indiceDataset.ambiti.map((a) => a.nome)
   const chunkDataset = readdirSync(new URL('../dist/assets/', import.meta.url))
     .filter((file) => file.endsWith('.js') && idsAmbiti.some((id) => file.startsWith(`${id}-`)))
   const payloadMassimo = Math.max(...chunkDataset.map((file) =>
@@ -293,8 +303,8 @@ try {
   check('Condividi: feedback «Link copiato»',
     await page.locator('button', { hasText: 'Link copiato' }).count() === 1)
   const appunti = await page.evaluate(() => navigator.clipboard.readText())
-  check('Condividi: negli appunti l’URL con zona e data',
-    appunti.includes('zona=foligno') && /data=\d{4}-\d{2}-\d{2}/.test(appunti))
+  check('Condividi: negli appunti l’URL pulita della zona con la data',
+    appunti.includes('/turni/foligno/') && /data=\d{4}-\d{2}-\d{2}/.test(appunti))
 
   // Gubbio: dati strutturati estratti con OCR assistito dai PDF scannerizzati
   await apriPannelloSeChiuso(page)
@@ -611,6 +621,9 @@ try {
 
   const page360 = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await page360.goto(`${BASE}/?zona=fornole-nera-montoro&data=2026-12-27`, { waitUntil: 'networkidle' })
+  const urlLegacy = new URL(page360.url())
+  check('Legacy ?zona=: reindirizzato all’URL pulita della zona',
+    urlLegacy.pathname === '/turni/fornole-nera-montoro/' && urlLegacy.search === '?data=2026-12-27')
   check('360px: summary delle note presente per il touch audit', await page360.locator('summary').count() === 1)
   const controlliSotto44 = await page360.locator('button, input, select, summary, a.inline-flex')
     .evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).map((el) => {
@@ -726,17 +739,26 @@ try {
   check('Ricerca: campo comune svuotato dopo la selezione',
     await page.locator('#comune').inputValue() === '')
 
-  // Deep linking: lo stato è nell'URL e un apertura diretta lo ripristina
-  check('Deep link: URL aggiornato con zona e data',
-    page.url().includes('zona=foligno') && /data=\d{4}-\d{2}-\d{2}/.test(page.url()))
+  // Deep linking: lo stato è nell'URL e un'apertura diretta lo ripristina
+  const urlCorrente = new URL(page.url())
+  check('Deep link: URL pulita della zona, data solo se diversa da oggi',
+    urlCorrente.pathname === '/turni/foligno/'
+      && (urlCorrente.search === '' || /^\?data=\d{4}-\d{2}-\d{2}$/.test(urlCorrente.search)))
   const pageDeep = await browser.newPage({ viewport: { width: 390, height: 844 } })
-  await pageDeep.goto(`${BASE}/?zona=narni&data=2026-05-09`, { waitUntil: 'networkidle' })
+  await pageDeep.goto(`${BASE}/turni/narni/?data=2026-05-09`, { waitUntil: 'networkidle' })
   const corpoDeep = await pageDeep.locator('main').innerText()
   check('Deep link: apertura diretta ripristina zona e data',
     corpoDeep.includes('Carducci') && corpoDeep.includes('9 maggio 2026'))
+  await pageDeep.goto(`${BASE}/?zona=narni&data=2026-05-09`, { waitUntil: 'networkidle' })
+  check('Legacy ?zona=: apertura diretta ripristina zona e data',
+    (await pageDeep.locator('main').innerText()).includes('Carducci')
+      && new URL(pageDeep.url()).pathname === '/turni/narni/')
   await pageDeep.goto(BASE, { waitUntil: 'networkidle' })
-  check('Privacy: senza parametri URL riparte dalla zona predefinita',
-    new URL(pageDeep.url()).searchParams.get('zona') === idsAmbiti[0])
+  const urlSenzaParametri = new URL(pageDeep.url())
+  check('URL: senza parametri la home resta l’indirizzo canonico',
+    urlSenzaParametri.pathname === '/' && urlSenzaParametri.search === '')
+  check('Privacy: senza parametri riparte dalla zona predefinita',
+    await pageDeep.locator('#risultati-titolo').innerText() === nomiAmbiti[0])
   await verificaStorageVuoto(pageDeep.context(), 'dopo deep link e ritorno senza parametri')
   await pageDeep.close()
 
@@ -745,10 +767,13 @@ try {
   await pageLegacy.goto(BASE, { waitUntil: 'networkidle' })
   check('Privacy: la chiave legacy ultimaZona viene rimossa senza essere usata',
     await pageLegacy.evaluate(() => window.localStorage.getItem('ultimaZona')) === null
-      && new URL(pageLegacy.url()).searchParams.get('zona') === idsAmbiti[0])
+      && new URL(pageLegacy.url()).pathname === '/'
+      && new URL(pageLegacy.url()).search === '')
   await pageLegacy.close()
 
+  // Fallback SPA: senza dati pre-renderizzati indice e chunk si caricano dal browser
   const pageLoading = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await apriSenzaDatiIniziali(pageLoading, '/')
   await pageLoading.route('**/assets/indice-*.js', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1000))
     await route.continue()
@@ -759,6 +784,7 @@ try {
   await pageLoading.close()
 
   const pageErrIndice = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await apriSenzaDatiIniziali(pageErrIndice, '/')
   await pageErrIndice.route('**/assets/indice-*.js', (route) => route.abort())
   await pageErrIndice.goto(BASE, { waitUntil: 'networkidle' })
   check('Caricamento: errore dell’indice mostra il messaggio di errore',
@@ -768,8 +794,11 @@ try {
 
   // Caricamento dataset: un errore di rete mostra un messaggio, non uno skeleton eterno
   const pageErr = await browser.newPage({ viewport: { width: 390, height: 844 } })
-  await pageErr.route('**/foligno-*.js', (route) => route.abort())
-  await pageErr.goto(`${BASE}/?zona=foligno&data=2026-12-27`, { waitUntil: 'networkidle' })
+  await pageErr.goto(`${BASE}/turni/foligno/`, { waitUntil: 'networkidle' })
+  await pageErr.route('**/gubbio-*.js', (route) => route.abort())
+  await apriPannelloSeChiuso(pageErr)
+  await pageErr.selectOption('#ambito', 'gubbio')
+  await pageErr.waitForTimeout(500)
   check('Caricamento: errore di rete mostra messaggio di errore',
     (await pageErr.locator('main').innerText()).includes('Impossibile caricare'))
   await verificaFooter(pageErr, 'errore chunk', true)
@@ -786,6 +815,40 @@ try {
   check('Retry: il messaggio suggerisce il reload della pagina',
     (await pageErr.locator('main').innerText()).includes('Ricarica la pagina'))
   await pageErr.close()
+
+  // Issue #55 — pagine pre-renderizzate e URL pulite
+  const pageGubbio = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  const erroriGubbio = []
+  pageGubbio.on('pageerror', (e) => erroriGubbio.push(e.message))
+  const rispostaGubbio = await pageGubbio.goto(`${BASE}/turni/gubbio/`, { waitUntil: 'networkidle' })
+  check('URL pulita /turni/gubbio/: risponde 200', rispostaGubbio?.status() === 200)
+  check('URL pulita /turni/gubbio/: H1 della zona',
+    await pageGubbio.locator('h1').innerText() === 'Farmacie di turno: Gubbio')
+  check('URL pulita /turni/gubbio/: idratazione senza errori JS', erroriGubbio.length === 0)
+  check('URL pulita: provincia e zone collegate dall’indice',
+    await pageGubbio.getByRole('link', { name: 'Provincia di Perugia' }).count() === 1
+      && await pageGubbio.getByRole('link', { name: 'Foligno', exact: true }).count() === 1)
+  check('URL pulita: dati iniziali usati al posto del primo chunk',
+    await pageGubbio.evaluate(() => (document.getElementById('dati-iniziali')?.textContent ?? '').length) > 1000)
+  await pageGubbio.close()
+
+  const contextSenzaJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
+  const pageSenzaJs = await contextSenzaJs.newPage()
+  await pageSenzaJs.goto(`${BASE}/turni/foligno/`, { waitUntil: 'domcontentloaded' })
+  const testoNoJs = await pageSenzaJs.locator('body').innerText()
+  check('Senza JavaScript: turni, fonti e aggiornamento nel HTML',
+    testoNoJs.includes('Farmacie di turno: Foligno')
+      && testoNoJs.includes('Fonti ufficiali (PDF Federfarma Umbria)')
+      && testoNoJs.includes('aggiornati al'))
+  check('Senza JavaScript: link alle zone e alle informative presenti',
+    await pageSenzaJs.locator('a[href="/turni/gubbio/"]').count() === 1
+      && await pageSenzaJs.locator('a[href="/guida-dati/"]').count() === 1)
+  await pageSenzaJs.goto(`${BASE}/turni/perugia/`, { waitUntil: 'domcontentloaded' })
+  const testoNoJsProvincia = await pageSenzaJs.locator('body').innerText()
+  check('Senza JavaScript: pagina provincia con le sue zone',
+    testoNoJsProvincia.includes('provincia di Perugia')
+      && await pageSenzaJs.locator('a[href="/turni/perugia-et-altri/"]').count() === 1)
+  await contextSenzaJs.close()
 
   // Sicurezza DOM: ogni link esterno ha rel=noreferrer
   const linkSenzaRel = await page.locator('a[target="_blank"]:not([rel*="noreferrer"])').count()

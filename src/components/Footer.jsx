@@ -1,6 +1,8 @@
-function LinkInformativa({ href, children }) {
+import { INFORMATIVE, percorsoInformativa } from '../percorsi.js'
+
+function LinkFooter({ href, children }) {
   return (
-    <a className="inline-flex min-h-touch items-center font-semibold text-action-strong underline" href={href}>
+    <a className="inline-flex min-h-touch min-w-touch items-center font-semibold text-action-strong underline" href={href}>
       {children}
     </a>
   )
@@ -20,13 +22,17 @@ export default function Footer({ dataset }) {
             Per emergenze sanitarie chiama il <strong>118</strong>; per la guardia medica contatta il servizio del tuo ambito.
           </p>
         )}
+        <nav aria-label="Sezioni del sito" className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+          <LinkFooter href="/">Home</LinkFooter>
+          {INFORMATIVE.map((informativa) => (
+            <LinkFooter key={informativa.slug} href={percorsoInformativa(informativa.slug)}>
+              {informativa.titolo}
+            </LinkFooter>
+          ))}
+        </nav>
         <nav aria-label="Informative legali" className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-          <LinkInformativa href="./privacy.html">
-            Privacy policy
-          </LinkInformativa>
-          <LinkInformativa href="./cookie-policy.html">
-            Cookie policy
-          </LinkInformativa>
+          <LinkFooter href="/privacy.html">Privacy policy</LinkFooter>
+          <LinkFooter href="/cookie-policy.html">Cookie policy</LinkFooter>
         </nav>
       </div>
     </footer>

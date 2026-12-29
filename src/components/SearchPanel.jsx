@@ -1,5 +1,7 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { etichettaBreve, formattaData } from '../turni.js'
+
+const useEffettoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 function PinIcon() {
   return (
@@ -16,15 +18,12 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO })
   const [listaAperta, setListaAperta] = useState(false)
   const [annuncio, setAnnuncio] = useState('')
   const eraApertaRef = useRef(false)
-  const [pannelloAperto, setPannelloAperto] = useState(() => (
-    typeof window.matchMedia === 'function'
-      ? window.matchMedia('(min-width: 640px)').matches
-      : true
-  ))
+  const [pannelloAperto, setPannelloAperto] = useState(true)
 
-  useEffect(() => {
+  useEffettoLayout(() => {
     if (typeof window.matchMedia !== 'function') return
     const mq = window.matchMedia('(min-width: 640px)')
+    setPannelloAperto(mq.matches)
     const handler = (e) => setPannelloAperto(e.matches)
     mq.addEventListener('change', handler)
     return () => mq.removeEventListener('change', handler)

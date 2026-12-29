@@ -5,3 +5,4 @@ data/ambiti/
 __pycache__/
 *.pyc
 .import_state/
+dist-ssr/
