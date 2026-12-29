@@ -1,6 +1,36 @@
-export default function AmbitoDetails({ ambito }) {
+import { coperturaTurni, formattaData } from '../turni.js'
+
+export default function AmbitoDetails({ ambito, turni = null }) {
+  const copertura = turni ? coperturaTurni(turni) : null
+
   return (
     <div className="mt-6 space-y-4">
+      <section aria-labelledby="comuni-titolo" className="rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line">
+        <h2 id="comuni-titolo" className="text-base font-semibold">Comuni serviti</h2>
+        <p className="mt-1 text-sm text-content-muted">
+          La rotazione dei turni di questa zona copre i comuni:
+        </p>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-content-subtle">
+          {ambito.comuni.map((comune) => <li key={comune}>{comune}</li>)}
+        </ul>
+      </section>
+
+      {turni && (
+        <section aria-labelledby="copertura-titolo" className="rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line">
+          <h2 id="copertura-titolo" className="text-base font-semibold">Copertura temporale</h2>
+          {copertura ? (
+            <p className="mt-2 text-sm text-content-subtle">
+              I dati strutturati di questa zona coprono il periodo dal {formattaData(copertura.dal, { weekday: undefined })}{' '}
+              al {formattaData(copertura.al, { weekday: undefined })}. Fuori da queste date fa sempre fede il PDF ufficiale.
+            </p>
+          ) : (
+            <p className="mt-2 text-sm text-content-subtle">
+              Nessun dato strutturato disponibile per questa zona: la copertura temporale si legge dal PDF ufficiale qui sotto.
+            </p>
+          )}
+        </section>
+      )}
+
       {ambito.note.length > 0 && (
         <details className="rounded-2xl bg-surface p-card shadow-sm ring-1 ring-line">
           <summary className="min-h-touch cursor-pointer py-2 text-base font-semibold">

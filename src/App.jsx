@@ -2,13 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import SearchPanel from './components/SearchPanel.jsx'
 import Results from './components/Results.jsx'
 import Calendar from './components/Calendar.jsx'
+import GiornoSuccessivo from './components/GiornoSuccessivo.jsx'
 import AmbitoDetails from './components/AmbitoDetails.jsx'
 import RetryAlert from './components/RetryAlert.jsx'
 import Pagina from './components/Pagina.jsx'
 import ElencoZone from './components/ElencoZone.jsx'
 import { turniPerGiorno, oggiISO } from './turni.js'
 import { ambitoIniziale, statoDaUrl, titoloPagina, urlPerStato } from './percorsi.js'
-import { aggiornaMetadataNelDocumento } from './seo.js'
+import { aggiornaJsonLdNelDocumento, aggiornaMetadataNelDocumento } from './seo.js'
+import { jsonLdPerRotta } from './jsonld.js'
 
 const SOTTOTITOLO_AMBITO = 'Turni diurni e notturni, orari e contatti delle farmacie aperte, con il calendario del mese.'
 
@@ -94,7 +96,14 @@ export default function App({ datiIniziali = null }) {
   useEffect(() => {
     if (!indice || !rotta) return
     aggiornaMetadataNelDocumento(document, rotta, indice)
-  }, [indice, rotta])
+    aggiornaJsonLdNelDocumento(document, jsonLdPerRotta({
+      rotta,
+      indice,
+      ambitoId,
+      dataISO,
+      chunk: dataset ? dataset.turni : null,
+    }))
+  }, [indice, rotta, ambitoId, dataISO, dataset])
 
   useEffect(() => {
     if (!dataset || !ambitoId || !dataISO) return
@@ -152,6 +161,7 @@ export default function App({ datiIniziali = null }) {
       {dataset ? (
         <>
           <Results dataset={dataset} ambito={ambito} dataISO={dataISO} turni={turni} />
+          <GiornoSuccessivo dataset={dataset} ambito={ambito} dataISO={dataISO} />
           <Calendar
             dataset={dataset}
             ambitoId={ambitoId}
@@ -181,7 +191,7 @@ export default function App({ datiIniziali = null }) {
         </div>
       )}
 
-      <AmbitoDetails ambito={ambito} />
+      <AmbitoDetails ambito={ambito} turni={dataset ? dataset.turni : null} />
       <ElencoZone indice={indice} />
     </Pagina>
   )

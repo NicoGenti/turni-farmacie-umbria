@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs'
 import {
   turniPerGiorno, raggruppaPerTipo, titleCase, mapsUrl, telUrl,
   formattaData, toISO, oggiISO, TIPI, etichettaBreve,
+  aggiungiGiorni, coperturaTurni, ultimoGiornoCoperto,
 } from '../src/turni.js'
 import indice from '../data/indice.json' with { type: 'json' }
 
@@ -387,5 +388,52 @@ test('etichettaBreve: zone multi-comune compatte, nomi descrittivi intatti', () 
   assert.equal(etichettaBreve(per('san-terenziano-et-altri')), 'San Terenziano +3')
   for (const a of dataset.ambiti) {
     assert.ok(etichettaBreve(a).length <= a.nome.length, `etichetta piu lunga del nome: ${a.id}`)
+  }
+})
+
+test('aggiungiGiorni: attraversamento di mese, anno e anno bisestile', () => {
+  assert.equal(aggiungiGiorni('2026-12-27', 1), '2026-12-28')
+  assert.equal(aggiungiGiorni('2026-12-31', 1), '2027-01-01')
+  assert.equal(aggiungiGiorni('2027-01-01', -1), '2026-12-31')
+  assert.equal(aggiungiGiorni('2028-02-28', 1), '2028-02-29')
+  assert.equal(aggiungiGiorni('2027-02-28', 1), '2027-03-01')
+  assert.equal(aggiungiGiorni('2026-03-01', -1), '2026-02-28')
+})
+
+test('ultimoGiornoCoperto: fine esclusiva ed inclusiva dal contratto dati', () => {
+  assert.equal(ultimoGiornoCoperto({ inizio: '2026-12-01', fine: '2026-12-08' }), '2026-12-07')
+  assert.equal(ultimoGiornoCoperto({ inizio: '2026-12-01', fine: '2026-12-08', fineInclusiva: true }), '2026-12-08')
+  assert.equal(ultimoGiornoCoperto({ inizio: '2027-01-01', fine: '2027-01-01' }), '2026-12-31')
+})
+
+test('coperturaTurni: dal primo inizio all’ultimo giorno coperto (fine esclusiva dal contratto dati)', () => {
+  const turni = [
+    { inizio: '2026-12-01', fine: '2026-12-08' },
+    { inizio: '2026-12-10', fine: '2026-12-10', fineInclusiva: true },
+  ]
+  assert.deepEqual(coperturaTurni(turni), { dal: '2026-12-01', al: '2026-12-10' })
+})
+
+test('coperturaTurni: nessun giorno coperto restituisce null', () => {
+  assert.equal(coperturaTurni([]), null)
+  assert.equal(coperturaTurni([{ inizio: '2026-12-01', fine: '2026-12-01' }]), null)
+})
+
+test('coperturaTurni: proprietà su tutto il dataset, ogni turno resta dentro l’intervallo dichiarato', () => {
+  for (const [ambitoId, turni] of chunkPerAmbito) {
+    const copertura = coperturaTurni(turni)
+    if (turni.length === 0) {
+      assert.equal(copertura, null, ambitoId)
+      continue
+    }
+    assert.ok(copertura, ambitoId)
+    assert.ok(copertura.dal <= copertura.al, ambitoId)
+    assert.ok(formattaData(copertura.dal) && formattaData(copertura.al), ambitoId)
+    for (const t of turni) {
+      const ultimo = t.fineInclusiva ? t.fine : aggiungiGiorni(t.fine, -1)
+      if (ultimo < t.inizio) continue
+      assert.ok(t.inizio >= copertura.dal, `${ambitoId} ${t.id}`)
+      assert.ok(ultimo <= copertura.al, `${ambitoId} ${t.id}`)
+    }
   }
 })

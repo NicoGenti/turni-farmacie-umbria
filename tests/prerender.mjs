@@ -149,10 +149,127 @@ check('provincia: introduzione, zone elencate e comuni serviti',
   provinciaTerni.includes('Farmacie di turno in provincia di Terni')
     && provinciaTerni.includes('Zone e comuni della provincia'))
 
+const assisi = htmlDi(percorsoAmbito('assisi-et-altri'))
+const testoAssisi = testo(radice(assisi))
+const ambitoAssisi = indice.ambiti.find((a) => a.id === 'assisi-et-altri')
+check('ambito: elenco dei comuni serviti visibile senza JavaScript',
+  testoAssisi.includes('Comuni serviti')
+    && ambitoAssisi.comuni.every((comune) => testoAssisi.includes(comune)))
+
+check('ambito: copertura temporale dei dati strutturati dichiarata (Foligno 01/12/2026 → 31/01/2027)',
+  testoFoligno.includes('Copertura temporale')
+    && testoFoligno.includes('dal 1 dicembre 2026 al 31 gennaio 2027'))
+
+check('ambiti solo_pdf: copertura dichiarata come non disponibile, senza date inventate',
+  testoFornole.includes('Copertura temporale')
+    && testoFornole.includes('Nessun dato strutturato disponibile')
+    && !testoFornole.includes('dal 1 dicembre 2026'))
+
+const folignoDomani = renderRoute({
+  rotta: { tipo: 'ambito', ambitoId: 'foligno' }, indice, ambitoId: 'foligno',
+  dataISO: '2026-12-27', chunk: chunkDi('foligno'),
+}).html
+const testoDomani = testo(folignoDomani)
+check('ambito: turni del giorno successivo nel HTML senza JavaScript (Foligno 28/12/2026)',
+  testoDomani.includes('Turni del giorno successivo')
+    && testoDomani.includes('lunedì 28 dicembre 2026')
+    && testoDomani.includes('San Magno') && testoDomani.includes('Bartoli'))
+
+const fornoleDomani = renderRoute({
+  rotta: { tipo: 'ambito', ambitoId: 'fornole-nera-montoro' }, indice,
+  ambitoId: 'fornole-nera-montoro', dataISO: '2026-12-27', chunk: chunkDi('fornole-nera-montoro'),
+}).html
+const testoFornoleDomani = testo(fornoleDomani)
+check('ambiti solo_pdf: giorno successivo dichiarato senza dati, nessun turno inventato',
+  testoFornoleDomani.includes('Turni del giorno successivo')
+    && testoFornoleDomani.includes('non sono disponibili turni in dati strutturati')
+    && !testoFornoleDomani.includes('San Magno'))
+
 const pagina404 = htmlDi('/404.html')
 check('404: pagina dedicata con noindex e senza canonical',
   Boolean(pagina404) && pagina404.includes('<meta name="robots" content="noindex">')
     && !pagina404.includes('rel="canonical"'))
+
+function jsonLdDi(html) {
+  const trovati = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  if (trovati.length !== 1) return { errore: `trovati ${trovati.length} blocchi JSON-LD` }
+  try {
+    return { grafo: JSON.parse(trovati[0][1]) }
+  } catch {
+    return { errore: 'JSON-LD non parsabile' }
+  }
+}
+
+function decodificaEntita(testoHtml) {
+  return testoHtml
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&')
+}
+
+function raccogli(valore, chiave, trovati = []) {
+  if (Array.isArray(valore)) {
+    for (const v of valore) raccogli(v, chiave, trovati)
+  } else if (valore && typeof valore === 'object') {
+    for (const [k, v] of Object.entries(valore)) {
+      if (k === chiave && typeof v === 'string') trovati.push(v)
+      raccogli(v, chiave, trovati)
+    }
+  }
+  return trovati
+}
+
+const TIPI_VIETATI = new Set(['Event', 'FAQPage', 'Review', 'AggregateRating', 'Organization'])
+const erroriJsonLd = []
+for (const { percorso } of percorsi) {
+  const html = htmlDi(percorso)
+  if (!html) continue
+  const { grafo, errore } = jsonLdDi(html)
+  if (errore) {
+    erroriJsonLd.push(`${percorso}: ${errore}`)
+    continue
+  }
+  if (grafo['@context'] !== 'https://schema.org') erroriJsonLd.push(`${percorso}: @context assente`)
+  const pagina = (grafo['@graph'] ?? []).find((n) => n['@type'] === 'WebPage')
+  if (!pagina || pagina.url !== `${SITE_URL}${percorso}`) {
+    erroriJsonLd.push(`${percorso}: WebPage.url non coerente con la canonical`)
+  }
+  for (const url of [...raccogli(grafo, '@id'), ...raccogli(grafo, 'url'), ...raccogli(grafo, 'item')]) {
+    if (!url.startsWith(SITE_URL)) erroriJsonLd.push(`${percorso}: URL non assoluta ${url}`)
+  }
+  for (const tipo of raccogli(grafo, '@type')) {
+    if (TIPI_VIETATI.has(tipo)) erroriJsonLd.push(`${percorso}: tipo vietato ${tipo}`)
+  }
+}
+check('JSON-LD statico: un blocco valido per pagina, WebPage coerente con la canonical, URL assolute, nessun tipo vietato',
+  erroriJsonLd.length === 0, erroriJsonLd.slice(0, 12).join('\n     '))
+
+check('404: nessun blocco JSON-LD', Boolean(jsonLdDi(pagina404).errore))
+
+const jsonLdFornole = jsonLdDi(htmlDi(percorsoAmbito('fornole-nera-montoro')))
+check('ambiti solo_pdf: JSON-LD senza Pharmacie inventate',
+  Boolean(jsonLdFornole.grafo) && !raccogli(jsonLdFornole.grafo, '@type').includes('Pharmacy'))
+
+const erroriCoerenzaFarmacie = []
+for (const { percorso, rotta } of percorsi) {
+  if (rotta.tipo !== 'ambito' && rotta.tipo !== 'home') continue
+  const html = htmlDi(percorso)
+  if (!html) continue
+  const { grafo } = jsonLdDi(html)
+  if (!grafo) continue
+  const nodiGrafo = grafo['@graph'] ?? []
+  const nelJsonLd = new Set(
+    nodiGrafo.filter((n) => n['@type'] === 'Pharmacy').map((n) => n.name),
+  )
+  const visibili = new Set([...radice(html).matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)]
+    .map((m) => decodificaEntita(m[1].replace(/<[^>]+>/g, '').trim())))
+  const soloLd = [...nelJsonLd].filter((n) => !visibili.has(n))
+  const soloVisibili = [...visibili].filter((n) => !nelJsonLd.has(n))
+  if (soloLd.length > 0 || soloVisibili.length > 0) {
+    erroriCoerenzaFarmacie.push(`${percorso}: solo JSON-LD [${soloLd}] solo visibili [${soloVisibili}]`)
+  }
+}
+check('JSON-LD e contenuto visibile: le stesse farmacie in ogni pagina home e ambito, senza JavaScript',
+  erroriCoerenzaFarmacie.length === 0, erroriCoerenzaFarmacie.slice(0, 8).join('\n     '))
 
 function pagineHtml(directory) {
   return readdirSync(directory).flatMap((nome) => {

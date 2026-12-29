@@ -20,6 +20,27 @@ export function oggiISO() {
   return toISO(new Date())
 }
 
+export function aggiungiGiorni(iso, giorni) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return toISO(new Date(y, m - 1, d + giorni))
+}
+
+export function ultimoGiornoCoperto(turno) {
+  return turno.fineInclusiva ? turno.fine : aggiungiGiorni(turno.fine, -1)
+}
+
+export function coperturaTurni(turni) {
+  let dal = null
+  let al = null
+  for (const t of turni) {
+    const ultimo = ultimoGiornoCoperto(t)
+    if (ultimo < t.inizio) continue
+    if (dal === null || t.inizio < dal) dal = t.inizio
+    if (al === null || ultimo > al) al = ultimo
+  }
+  return dal === null ? null : { dal, al }
+}
+
 export function formattaData(iso, opzioni = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ''
   const [y, m, d] = iso.split('-').map(Number)
