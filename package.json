@@ -16,6 +16,7 @@
     "test:dati": "node tests/dati-pubblici.mjs",
     "test:py": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "test:smoke": "node tests/smoke.mjs",
+    "test:cambio-giorno": "node tests/cambio-giorno.mjs",
     "test:schema": "node --test tests/schema_dataset.mjs"
   },
   "dependencies": {
