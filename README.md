@@ -27,7 +27,8 @@ scaricarlo e leggere tabelle. Questa app ribalta il flusso: **prima la risposta,
 - **Prima la risposta** (issue #31): su mobile il pannello di ricerca è compatto e collassabile (riepilogo «zona · data» con pulsante *Modifica*), così i risultati sono visibili senza scroll; su desktop resta esteso di default
 - **Condividi**: pulsante accanto ai risultati che usa `navigator.share` con fallback copia dell'URL negli appunti
 - **Nessuno storage persistente** (issue #51): zona e data restano nell'URL; all'avvio la chiave legacy `ultimaZona` viene rimossa senza leggerla. Nessun cookie analytics/marketing e nessun altro `localStorage` o `sessionStorage`
-- **Pagine pre-renderizzate**: home, due province, 36 zone e tre pagine informative sono generate come HTML statico con turni, orari, fonti e canonical già presenti senza JavaScript (issue #55)
+- **Pagine pre-renderizzate**: home, due province, 36 zone e tre pagine informative sono generate come HTML statico con turni, orari, fonti e metadata già presenti senza JavaScript (issue #55)
+- **SEO tecnico**: title, description, canonical e Open Graph specifici per pagina, aggiornati anche durante il cambio zona; `robots.txt` e una sitemap con le sole 42 URL canoniche sono generati a ogni build
 - Mobile-first, target touch ≥ 44 px, label e `aria-live` per screen reader
 
 ## Stack
@@ -39,10 +40,10 @@ zona selezionata, con skeleton di caricamento e nessuna richiesta esterna a runt
 
 La build (`npm run build`) esegue tre passi: build client in `dist/`, build SSR di
 `src/entry-server.jsx` in `dist-ssr/` e pre-rendering con `scripts/prerender.mjs`. Il pre-rendering
-scrive un `index.html` per ogni URL canonica con il markup già renderizzato, il `<title>`, il
-`<link rel="canonical">` e uno `<script id="dati-iniziali" type="application/json">` con i turni
+scrive un `index.html` per ogni URL canonica con il markup già renderizzato, title, description,
+canonical, Open Graph e uno `<script id="dati-iniziali" type="application/json">` con i turni
 della zona: il browser idrata quel markup senza richiedere il chunk iniziale, e carica i chunk solo
-quando si cambia zona.
+quando si cambia zona. La stessa build scrive `robots.txt` e `sitemap.xml` nella radice di `dist/`.
 Font Source Sans 3 **self-hosted** (SIL OFL 1.1, in `src/assets/fonts/`): nessuna richiesta a servizi esterni a runtime.
 
 ## Privacy e servizi esterni
@@ -77,6 +78,7 @@ npm run build      # build di produzione in dist/
 npm test             # test unitari, di routing e di sicurezza (node:test, zero dipendenze)
 npm run test:py      # test di sicurezza della pipeline Python (unittest, solo stdlib)
 npm run test:prerender # verifica dell'HTML pre-renderizzato (dopo npm run build)
+npm run test:seo     # canonical, metadata, robots, sitemap e deep link (dopo npm run build)
 npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwright install chromium)
 ```
 
@@ -87,6 +89,7 @@ npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwrigh
 | `tests/logica.mjs` | Query dei turni, range inclusivi/esclusivi (proprietà su tutto il dataset), equivalenza dei chunk con il dataset canonico, integrità, formattazione date, copertura annuale |
 | `tests/percorsi.mjs` | Routing: URL canoniche di zone, province e informative, unicità degli slug e dei titoli, compatibilità dei vecchi link `?zona=`, round-trip stato ↔ URL, testi delle informative |
 | `tests/prerender.mjs` | HTML pre-renderizzato: pagine previste generate, canonical e title coerenti, dati iniziali validi, turni e fonti senza JavaScript, assenza di turni inventati per gli ambiti `solo_pdf`, link interni che risolvono a file pubblicati |
+| `tests/seo.mjs` | Description e Open Graph specifiche per tutte le pagine, `robots.txt`, sitemap con sole URL canoniche indicizzabili, deep link e contenuto nel HTML iniziale |
 | `tests/sicurezza.mjs` | Injection negli URL (`tel:`, Maps), sink DOM pericolosa assenti, `rel=noreferrer` sui link esterni, solo rimozione della chiave legacy nello storage, fonti su host ufficiale, nessuna risorsa remota, scan di segreti e prompt injection |
 | `tests/test_dividi_dataset.py` | Generazione di indice e chunk per zona, suddivisione per anno oltre soglia, rimozione dei chunk obsoleti, validazione degli ID usati nei path |
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
@@ -143,6 +146,10 @@ invece di dati non affidabili. Dettagli in `data/report.md`.
 Lo slug della zona è il suo `id` del dataset. Unica eccezione: l'ambito del comune di Terni usa
 `/turni/terni-citta/`, perché `/turni/terni/` è la pagina della provincia.
 
+`robots.txt` consente la scansione e dichiara `sitemap.xml`; la sitemap contiene le 42 pagine sopra
+elencate, senza query `?data=`, 404 o informative `noindex`. Non viene emesso `<lastmod>`: il
+repository non espone una data di modifica affidabile distinta per ogni contenuto.
+
 `SITE_URL` (`src/config.js`, sovrascrivibile con `VITE_SITE_URL`) è l'origine canonica usata per i
 canonical; `BASE_PATH` (default `/`) è il base path di Vite e deve restare `/` per le URL pulite:
 il pre-rendering si interrompe se è diverso. I vecchi link `?zona=…` restano funzionanti: all'avvio
@@ -169,15 +176,16 @@ restituisce `CN=*.github.io`, il certificato del dominio non è ancora stato eme
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` esegue **a ogni push e pull request**: test JS (`npm test`), test Python
-(`npm run test:py`), build di produzione, verifica dell'HTML pre-renderizzato (`npm run test:prerender`)
-e smoke test Playwright (`npm run test:smoke`), inclusi i controlli privacy statici e browser.
+(`npm run test:py`), build di produzione, verifica dell'HTML pre-renderizzato (`npm run test:prerender`),
+controlli SEO (`npm run test:seo`) e smoke test Playwright (`npm run test:smoke`), inclusi i controlli
+privacy statici e browser.
 Permessi minimi (`contents: read`).
 
 ## Pubblicazione con GitHub Pages
 
 `.github/workflows/pages.yml` testa e pubblica il sito **a ogni push su `main`** (o manualmente con
-`workflow_dispatch`). Prima di caricare l'artefatto esegue anche i controlli privacy e lo smoke
-test Playwright: un loro fallimento blocca il deploy. Per attivarlo serve un'impostazione una tantum:
+`workflow_dispatch`). Prima di caricare l'artefatto esegue anche i controlli SEO, i controlli privacy
+e lo smoke test Playwright: un loro fallimento blocca il deploy. Per attivarlo serve un'impostazione una tantum:
 **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
 
 Il sito è pubblicato sull'origine canonica `https://www.turnifarmacieumbria.it/` (dominio
@@ -200,6 +208,7 @@ src/
   entry-server.jsx  entry SSR usato da scripts/prerender.mjs
   vista.jsx      scelta della vista in base alla rotta (app, provincia, informativa, 404)
   percorsi.js    routing: URL canoniche, province, ambiti, informative, compatibilità ?zona=
+  seo.js         metadata condivisi tra pre-rendering e navigazione client
   config.js      SITE_URL e BASE_PATH
   contenuti.js   testi delle pagine Guida, Fonti e metodo, Guida ai dati
   turni.js       query sui turni, formattazione, utility

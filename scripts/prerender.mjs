@@ -41,6 +41,7 @@ function escapeHtml(testo) {
 }
 
 const MARCATORI_MODELLO = ['<div id="root"></div>', '</head>', '</body>']
+const MODELLO_DESCRIPTION = /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/
 
 function verificaModello(modello) {
   for (const marcatore of MARCATORI_MODELLO) {
@@ -51,16 +52,32 @@ function verificaModello(modello) {
   if (!/<title>[\s\S]*?<\/title>/.test(modello)) {
     throw new Error('Template della build cambiato: <title> non trovato in dist/index.html')
   }
+  if (!MODELLO_DESCRIPTION.test(modello)) {
+    throw new Error('Template della build cambiato: meta description non trovata in dist/index.html')
+  }
 }
 
-function componiPagina(modello, { html, titolo, canonico, dati }) {
+function componiPagina(modello, { html, metadata, dati }) {
+  const { titolo, descrizione, canonico, openGraph } = metadata
   const json = JSON.stringify(dati).replace(/</g, '\\u003c')
+  const tagOpenGraph = Object.entries(openGraph)
+    .filter(([, valore]) => valore !== null)
+    .map(([proprieta, valore]) => `<meta property="${proprieta}" content="${escapeHtml(valore)}">`)
+  const tagHead = [
+    canonico ? `<link rel="canonical" href="${canonico}">` : null,
+    ...tagOpenGraph,
+  ].filter(Boolean).join('\n    ')
+  const description = `<meta name="description" content="${escapeHtml(descrizione)}" />`
   const pagina = modello
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(titolo)}</title>`)
-    .replace('</head>', `${canonico ? `<link rel="canonical" href="${canonico}">\n    ` : ''}</head>`)
+    .replace(MODELLO_DESCRIPTION, description)
+    .replace('</head>', `${tagHead ? `${tagHead}\n    ` : ''}</head>`)
     .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
     .replace('</body>', `<script id="dati-iniziali" type="application/json">${json}</script>\n  </body>`)
+  const openGraphPresente = Object.entries(openGraph).every(([proprieta, valore]) => valore === null
+    || pagina.includes(`<meta property="${proprieta}" content="${escapeHtml(valore)}">`))
   if (!pagina.includes(html) || !pagina.includes('id="dati-iniziali"')
+    || !pagina.includes(description) || !openGraphPresente
     || (canonico && !pagina.includes(`href="${canonico}"`))) {
     throw new Error(`Iniezione incompleta per ${canonico ?? '404.html'}: struttura del template inattesa`)
   }
@@ -113,8 +130,8 @@ for (const { rotta, percorso, ambitoId } of rotte) {
     dati.dataISO = dataISO
     dati.chunk = turniDi(ambitoId)
   }
-  const { html, titolo } = renderRoute(dati)
-  const contenuto = componiPagina(modello, { html, titolo, canonico: `${SITE_URL}${percorso}`, dati })
+  const { html, ...metadata } = renderRoute(dati)
+  const contenuto = componiPagina(modello, { html, metadata, dati })
   const file = join(DIST, percorso, 'index.html')
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, contenuto)
@@ -123,12 +140,23 @@ for (const { rotta, percorso, ambitoId } of rotte) {
 }
 
 const datiNonTrovata = { rotta: { tipo: 'non_trovata' }, indice }
-const nonTrovata = renderRoute(datiNonTrovata)
+const { html: htmlNonTrovata, ...metadataNonTrovata } = renderRoute(datiNonTrovata)
 writeFileSync(
   join(DIST, '404.html'),
   componiPagina(modello, {
-    html: nonTrovata.html, titolo: nonTrovata.titolo, canonico: null, dati: datiNonTrovata,
+    html: htmlNonTrovata, metadata: metadataNonTrovata, dati: datiNonTrovata,
   }).replace('</head>', '  <meta name="robots" content="noindex">\n  </head>'),
 )
+writeFileSync(
+  join(DIST, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+)
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...rotte.map(({ percorso }) => `  <url><loc>${escapeHtml(`${SITE_URL}${percorso}`)}</loc></url>`),
+  '</urlset>',
+].join('\n')
+writeFileSync(join(DIST, 'sitemap.xml'), `${sitemap}\n`)
 
 console.log(`Pre-rendering: ${scritti} pagine + 404.html (${Math.round(byteTotali / 1024)} KB) con dati al ${dataISO}`)
