@@ -103,13 +103,27 @@ export const CONTENUTI = {
   },
   'guida-dati': {
     titolo: 'Guida ai dati',
-    sommario: 'Come sono organizzati i dati dei turni e come si legge un record: campi, filtri per data, turni notturni e zone senza calendario.',
+    sommario: 'Come sono organizzati i dati dei turni e come si legge un record: campi, filtri per data, turni notturni, versioni e zone senza calendario.',
     sezioni: [
       {
         titolo: 'Struttura dei dati',
         paragrafi: [
-          'I dati sono due livelli: un indice con i metadati del dataset e le 36 zone, e un file per ogni zona con i turni strutturati.',
-          'Il sito carica l’indice e solo la zona selezionata, così la consultazione resta leggera anche su mobile. Le zone con molti turni dividono i file per anno.',
+          'I dati sono su due livelli: un indice con i metadati del dataset e le 36 zone, e un file per ogni zona con i turni strutturati.',
+          'Il sito carica l’indice e solo la zona selezionata, così la consultazione resta leggera anche su mobile. Le zone con molti turni dividono i file per anno di riferimento.',
+        ],
+      },
+      {
+        titolo: 'Versioni del dataset',
+        paragrafi: [
+          'Il contratto dati è versionato: la versione corrente è v1. Il numero di versione fa parte dell’indirizzo di pubblicazione dei file (per esempio /dati/v1/indice.json) e dello schema formale.',
+          'Una nuova versione maggiore (v2) viene introdotta solo per cambiamenti incompatibili: rimozione di campi, cambio di significato di fineInclusiva o di tipo. Campi aggiuntivi facoltativi possono essere introdotti senza cambiare versione.',
+        ],
+      },
+      {
+        titolo: 'Schema formale',
+        paragrafi: [
+          'Il contratto dati è descritto in un JSON Schema (draft 2020-12) pubblicato nel repository come data/schema-v1.json. Lo schema definisce le strutture di indice, chunk, ambito, turno, farmacia e fonte, con i vincoli su formati di date, UUID e URL delle fonti.',
+          'I test automatici verificano a ogni build che il dataset canonico, l’indice e i chunk rispettino lo schema e che i dati pubblicati siano coerenti con la sorgente canonica.',
         ],
       },
       {
@@ -118,14 +132,16 @@ export const CONTENUTI = {
           'Ogni turno è un intervallo di date con uno o più servizi e una o più farmacie: non esiste un record per singolo giorno.',
         ],
         elenco: [
+          'id: identificatore UUID persistente, univoco nella zona. È l’identità logica del record e resta stabile tra gli import.',
           'ambito: identificatore della zona a cui appartiene il turno.',
-          'tipo: diurno, notturno, festivo, settimanale, diurno continuato, diurno e notturno, reperibilità, farmacia di supporto.',
-          'inizio e fine: primo giorno coperto e primo giorno non coperto, in formato AAAA-MM-GG.',
-          'fineInclusiva: quando è presente, anche il giorno di fine è coperto dal turno.',
-          'orario: orario come stampato nel PDF, senza riformattazioni.',
+          'annoRiferimento: anno del file di importazione. È un metadato di importazione e non fa parte dell’identità del record.',
+          'tipo: festivo, diurno, notturno, settimanale, diurno continuato, diurno e notturno, reperibilità, farmacia di supporto.',
+          'inizio e fine: primo giorno coperto e giorno di fine, in formato AAAA-MM-GG.',
+          'fineInclusiva: se true anche il giorno di fine è coperto; se false il giorno di fine è il primo giorno non coperto.',
+          'orario: orario come stampato nel PDF, senza riformattazioni. Può essere testo libero.',
           'note: eventuali annotazioni del documento ufficiale.',
-          'farmacie: nome, indirizzo, telefono e ruolo (in turno o in appoggio).',
-          'fonte: URL del PDF da cui il record è stato estratto.',
+          'farmacie: nome, indirizzo, telefono e ruolo (in turno o in appoggio) delle farmacie coinvolte.',
+          'fonte: URL del PDF Federfarma da cui il record è stato estratto.',
         ],
       },
       {
@@ -142,10 +158,17 @@ export const CONTENUTI = {
         ],
       },
       {
-        titolo: 'Attribuzione e riuso',
+        titolo: 'Fonti e attribuzione',
         paragrafi: [
-          'I turni sono dati di Federfarma Umbria: citare la fonte e verificare sempre il PDF ufficiale è parte dell’uso corretto delle informazioni.',
-          'Prima di pubblicare dataset scaricabili verifichiamo le condizioni di riutilizzo e attribuzione dei dati Federfarma: fino a quel momento i turni sono consultabili solo attraverso le pagine del sito.',
+          'Tutti i dati provengono dai PDF ufficiali pubblicati da Federfarma Umbria. Ogni record porta l’URL del PDF di origine nel campo fonte e ogni zona elenca i documenti usati.',
+          'Citare Federfarma Umbria come fonte e verificare sempre il PDF ufficiale è parte dell’uso corretto delle informazioni. In caso di dubbio fa sempre fede il documento ufficiale.',
+        ],
+      },
+      {
+        titolo: 'Pubblicazione dei dataset scaricabili',
+        paragrafi: [
+          'La pubblicazione di file dataset scaricabili (endpoint /dati/v1/) è subordinata alla verifica delle condizioni di riutilizzo e attribuzione dei dati Federfarma Umbria, come previsto dal piano SEO/GEO.',
+          'Finché la verifica non è completata, i turni sono consultabili solo attraverso le pagine del sito e i file dataset non sono pubblicati. Lo schema formale e i test di conformità sono già disponibili nel repository.',
         ],
       },
     ],
