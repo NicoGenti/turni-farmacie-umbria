@@ -296,3 +296,68 @@ autorizzazione esplicita di Federfarma Umbria (`info@federfarmaumbria.it`, tel. 
 - **Documentazione `/guida-dati/` completata.** Sezioni su: endpoint pubblico per agenti AI
   (con link a `/dati/v1/indice.json`), versioning (v1 e politica di versioning), schema formale,
   campi `id` UUID e `annoRiferimento`, stato della pubblicazione (soluzione ibrida).
+
+## Issue #55 — Piano SEO/GEO, PR 5: build giornaliera, test cambio giorno e monitoraggio
+
+### Audit dei requisiti già soddisfatti (non riscritti)
+
+- **Data «oggi» in Europe/Rome.** `scripts/prerender.mjs` espone già `oggiARoma()`
+  (riga 17-21), che usa `Intl.DateTimeFormat` con `timeZone: 'Europe/Rome'`, e `dataDiBuild()`
+  (riga 23-30), che legge la variabile d'ambiente `PRERENDER_DATA` per forzare la data di
+  pre-rendering. Nessuna logica duplicata.
+- **Riallineamento client alla data locale.** `src/App.jsx` (riga 65) inizializza `dataISO`
+  dai `dati-iniziali` (data di build) e poi, nell'effetto di montaggio, la riallinea a
+  `oggiISO()` (data locale del browser) quando l'URL non ha `?data=`. Il comportamento era
+  già corretto: il test lo verifica ora in modo esplicito.
+- **Rigenerazione indice pubblico a ogni build.** `scripts/prerender.mjs` (riga 163-175)
+  genera `dist/dati/v1/indice.json` a ogni build dalla stessa sorgente canonica
+  `data/turni.json`.
+
+### Decisioni registrate
+
+- **Build giornaliera con trigger schedulato.** `.github/workflows/pages.yml` ora include un
+  trigger `schedule` con cron `0 5 * * *` (05:00 UTC = 06:00 CET / 07:00 CEST, Europe/Rome),
+  oltre al `push` su `main` e al `workflow_dispatch` manuale. La build notturna rigenera tutte
+  le 42 pagine pre-renderizzate con la data «oggi» calcolata in Europe/Rome tramite `oggiARoma()`,
+  così i turni mostrati senza JavaScript sono sempre quelli del giorno corrente. Il workflow
+  riutilizza lo stesso job di build e deploy: nessun duplicato.
+- **L'indice pubblico `/dati/v1/indice.json` viene rigenerato a ogni build (default: sì).**
+  La build giornaliera aggiorna `meta.generatoIl` dell'indice pubblico, mantenendo la freshness
+  del dataset dichiarata agli agenti AI. La soluzione ibrida è mantenuta: l'indice contiene
+  solo metadati (nessun turno integrale), come deciso in PR 4. Nessun import automatico da PDF
+  Federfarma è stato introdotto: il vincolo sulle condizioni di riutilizzo non verificate
+  resta inalterato e la pubblicazione di dataset integrali resta bloccata.
+- **Test del cambio giorno.** `tests/cambio-giorno.mjs` (comando `npm run test:cambio-giorno`)
+  verifica il comportamento al cambio di mezzanotte: esegue la build con
+  `PRERENDER_DATA=<ieri>`, avvia `vite preview` e controlla con Playwright (timezone
+  `Europe/Rome`) che la pagina pre-renderizzata si idrati senza errori JS e che il client si
+  riallinei alla data locale del browser, mostrando i turni di «oggi» e non quelli della data
+  di build. Il canonical resta pulito senza `?data=`. Al termine il test ricostruisce senza
+  `PRERENDER_DATA` per lasciare `dist/` in stato coerente.
+- **Nessun import automatico da PDF Federfarma.** La fase 5 non introduce pipeline di download
+  o parsing di PDF: l'aggiornamento dei dati resta manuale tramite il tool CLI
+  `scripts/importa_turni.py` (issue #25). Un import automatico richiederebbe una verifica
+  preliminare delle condizioni di riutilizzo Federfarma (ancora NON verificate, vedi PR 4) e
+  introdurrebbe richieste a servizi terzi in fase di build, non durante la navigazione.
+
+### Piano di monitoraggio (attività manuali del titolare, non codice del repo)
+
+Il monitoraggio è affidato a strumenti esterni configurati manualmente dal titolare. Nessun
+dashboard, script o integrazione con servizi terzi viene implementato nel repository: il vincolo
+«nessuna richiesta a servizi terzi durante la navigazione» resta inalterato.
+
+- **Google Search Console** (https://search.google.com/search-console): verificare la
+  proprietà del dominio `www.turnifarmacieumbria.it`, inviare `sitemap.xml`, controllare la
+  copertura degli indici (42 URL canoniche), gli errori di scansione e le query di ricerca
+  regionali/provinciali/comunali. Registrare la baseline al primo accesso.
+- **Bing Webmaster Tools** (https://www.bing.com/webmasters): configurare la proprietà del
+  dominio, inviare `sitemap.xml` e monitorare indicizzazione ed errori di scansione su Bing.
+- **Pannello query AI a 30 giorni.** Ripetere dopo 30 giorni dalla pubblicazione un pannello
+  fisso di query AI (es. «farmacia di turno oggi <comune>» su ChatGPT, Perplexity, Gemini,
+  Copilot) registrando per ogni query: risposta dell'agente, fonti citate, correttezza dei
+  turni indicati e presenza del dominio `www.turnifarmacieumbria.it` tra le fonti. Confrontare
+  con la baseline per misurare l'efficacia del piano SEO/GEO. Il piano non garantisce
+  positioning, rich result o citazioni AI: i risultati saranno misurati dopo la pubblicazione.
+- **Core Web Vitals.** Monitorare tramite Google Search Console (report «Esperienza pagina»)
+  e PageSpeed Insights (https://pagespeed.web.dev/) su un campione di URL canoniche
+  (home, una provincia, una zona).

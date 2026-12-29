@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Build giornaliera alle 05:00 UTC = 06:00 CET / 07:00 CEST (Europe/Rome).
+    # Il pre-rendering calcola «oggi» in Europe/Rome tramite oggiARoma() in scripts/prerender.mjs.
+    - cron: '0 5 * * *'
 
 permissions:
   contents: read

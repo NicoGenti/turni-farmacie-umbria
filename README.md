@@ -83,6 +83,8 @@ npm run test:prerender # verifica dell'HTML pre-renderizzato (dopo npm run build
 npm run test:seo     # canonical, metadata, robots, sitemap e deep link (dopo npm run build)
 npm run test:dati    # verifica dell'indice pubblico /dati/v1/indice.json (dopo npm run build)
 npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwright install chromium)
+npm run test:cambio-giorno # test del cambio giorno: build con PRERENDER_DATA=<ieri> e verifica
+                           # dell'idratazione e riallineamento alla data locale del client
 ```
 
 ## Test
@@ -101,6 +103,7 @@ npm run test:smoke   # smoke test Playwright sulla build (richiede npx playwrigh
 | `tests/test_pipeline_security.py` | Validazione degli href delle fonti (casi ostili), controlli statici sugli script (no `shell=True`, `eval`, `pickle`; subprocess solo con args in lista), segreti |
 | `tests/test_importa_turni.py` | Tool di import amministrato (issue #25): formati canonici JSON/CSV, migrazione ID, preview del diff, conferma atomica, concorrenza, idempotenza, ripristino, round-trip |
 | `tests/smoke.mjs` | Rendering mobile/desktop, ricerca, chunk di zona, payload < 500 KB, `solo_pdf`, calendario, assenza di cookie/storage e richieste esterne, rimozione legacy, deep link, footer in ogni stato, metadata e JSON-LD aggiornati durante cambio zona e cambio data, zero errori JS |
+| `tests/cambio-giorno.mjs` | Cambio giorno (issue #55, ramo 5): build con `PRERENDER_DATA=<ieri>`, idratazione senza errori JS e riallineamento del client alla data locale (Europe/Rome), canonical pulita senza `?data=` |
 
 ## Dati
 
@@ -222,9 +225,13 @@ Permessi minimi (`contents: read`).
 
 ## Pubblicazione con GitHub Pages
 
-`.github/workflows/pages.yml` testa e pubblica il sito **a ogni push su `main`** (o manualmente con
-`workflow_dispatch`). Prima di caricare l'artefatto esegue anche i controlli SEO, i controlli privacy
-e lo smoke test Playwright: un loro fallimento blocca il deploy. Per attivarlo serve un'impostazione una tantum:
+`.github/workflows/pages.yml` testa e pubblica il sito **a ogni push su `main`**, **ogni notte
+alle 05:00 UTC** (06:00 CET / 07:00 CEST, Europe/Rome — trigger `schedule` con cron `0 5 * * *`) o
+manualmente con `workflow_dispatch`. La build notturna rigenera le pagine pre-renderizzate con la
+data «oggi» calcolata in Europe/Rome (`oggiARoma()` in `scripts/prerender.mjs`) e aggiorna
+l'indice pubblico `/dati/v1/indice.json`. Prima di caricare l'artefatto esegue anche i controlli
+SEO, i controlli privacy e lo smoke test Playwright: un loro fallimento blocca il deploy.
+Per attivarlo serve un'impostazione una tantum:
 **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
 
 Il sito è pubblicato sull'origine canonica `https://www.turnifarmacieumbria.it/` (dominio
