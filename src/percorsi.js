@@ -15,7 +15,10 @@ export const INFORMATIVE = [
 // le pagine provincia occupano /turni/perugia/ e /turni/terni/, quindi l'ambito
 // del comune usa lo slug dedicato.
 const SLUG_AMBITI = { terni: 'terni-citta' }
-const ID_DA_SLUG = { 'terni-citta': 'terni' }
+const ID_DA_SLUG = Object.fromEntries(
+  Object.entries(SLUG_AMBITI).map(([id, slug]) => [slug, id]),
+)
+const PERCORSO_PROVINCIA = new Map(PROVINCE.map((p) => [p.sigla, `/turni/${p.slug}/`]))
 const INFORMATIVA_DA_SLUG = new Map(INFORMATIVE.map((i) => [i.slug, i]))
 
 export const TITOLO_HOME = 'Farmacie di turno in Umbria'
@@ -33,8 +36,7 @@ export function ambitiProvincia(indice, sigla) {
 }
 
 export function percorsoProvincia(sigla) {
-  const provincia = provinciaDaSigla(sigla)
-  return provincia ? `/turni/${provincia.slug}/` : '/'
+  return PERCORSO_PROVINCIA.get(sigla) ?? null
 }
 
 export function percorsoAmbito(id) {
@@ -47,7 +49,11 @@ export function percorsoInformativa(slug) {
 
 export function percorsoRotta(rotta) {
   if (rotta?.tipo === 'ambito') return percorsoAmbito(rotta.ambitoId)
-  if (rotta?.tipo === 'provincia') return percorsoProvincia(rotta.provincia)
+  if (rotta?.tipo === 'provincia') {
+    const percorso = percorsoProvincia(rotta.provincia)
+    if (!percorso) throw new Error(`Provincia senza percorso: ${rotta.provincia}`)
+    return percorso
+  }
   if (rotta?.tipo === 'informativa') return percorsoInformativa(rotta.slug)
   return '/'
 }

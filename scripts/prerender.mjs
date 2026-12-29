@@ -40,18 +40,37 @@ function escapeHtml(testo) {
     .replace(/"/g, '&quot;')
 }
 
+const MARCATORI_MODELLO = ['<div id="root"></div>', '</head>', '</body>']
+
+function verificaModello(modello) {
+  for (const marcatore of MARCATORI_MODELLO) {
+    if (!modello.includes(marcatore)) {
+      throw new Error(`Template della build cambiato: ${marcatore} non trovato in dist/index.html`)
+    }
+  }
+  if (!/<title>[\s\S]*?<\/title>/.test(modello)) {
+    throw new Error('Template della build cambiato: <title> non trovato in dist/index.html')
+  }
+}
+
 function componiPagina(modello, { html, titolo, canonico, dati }) {
   const json = JSON.stringify(dati).replace(/</g, '\\u003c')
-  return modello
+  const pagina = modello
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(titolo)}</title>`)
     .replace('</head>', `${canonico ? `<link rel="canonical" href="${canonico}">\n    ` : ''}</head>`)
     .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
     .replace('</body>', `<script id="dati-iniziali" type="application/json">${json}</script>\n  </body>`)
+  if (!pagina.includes(html) || !pagina.includes('id="dati-iniziali"')
+    || (canonico && !pagina.includes(`href="${canonico}"`))) {
+    throw new Error(`Iniezione incompleta per ${canonico ?? '404.html'}: struttura del template inattesa`)
+  }
+  return pagina
 }
 
 const indice = leggiJson('data/indice.json')
 const dataISO = dataDiBuild()
 const modello = readFileSync(join(DIST, 'index.html'), 'utf8')
+verificaModello(modello)
 const { renderRoute, SITE_URL, BASE_PATH } = await import(pathToFileURL(BUNDLE_SSR).href)
 
 if (BASE_PATH !== '/') {
@@ -69,10 +88,11 @@ function turniDi(ambitoId) {
 
 const rotte = [
   { rotta: { tipo: 'home' }, percorso: '/', ambitoId: indice.ambiti[0].id },
-  ...PROVINCE.map((provincia) => ({
-    rotta: { tipo: 'provincia', provincia: provincia.sigla },
-    percorso: percorsoProvincia(provincia.sigla),
-  })),
+  ...PROVINCE.map((provincia) => {
+    const percorso = percorsoProvincia(provincia.sigla)
+    if (!percorso) throw new Error(`Provincia senza percorso: ${provincia.sigla}`)
+    return { rotta: { tipo: 'provincia', provincia: provincia.sigla }, percorso }
+  }),
   ...indice.ambiti.map((ambito) => ({
     rotta: { tipo: 'ambito', ambitoId: ambito.id },
     percorso: percorsoAmbito(ambito.id),
