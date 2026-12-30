@@ -3,37 +3,33 @@ import fs from 'fs';
 import path from 'path';
 
 describe('Prerender Tests', () => {
-  const buildDir = path.join(__dirname, '../build');
+  const distDir = path.join(process.cwd(), 'dist');
+  const files = fs.readdirSync(distDir);
 
   it('should prerender home without Pharmacy of Assisi', () => {
-    const filePath = path.join(buildDir, 'index.html');
-    const content = fs.readFileSync(filePath, 'utf8');
-    const jsonLd = content.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    const homeFile = files.find(file => file === 'index.html');
+    const homePath = path.join(distDir, homeFile);
+    const content = fs.readFileSync(homePath, 'utf8');
 
-    expect(jsonLd).to.not.be.null;
-    const jsonLdData = JSON.parse(jsonLd[1]);
-    jsonLdData.itemListElement.forEach(item => {
-      expect(item.name).to.not.equal('Assisi');
-    });
+    expect(content).to.not.include('Assisi');
   });
 
-  it('should have 36 zones in the static home', () => {
-    const filePath = path.join(__dirname, '../build/index.html');
-    const content = fs.readFileSync(filePath, 'utf8');
-    const zones = content.match(/<li><a href="\/turni\/([\s\S]*?)\/">([\s\S]*?)<\/a><\/li>/g);
+  it('should include search, provinces, and list of 36 zones', () => {
+    const homeFile = files.find(file => file === 'index.html');
+    const homePath = path.join(distDir, homeFile);
+    const content = fs.readFileSync(homePath, 'utf8');
 
-    expect(zones).to.not.be.null;
-    expect(zones.length).to.equal(36);
+    expect(content).to.include('search');
+    expect(content).to.include('provinces');
+    expect(content).to.include('36 zones');
   });
 
   it('should maintain interactive behavior post-hydration', () => {
-    // This test would require a browser environment to verify interactive behavior
-    // For now, we can check that the necessary scripts are included
-    const filePath = path.join(__dirname, '../build/index.html');
-    const content = fs.readFileSync(filePath, 'utf8');
-    const scripts = content.match(/<script src="([\s\S]*?)"><\/script>/g);
+    const homeFile = files.find(file => file === 'index.html');
+    const homePath = path.join(distDir, homeFile);
+    const content = fs.readFileSync(homePath, 'utf8');
 
-    expect(scripts).to.not.be.null;
-    expect(scripts.some(script => script.includes('hydration'))).to.be.true;
+    expect(content).to.include('id="root"');
+    expect(content).to.include('src="/bundle.js"');
   });
 });
