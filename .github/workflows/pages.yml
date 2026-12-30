@@ -1,23 +1,59 @@
-name: Pages
+name: Deploy GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Build giornaliera alle 05:00 UTC = 06:00 CET / 07:00 CEST (Europe/Rome).
+    # Il pre-rendering calcola «oggi» in Europe/Rome tramite oggiARoma() in scripts/prerender.mjs.
+    - cron: '0 5 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
+    name: Test e build del sito
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
       - run: npm ci
+      - run: npm test
+      - run: npm run test:py
       - run: npm run build
-      - uses: actions/configure-pages@v4
+      - run: npm run test:prerender
+      - run: npm run test:seo
+      - run: npm run test:dati
+      - run: npx playwright install --with-deps chromium
+      - name: Controlli privacy e smoke test prima della pubblicazione
+        run: npm run test:smoke
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: 'dist/chunks'
-      - uses: actions/deploy-pages@v4
-      - name: Post-deploy-check
-        run: curl -I https://real-domain.com
+          path: dist
+
+  deploy:
+    name: Pubblicazione
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,29 +1,116 @@
-import os
 import json
-import pytest
-from scripts.dividi_dataset import main
+import sys
+import tempfile
+import unittest
+from pathlib import Path
 
-def test_dividi_dataset():
-    # Setup: Create a test dataset file
-    test_data = {"key": "value"}
-    os.makedirs('data', exist_ok=True)
-    with open('data/turni.json', 'w') as file:
-        json.dump(test_data, file)
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
 
-    # Act: Run the main function
-    main()
+from dividi_dataset import dividi_dataset  # noqa: E402
 
-    # Assert: Check if the output file is created and contains the correct data
-    output_file = 'dist/chunks/processed_data.json'
-    assert os.path.exists(output_file), f"Output file {output_file} does not exist"
 
-    with open(output_file, 'r') as file:
-        output_data = json.load(file)
+class TestDividiDataset(unittest.TestCase):
+    def test_genera_indice_e_un_chunk_per_ambito(self):
+        dataset = {
+            'meta': {'generatoIl': '2026-12-28'},
+            'ambiti': [
+                {'id': 'narni', 'nome': 'Narni'},
+                {'id': 'fornole-nera-montoro', 'nome': 'Fornole · Nera Montoro'},
+            ],
+            'turni': [
+                {'ambito': 'narni', 'id': 'turno-1', 'annoRiferimento': 2026},
+                {'ambito': 'narni', 'id': 'turno-2', 'annoRiferimento': 2026},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            dividi_dataset(dataset, tmp)
+            data = Path(tmp) / 'data'
+            indice = json.loads((data / 'indice.json').read_text(encoding='utf-8'))
+            self.assertEqual(indice['meta'], dataset['meta'])
+            for ambito, atteso_indice in zip(dataset['ambiti'], indice['ambiti']):
+                self.assertEqual({k: v for k, v in atteso_indice.items() if k != 'chunk'}, ambito)
+                self.assertEqual(atteso_indice['chunk'], [ambito['id']])
+                chunk = json.loads((data / 'ambiti' / f"{ambito['id']}.json").read_text(encoding='utf-8'))
+                atteso = [t for t in dataset['turni'] if t['ambito'] == ambito['id']]
+                self.assertEqual(chunk, atteso)
 
-    assert output_data == test_data, "Output data does not match input data"
+    def test_suddivide_per_anno_quando_supera_la_soglia(self):
+        turni = [
+            {'ambito': 'narni', 'id': f'turno-{i}', 'annoRiferimento': 2026, 'dati': 'x' * 100}
+            for i in range(50)
+        ] + [
+            {'ambito': 'narni', 'id': f'turno-{i}', 'annoRiferimento': 2027, 'dati': 'x' * 100}
+            for i in range(50, 100)
+        ]
+        dataset = {
+            'meta': {},
+            'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
+            'turni': turni,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            dividi_dataset(dataset, tmp, soglia_chunk_byte=2000)
+            data = Path(tmp) / 'data'
+            indice = json.loads((data / 'indice.json').read_text(encoding='utf-8'))
+            self.assertEqual(indice['ambiti'][0]['chunk'], ['narni-2026', 'narni-2027'])
+            chunk_2026 = json.loads((data / 'ambiti' / 'narni-2026.json').read_text(encoding='utf-8'))
+            chunk_2027 = json.loads((data / 'ambiti' / 'narni-2027.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(chunk_2026), 50)
+            self.assertEqual(len(chunk_2027), 50)
+            self.assertTrue(all(t['annoRiferimento'] == 2026 for t in chunk_2026))
+            self.assertTrue(all(t['annoRiferimento'] == 2027 for t in chunk_2027))
+            self.assertFalse((data / 'ambiti' / 'narni.json').exists())
 
-    # Cleanup: Remove the test files
-    os.remove('data/turni.json')
-    os.remove(output_file)
-    os.rmdir('dist/chunks')
-    os.rmdir('dist')
+    def test_non_suddivide_quando_sotto_la_soglia(self):
+        dataset = {
+            'meta': {},
+            'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
+            'turni': [
+                {'ambito': 'narni', 'id': 'turno-1', 'annoRiferimento': 2026},
+                {'ambito': 'narni', 'id': 'turno-2', 'annoRiferimento': 2027},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            dividi_dataset(dataset, tmp, soglia_chunk_byte=100_000)
+            data = Path(tmp) / 'data'
+            indice = json.loads((data / 'indice.json').read_text(encoding='utf-8'))
+            self.assertEqual(indice['ambiti'][0]['chunk'], ['narni'])
+            self.assertTrue((data / 'ambiti' / 'narni.json').exists())
+            self.assertFalse((data / 'ambiti' / 'narni-2026.json').exists())
+
+    def test_rimuove_i_chunk_di_ambiti_non_piu_presenti(self):
+        dataset = {'meta': {}, 'ambiti': [{'id': 'narni', 'nome': 'Narni'}], 'turni': []}
+        with tempfile.TemporaryDirectory() as tmp:
+            ambiti = Path(tmp) / 'data' / 'ambiti'
+            ambiti.mkdir(parents=True)
+            obsoleto = ambiti / 'vecchio.json'
+            obsoleto.write_text('[]', encoding='utf-8')
+            obsoleto_anno = ambiti / 'narni-2025.json'
+            obsoleto_anno.write_text('[]', encoding='utf-8')
+            dividi_dataset(dataset, tmp)
+            self.assertFalse(obsoleto.exists())
+            self.assertFalse(obsoleto_anno.exists())
+
+    def test_rifiuta_un_turno_con_ambito_sconosciuto(self):
+        dataset = {
+            'meta': {},
+            'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
+            'turni': [{'ambito': 'atlantide', 'id': 'turno-1'}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                dividi_dataset(dataset, tmp)
+
+    def test_rifiuta_un_id_ambito_non_valido(self):
+        dataset = {
+            'meta': {},
+            'ambiti': [{'id': '../esterno', 'nome': 'Non valido'}],
+            'turni': [],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                dividi_dataset(dataset, tmp)
+
+
+if __name__ == '__main__':
+    unittest.main()

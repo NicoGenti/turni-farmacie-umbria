@@ -1,18 +1,63 @@
+#!/usr/bin/env python3
 import json
 import os
+import re
+from collections import defaultdict
 
-def main():
-    # Read the dataset from the correct path
-    with open('data/turni.json', 'r') as file:
-        data = json.load(file)
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
-    # Process the data and write the output to the correct directory
-    output_dir = 'dist/chunks'
-    os.makedirs(output_dir, exist_ok=True)
+SOGLIA_CHUNK_BYTE = 400_000
 
-    # Example processing: write the data to a new file in the output directory
-    with open(os.path.join(output_dir, 'processed_data.json'), 'w') as file:
-        json.dump(data, file)
+
+def dividi_dataset(dataset, repo=REPO, soglia_chunk_byte=SOGLIA_CHUNK_BYTE):
+    ids_ambiti = set()
+    for ambito in dataset['ambiti']:
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ambito['id']):
+            raise ValueError(f"ID ambito non valido: {ambito['id']!r}")
+        ids_ambiti.add(ambito['id'])
+    turni_per_ambito = defaultdict(list)
+    for turno in dataset['turni']:
+        if turno['ambito'] not in ids_ambiti:
+            raise ValueError(f"Ambito sconosciuto nel turno: {turno['ambito']!r}")
+        turni_per_ambito[turno['ambito']].append(turno)
+
+    data_dir = os.path.join(repo, 'data')
+    ambiti_dir = os.path.join(data_dir, 'ambiti')
+    os.makedirs(ambiti_dir, exist_ok=True)
+
+    attesi = set()
+    ambiti_indice = []
+    for ambito in dataset['ambiti']:
+        turni = turni_per_ambito.get(ambito['id'], [])
+        contenuto = json.dumps(turni, ensure_ascii=False, separators=(',', ':'))
+        if len(contenuto.encode('utf-8')) > soglia_chunk_byte:
+            per_anno = defaultdict(list)
+            for turno in turni:
+                per_anno[turno['annoRiferimento']].append(turno)
+            chunk = []
+            for anno in sorted(per_anno):
+                nome = f"{ambito['id']}-{anno}"
+                attesi.add(f"{nome}.json")
+                chunk.append(nome)
+                with open(os.path.join(ambiti_dir, f"{nome}.json"), 'w', encoding='utf-8') as f:
+                    json.dump(per_anno[anno], f, ensure_ascii=False, separators=(',', ':'))
+        else:
+            nome = ambito['id']
+            attesi.add(f"{nome}.json")
+            chunk = [nome]
+            with open(os.path.join(ambiti_dir, f"{nome}.json"), 'w', encoding='utf-8') as f:
+                f.write(contenuto)
+        ambiti_indice.append({**ambito, 'chunk': chunk})
+
+    with open(os.path.join(data_dir, 'indice.json'), 'w', encoding='utf-8') as f:
+        json.dump({'meta': dataset['meta'], 'ambiti': ambiti_indice},
+                  f, ensure_ascii=False, separators=(',', ':'))
+
+    for nome in os.listdir(ambiti_dir):
+        if nome.endswith('.json') and nome not in attesi:
+            os.unlink(os.path.join(ambiti_dir, nome))
+
 
 if __name__ == '__main__':
-    main()
+    with open(os.path.join(REPO, 'data', 'turni.json'), encoding='utf-8') as f:
+        dividi_dataset(json.load(f))
