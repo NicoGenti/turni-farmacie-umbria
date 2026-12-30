@@ -32,4 +32,54 @@ describe('SEO Tests', () => {
       }
     });
   });
+
+  it('should have unique titles under 70 characters', () => {
+    const files = fs.readdirSync(buildDir);
+    const titles = new Set();
+
+    files.forEach(file => {
+      if (file.endsWith('.html')) {
+        const filePath = path.join(buildDir, file);
+        const content = fs.readFileSync(filePath, 'utf8');
+        const title = content.match(/<title>([\s\S]*?)<\/title>/);
+
+        expect(title).to.not.be.null;
+        expect(title[1].length).to.be.lessThan(70);
+        expect(titles.has(title[1])).to.be.false;
+        titles.add(title[1]);
+      }
+    });
+  });
+
+  it('should have one H1 per page', () => {
+    const files = fs.readdirSync(buildDir);
+
+    files.forEach(file => {
+      if (file.endsWith('.html')) {
+        const filePath = path.join(buildDir, file);
+        const content = fs.readFileSync(filePath, 'utf8');
+        const h1Tags = content.match(/<h1>([\s\S]*?)<\/h1>/g);
+
+        expect(h1Tags).to.not.be.null;
+        expect(h1Tags.length).to.equal(1);
+      }
+    });
+  });
+
+  it('should have unique descriptions', () => {
+    const files = fs.readdirSync(buildDir);
+    const descriptions = new Set();
+
+    files.forEach(file => {
+      if (file.endsWith('.html')) {
+        const filePath = path.join(buildDir, file);
+        const content = fs.readFileSync(filePath, 'utf8');
+        const description = content.match(/<meta name="description" content="([\s\S]*?)">/);
+
+        expect(description).to.not.be.null;
+        expect(descriptions.has(description[1])).to.be.false;
+        descriptions.add(description[1]);
+      }
+    });
+  });
 });
