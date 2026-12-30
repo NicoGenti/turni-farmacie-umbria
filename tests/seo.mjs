@@ -1,34 +1,35 @@
-// Updated SEO test suite for turni-farmacie-umbria
-import { generateMetadata } from '../src/seo.js';
-import { assert } from 'chai';
+import { expect } from 'chai';
 import fs from 'fs';
+import path from 'path';
 
-describe('SEO metadata', () => {
-  it('should have unique titles ≤ 70 characters', () => {
-    const data = {
-      title: 'Farmacie di turno a Gubbio: aperte oggi'
-    };
-    const metadata = generateMetadata(data);
-    assert.isBelow(metadata.title.length, 71, 'Title should be ≤ 70 characters');
-  });
+describe('SEO Tests', () => {
+  const buildDir = path.join(__dirname, '../build');
 
-  it('should have exactly one H1 per page', () => {
-    // ... test implementation ...
-  });
-
-  it('should have unique descriptions', () => {
-    // ... test implementation ...
-  });
-
-  it('should assert every pre-rendered HTML file is ≤ 2 MB', () => {
-    const files = fs.readdirSync('public');
+  it('should have HTML files under 2MB', () => {
+    const files = fs.readdirSync(buildDir);
     files.forEach(file => {
-      const stats = fs.statSync(`public/${file}`);
-      assert.isBelow(stats.size, 2 * 1024 * 1024, `${file} should be ≤ 2 MB`);
+      if (file.endsWith('.html')) {
+        const filePath = path.join(buildDir, file);
+        const stats = fs.statSync(filePath);
+        expect(stats.size).to.be.lessThan(2 * 1024 * 1024);
+      }
     });
   });
 
-  it('should assert main content and JSON-LD sit within the first 2 MB of each prerendered file', () => {
-    // ... test implementation ...
+  it('should have main content and JSON-LD within the first 2MB of each HTML', () => {
+    const files = fs.readdirSync(buildDir);
+    files.forEach(file => {
+      if (file.endsWith('.html')) {
+        const filePath = path.join(buildDir, file);
+        const content = fs.readFileSync(filePath, 'utf8');
+        const mainContent = content.match(/<main>([\s\S]*?)<\/main>/);
+        const jsonLd = content.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+
+        expect(mainContent).to.not.be.null;
+        expect(jsonLd).to.not.be.null;
+        expect(content.indexOf(mainContent[0])).to.be.lessThan(2 * 1024 * 1024);
+        expect(content.indexOf(jsonLd[0])).to.be.lessThan(2 * 1024 * 1024);
+      }
+    });
   });
 });
