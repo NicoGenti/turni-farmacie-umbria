@@ -1,0 +1,52 @@
+name: CI Debug
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  debug:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparazione log
+        run: echo "=== CI DEBUG $(date -u +%FT%TZ) commit ${{ github.sha }}" > ci-debug-out.txt
+      - run: npm ci >> ci-debug-out.txt 2>&1
+      - name: Step 1 prebuild python
+        run: |
+          echo "=== prebuild python" >> ci-debug-out.txt
+          python3 scripts/dividi_dataset.py >> ci-debug-out.txt 2>&1 || echo "PREBUILD_EXIT=$?" >> ci-debug-out.txt
+      - name: Step 2 vite build
+        run: |
+          echo "=== vite build" >> ci-debug-out.txt
+          npx vite build >> ci-debug-out.txt 2>&1 || echo "VITE_BUILD_EXIT=$?" >> ci-debug-out.txt
+      - name: Step 3 vite build ssr
+        run: |
+          echo "=== vite build --ssr" >> ci-debug-out.txt
+          npx vite build --ssr src/entry-server.jsx --outDir dist-ssr >> ci-debug-out.txt 2>&1 || echo "VITE_SSR_EXIT=$?" >> ci-debug-out.txt
+      - name: Step 4 prerender
+        run: |
+          echo "=== prerender" >> ci-debug-out.txt
+          node scripts/prerender.mjs >> ci-debug-out.txt 2>&1 || echo "PRERENDER_EXIT=$?" >> ci-debug-out.txt
+      - name: Pubblica log su branch
+        run: |
+          git config user.name "ci-debug-bot"
+          git config user.email "actions@github.com"
+          git checkout -B ci-debug-log
+          git add ci-debug-out.txt
+          git commit -m "ci debug output" || echo "nothing to commit"
+          git push origin ci-debug-log --force
