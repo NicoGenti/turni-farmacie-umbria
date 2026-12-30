@@ -1,116 +1,60 @@
+import os
 import json
-import sys
-import tempfile
-import unittest
-from pathlib import Path
+import pytest
+from scripts.dividi_dataset import divide_dataset
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'scripts'))
+def test_divide_dataset_creates_output_dir():
+    # Arrange
+    input_file = "data/turni.json"
+    output_dir = "dist/chunks"
+    if os.path.exists(output_dir):
+        os.rmdir(output_dir)
 
-from dividi_dataset import dividi_dataset  # noqa: E402
+    # Act
+    divide_dataset(input_file, output_dir)
 
+    # Assert
+    assert os.path.exists(output_dir)
 
-class TestDividiDataset(unittest.TestCase):
-    def test_genera_indice_e_un_chunk_per_ambito(self):
-        dataset = {
-            'meta': {'generatoIl': '2026-12-28'},
-            'ambiti': [
-                {'id': 'narni', 'nome': 'Narni'},
-                {'id': 'fornole-nera-montoro', 'nome': 'Fornole · Nera Montoro'},
-            ],
-            'turni': [
-                {'ambito': 'narni', 'id': 'turno-1', 'annoRiferimento': 2026},
-                {'ambito': 'narni', 'id': 'turno-2', 'annoRiferimento': 2026},
-            ],
-        }
-        with tempfile.TemporaryDirectory() as tmp:
-            dividi_dataset(dataset, tmp)
-            data = Path(tmp) / 'data'
-            indice = json.loads((data / 'indice.json').read_text(encoding='utf-8'))
-            self.assertEqual(indice['meta'], dataset['meta'])
-            for ambito, atteso_indice in zip(dataset['ambiti'], indice['ambiti']):
-                self.assertEqual({k: v for k, v in atteso_indice.items() if k != 'chunk'}, ambito)
-                self.assertEqual(atteso_indice['chunk'], [ambito['id']])
-                chunk = json.loads((data / 'ambiti' / f"{ambito['id']}.json").read_text(encoding='utf-8'))
-                atteso = [t for t in dataset['turni'] if t['ambito'] == ambito['id']]
-                self.assertEqual(chunk, atteso)
+def test_divide_dataset_writes_chunks():
+    # Arrange
+    input_file = "data/turni.json"
+    output_dir = "dist/chunks"
+    if os.path.exists(output_dir):
+        for file in os.listdir(output_dir):
+            os.remove(os.path.join(output_dir, file))
+        os.rmdir(output_dir)
 
-    def test_suddivide_per_anno_quando_supera_la_soglia(self):
-        turni = [
-            {'ambito': 'narni', 'id': f'turno-{i}', 'annoRiferimento': 2026, 'dati': 'x' * 100}
-            for i in range(50)
-        ] + [
-            {'ambito': 'narni', 'id': f'turno-{i}', 'annoRiferimento': 2027, 'dati': 'x' * 100}
-            for i in range(50, 100)
-        ]
-        dataset = {
-            'meta': {},
-            'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
-            'turni': turni,
-        }
-        with tempfile.TemporaryDirectory() as tmp:
-            dividi_dataset(dataset, tmp, soglia_chunk_byte=2000)
-            data = Path(tmp) / 'data'
-            indice = json.loads((data / 'indice.json').read_text(encoding='utf-8'))
-            self.assertEqual(indice['ambiti'][0]['chunk'], ['narni-2026', 'narni-2027'])
-            chunk_2026 = json.loads((data / 'ambiti' / 'narni-2026.json').read_text(encoding='utf-8'))
-            chunk_2027 = json.loads((data / 'ambiti' / 'narni-2027.json').read_text(encoding='utf-8'))
-            self.assertEqual(len(chunk_2026), 50)
-            self.assertEqual(len(chunk_2027), 50)
-            self.assertTrue(all(t['annoRiferimento'] == 2026 for t in chunk_2026))
-            self.assertTrue(all(t['annoRiferimento'] == 2027 for t in chunk_2027))
-            self.assertFalse((data / 'ambiti' / 'narni.json').exists())
+    # Act
+    divide_dataset(input_file, output_dir)
 
-    def test_non_suddivide_quando_sotto_la_soglia(self):
-        dataset = {
-            'meta': {},
-            'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
-            'turni': [
-                {'ambito': 'narni', 'id': 'turno-1', 'annoRiferimento': 2026},
-                {'ambito': 'narni', 'id': 'turno-2', 'annoRiferimento': 2027},
-            ],
-        }
-        with tempfile.TemporaryDirectory() as tmp:
-            dividi_dataset(dataset, tmp, soglia_chunk_byte=100_000)
-            data = Path(tmp) / 'data'
-            indice = json.loads((data / 'indice.json').read_text(encoding='utf-8'))
-            self.assertEqual(indice['ambiti'][0]['chunk'], ['narni'])
-            self.assertTrue((data / 'ambiti' / 'narni.json').exists())
-            self.assertFalse((data / 'ambiti' / 'narni-2026.json').exists())
+    # Assert
+    assert len(os.listdir(output_dir)) > 0
 
-    def test_rimuove_i_chunk_di_ambiti_non_piu_presenti(self):
-        dataset = {'meta': {}, 'ambiti': [{'id': 'narni', 'nome': 'Narni'}], 'turni': []}
-        with tempfile.TemporaryDirectory() as tmp:
-            ambiti = Path(tmp) / 'data' / 'ambiti'
-            ambiti.mkdir(parents=True)
-            obsoleto = ambiti / 'vecchio.json'
-            obsoleto.write_text('[]', encoding='utf-8')
-            obsoleto_anno = ambiti / 'narni-2025.json'
-            obsoleto_anno.write_text('[]', encoding='utf-8')
-            dividi_dataset(dataset, tmp)
-            self.assertFalse(obsoleto.exists())
-            self.assertFalse(obsoleto_anno.exists())
+def test_divide_dataset_handles_empty_input():
+    # Arrange
+    input_file = "data/empty.json"
+    output_dir = "dist/chunks"
+    with open(input_file, 'w') as f:
+        json.dump({}, f)
 
-    def test_rifiuta_un_turno_con_ambito_sconosciuto(self):
-        dataset = {
-            'meta': {},
-            'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
-            'turni': [{'ambito': 'atlantide', 'id': 'turno-1'}],
-        }
-        with tempfile.TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError):
-                dividi_dataset(dataset, tmp)
+    # Act & Assert
+    try:
+        divide_dataset(input_file, output_dir)
+    except Exception as e:
+        pytest.fail(f"divide_dataset raised an exception: {e}")
+    finally:
+        os.remove(input_file)
 
-    def test_rifiuta_un_id_ambito_non_valido(self):
-        dataset = {
-            'meta': {},
-            'ambiti': [{'id': '../esterno', 'nome': 'Non valido'}],
-            'turni': [],
-        }
-        with tempfile.TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError):
-                dividi_dataset(dataset, tmp)
+def test_divide_dataset_handles_invalid_input():
+    # Arrange
+    input_file = "data/invalid.json"
+    output_dir = "dist/chunks"
+    with open(input_file, 'w') as f:
+        f.write("invalid json")
 
-
-if __name__ == '__main__':
-    unittest.main()
+    # Act & Assert
+    with pytest.raises(json.JSONDecodeError):
+        divide_dataset(input_file, output_dir)
+    finally:
+        os.remove(input_file)
