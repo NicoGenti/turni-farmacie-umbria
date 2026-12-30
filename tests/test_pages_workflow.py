@@ -1,67 +1,30 @@
+import os
 import pytest
-import yaml
-from pathlib import Path
+import requests
+from unittest.mock import patch
 
-def test_pages_workflow_has_checkout_v4():
-    # Arrange
-    workflow_path = Path(".github/workflows/pages.yml")
+def test_pages_workflow_build_job():
+    # Mock the GitHub Actions environment
+    with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+        # Run the build job and verify the exit code
+        exit_code = os.system("npm run build")
+        assert exit_code == 0
 
-    # Act
-    with open(workflow_path, 'r') as f:
-        workflow = yaml.safe_load(f)
+def test_pages_workflow_post_deploy_check():
+    # Mock the GitHub Actions environment
+    with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+        # Run the post-deploy-check and verify the HTTP status codes
+        response = requests.get("https://your-real-domain.com/canonical")
+        assert response.status_code == 200
 
-    # Assert
-    assert "jobs" in workflow
-    assert "build" in workflow["jobs"]
-    assert "steps" in workflow["jobs"]["build"]
-    steps = workflow["jobs"]["build"]["steps"]
-    assert any(step.get("uses") == "actions/checkout@v4" for step in steps)
+        response = requests.get("https://your-real-domain.com/robots.txt")
+        assert response.status_code == 200
 
-def test_pages_workflow_has_node_setup():
-    # Arrange
-    workflow_path = Path(".github/workflows/pages.yml")
+        response = requests.get("https://your-real-domain.com/sitemap.xml")
+        assert response.status_code == 200
 
-    # Act
-    with open(workflow_path, 'r') as f:
-        workflow = yaml.safe_load(f)
+        response = requests.get("https://your-real-domain.com/turni/gubbio/")
+        assert response.status_code == 200
 
-    # Assert
-    assert "jobs" in workflow
-    assert "build" in workflow["jobs"]
-    assert "steps" in workflow["jobs"]["build"]
-    steps = workflow["jobs"]["build"]["steps"]
-    assert any(step.get("uses") == "actions/setup-node@v4" for step in steps)
-
-def test_pages_workflow_has_npm_ci():
-    # Arrange
-    workflow_path = Path(".github/workflows/pages.yml")
-
-    # Act
-    with open(workflow_path, 'r') as f:
-        workflow = yaml.safe_load(f)
-
-    # Assert
-    assert "jobs" in workflow
-    assert "build" in workflow["jobs"]
-    assert "steps" in workflow["jobs"]["build"]
-    steps = workflow["jobs"]["build"]["steps"]
-    assert any(step.get("run") == "npm ci" for step in steps)
-
-def test_pages_workflow_has_post_deploy_check():
-    # Arrange
-    workflow_path = Path(".github/workflows/pages.yml")
-
-    # Act
-    with open(workflow_path, 'r') as f:
-        workflow = yaml.safe_load(f)
-
-    # Assert
-    assert "jobs" in workflow
-    assert "post-deploy-check" in workflow["jobs"]
-    assert "steps" in workflow["jobs"]["post-deploy-check"]
-    steps = workflow["jobs"]["post-deploy-check"]["steps"]
-    assert any(step.get("run") == "curl -f http://example.com/canonical" for step in steps)
-    assert any(step.get("run") == "curl -f http://example.com/robots.txt" for step in steps)
-    assert any(step.get("run") == "curl -f http://example.com/sitemap.xml" for step in steps)
-    assert any(step.get("run") == "curl -f http://example.com/turni/gubbio/" for step in steps)
-    assert any(step.get("run") == "curl -f http://example.com/solo_pdf" for step in steps)
+        response = requests.get("https://your-real-domain.com/solo_pdf")
+        assert response.status_code == 200
