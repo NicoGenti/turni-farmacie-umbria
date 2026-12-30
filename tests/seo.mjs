@@ -151,6 +151,12 @@ for (const { percorso, rotta } of rotte) {
 check('Open Graph completo e coerente con title, description e canonical',
   erroriOpenGraph.length === 0, erroriOpenGraph.slice(0, 12).join('\n     '))
 
+const titoliLunghi = rotte
+  .map(({ percorso, rotta }) => [percorso, titoloPagina(rotta, indice)])
+  .filter(([, titolo]) => titolo.length > 70)
+check('title di massimo 70 caratteri per tutte le pagine',
+  titoliLunghi.length === 0, titoliLunghi.map(([percorso, titolo]) => `${percorso}: ${titolo.length}`).join('\n     '))
+
 const fileRobots = join(DIST, 'robots.txt')
 const robots = existsSync(fileRobots) ? readFileSync(fileRobots, 'utf8') : null
 check('robots.txt pubblicato alla radice, crawl consentito e sitemap dichiarata',
