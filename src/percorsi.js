@@ -106,10 +106,27 @@ export function ambitoIniziale(rotta, indice) {
   return indice.ambiti[0].id
 }
 
+const LIMITE_TITOLO = 70
+
+// Bing Webmaster Tools segnala come warning i title oltre i 70 caratteri
+function titoloAmbito(ambito) {
+  const titolo = `Farmacie di turno: ${ambito.nome}`
+  if (titolo.length <= LIMITE_TITOLO) return titolo
+  const parentesi = ambito.nome.indexOf(' (')
+  const comuni = ambito.comuni ?? []
+  const nomeBreve = parentesi > 0 ? ambito.nome.slice(0, parentesi)
+    : comuni.length > 1 ? `${comuni[0]} e altri ${comuni.length - 1} comuni`
+    : null
+  const ridotto = nomeBreve ? `Farmacie di turno: ${nomeBreve}` : null
+  return ridotto && ridotto.length <= LIMITE_TITOLO
+    ? ridotto
+    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}…`
+}
+
 export function titoloPagina(rotta, indice) {
   if (rotta.tipo === 'ambito') {
     const ambito = indice.ambiti.find((a) => a.id === rotta.ambitoId)
-    return ambito ? `Farmacie di turno: ${ambito.nome}` : TITOLO_HOME
+    return ambito ? titoloAmbito(ambito) : TITOLO_HOME
   }
   if (rotta.tipo === 'provincia') {
     const provincia = provinciaDaSigla(rotta.provincia)
