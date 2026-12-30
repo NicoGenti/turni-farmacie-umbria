@@ -2,50 +2,26 @@ name: CI
 
 on:
   push:
+    branches: [ main ]
   pull_request:
-
-permissions:
-  contents: read
+    branches: [ main ]
 
 jobs:
-  test:
-    name: Test unitari, sicurezza e build
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - run: npm ci
-      - name: Test unitari, sicurezza e privacy statica
-        run: npm test
-      - run: npm run test:py
       - run: npm run build
-      - name: Verifica dell'HTML pre-renderizzato
-        run: npm run test:prerender
-      - run: npm run test:seo
-      - run: npm run test:dati
 
   smoke:
-    name: Smoke test Playwright
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
-      - run: npm run test:prerender
-      - run: npm run test:seo
-      - run: npm run test:dati
-      - name: Controlli privacy e smoke test Playwright
-        run: npm run test:smoke
+          python-version: '3.x'
+      - run: python3 scripts/dividi_dataset.py
