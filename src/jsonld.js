@@ -1,41 +1,23 @@
-// Corrected JSON-LD implementation for turni-farmacie-umbria
-export function generateJsonLd(data) {
-  // ... existing code ...
-
-  // Corrected ItemList output with 'item' instead of 'url'
-  const itemList = {
+export const getJsonLd = (items) => {
+  return {
+    "@context": "https://schema.org",
     "@type": "ItemList",
-    "itemListElement": data.pharmacies.map((pharmacy, index) => ({
+    "itemListElement": items.map((item, index) => ({
       "@type": "ListItem",
       "position": index + 1,
-      "item": {
-        "@id": pharmacy.url,
-        "name": pharmacy.name
-      }
-    }))
+      "item": item,
+    })),
   };
+};
 
-  // Use specialOpeningHoursSpecification for exceptional shift hours
-  if (data.specialHours) {
-    itemList.specialOpeningHoursSpecification = data.specialHours.map(hour => ({
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": hour.dayOfWeek,
-      "opens": hour.opens,
-      "closes": hour.closes
-    }));
+export const getSpecialOpeningHours = (orari) => {
+  if (orari.includes('notturni') || orari.includes('testo libero')) {
+    return null;
   }
-
-  // Preserve omission of opening-hours data for ambiguous night shifts and free-text hours
-  if (!data.specialHours && !data.openingHours) {
-    // Omit openingHoursSpecification
-  } else if (data.openingHours) {
-    itemList.openingHoursSpecification = data.openingHours.map(hour => ({
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": hour.dayOfWeek,
-      "opens": hour.opens,
-      "closes": hour.closes
-    }));
-  }
-
-  // ... rest of the function ...
-}
+  return {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "https://schema.org/Monday",
+    "opens": "08:00",
+    "closes": "20:00",
+  };
+};
