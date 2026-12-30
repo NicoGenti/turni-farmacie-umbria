@@ -1,3 +1,7 @@
-export const getDescription = (zone, orari, indirizzi, telefoni, fonte) => {
-  return `Farmacie di turno a ${zone} aperte oggi: ${orari}. Indirizzi: ${indirizzi}. Telefoni: ${telefoni}. Fonte: ${fonte}.`;
+export const getDescription = (zone, pharmacies) => {
+  const pharmacyDetails = pharmacies.map(pharmacy => {
+    return `${pharmacy.name}, ${pharmacy.address}, ${pharmacy.phone}, ${pharmacy.hours}`;
+  }).join('; ');
+
+  return `Farmacie di turno a ${zone}: ${pharmacyDetails}. Orari e contatti aggiornati. Fonte: [Nome del sito]`;
 };
