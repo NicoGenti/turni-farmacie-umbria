@@ -2,30 +2,44 @@ import fs from 'fs';
 import path from 'path';
 import { getJsonLd } from '../src/jsonld';
 
-const buildDir = path.join(__dirname, '../build');
-const zones = ['Gubbio', 'Assisi', 'Perugia']; // Example zones
+const zones = [
+  'Gubbio',
+  'Assisi',
+  'Spoleto',
+  // ... altre zone
+];
 
-const prerenderHome = () => {
+const distDir = path.join(process.cwd(), 'dist');
+if (!fs.existsSync(distDir)) {
+  fs.mkdirSync(distDir);
+}
+
+zones.forEach(zone => {
+  const filePath = path.join(distDir, `turni-${zone.toLowerCase()}.html`);
+  const jsonLd = getJsonLd(zone, []);
+
   const html = `
     <!DOCTYPE html>
     <html lang="it">
-      <head>
-        <title>Farmacie di turno in Umbria</title>
-        <meta name="description" content="Farmacie di turno in Umbria: orari, indirizzi e telefoni.">
-        <script type="application/ld+json">
-          ${JSON.stringify(getJsonLd(zones.map(zone => ({ name: zone }))))}
-        </script>
-      </head>
-      <body>
-        <h1>Farmacie di turno in Umbria</h1>
-        <ul>
-          ${zones.map(zone => `<li><a href="/turni/${zone}/">${zone}</a></li>`).join('')}
-        </ul>
-      </body>
+    <head>
+      <meta charset="UTF-8">
+      <title>Farmacie di turno a ${zone}</title>
+      <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+    </head>
+    <body>
+      <h1>Farmacie di turno a ${zone}</h1>
+      <nav aria-label="breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/turni/">Turni</a></li>
+          <li>${zone}</li>
+        </ol>
+      </nav>
+      <div id="root"></div>
+      <script src="/bundle.js"></script>
+    </body>
     </html>
   `;
 
-  fs.writeFileSync(path.join(buildDir, 'index.html'), html);
-};
-
-prerenderHome();
+  fs.writeFileSync(filePath, html);
+});
