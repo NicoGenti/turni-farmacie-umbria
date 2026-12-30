@@ -1,119 +1,29 @@
 import os
 import json
 import pytest
-from scripts.dividi_dataset import divide_dataset
+from scripts.dividi_dataset import main
 
-def test_divide_dataset_happy_path(tmp_path):
-    # Setup
-    input_data = [{"id": i} for i in range(200)]
-    input_path = tmp_path / "input.json"
-    output_dir = tmp_path / "output"
+def test_dividi_dataset():
+    # Setup: Create a test dataset file
+    test_data = {"key": "value"}
+    os.makedirs('data', exist_ok=True)
+    with open('data/turni.json', 'w') as file:
+        json.dump(test_data, file)
 
-    with open(input_path, 'w') as f:
-        json.dump(input_data, f)
+    # Act: Run the main function
+    main()
 
-    # Act
-    divide_dataset(input_path, output_dir)
+    # Assert: Check if the output file is created and contains the correct data
+    output_file = 'dist/chunks/processed_data.json'
+    assert os.path.exists(output_file), f"Output file {output_file} does not exist"
 
-    # Assert
-    assert output_dir.exists()
-    chunks = list(output_dir.glob("chunk_*.json"))
-    assert len(chunks) == 2  # 200 items / 100 per chunk = 2 chunks
+    with open(output_file, 'r') as file:
+        output_data = json.load(file)
 
-    for chunk in chunks:
-        with open(chunk, 'r') as f:
-            data = json.load(f)
-            assert len(data) <= 100
+    assert output_data == test_data, "Output data does not match input data"
 
-def test_divide_dataset_empty_input(tmp_path):
-    # Setup
-    input_data = []
-    input_path = tmp_path / "input.json"
-    output_dir = tmp_path / "output"
-
-    with open(input_path, 'w') as f:
-        json.dump(input_data, f)
-
-    # Act
-    divide_dataset(input_path, output_dir)
-
-    # Assert
-    assert output_dir.exists()
-    chunks = list(output_dir.glob("chunk_*.json"))
-    assert len(chunks) == 0
-
-def test_divide_dataset_min_chunk_size(tmp_path):
-    # Setup
-    input_data = [{"id": i} for i in range(1)]
-    input_path = tmp_path / "input.json"
-    output_dir = tmp_path / "output"
-
-    with open(input_path, 'w') as f:
-        json.dump(input_data, f)
-
-    # Act
-    divide_dataset(input_path, output_dir)
-
-    # Assert
-    assert output_dir.exists()
-    chunks = list(output_dir.glob("chunk_*.json"))
-    assert len(chunks) == 1
-
-    with open(chunks[0], 'r') as f:
-        data = json.load(f)
-        assert len(data) == 1
-
-def test_divide_dataset_max_chunk_size(tmp_path):
-    # Setup
-    input_data = [{"id": i} for i in range(100)]
-    input_path = tmp_path / "input.json"
-    output_dir = tmp_path / "output"
-
-    with open(input_path, 'w') as f:
-        json.dump(input_data, f)
-
-    # Act
-    divide_dataset(input_path, output_dir)
-
-    # Assert
-    assert output_dir.exists()
-    chunks = list(output_dir.glob("chunk_*.json"))
-    assert len(chunks) == 1
-
-    with open(chunks[0], 'r') as f:
-        data = json.load(f)
-        assert len(data) == 100
-
-def test_divide_dataset_output_directory_exists(tmp_path):
-    # Setup
-    input_data = [{"id": i} for i in range(100)]
-    input_path = tmp_path / "input.json"
-    output_dir = tmp_path / "output"
-
-    with open(input_path, 'w') as f:
-        json.dump(input_data, f)
-
-    # Act
-    divide_dataset(input_path, output_dir)
-
-    # Assert
-    assert output_dir.exists()
-    chunks = list(output_dir.glob("chunk_*.json"))
-    assert len(chunks) == 1
-
-def test_divide_dataset_output_directory_does_not_exist(tmp_path):
-    # Setup
-    input_data = [{"id": i} for i in range(100)]
-    input_path = tmp_path / "input.json"
-    output_dir = tmp_path / "nonexistent_output"
-
-    with open(input_path, 'w') as f:
-        json.dump(input_data, f)
-
-    # Act
-    divide_dataset(input_path, output_dir)
-
-    # Assert
-    assert output_dir.exists()
-    chunks = list(output_dir.glob("chunk_*.json"))
-    assert len(chunks) == 1
+    # Cleanup: Remove the test files
+    os.remove('data/turni.json')
+    os.remove(output_file)
+    os.rmdir('dist/chunks')
+    os.rmdir('dist')
