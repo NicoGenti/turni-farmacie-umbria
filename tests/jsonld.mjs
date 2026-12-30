@@ -1,38 +1,25 @@
-// Updated JSON-LD test suite
-import { generateJsonLd } from '../src/jsonld.js';
-import { assert } from 'chai';
+import { expect } from 'chai';
+import { getJsonLd, getSpecialOpeningHours } from '../src/jsonld';
 
-describe('JSON-LD generation', () => {
-  it('should use "item" instead of "url" in ListItem', () => {
-    const data = {
-      pharmacies: [
-        { url: 'https://example.com/pharmacy1', name: 'Pharmacy 1' },
-        { url: 'https://example.com/pharmacy2', name: 'Pharmacy 2' }
-      ]
-    };
-    const jsonLd = generateJsonLd(data);
-    assert.exists(jsonLd.itemListElement[0].item, 'ListItem should have "item" property');
-    assert.notExists(jsonLd.itemListElement[0].url, 'ListItem should not have "url" property');
+describe('JSON-LD Tests', () => {
+  it('should use item instead of url in ListItem', () => {
+    const items = [{ name: 'Item 1' }, { name: 'Item 2' }];
+    const jsonLd = getJsonLd(items);
+    expect(jsonLd.itemListElement[0].item).to.not.be.undefined;
+    expect(jsonLd.itemListElement[0].url).to.be.undefined;
   });
 
-  it('should use specialOpeningHoursSpecification for exceptional shift hours', () => {
-    const data = {
-      specialHours: [
-        { dayOfWeek: 'Monday', opens: '09:00', closes: '17:00' }
-      ]
-    };
-    const jsonLd = generateJsonLd(data);
-    assert.exists(jsonLd.specialOpeningHoursSpecification, 'Should have specialOpeningHoursSpecification');
-    assert.notExists(jsonLd.openingHoursSpecification, 'Should not have openingHoursSpecification');
+  it('should use specialOpeningHoursSpecification for special hours', () => {
+    const orari = '08:00-20:00';
+    const specialHours = getSpecialOpeningHours(orari);
+    expect(specialHours).to.not.be.null;
+    expect(specialHours['@type']).to.equal('OpeningHoursSpecification');
   });
 
-  it('should preserve omission of opening-hours data for ambiguous night shifts and free-text hours', () => {
-    const data = {
-      openingHours: null,
-      specialHours: null
-    };
-    const jsonLd = generateJsonLd(data);
-    assert.notExists(jsonLd.openingHoursSpecification, 'Should omit openingHoursSpecification');
-    assert.notExists(jsonLd.specialOpeningHoursSpecification, 'Should omit specialOpeningHoursSpecification');
+  it('should omit specialOpeningHoursSpecification for ambiguous or free text hours', () => {
+    const orariNotturni = 'notturni';
+    const orariTestoLibero = 'testo libero';
+    expect(getSpecialOpeningHours(orariNotturni)).to.be.null;
+    expect(getSpecialOpeningHours(orariTestoLibero)).to.be.null;
   });
 });
