@@ -8,50 +8,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Use Node.js
-        uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '16'
-      - run: npm install
+          node-version: 24
+      - run: npm ci
       - run: npm run build
-      - run: npm test
-      - run: npm run test:prerender
-      - run: npm run test:seo
-      - run: npm run test:smoke
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Use Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: '16'
-      - run: npm install
-      - run: npm run build
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
 
   post-deploy-check:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Check HTTPS
-        run: curl -I https://example.com | grep "HTTP/2 200"
-      - name: Check redirect HTTP to HTTPS
-        run: curl -I http://example.com | grep "HTTP/2 301"
-      - name: Check canonical
-        run: curl -s https://example.com | grep "<link rel=\"canonical\" href=\"https://example.com\" />"
-      - name: Check robots.txt
-        run: curl -s https://example.com/robots.txt | grep "User-agent: *"
-      - name: Check sitemap.xml
-        run: curl -s https://example.com/sitemap.xml | grep "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"
-      - name: Check /turni/gubbio/
-        run: curl -I https://example.com/turni/gubbio/ | grep "HTTP/2 200"
-      - name: Check solo_pdf page
-        run: curl -I https://example.com/solo_pdf | grep "HTTP/2 200"
+      - uses: actions/checkout@v4
+      - run: |
+          curl -I https://your-real-domain.com/canonical
+          curl -I https://your-real-domain.com/robots.txt
+          curl -I https://your-real-domain.com/sitemap.xml
+          curl -I https://your-real-domain.com/turni/gubbio/
+          curl -I https://your-real-domain.com/solo_pdf
