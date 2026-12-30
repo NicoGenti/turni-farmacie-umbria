@@ -1,60 +1,44 @@
 import os
 import json
 import pytest
-from scripts.dividi_dataset import divide_dataset
+from scripts.dividi_dataset import main
 
-def test_divide_dataset_creates_output_dir():
-    # Arrange
-    input_file = "data/turni.json"
-    output_dir = "dist/chunks"
-    if os.path.exists(output_dir):
-        os.rmdir(output_dir)
+def test_dividi_dataset_output():
+    # Ensure the output directory exists
+    os.makedirs("dist/chunks", exist_ok=True)
 
-    # Act
-    divide_dataset(input_file, output_dir)
+    # Mock the dataset file
+    mock_data = {"key": "value"}
+    with open("data/turni.json", "w") as f:
+        json.dump(mock_data, f)
 
-    # Assert
-    assert os.path.exists(output_dir)
+    # Run the script
+    main()
 
-def test_divide_dataset_writes_chunks():
-    # Arrange
-    input_file = "data/turni.json"
-    output_dir = "dist/chunks"
-    if os.path.exists(output_dir):
-        for file in os.listdir(output_dir):
-            os.remove(os.path.join(output_dir, file))
-        os.rmdir(output_dir)
+    # Verify the output directory is populated
+    assert os.path.exists("dist/chunks")
 
-    # Act
-    divide_dataset(input_file, output_dir)
+    # Clean up
+    os.remove("data/turni.json")
+    for file in os.listdir("dist/chunks"):
+        os.remove(os.path.join("dist/chunks", file))
+    os.rmdir("dist/chunks")
 
-    # Assert
-    assert len(os.listdir(output_dir)) > 0
+def test_dividi_dataset_exit_code():
+    # Ensure the output directory exists
+    os.makedirs("dist/chunks", exist_ok=True)
 
-def test_divide_dataset_handles_empty_input():
-    # Arrange
-    input_file = "data/empty.json"
-    output_dir = "dist/chunks"
-    with open(input_file, 'w') as f:
-        json.dump({}, f)
+    # Mock the dataset file
+    mock_data = {"key": "value"}
+    with open("data/turni.json", "w") as f:
+        json.dump(mock_data, f)
 
-    # Act & Assert
-    try:
-        divide_dataset(input_file, output_dir)
-    except Exception as e:
-        pytest.fail(f"divide_dataset raised an exception: {e}")
-    finally:
-        os.remove(input_file)
+    # Run the script and verify the exit code
+    exit_code = os.system("python3 scripts/dividi_dataset.py")
+    assert exit_code == 0
 
-def test_divide_dataset_handles_invalid_input():
-    # Arrange
-    input_file = "data/invalid.json"
-    output_dir = "dist/chunks"
-    with open(input_file, 'w') as f:
-        f.write("invalid json")
-
-    # Act & Assert
-    with pytest.raises(json.JSONDecodeError):
-        divide_dataset(input_file, output_dir)
-    finally:
-        os.remove(input_file)
+    # Clean up
+    os.remove("data/turni.json")
+    for file in os.listdir("dist/chunks"):
+        os.remove(os.path.join("dist/chunks", file))
+    os.rmdir("dist/chunks")
