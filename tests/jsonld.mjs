@@ -22,4 +22,17 @@ describe('JSON-LD Tests', () => {
     expect(getSpecialOpeningHours(orariNotturni)).to.be.null;
     expect(getSpecialOpeningHours(orariTestoLibero)).to.be.null;
   });
+
+  it('should validate JSON-LD schema', () => {
+    const items = [{ name: 'Item 1' }, { name: 'Item 2' }];
+    const jsonLd = getJsonLd(items);
+    expect(jsonLd['@context']).to.equal('https://schema.org');
+    expect(jsonLd['@type']).to.equal('ItemList');
+    expect(jsonLd.itemListElement).to.be.an('array');
+    jsonLd.itemListElement.forEach(item => {
+      expect(item['@type']).to.equal('ListItem');
+      expect(item.position).to.be.a('number');
+      expect(item.item).to.not.be.undefined;
+    });
+  });
 });
