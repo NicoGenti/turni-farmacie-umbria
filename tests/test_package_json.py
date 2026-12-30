@@ -1,17 +1,21 @@
-import pytest
+import os
 import json
+import pytest
 
 def test_package_json_build_script():
-    with open('package.json', 'r') as f:
-        package_json = json.load(f)
+    # Load the package.json file
+    with open('package.json', 'r') as file:
+        package_json = json.load(file)
 
-    assert "prebuild" in package_json["scripts"]
-    assert "build" in package_json["scripts"]
-    assert package_json["scripts"]["prebuild"] == "python3 scripts/dividi_dataset.py"
-    assert package_json["scripts"]["build"] == "vite build"
+    # Assert: Check if the build script chain is correct
+    assert 'scripts' in package_json, "package.json does not contain 'scripts' section"
+    assert 'prebuild' in package_json['scripts'], "package.json does not contain 'prebuild' script"
+    assert 'build' in package_json['scripts'], "package.json does not contain 'build' script"
+
+    assert package_json['scripts']['prebuild'] == 'python3 scripts/dividi_dataset.py', "prebuild script is not correct"
+    assert package_json['scripts']['build'] == 'vite build', "build script is not correct"
 
 def test_package_json_output_directory():
-    # This test would typically be run in a CI environment
-    # For the purpose of this example, we'll simulate the check
-    # In a real test, you would run the build command and check for the output directory
-    assert True
+    # Run the build command and check if the output directory exists
+    os.system('npm run build')
+    assert os.path.exists('dist/chunks'), "Output directory 'dist/chunks' does not exist after build"
