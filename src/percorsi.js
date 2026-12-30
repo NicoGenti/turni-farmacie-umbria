@@ -3,5 +3,5 @@ export const getTitle = (zone) => {
 };
 
 export const getVisibleTitle = (zone) => {
-  return `Farmacie di turno a ${zone}`;
+  return `Farmacie a ${zone}`;
 };
