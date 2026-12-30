@@ -1,37 +1,57 @@
-name: Deploy to GitHub Pages
+name: Pages
 
 on:
   push:
     branches: [ main ]
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-
-      - name: Set up Node.js
+      - name: Use Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '14'
+          node-version: '16'
+      - run: npm install
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:prerender
+      - run: npm run test:seo
+      - run: npm run test:smoke
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build
-        run: npm run build
-
-      - name: Test
-        run: npm test
-
-      - name: Deploy
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Use Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+      - run: npm install
+      - run: npm run build
+      - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
+          publish_dir: ./dist
 
-      - name: Verify HTTPS, redirect, status, canonical, robots, and sitemap
-        run: |
-          curl -I https://your-username.github.io/turni-farmacie-umbria/ | grep -E 'HTTP/2 200|Location: https://your-username.github.io/turni-farmacie-umbria/|canonical|robots.txt|sitemap.xml'
-          curl -I https://your-username.github.io/turni-farmacie-umbria/turni/gubbio/ | grep -E 'HTTP/2 200|Location: https://your-username.github.io/turni-farmacie-umbria/turni/gubbio/|canonical|robots.txt|sitemap.xml'
-          curl -I https://your-username.github.io/turni-farmacie-umbria/solo_pdf | grep -E 'HTTP/2 200|Location: https://your-username.github.io/turni-farmacie-umbria/solo_pdf|canonical|robots.txt|sitemap.xml'
+  post-deploy-check:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check HTTPS
+        run: curl -I https://example.com | grep "HTTP/2 200"
+      - name: Check redirect HTTP to HTTPS
+        run: curl -I http://example.com | grep "HTTP/2 301"
+      - name: Check canonical
+        run: curl -s https://example.com | grep "<link rel=\"canonical\" href=\"https://example.com\" />"
+      - name: Check robots.txt
+        run: curl -s https://example.com/robots.txt | grep "User-agent: *"
+      - name: Check sitemap.xml
+        run: curl -s https://example.com/sitemap.xml | grep "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"
+      - name: Check /turni/gubbio/
+        run: curl -I https://example.com/turni/gubbio/ | grep "HTTP/2 200"
+      - name: Check solo_pdf page
+        run: curl -I https://example.com/solo_pdf | grep "HTTP/2 200"
