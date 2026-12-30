@@ -1,9 +1,10 @@
-export const getMetadata = (dataISO) => {
-  const oggi = new Date().toISOString().split('T')[0];
-  const isOggi = dataISO === oggi;
+export const getMetadata = (dataISO, zone) => {
+  const today = new Date().toISOString().split('T')[0];
+  const isToday = dataISO === today;
 
   return {
-    data: dataISO,
-    oggi: isOggi ? 'oggi' : null,
+    title: `Farmacie di turno a ${zone}: ${isToday ? 'aperte oggi' : 'orari'}`,
+    description: `Farmacie di turno a ${zone}: ${isToday ? 'aperte oggi' : 'orari'}. Contatti e orari aggiornati.`,
+    dataISO,
   };
 };
