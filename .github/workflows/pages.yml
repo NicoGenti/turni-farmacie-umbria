@@ -15,9 +15,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v2
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: 'dist'
-      - uses: actions/deploy-pages@v2
+          path: 'dist/chunks'
+      - uses: actions/deploy-pages@v4
       - name: Post-deploy-check
-        run: curl -I https://turni-farmacie-umbria.example.com
+        run: curl -I https://real-domain.com
