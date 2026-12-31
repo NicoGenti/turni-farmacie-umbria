@@ -58,21 +58,31 @@ function testo(markup) {
 function chunkDi(ambitoId) {
   const ambito = indice.ambiti.find((a) => a.id === ambitoId)
   return ambito.chunk.flatMap((nome) =>
-    JSON.parse(readFileSync(join(RADICE, 'data', 'ambiti', `${nome}.json`), 'utf8')))
+    JSON.parse(readFileSync(join(RADICE, 'data', 'ambiti', `${nome}.json`), 'utf8'))
+  )
 }
 
-const percorsi = [
+const rotte = [
   { percorso: '/', rotta: { tipo: 'home' } },
-  ...PROVINCE.map((p) => ({ percorso: percorsoProvincia(p.sigla), rotta: { tipo: 'provincia', provincia: p.sigla } })),
-  ...indice.ambiti.map((a) => ({ percorso: percorsoAmbito(a.id), rotta: { tipo: 'ambito', ambitoId: a.id } })),
-  ...INFORMATIVE.map((i) => ({ percorso: percorsoInformativa(i.slug), rotta: { tipo: 'informativa', slug: i.slug } })),
+  ...PROVINCE.map((provincia) => ({
+    percorso: percorsoProvincia(provincia.sigla),
+    rotta: { tipo: 'provincia', provincia: provincia.sigla }
+  })),
+  ...indice.ambiti.map((ambito) => ({
+    percorso: percorsoAmbito(ambito.id),
+    rotta: { tipo: 'ambito', ambitoId: ambito.id }
+  })),
+  ...INFORMATIVE.map((informativa) => ({
+    percorso: percorsoInformativa(informativa.slug),
+    rotta: { tipo: 'informativa', slug: informativa.slug }
+  })),
 ]
 
-check('pagine previste generate', percorsi.every(({ percorso }) => htmlDi(percorso) !== null),
-  percorsi.filter(({ percorso }) => htmlDi(percorso) === null).map((p) => p.percorso).join(', '))
+check('pagine previste generate', rotte.every(({ percorso }) => htmlDi(percorso) !== null),
+  rotte.filter(({ percorso }) => htmlDi(percorso) === null).map((p) => p.percorso).join(', '))
 
 const canonici = new Map()
-for (const { percorso, rotta } of percorsi) {
+for (const { percorso, rotta } of rotte) {
   const html = htmlDi(percorso)
   if (!html) continue
   const canonico = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1]
@@ -220,7 +230,7 @@ function raccogli(valore, chiave, trovati = []) {
 
 const TIPI_VIETATI = new Set(['Event', 'FAQPage', 'Review', 'AggregateRating', 'Organization'])
 const erroriJsonLd = []
-for (const { percorso } of percorsi) {
+for (const { percorso } of rotte) {
   const html = htmlDi(percorso)
   if (!html) continue
   const { grafo, errore } = jsonLdDi(html)
@@ -250,7 +260,7 @@ check('ambiti solo_pdf: JSON-LD senza Pharmacie inventate',
   Boolean(jsonLdFornole.grafo) && !raccogli(jsonLdFornole.grafo, '@type').includes('Pharmacy'))
 
 const erroriCoerenzaFarmacie = []
-for (const { percorso, rotta } of percorsi) {
+for (const { percorso, rotta } of rotte) {
   if (rotta.tipo !== 'ambito' && rotta.tipo !== 'home') continue
   const html = htmlDi(percorso)
   if (!html) continue
