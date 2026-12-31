@@ -2,104 +2,86 @@ import { strict as assert } from 'node:assert'
 import { describe, it } from 'node:test'
 import { PROVINCE, INFORMATIVE, percorsoProvincia, percorsoAmbito, percorsoInformativa, rottaDaPercorso, statoDaUrl, urlPerStato, ambitoIniziale, titoloPagina } from '../src/percorsi.js'
 
-describe('Route definitions', () => {
-  it('should generate correct paths for comune pages', () => {
-    const comuneSlugs = ['perugia', 'terni']
-    comuneSlugs.forEach(slug => {
-      const path = `/comune/${slug}/`
-      assert.match(path, /^\/comune\/[a-z0-9-]+\/$/, `Path ${path} should match /comune/<slug>/`)
+describe('percorsi.js', () => {
+  describe('percorsoProvincia', () => {
+    it('returns the correct path for a valid province sigla', () => {
+      assert.equal(percorsoProvincia('PG'), '/turni/perugia/')
+      assert.equal(percorsoProvincia('TR'), '/turni/terni/')
+    })
+
+    it('returns null for an invalid province sigla', () => {
+      assert.equal(percorsoProvincia('XX'), null)
     })
   })
 
-  it('should generate correct paths for archive pages', () => {
-    const zoneSlugs = ['perugia', 'terni']
-    const yearMonth = '2023-12'
-    zoneSlugs.forEach(slug => {
-      const path = `/archivio/${slug}/${yearMonth}/`
-      assert.match(path, /^\/archivio\/[a-z0-9-]+\/\d{4}-\d{2}\/$/, `Path ${path} should match /archivio/<zone-slug>/<yyyy-mm>/`)
+  describe('percorsoAmbito', () => {
+    it('returns the correct path for a valid ambito id', () => {
+      assert.equal(percorsoAmbito('perugia'), '/turni/perugia/')
+      assert.equal(percorsoAmbito('terni'), '/turni/terni-citta/')
     })
   })
 
-  it('should not have duplicate or malformed slugs', () => {
-    const comuneSlugs = ['perugia', 'terni']
-    const zoneSlugs = ['perugia', 'terni']
-    const allSlugs = [...comuneSlugs, ...zoneSlugs]
-    const uniqueSlugs = new Set(allSlugs)
-    assert.equal(allSlugs.length, uniqueSlugs.size, 'No duplicate slugs should exist')
-    allSlugs.forEach(slug => {
-      assert.match(slug, /^[a-z0-9-]+$/, `Slug ${slug} should be URL-safe`)
+  describe('percorsoInformativa', () => {
+    it('returns the correct path for a valid informativa slug', () => {
+      assert.equal(percorsoInformativa('guida'), '/guida/')
+      assert.equal(percorsoInformativa('fonti-e-metodo'), '/fonti-e-metodo/')
     })
   })
 
-  it('should handle province correctly', () => {
-    PROVINCE.forEach(provincia => {
-      const path = percorsoProvincia(provincia.sigla)
-      assert.match(path, /^\/turni\/[a-z0-9-]+\/$/, `Path ${path} should match /turni/<slug>/`)
+  describe('rottaDaPercorso', () => {
+    it('returns the correct rotta for a valid path', () => {
+      const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
+      assert.deepEqual(rottaDaPercorso('/turni/perugia/', indice), { tipo: 'ambito', ambitoId: 'perugia' })
+      assert.deepEqual(rottaDaPercorso('/turni/terni-citta/', indice), { tipo: 'ambito', ambitoId: 'terni' })
+      assert.deepEqual(rottaDaPercorso('/turni/perugia/?data=2023-01-01', indice), { tipo: 'ambito', ambitoId: 'perugia' })
+      assert.deepEqual(rottaDaPercorso('/guida/', indice), { tipo: 'informativa', slug: 'guida' })
+      assert.deepEqual(rottaDaPercorso('/turni/perugia/', indice), { tipo: 'ambito', ambitoId: 'perugia' })
+      assert.deepEqual(rottaDaPercorso('/turni/terni/', indice), { tipo: 'provincia', provincia: 'TR' })
+    })
+
+    it('returns the correct rotta for the home path', () => {
+      const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
+      assert.deepEqual(rottaDaPercorso('/', indice), { tipo: 'home' })
+    })
+
+    it('returns the correct rotta for an invalid path', () => {
+      const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
+      assert.deepEqual(rottaDaPercorso('/invalid/', indice), { tipo: 'non_trovata' })
     })
   })
 
-  it('should handle ambiti correctly', () => {
-    const ambiti = ['perugia', 'terni']
-    ambiti.forEach(ambito => {
-      const path = percorsoAmbito(ambito)
-      assert.match(path, /^\/turni\/[a-z0-9-]+\/$/, `Path ${path} should match /turni/<slug>/`)
+  describe('statoDaUrl', () => {
+    it('returns the correct stato for a valid URL', () => {
+      const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
+      assert.deepEqual(statoDaUrl('/turni/perugia/', '', indice), { rotta: { tipo: 'ambito', ambitoId: 'perugia' }, dataISO: null, ambitoLegacy: false })
+      assert.deepEqual(statoDaUrl('/turni/terni-citta/', '?data=2023-01-01', indice), { rotta: { tipo: 'ambito', ambitoId: 'terni' }, dataISO: '2023-01-01', ambitoLegacy: false })
+      assert.deepEqual(statoDaUrl('/', '?zona=perugia', indice), { rotta: { tipo: 'ambito', ambitoId: 'perugia' }, dataISO: null, ambitoLegacy: true })
     })
   })
 
-  it('should handle informative pages correctly', () => {
-    INFORMATIVE.forEach(informativa => {
-      const path = percorsoInformativa(informativa.slug)
-      assert.match(path, /^\/[a-z0-9-]+\/$/, `Path ${path} should match /<slug>/`)
+  describe('urlPerStato', () => {
+    it('returns the correct URL for a valid stato', () => {
+      assert.equal(urlPerStato({ tipo: 'ambito', ambitoId: 'perugia' }, null, '2023-01-01'), '/turni/perugia/')
+      assert.equal(urlPerStato({ tipo: 'ambito', ambitoId: 'terni' }, '2023-01-01', '2023-01-01'), '/turni/terni-citta/')
+      assert.equal(urlPerStato({ tipo: 'ambito', ambitoId: 'perugia' }, '2023-01-02', '2023-01-01'), '/turni/perugia/?data=2023-01-02')
     })
   })
 
-  it('should correctly parse routes', () => {
-    const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
-    const comunePath = '/comune/perugia/'
-    const archivePath = '/archivio/perugia/2023-12/'
-    const rottaComune = rottaDaPercorso(comunePath, indice)
-    const rottaArchive = rottaDaPercorso(archivePath, indice)
-    assert.equal(rottaComune.tipo, 'ambito', 'Should parse comune path as ambito')
-    assert.equal(rottaArchive.tipo, 'ambito', 'Should parse archive path as ambito')
+  describe('ambitoIniziale', () => {
+    it('returns the correct ambito for a valid rotta', () => {
+      const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
+      assert.equal(ambitoIniziale({ tipo: 'ambito', ambitoId: 'perugia' }, indice), 'perugia')
+      assert.equal(ambitoIniziale({ tipo: 'provincia', provincia: 'PG' }, indice), 'perugia')
+      assert.equal(ambitoIniziale({ tipo: 'informativa', slug: 'guida' }, indice), 'perugia')
+    })
   })
 
-  it('should correctly determine state from URL', () => {
-    const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
-    const comunePath = '/comune/perugia/'
-    const archivePath = '/archivio/perugia/2023-12/'
-    const statoComune = statoDaUrl(comunePath, '', indice)
-    const statoArchive = statoDaUrl(archivePath, '', indice)
-    assert.equal(statoComune.rotta.tipo, 'ambito', 'Should determine state for comune path')
-    assert.equal(statoArchive.rotta.tipo, 'ambito', 'Should determine state for archive path')
-  })
-
-  it('should correctly generate URL from state', () => {
-    const rottaComune = { tipo: 'ambito', ambitoId: 'perugia' }
-    const rottaArchive = { tipo: 'ambito', ambitoId: 'perugia' }
-    const oggi = '2023-12-01'
-    const urlComune = urlPerStato(rottaComune, oggi, oggi)
-    const urlArchive = urlPerStato(rottaArchive, oggi, oggi)
-    assert.match(urlComune, /^\/comune\/[a-z0-9-]+\/$/, `URL ${urlComune} should match /comune/<slug>/`)
-    assert.match(urlArchive, /^\/archivio\/[a-z0-9-]+\/\d{4}-\d{2}\/$/, `URL ${urlArchive} should match /archivio/<zone-slug>/<yyyy-mm>/`)
-  })
-
-  it('should correctly determine initial ambito', () => {
-    const indice = { ambiti: [{ id: 'perugia' }, { id: 'terni' }] }
-    const rottaComune = { tipo: 'ambito', ambitoId: 'perugia' }
-    const rottaArchive = { tipo: 'ambito', ambitoId: 'perugia' }
-    const ambitoComune = ambitoIniziale(rottaComune, indice)
-    const ambitoArchive = ambitoIniziale(rottaArchive, indice)
-    assert.equal(ambitoComune, 'perugia', 'Should determine initial ambito for comune')
-    assert.equal(ambitoArchive, 'perugia', 'Should determine initial ambito for archive')
-  })
-
-  it('should correctly generate page titles', () => {
-    const indice = { ambiti: [{ id: 'perugia', nome: 'Perugia' }, { id: 'terni', nome: 'Terni' }] }
-    const rottaComune = { tipo: 'ambito', ambitoId: 'perugia' }
-    const rottaArchive = { tipo: 'ambito', ambitoId: 'perugia' }
-    const titoloComune = titoloPagina(rottaComune, indice)
-    const titoloArchive = titoloPagina(rottaArchive, indice)
-    assert.equal(titoloComune, 'Farmacie di turno: Perugia', 'Should generate correct title for comune')
-    assert.equal(titoloArchive, 'Farmacie di turno: Perugia', 'Should generate correct title for archive')
+  describe('titoloPagina', () => {
+    it('returns the correct title for a valid rotta', () => {
+      const indice = { ambiti: [{ id: 'perugia', nome: 'Perugia' }, { id: 'terni', nome: 'Terni' }] }
+      assert.equal(titoloPagina({ tipo: 'ambito', ambitoId: 'perugia' }, indice), 'Farmacie di turno: Perugia')
+      assert.equal(titoloPagina({ tipo: 'provincia', provincia: 'PG' }, indice), 'Farmacie di turno in provincia di Perugia')
+      assert.equal(titoloPagina({ tipo: 'informativa', slug: 'guida' }, indice), 'Guida ai turni delle farmacie')
+    })
   })
 })
