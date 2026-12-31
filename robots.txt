@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://turni-farmacie-umbria.example.com/sitemap.xml
