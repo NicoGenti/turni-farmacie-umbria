@@ -1,480 +1,470 @@
 {
   "meta": {
     "generatoIl": "2026-12-31",
-    "fonte": "ISTAT",
-    "descrizione": "Lista canonica dei comuni dell'Umbria per il progetto turni-farmacie-umbria",
+    "fonte": "ISTAT, Codici statistici dei comuni (CODCOM), regione Umbria",
+    "descrizione": "Lista canonica dei 92 comuni dell'Umbria per il progetto turni-farmacie-umbria",
     "disclaimer": "Questo dataset è generato automaticamente e non sostituisce le fonti ufficiali."
   },
   "comuni": [
     {
-      "codice": "109001",
+      "codice": "055001",
       "nome": "Acquasparta",
-      "provincia": "PG"
+      "provincia": "TR"
     },
     {
-      "codice": "109002",
+      "codice": "055002",
       "nome": "Allerona",
-      "provincia": "PG"
+      "provincia": "TR"
     },
     {
-      "codice": "109003",
-      "nome": "Altidona",
-      "provincia": "PG"
+      "codice": "055003",
+      "nome": "Alviano",
+      "provincia": "TR"
     },
     {
-      "codice": "109004",
+      "codice": "055004",
       "nome": "Amelia",
       "provincia": "TR"
     },
     {
-      "codice": "109005",
+      "codice": "055005",
       "nome": "Arrone",
       "provincia": "TR"
     },
     {
-      "codice": "109006",
+      "codice": "054001",
       "nome": "Assisi",
       "provincia": "PG"
     },
     {
-      "codice": "109007",
-      "nome": "Bastia Umbra",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109008",
-      "nome": "Bettona",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109009",
-      "nome": "Bevagna",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109010",
-      "nome": "Campello sul Clitunno",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109011",
-      "nome": "Cannara",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109012",
-      "nome": "Cascia",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109013",
-      "nome": "Castel Ritaldi",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109014",
-      "nome": "Castiglione del Lago",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109015",
-      "nome": "Cerreto di Spoleto",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109016",
-      "nome": "Citerna",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109017",
-      "nome": "Città della Pieve",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109018",
-      "nome": "Città di Castello",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109019",
-      "nome": "Collazzone",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109020",
-      "nome": "Corciano",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109021",
-      "nome": "Costacciaro",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109022",
-      "nome": "Deruta",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109023",
-      "nome": "Foligno",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109024",
-      "nome": "Fossato di Vico",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109025",
-      "nome": "Fratta Todina",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109026",
-      "nome": "Giano dell'Umbria",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109027",
-      "nome": "Gualdo Cattaneo",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109028",
-      "nome": "Gualdo Tadino",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109029",
-      "nome": "Gubbio",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109030",
-      "nome": "Lisciano Niccone",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109031",
-      "nome": "Magione",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109032",
-      "nome": "Marseciano",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109033",
-      "nome": "Massa Martana",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109034",
-      "nome": "Monte Castello di Vibio",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109035",
-      "nome": "Monte Santa Maria Tiberina",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109036",
-      "nome": "Montefalco",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109037",
-      "nome": "Monteleone di Spoleto",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109038",
-      "nome": "Montone",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109039",
-      "nome": "Nocera Umbra",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109040",
-      "nome": "Norcia",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109041",
-      "nome": "Paciano",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109042",
-      "nome": "Panicale",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109043",
-      "nome": "Passignano sul Trasimeno",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109044",
-      "nome": "Perugia",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109045",
-      "nome": "Piegaro",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109046",
-      "nome": "Pietralunga",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109047",
-      "nome": "Poggiodomo",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109048",
-      "nome": "Preci",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109049",
-      "nome": "San Giustino",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109050",
-      "nome": "Sant'Anatolia di Narco",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109051",
-      "nome": "Scheggia e Pascelupo",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109052",
-      "nome": "Scheggino",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109053",
-      "nome": "Sellano",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109054",
-      "nome": "Sigillo",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109055",
-      "nome": "Spello",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109056",
-      "nome": "Spoleto",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109057",
-      "nome": "Todi",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109058",
-      "nome": "Torgiano",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109059",
-      "nome": "Trevi",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109060",
-      "nome": "Tuoro sul Trasimeno",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109061",
-      "nome": "Umbertide",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109062",
-      "nome": "Valfabbrica",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109063",
-      "nome": "Vallo di Nera",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109064",
-      "nome": "Valtopina",
-      "provincia": "PG"
-    },
-    {
-      "codice": "109065",
-      "nome": "Acquasparta",
-      "provincia": "TR"
-    },
-    {
-      "codice": "109066",
-      "nome": "Ameglia",
-      "provincia": "SP"
-    },
-    {
-      "codice": "109067",
+      "codice": "055006",
       "nome": "Attigliano",
       "provincia": "TR"
     },
     {
-      "codice": "109068",
+      "codice": "055033",
       "nome": "Avigliano Umbro",
       "provincia": "TR"
     },
     {
-      "codice": "109069",
+      "codice": "055007",
       "nome": "Baschi",
       "provincia": "TR"
     },
     {
-      "codice": "109070",
+      "codice": "054002",
+      "nome": "Bastia Umbra",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054003",
+      "nome": "Bettona",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054004",
+      "nome": "Bevagna",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055008",
       "nome": "Calvi dell'Umbria",
       "provincia": "TR"
     },
     {
-      "codice": "109071",
+      "codice": "054005",
+      "nome": "Campello sul Clitunno",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054006",
+      "nome": "Cannara",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054007",
+      "nome": "Cascia",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055009",
       "nome": "Castel Giorgio",
       "provincia": "TR"
     },
     {
-      "codice": "109072",
+      "codice": "054008",
+      "nome": "Castel Ritaldi",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055010",
       "nome": "Castel Viscardo",
       "provincia": "TR"
     },
     {
-      "codice": "109073",
+      "codice": "054009",
+      "nome": "Castiglione del Lago",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054010",
+      "nome": "Cerreto di Spoleto",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054011",
+      "nome": "Citerna",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054012",
+      "nome": "Città della Pieve",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054013",
+      "nome": "Città di Castello",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054014",
+      "nome": "Collazzone",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054015",
+      "nome": "Corciano",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054016",
+      "nome": "Costacciaro",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054017",
+      "nome": "Deruta",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055011",
       "nome": "Fabro",
       "provincia": "TR"
     },
     {
-      "codice": "109074",
+      "codice": "055012",
       "nome": "Ferentillo",
       "provincia": "TR"
     },
     {
-      "codice": "109075",
+      "codice": "055013",
       "nome": "Ficulle",
       "provincia": "TR"
     },
     {
-      "codice": "109076",
+      "codice": "054018",
+      "nome": "Foligno",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054019",
+      "nome": "Fossato di Vico",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054020",
+      "nome": "Fratta Todina",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054021",
+      "nome": "Giano dell'Umbria",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055014",
       "nome": "Giove",
       "provincia": "TR"
     },
     {
-      "codice": "109077",
+      "codice": "054022",
+      "nome": "Gualdo Cattaneo",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054023",
+      "nome": "Gualdo Tadino",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055015",
       "nome": "Guardea",
       "provincia": "TR"
     },
     {
-      "codice": "109078",
+      "codice": "054024",
+      "nome": "Gubbio",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054025",
+      "nome": "Lisciano Niccone",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055016",
       "nome": "Lugnano in Teverina",
       "provincia": "TR"
     },
     {
-      "codice": "109079",
+      "codice": "054026",
+      "nome": "Magione",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054027",
+      "nome": "Marsciano",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054028",
+      "nome": "Massa Martana",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054029",
+      "nome": "Monte Castello di Vibio",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054032",
+      "nome": "Monte Santa Maria Tiberina",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055017",
       "nome": "Montecastrilli",
       "provincia": "TR"
     },
     {
-      "codice": "109080",
+      "codice": "055018",
       "nome": "Montecchio",
       "provincia": "TR"
     },
     {
-      "codice": "109081",
+      "codice": "054030",
+      "nome": "Montefalco",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055019",
       "nome": "Montefranco",
       "provincia": "TR"
     },
     {
-      "codice": "109082",
+      "codice": "055020",
       "nome": "Montegabbione",
       "provincia": "TR"
     },
     {
-      "codice": "109083",
+      "codice": "055021",
       "nome": "Monteleone d'Orvieto",
       "provincia": "TR"
     },
     {
-      "codice": "109084",
+      "codice": "054031",
+      "nome": "Monteleone di Spoleto",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054033",
+      "nome": "Montone",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055022",
       "nome": "Narni",
       "provincia": "TR"
     },
     {
-      "codice": "109085",
+      "codice": "054034",
+      "nome": "Nocera Umbra",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054035",
+      "nome": "Norcia",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055023",
       "nome": "Orvieto",
       "provincia": "TR"
     },
     {
-      "codice": "109086",
+      "codice": "055024",
       "nome": "Otricoli",
       "provincia": "TR"
     },
     {
-      "codice": "109087",
+      "codice": "054036",
+      "nome": "Paciano",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054037",
+      "nome": "Panicale",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055025",
       "nome": "Parrano",
       "provincia": "TR"
     },
     {
-      "codice": "109088",
+      "codice": "054038",
+      "nome": "Passignano sul Trasimeno",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055026",
       "nome": "Penna in Teverina",
       "provincia": "TR"
     },
     {
-      "codice": "109089",
+      "codice": "054039",
+      "nome": "Perugia",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054040",
+      "nome": "Piegaro",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054041",
+      "nome": "Pietralunga",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054042",
+      "nome": "Poggiodomo",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055027",
       "nome": "Polino",
       "provincia": "TR"
     },
     {
-      "codice": "109090",
+      "codice": "055028",
       "nome": "Porano",
       "provincia": "TR"
     },
     {
-      "codice": "109091",
+      "codice": "054043",
+      "nome": "Preci",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055029",
       "nome": "San Gemini",
       "provincia": "TR"
     },
     {
-      "codice": "109092",
+      "codice": "054044",
+      "nome": "San Giustino",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055030",
       "nome": "San Venanzo",
       "provincia": "TR"
     },
     {
-      "codice": "109093",
+      "codice": "054045",
+      "nome": "Sant'Anatolia di Narco",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054046",
+      "nome": "Scheggia e Pascelupo",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054047",
+      "nome": "Scheggino",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054048",
+      "nome": "Sellano",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054049",
+      "nome": "Sigillo",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054050",
+      "nome": "Spello",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054051",
+      "nome": "Spoleto",
+      "provincia": "PG"
+    },
+    {
+      "codice": "055031",
       "nome": "Stroncone",
       "provincia": "TR"
     },
     {
-      "codice": "109094",
+      "codice": "055032",
       "nome": "Terni",
       "provincia": "TR"
+    },
+    {
+      "codice": "054052",
+      "nome": "Todi",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054053",
+      "nome": "Torgiano",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054054",
+      "nome": "Trevi",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054055",
+      "nome": "Tuoro sul Trasimeno",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054056",
+      "nome": "Umbertide",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054057",
+      "nome": "Valfabbrica",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054058",
+      "nome": "Vallo di Nera",
+      "provincia": "PG"
+    },
+    {
+      "codice": "054059",
+      "nome": "Valtopina",
+      "provincia": "PG"
     }
   ]
 }
