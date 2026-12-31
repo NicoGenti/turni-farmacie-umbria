@@ -85,7 +85,7 @@ for (const { percorso, rotta } of percorsi) {
   check(`${percorso}: un solo H1 con testo`, (html.match(/<h1[^>]*>/g) ?? []).length === 1)
 
   const dati = datiIniziali(html)
-  check(`${percorso}: dati iniziali leggibili per l’idratazione`,
+  check(`${percorso}: dati iniziali leggibili per l'idratazione`,
     Boolean(dati) && JSON.stringify(dati.rotta) === JSON.stringify(rotta),
     dati ? JSON.stringify(dati.rotta) : 'assenti')
   if (rotta.tipo === 'ambito' || rotta.tipo === 'home') {
