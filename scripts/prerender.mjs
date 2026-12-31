@@ -37,11 +37,11 @@ function escapeHtml(testo) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/\"/g, '&quot;')
 }
 
 const MARCATORI_MODELLO = ['<div id="root"></div>', '</head>', '</body>']
-const MODELLO_DESCRIPTION = /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/
+const MODELLO_DESCRIPTION = /<meta\s+name="description"\s+content="[^"]*"\s*\/>/
 
 function verificaModello(modello) {
   for (const marcatore of MARCATORI_MODELLO) {
