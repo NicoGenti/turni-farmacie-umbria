@@ -31,7 +31,9 @@ async function verificaFonti() {
     try {
       const checksumAttuale = await checksumUrl(fonte.url)
       if (checksumAttuale !== fonte.checksum) {
-        errori.push(`Checksum non corrispondente per ${fonte.nome} (${fonte.url}):\n  Atteso: ${fonte.checksum}\n  Trovato: ${checksumAttuale}`)
+        errori.push(`Checksum non corrispondente per ${fonte.nome} (${fonte.url}):
+  Atteso: ${fonte.checksum}
+  Trovato: ${checksumAttuale}`)
       }
     } catch (err) {
       errori.push(`Errore nella verifica di ${fonte.nome} (${fonte.url}): ${err.message}`)
