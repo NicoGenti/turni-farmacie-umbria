@@ -40,7 +40,7 @@ test('percorsi: una sigla non valida non degrada in link alla home', () => {
   assert.equal(percorsoRotta({ tipo: 'provincia', provincia: 'PG' }), '/turni/perugia/')
 })
 
-test('percorsi: lo slug dedicato si rilegge nell’id originale', () => {
+test('percorsi: lo slug dedicato si rilegge nell\'id originale', () => {
   assert.equal(slugAmbito('terni'), 'terni-citta')
   assert.equal(slugAmbito('foligno'), 'foligno')
   for (const ambito of indice.ambiti) {
@@ -78,7 +78,7 @@ test('contenuti: ogni pagina informativa ha un testo pubblicabile', () => {
   }
 })
 
-test('province: ogni zona appartiene a una provincia pubblicata e l’indice le copre tutte', () => {
+test('province: ogni zona appartiene a una provincia pubblicata e l\'indice le copre tutte', () => {
   const sigle = PROVINCE.map((p) => p.sigla)
   for (const ambito of indice.ambiti) assert.ok(sigle.includes(ambito.provincia), ambito.id)
   const totale = sigle.reduce((somma, sigla) => somma + ambitiProvincia(indice, sigla).length, 0)
