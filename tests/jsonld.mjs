@@ -196,10 +196,7 @@ test('Acquasparta 01/01/2026: orario univoco single-day con OpeningHoursSpecific
   // solo il festivo single-day 09:00-20:00 è univoco; la rotazione "da sabato a sabato" no
   assert.deepEqual(farmacie[0].openingHoursSpecification, [{
     '@type': 'OpeningHoursSpecification',
-    opens: '09:00',
-    closes: '20:00',
-    validFrom: '2026-01-01',
-    validThrough: '2026-01-01',
+    opens: '09:00', closes: '20:00', validFrom: '2026-01-01', validThrough: '2026-01-01',
   }])
 })
 
@@ -321,7 +318,7 @@ test('nessun tipo inseguito per rich result: mai Event, FAQPage, Review, Aggrega
   }
 })
 
-test('tutte le URL e gli @id nel grafo sono assoluti sull’origine canonica', () => {
+test('tutte le URL e gli @id nel grafo sono assoluti sull\'origine canonica', () => {
   const rotte = [
     { rotta: { tipo: 'home' }, indice },
     { rotta: { tipo: 'provincia', provincia: 'TR' }, indice },
