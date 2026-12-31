@@ -59,14 +59,14 @@ export function percorsoRotta(rotta) {
 }
 
 export function rottaDaPercorso(percorso, indice) {
-  const sentiero = (percorso.split('?')[0] || '/').replace(/\\/{2,}/g, '/')
+  const sentiero = (percorso.split('?')[0] || '/').replace(/\/{2,}/g, '/')
   const normalizzato = sentiero.endsWith('/') ? sentiero : `${sentiero}/`
   if (normalizzato === '/') return { tipo: 'home' }
   const provincia = PROVINCE.find((p) => percorsoProvincia(p.sigla) === normalizzato)
   if (provincia) return { tipo: 'provincia', provincia: provincia.sigla }
   const informativa = INFORMATIVE.find((i) => percorsoInformativa(i.slug) === normalizzato)
   if (informativa) return { tipo: 'informativa', slug: informativa.slug }
-  const trovato = normalizzato.match(/^\\/turni\\/([a-z0-9-]{1,60})\\/$/)
+  const trovato = normalizzato.match(/^\/turni\/([a-z0-9-]{1,60})\/$/)
   if (trovato) {
     const id = ID_DA_SLUG[trovato[1]] ?? trovato[1]
     if (indice.ambiti.some((a) => a.id === id)) return { tipo: 'ambito', ambitoId: id }
@@ -120,7 +120,7 @@ function titoloAmbito(ambito) {
   const ridotto = nomeBreve ? `Farmacie di turno: ${nomeBreve}` : null
   return ridotto && ridotto.length <= LIMITE_TITOLO
     ? ridotto
-    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}\u2026`
+    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}...`
 }
 
 export function titoloPagina(rotta, indice) {
