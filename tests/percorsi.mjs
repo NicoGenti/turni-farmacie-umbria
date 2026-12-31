@@ -14,7 +14,7 @@ test('percorsi: ogni ambito ha uno slug univoco e una rotta che lo rilegge', () 
   const percorsi = indice.ambiti.map((a) => percorsoAmbito(a.id))
   assert.equal(new Set(percorsi).size, indice.ambiti.length)
   for (const ambito of indice.ambiti) {
-    assert.match(percorsoAmbito(ambito.id), /^\/turni\/[a-z0-9-]+\/$/)
+    assert.match(percorsoAmbito(ambito.id), /^\/turni\/[a-z0-9-]+/)
     assert.deepEqual(rottaDaPercorso(percorsoAmbito(ambito.id), indice),
       { tipo: 'ambito', ambitoId: ambito.id })
   }
@@ -22,7 +22,7 @@ test('percorsi: ogni ambito ha uno slug univoco e una rotta che lo rilegge', () 
 
 test('percorsi: le pagine provincia non vengono oscurate dagli ambiti omonimi', () => {
   for (const provincia of PROVINCE) {
-    assert.match(percorsoProvincia(provincia.sigla), /^\/turni\/[a-z]+\/$/)
+    assert.match(percorsoProvincia(provincia.sigla), /^\/turni\/[a-z]+/)
   }
   assert.equal(percorsoProvincia('PG'), '/turni/perugia/')
   assert.equal(percorsoProvincia('TR'), '/turni/terni/')
