@@ -3,7 +3,7 @@ memory: ad0532fcd4a44405
 created: 2026-12-31T17:36:45Z
 ---
 
-# Goal
+## Goal
 Ship the SEO/GEO layer for turnifarmacieumbria.it (React SPA + Vite + custom prerender into dist/, no Next.js). Authoritative plan body: `plan/in-progress/plan-5907044c.md` on main; this body phases it into independently verifiable tracer bullets.
 
 ## Phase 1 — Data foundation (S)
@@ -60,7 +60,7 @@ Ship the SEO/GEO layer for turnifarmacieumbria.it (React SPA + Vite + custom pre
 
 - Dependencies: P3/P4 need P1+P2; P5–P6 need P3; P7 needs P2–P6; P8 needs P7; P9 needs P2; P10 needs P1; one final integrate-and-verify ticket closes the plan.
 
-# Success Criteria
+## Success Criteria
 - All routes (`/comune/<slug>/` ×92, `/archivio/<zone-slug>/<yyyy-mm>/` for recorded months, informativa) prerendered into `dist/` only.
 - All tests green via `npm test`: `tests/comuni.mjs`, `tests/pagine-comune.mjs`, `tests/archivio.mjs`, `tests/fonti.mjs`, `tests/percorsi.mjs`, `tests/prerender.mjs`, `tests/seo.mjs`, `tests/jsonld.mjs`.
 - Every page: self canonical, comune pages titled `Farmacia di turno a <Comune> oggi | Turni Farmacie Umbria`, description 120–155 chars, comune↔zone cross-links.
@@ -69,7 +69,7 @@ Ship the SEO/GEO layer for turnifarmacieumbria.it (React SPA + Vite + custom pre
 - Informativa dati-e-fonti page live + footer link on every page.
 - `scripts/controlla_fonti.mjs` wired into `ci.yml` and `pages.yml` (pre-deploy), failing closed with non-zero exit + `::error` on drift; `data/fonti-checksum.json` baseline committed.
 
-# Scope
+## Scope
 - data/comuni-istat.json
 - data/fonti-checksum.json
 - src/percorsi.js
@@ -94,14 +94,14 @@ Ship the SEO/GEO layer for turnifarmacieumbria.it (React SPA + Vite + custom pre
 - .github/workflows/pages.yml
 - package.json
 
-# Safety
+## Safety
 - Generated page HTML goes to `dist/` only, never `public/` — enforced by `tests/prerender.mjs`.
 - No new directories; new files only inside existing `src/pagine/`, `scripts/`, `tests/`, `data/`, `public/` root.
 - `INDEXNOW_KEY` read from env/secrets only — never logged, never committed; key file written into `dist/` at deploy time.
 - `data/fonti-checksum.json` is the trust anchor: changes only via reviewed PR; `controlla_fonti.mjs` fails closed (non-zero exit + `::error`) on HTTP/structure/SHA-256 mismatch and runs in `ci.yml` and `pages.yml` before deploy.
 - No secrets in tests; `tests/fonti.mjs` uses local fixtures/mocks only.
 
-# Inputs
+## Inputs
 - Task spec `plan-ad0532fc` (goal + 8 work items) and medium-depth exploration findings for NicoGenti/turni-farmacie-umbria.
 - `plan/in-progress/plan-5907044c.md` on main — authoritative plan body and file list.
 - `.mistral-kit/PROJECT-PROFILE.md` — React SPA + Vite + custom prerender into `dist/`, no Next.js.
@@ -109,12 +109,12 @@ Ship the SEO/GEO layer for turnifarmacieumbria.it (React SPA + Vite + custom pre
 - Existing files to modify: `src/percorsi.js`, `src/jsonld.js`, `tests/percorsi.mjs`, `tests/prerender.mjs`, `tests/seo.mjs`, `tests/jsonld.mjs`, `public/robots.txt`, `.github/workflows/ci.yml`, `.github/workflows/pages.yml`, `package.json`.
 - Note: no tools available in this port, so paths are taken from findings/spec without read verification; `plan-5907044c.md` remains the source of truth on any conflict.
 
-# Outputs
+## Outputs
 - New: `data/comuni-istat.json`, `data/fonti-checksum.json`, `src/pagine/PaginaComune.jsx`, `src/pagine/PaginaArchivio.jsx`, `src/pagine/PaginaInformativa.jsx`, `scripts/controlla_fonti.mjs`, `tests/comuni.mjs`, `tests/pagine-comune.mjs`, `tests/archivio.mjs`, `tests/fonti.mjs`, `public/llms.txt`.
 - Modified: `src/percorsi.js`, `src/jsonld.js`, `src/App.jsx`, `scripts/prerender.mjs`, `tests/percorsi.mjs`, `tests/prerender.mjs`, `tests/seo.mjs`, `tests/jsonld.mjs`, `public/robots.txt`, `.github/workflows/ci.yml`, `.github/workflows/pages.yml`, `package.json`.
 - Build artifacts in `dist/` only: prerendered HTML for all routes, `sitemap.xml` with lastmod, IndexNow key file, copy of `llms.txt`.
 
-# Test Plan
+## Test Plan
 - `tests/comuni.mjs` — seam: `data/comuni-istat.json`; asserts 92 comuni, unique slugs, valid zone slugs.
 - `tests/percorsi.mjs` — seam: route table in `src/percorsi.js`; asserts `/comune/<slug>/` ×92 and `/archivio/<zone>/<yyyy-mm>/` only for recorded months.
 - `tests/pagine-comune.mjs` — seam: rendered HTML of `PaginaComune`; asserts today+tomorrow turni, calendar, zone comuni, coverage window, PDF link, unique copy, stale-data warning.
@@ -124,14 +124,14 @@ Ship the SEO/GEO layer for turnifarmacieumbria.it (React SPA + Vite + custom pre
 - `tests/prerender.mjs` — seam: `dist/` output vs `public/`; asserts HTML only in `dist/`, sitemap lastmod present.
 - `tests/fonti.mjs` — seam: `scripts/controlla_fonti.mjs` exit code/stdout; asserts non-zero + `::error` on HTTP/structure/SHA-256 mismatch, zero on match.
 
-# Verification
+## Verification
 - `npm test` (package.json) runs all `tests/*.mjs` — must be green after each phase.
 - Build + prerender, then inspect `dist/`: comune/archivio HTML present, `public/` untouched, `sitemap.xml` lastmod correct.
 - `ci.yml` runs tests + `controlla_fonti.mjs`; `pages.yml` runs `controlla_fonti.mjs` before deploy, then IndexNow ping; both must be green.
 - Spot checks: title/description lengths per comune, canonical self-links, JSON-LD via validator, archive 404/no-page for unrecorded months, stale-data warning when turni exceed coverage window.
 - Final integrate-and-verify ticket confirms all phases together before close.
 
-# Edge Cases
+## Edge Cases
 - Archive months without structured records must yield no route and no HTML (`tests/archivio.mjs` enforces).
 - `openingHoursSpecification` only for strict single-day `HH:MM-HH:MM` turns; omit otherwise (`tests/jsonld.mjs`).
 - Description must stay 120–155 chars for all 92 comuni (length test in `tests/seo.mjs`); stale-data warning must appear when turni exceed the coverage window, never silently.
