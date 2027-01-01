@@ -67,11 +67,9 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
         {scorciatoie.map(({ etichetta, iso }) => (
           <button key={etichetta} type="button" onClick={() => setDataISO(iso)}
             aria-pressed={dataISO === iso}
-            className={`min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold ${
-              dataISO === iso
-                ? 'bg-action text-content-inverse hover:bg-action-strong'
-                : 'text-action-strong hover:bg-action-subtle'
-            }`}>
+            className={`min-h-touch rounded-lg border border-action px-3 py-2 text-sm font-semibold ${dataISO === iso
+              ? 'bg-action text-content-inverse hover:bg-action-strong'
+              : 'text-action-strong hover:bg-action-subtle'}`}>
             {etichetta}
           </button>
         ))}
@@ -99,19 +97,15 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
               onClick={() => setDataISO(c.iso)}
               aria-pressed={c.iso === dataISO}
               aria-label={`${c.giorno}: ${c.n === 0 ? 'nessun dato strutturato' : `${c.n} turni`}`}
-              className={`flex min-h-touch min-w-touch flex-col items-center justify-center rounded-lg border text-sm ${
-                c.iso === dataISO
-                  ? 'border-action bg-action font-bold text-content-inverse'
-                  : c.iso === oggi
-                    ? 'border-action-accent bg-action-subtle font-semibold'
-                    : 'border-line hover:bg-surface-subtle'
-              }`}
+              className={`flex min-h-touch min-w-touch flex-col items-center justify-center rounded-lg border text-sm ${c.iso === dataISO
+                ? 'border-action bg-action font-bold text-content-inverse'
+                : c.iso === oggi
+                  ? 'border-action-accent bg-action-subtle font-semibold'
+                  : 'border-line hover:bg-surface-subtle'}`}
             >
               <span>{c.giorno}</span>
               <span className="mt-0.5 flex items-center gap-1 text-sm font-bold leading-none" aria-hidden="true">
-                <span className={`h-1.5 w-1.5 rounded-full ${
-                  c.iso === dataISO ? 'bg-surface' : c.n > 0 ? 'bg-action-accent' : 'bg-line-strong'
-                }`} />
+                <span className={`h-1.5 w-1.5 rounded-full ${c.iso === dataISO ? 'bg-surface' : c.n > 0 ? 'bg-action-accent' : 'bg-line-strong'}`} />
                 <span>{c.n > 0 ? c.n : '—'}</span>
               </span>
             </button>
