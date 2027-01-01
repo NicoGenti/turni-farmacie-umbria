@@ -7,7 +7,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
   INFORMATIVE, PROVINCE,
   percorsoAmbito, percorsoInformativa, percorsoProvincia, percorsoComune, percorsoArchivio, percorsoDatiFonti,
+  slugAmbito,
 } from '../src/percorsi.js'
+import { mesiArchivio } from '../src/turni.js'
+import { createHash } from 'node:crypto'
 
 const RADICE = fileURLToPath(new URL('..', import.meta.url))
 const DIST = join(RADICE, 'dist')
@@ -109,22 +112,8 @@ function turniDi(ambitoId) {
   return chunkPerAmbito.get(ambitoId)
 }
 
-function archiviMensili(ambitoId) {
-  const ambito = indice.ambiti.find(a => a.id === ambitoId)
-  if (!ambito) return []
-  const [inizioAnno, inizioMese] = ambito.copertura.inizio.split('-').map(Number)
-  const [fineAnno, fineMese] = ambito.copertura.fine.split('-').map(Number)
-  const archivi = []
-  for (let anno = inizioAnno; anno <= fineAnno; anno++) {
-    const meseInizio = anno === inizioAnno ? inizioMese : 1
-    const meseFine = anno === fineAnno ? fineMese : 12
-    for (let mese = meseInizio; mese <= meseFine; mese++) {
-      const yyyyMm = `${anno}-${String(mese).padStart(2, '0')}`
-      archivi.push({ ambitoId, yyyyMm })
-    }
-  }
-  return archivi
-}
+// I mesi con pagina archivio sono solo quelli con almeno un turno strutturato
+// (mesiArchivio): nessun mese è costruito da un modello.
 
 const rotte = [
   { rotta: { tipo: 'home' }, percorso: '/', ambitoId: indice.ambiti[0].id },
@@ -143,10 +132,10 @@ const rotte = [
     percorso: percorsoComune(comune.slug),
     ambitoId: comune.ambitoId,
   })),
-  ...indice.ambiti.flatMap(ambito =>
-    archiviMensili(ambito.id).map(({ yyyyMm }) => ({
-      rotta: { tipo: 'archivio', zoneSlug: ambito.slug, yyyyMm, ambitoId: ambito.id },
-      percorso: percorsoArchivio(ambito.slug, yyyyMm),
+  ...indice.ambiti.flatMap((ambito) =>
+    mesiArchivio(turniDi(ambito.id)).map((yyyyMm) => ({
+      rotta: { tipo: 'archivio', zoneSlug: slugAmbito(ambito.id), yyyyMm, ambitoId: ambito.id },
+      percorso: percorsoArchivio(slugAmbito(ambito.id), yyyyMm),
       ambitoId: ambito.id,
     }))
   ),
@@ -159,6 +148,7 @@ const rotte = [
 
 let scritti = 0
 let byteTotali = 0
+const hashPagine = {}
 for (const { rotta, percorso, ambitoId } of rotte) {
   const dati = { rotta, indice }
   if (ambitoId) {
@@ -175,7 +165,11 @@ for (const { rotta, percorso, ambitoId } of rotte) {
     dati.mese = rotta.yyyyMm
   }
   const { html, jsonLd, ...metadata } = renderRoute(dati)
-  const contenuto = componiPagina(modello, { html, metadata, jsonLd, dati })
+  // Le pagine archivio restano HTML statico: niente idratazione, quindi i
+  // dati-iniziali restano minimi (rotta e mese, senza chunk né indice).
+  const datiIniziali = rotta.tipo === 'archivio' ? { rotta, mese: rotta.yyyyMm } : dati
+  const contenuto = componiPagina(modello, { html, metadata, jsonLd, dati: datiIniziali })
+  hashPagine[`${SITE_URL}${percorso}`] = createHash('sha256').update(contenuto).digest('hex')
   const file = join(DIST, percorso, 'index.html')
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, contenuto)
@@ -202,23 +196,22 @@ const sitemap = [
   '</urlset>',
 ].join('\n')
 writeFileSync(join(DIST, 'sitemap.xml'), `${sitemap}\n`)
+// Manifest degli hash delle pagine: scripts/indexnow.mjs lo confronta con il
+// build precedente per notificare a IndexNow solo le URL cambiate.
+writeFileSync(join(DIST, '.page-hashes.json'), `${JSON.stringify(hashPagine, null, 2)}\n`)
 
 const indicePubblico = {
   meta: indice.meta,
   versione: 'v1',
   nota: 'Questo indice descrive le zone e le fonti ufficiali del dataset. I turni strutturati non sono pubblicati come file scaricabili: sono consultabili nelle pagine del sito (es. /turni/foligno/) e nei PDF ufficiali Federfarma Umbria elencati in fonti.',
   ambiti: indice.ambiti.map(({ chunk, ...ambito }) => ambito),
+  comuni: indice.comuni ?? [],
 }
 const dirDatiPubblici = join(DIST, 'dati', 'v1')
 mkdirSync(dirDatiPubblici, { recursive: true })
 writeFileSync(
   join(dirDatiPubblici, 'indice.json'),
   `${JSON.stringify(indicePubblico, null, 2)}\n`,
-)
-
-writeFileSync(
-  join(DIST, 'llms.txt'),
-  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
 )
 
 console.log(`Pre-rendering: ${scritti} pagine + 404.html (${Math.round(byteTotali / 1024)} KB) con dati al ${dataISO}`)
