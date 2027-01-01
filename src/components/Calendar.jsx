@@ -56,10 +56,10 @@ export default function Calendar({ dataset, ambitoId, dataISO, setDataISO }) {
         <h2 id="calendario-titolo" className="text-lg font-semibold">Calendario dei turni</h2>
         <div className="flex items-center gap-1">
           <button type="button" onClick={() => spostaMese(-1)} aria-label="Mese precedente"
-            className="min-h-touch min-w-touch rounded-lg border border-line-strong text-lg hover:bg-surface-subtle">‹</button>
+            className="min-h-touch min-w-touch rounded-lg border border-line-strong text-lg hover:bg-surface-subtle">«</button>
           <span className="min-w-calendar-month text-center text-sm font-semibold capitalize">{etichettaMese}</span>
           <button type="button" onClick={() => spostaMese(1)} aria-label="Mese successivo"
-            className="min-h-touch min-w-touch rounded-lg border border-line-strong text-lg hover:bg-surface-subtle">›</button>
+            className="min-h-touch min-w-touch rounded-lg border border-line-strong text-lg hover:bg-surface-subtle">»</button>
         </div>
       </div>
 
