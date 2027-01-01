@@ -33,6 +33,7 @@ export default function Footer({ dataset }) {
         <nav aria-label="Informative legali" className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
           <LinkFooter href="/privacy.html">Privacy policy</LinkFooter>
           <LinkFooter href="/cookie-policy.html">Cookie policy</LinkFooter>
+          <LinkFooter href="/llms.txt">Endpoint per agenti AI</LinkFooter>
         </nav>
       </div>
     </footer>
