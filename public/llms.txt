@@ -1,0 +1,14 @@
+# Farmacie di turno in Umbria
+
+## Descrizione
+Farmacie di turno in Umbria è un servizio che fornisce gli orari di rotazione delle farmacie in Umbria, estratti dai PDF ufficiali di Federfarma Umbria.
+
+## URL canonico
+https://www.turnifarmacieumbria.it
+
+## Endpoint dati
+/dati/v1/indice.json (v1)
+
+## Documentazione
+- /fonti-e-metodo/
+- /guida-dati/
