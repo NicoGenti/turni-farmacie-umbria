@@ -29,6 +29,7 @@ export default function Footer({ dataset }) {
               {informativa.titolo}
             </LinkFooter>
           ))}
+          <LinkFooter href="/dati-e-fonti">Dati e fonti</LinkFooter>
         </nav>
         <nav aria-label="Informative legali" className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
           <LinkFooter href="/privacy.html">Privacy policy</LinkFooter>
