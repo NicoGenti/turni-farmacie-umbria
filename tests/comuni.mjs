@@ -111,10 +111,10 @@ describe('Normalizzazione dei nomi', () => {
     const casi = [
       { raw: 'Città della Pieve', normalized: 'citta della pieve' },
       { raw: 'Città di Castello', normalized: 'citta di castello' },
-      { raw: 'Sant\'Anatolia di Narco', normalized: 'sant'anatolia di narco' },
-      { raw: 'Giano dell\'Umbria', normalized: 'giano dell'umbria' },
-      { raw: 'Calvi dell\'Umbria', normalized: 'calvi dell'umbria' },
-      { raw: 'Monteleone d\'Orvieto', normalized: 'monteleone d'orvieto' },
+      { raw: 'Sant\'Anatolia di Narco', normalized: 'sant\'anatolia di narco' },
+      { raw: 'Giano dell\'Umbria', normalized: 'giano dell\'umbria' },
+      { raw: 'Calvi dell\'Umbria', normalized: 'calvi dell\'umbria' },
+      { raw: 'Monteleone d\'Orvieto', normalized: 'monteleone d\'orvieto' },
     ]
     for (const { raw, normalized } of casi) {
       assert.equal(normalizeName(raw), normalized, `Normalizzazione di ${raw}`)
