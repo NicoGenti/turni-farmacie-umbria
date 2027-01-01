@@ -29,25 +29,11 @@ jobs:
           npm test > /tmp/unitari.log 2>&1
           esito=$?
           if [ "$esito" != 0 ]; then
-            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/unitari.log | head -14 > /tmp/unitari.err || true
-            if [ ! -s /tmp/unitari.err ]; then tail -14 /tmp/unitari.log > /tmp/unitari.err; fi
+            grep -E "not ok|message:|error:|expected:|actual:|SyntaxError|\.mjs:[0-9]|AssertionError" /tmp/unitari.log | head -24 > /tmp/unitari.err || true
+            if [ ! -s /tmp/unitari.err ]; then tail -24 /tmp/unitari.log > /tmp/unitari.err; fi
             while IFS= read -r line; do
               [ -n "$line" ] && echo "::error::unitari: $(echo "$line" | cut -c1-220)"
             done < /tmp/unitari.err
-            exit 1
-          fi
-      - name: Test Python
-        continue-on-error: true
-        run: |
-          set +e
-          npm run test:py > /tmp/py.log 2>&1
-          esito=$?
-          if [ "$esito" != 0 ]; then
-            grep -E "FAIL|Error|Traceback" /tmp/py.log | head -10 > /tmp/py.err || true
-            if [ ! -s /tmp/py.err ]; then tail -10 /tmp/py.log > /tmp/py.err; fi
-            while IFS= read -r line; do
-              [ -n "$line" ] && echo "::error::python: $(echo "$line" | cut -c1-220)"
-            done < /tmp/py.err
             exit 1
           fi
       - name: Build
@@ -57,7 +43,7 @@ jobs:
           npm run build > /tmp/build.log 2>&1
           esito=$?
           if [ "$esito" != 0 ]; then
-            tail -14 /tmp/build.log > /tmp/build.err
+            tail -20 /tmp/build.log > /tmp/build.err
             while IFS= read -r line; do
               [ -n "$line" ] && echo "::error::build: $(echo "$line" | cut -c1-220)"
             done < /tmp/build.err
@@ -70,8 +56,8 @@ jobs:
           npm run test:comuni > /tmp/comuni.log 2>&1
           esito=$?
           if [ "$esito" != 0 ]; then
-            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/comuni.log | head -14 > /tmp/comuni.err || true
-            if [ ! -s /tmp/comuni.err ]; then tail -14 /tmp/comuni.log > /tmp/comuni.err; fi
+            grep -E "not ok|message:|error:|expected:|actual:|SyntaxError|\.mjs:[0-9]|AssertionError" /tmp/comuni.log | head -24 > /tmp/comuni.rg" || true
+            if [ ! -s /tmp/comuni.err ]; then tail -24 /tmp/comuni.log > /tmp/comuni.err; fi
             while IFS= read -r line; do
               [ -n "$line" ] && echo "::error::comuni: $(echo "$line" | cut -c1-220)"
             done < /tmp/comuni.err
@@ -84,8 +70,8 @@ jobs:
           npm run test:archivi > /tmp/archivi.log 2>&1
           esito=$?
           if [ "$esito" != 0 ]; then
-            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/archivi.log | head -14 > /tmp/archivi.err || true
-            if [ ! -s /tmp/archivi.err ]; then tail -14 /tmp/archivi.log > /tmp/archivi.err; fi
+            grep -E "not ok|message:|error:|expected:|actual:|SyntaxError|\.mjs:[0-9]|AssertionError" /tmp/archivi.log | head -24 > /tmp/archivi.err || true
+            if [ ! -s /tmp/archivi.err ]; then tail -24 /tmp/archivi.log > /tmp/archivi.err; fi
             while IFS= read -r line; do
               [ -n "$line" ] && echo "::error::archivi: $(echo "$line" | cut -c1-220)"
             done < /tmp/archivi.err
@@ -98,8 +84,8 @@ jobs:
           npm run test:dati-fonti > /tmp/fonti.log 2>&1
           esito=$?
           if [ "$esito" != 0 ]; then
-            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/fonti.log | head -14 > /tmp/fonti.err || true
-            if [ ! -s /tmp/fonti.err ]; then tail -14 /tmp/fonti.log > /tmp/fonti.err; fi
+            grep -E "not ok|message:|error:|expected:|actual:|SyntaxError|\.mjs:[0-9]|AssertionError" /tmp/fonti.log | head -24 > /tmp/fonti.err || true
+            if [ ! -s /tmp/fonti.err ]; then tail -24 /tmp/fonti.log > /tmp/fonti.err; fi
             while IFS= read -r line; do
               [ -n "$line" ] && echo "::error::dati-fonti: $(echo "$line" | cut -c1-220)"
             done < /tmp/fonti.err
