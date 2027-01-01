@@ -24,6 +24,21 @@ function descrizionePagina(rotta, indice) {
     if (!contenuto) throw new Error(`Informativa senza metadata: ${rotta.slug}`)
     return contenuto.sommario
   }
+  if (rotta.tipo === 'comune') {
+    const comune = indice.comuni.find(c => c.slug === rotta.slug)
+    if (!comune) throw new Error(`Comune senza metadata: ${rotta.slug}`)
+    const ambito = indice.ambiti.find(a => a.id === comune.ambitoId)
+    return `Farmacie di turno a ${comune.nome}: orari, calendario e fonti ufficiali Federfarma Umbria.`
+  }
+  if (rotta.tipo === 'archivio') {
+    const ambito = indice.ambiti.find(a => a.id === rotta.ambitoId)
+    const [yyyy, mm] = rotta.yyyyMm.split('-')
+    const mese = new Date(`${yyyy}-${mm}-01`).toLocaleString('it-IT', { month: 'long' })
+    return `Archivio turni ${ambito.nome} ${mese} ${yyyy}: orari, calendario e fonti ufficiali Federfarma Umbria.`
+  }
+  if (rotta.tipo === 'dati-fonti') {
+    return 'Metodo, fonti ufficiali e documentazione dei dati strutturati delle farmacie di turno in Umbria.'
+  }
   if (rotta.tipo === 'non_trovata') {
     return 'La pagina richiesta non è disponibile: torna alla ricerca delle farmacie di turno in Umbria.'
   }
