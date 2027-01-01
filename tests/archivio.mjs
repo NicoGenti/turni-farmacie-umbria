@@ -24,8 +24,16 @@ function htmlDi(percorso) {
   return existsSync(file) ? readFileSync(file, 'utf8') : null
 }
 
+// React SSR escapa gli apostrofi come &#x27;: i confronti sul testo visibile
+// vanno fatti sul testo decodificato, non sul markup grezzo.
+function decodificaEntita(testoHtml) {
+  return testoHtml
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#x27;|&#39;|&apos;/g, "'").replace(/&amp;/g, '&')
+}
+
 function testo(markup) {
-  return markup.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  return decodificaEntita(markup.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ')
 }
 
 function chunkDi(ambitoId) {
