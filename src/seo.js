@@ -33,7 +33,7 @@ function descrizionePagina(rotta, indice) {
     if (!ambito) {
       // Nessuna zona dichiara il comune nei dati ufficiali: risposta onesta,
       // senza dati inventati. Lunghezza garantita tra 120 e 155 caratteri.
-      return `${base}nessuna zona associata nei dati ufficiali; vedi le zone e i PDF Federfarma Umbria.`
+      return `${base}nessuna zona dei turni lo associa nei dati ufficiali: consulta le zone e i PDF Federfarma Umbria.`
     }
     if (ambito.stato !== 'strutturato') {
       const soloPdf = `${base}la zona ${etichettaBreve(ambito)} pubblica i turni solo nel PDF ufficiale Federfarma Umbria.`
