@@ -85,13 +85,13 @@ function PaginaArchivio({ indice }) {
         <h2 className="text-xl font-semibold mb-4">Filtri di ricerca</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="ambito" className="block text-sm font-medium text-gray-700">Comune</label>
+            <label htmlFor="ambito" className="block text-sm font-medium text-content">Comune</label>
             <select
               id="ambito"
               name="ambito"
               value={filtri.ambito}
               onChange={handleFiltriChange}
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-line focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
             >
               <option value="">Tutti i comuni</option>
               {indice.ambiti.map((ambito) => (
@@ -101,37 +101,37 @@ function PaginaArchivio({ indice }) {
           </div>
 
           <div>
-            <label htmlFor="dataInizio" className="block text-sm font-medium text-gray-700">Data inizio</label>
+            <label htmlFor="dataInizio" className="block text-sm font-medium text-content">Data inizio</label>
             <input
               type="date"
               id="dataInizio"
               name="dataInizio"
               value={filtri.dataInizio}
               onChange={handleFiltriChange}
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-line focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
             />
           </div>
 
           <div>
-            <label htmlFor="dataFine" className="block text-sm font-medium text-gray-700">Data fine</label>
+            <label htmlFor="dataFine" className="block text-sm font-medium text-content">Data fine</label>
             <input
               type="date"
               id="dataFine"
               name="dataFine"
               value={filtri.dataFine}
               onChange={handleFiltriChange}
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-line focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
             />
           </div>
 
           <div>
-            <label htmlFor="tipo" className="block text-sm font-medium text-gray-700">Tipo di turno</label>
+            <label htmlFor="tipo" className="block text-sm font-medium text-content">Tipo di turno</label>
             <select
               id="tipo"
               name="tipo"
               value={filtri.tipo}
               onChange={handleFiltriChange}
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-line focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
             >
               <option value="">Tutti i tipi</option>
               <option value="festivo">Festivo</option>
@@ -141,7 +141,7 @@ function PaginaArchivio({ indice }) {
           </div>
 
           <div>
-            <label htmlFor="orario" className="block text-sm font-medium text-gray-700">Orario</label>
+            <label htmlFor="orario" className="block text-sm font-medium text-content">Orario</label>
             <input
               type="text"
               id="orario"
@@ -149,7 +149,7 @@ function PaginaArchivio({ indice }) {
               value={filtri.orario}
               onChange={handleFiltriChange}
               placeholder="Es. 09:00-20:00"
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-line focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
             />
           </div>
         </div>
@@ -158,7 +158,7 @@ function PaginaArchivio({ indice }) {
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-2">Risultati della ricerca</h2>
         {caricamento.stato === 'caricamento' && <p>Caricamento in corso...</p>}
-        {caricamento.stato === 'errore' && <p className="text-red-600">{caricamento.errore}</p>}
+        {caricamento.stato === 'errore' && <p className="text-danger-content">{caricamento.errore}</p>}
         {caricamento.stato === 'pronto' && (
           <>
             {turniFiltrati.length > 0 ? (
@@ -166,15 +166,15 @@ function PaginaArchivio({ indice }) {
                 {turniFiltrati.map((turno) => (
                   <li key={turno.id} className="border p-4 rounded-lg">
                     <h3 className="font-medium">{etichettaBreve(turno)}</h3>
-                    <p className="text-sm text-gray-600">{etichettaCompleta(turno)}</p>
+                    <p className="text-sm text-content-muted">{etichettaCompleta(turno)}</p>
                     <div className="mt-2">
                       <h4 className="font-medium">Farmacie:</h4>
                       <ul className="list-disc pl-5">
                         {turno.farmacie.map((farmacia) => (
                           <li key={farmacia.nome}>
                             {farmacia.nome}
-                            {farmacia.telefono && <span className="ml-2 text-sm text-gray-500">Tel: {farmacia.telefono}</span>}
-                            {farmacia.indirizzo && <span className="ml-2 text-sm text-gray-500">Indirizzo: {farmacia.indirizzo}</span>}
+                            {farmacia.telefono && <span className="ml-2 text-sm text-content-subtle">Tel: {farmacia.telefono}</span>}
+                            {farmacia.indirizzo && <span className="ml-2 text-sm text-content-subtle">Indirizzo: {farmacia.indirizzo}</span>}
                           </li>
                         ))}
                       </ul>
