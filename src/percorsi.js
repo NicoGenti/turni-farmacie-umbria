@@ -120,7 +120,7 @@ function titoloAmbito(ambito) {
   const ridotto = nomeBreve ? `Farmacie di turno: ${nomeBreve}` : null
   return ridotto && ridotto.length <= LIMITE_TITOLO
     ? ridotto
-    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}…`
+    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}\u2026`
 }
 
 export function titoloPagina(rotta, indice) {
