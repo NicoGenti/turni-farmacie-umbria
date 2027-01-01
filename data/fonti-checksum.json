@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "generatoIl": "2026-12-31",
+    "descrizione": "Checksum SHA-256 delle fonti ufficiali dei turni delle farmacie in Umbria",
+    "disclaimer": "Baseline di fiducia: i checksum si fissano al primo run con --aggiorna-baseline e cambiano solo tramite PR revisionata. In caso di dubbio fa sempre fede il PDF ufficiale."
+  },
+  "fonti": [
+    {
+      "nome": "Turni farmacie Umbria",
+      "url": "https://www.umbria.federfarma.it/Home/Servizi-al-cittadino/Turni-farmacie.aspx",
+      "checksum": null,
+      "ultimoAggiornamento": null
+    },
+    {
+      "nome": "Turni farmacie Terni",
+      "url": "https://www.umbria.federfarma.it/Home/Servizi-al-cittadino/Turni-farmacie-Terni.aspx",
+      "checksum": null,
+      "ultimoAggiornamento": null
+    },
+    {
+      "nome": "Turni farmacie Perugia",
+      "url": "https://www.umbria.federfarma.it/Home/Servizi-al-cittadino/Turni-farmacie-Perugia.aspx",
+      "checksum": null,
+      "ultimoAggiornamento": null
+    }
+  ]
+}
