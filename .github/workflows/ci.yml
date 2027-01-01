@@ -30,6 +30,9 @@ jobs:
         run: npm run test:prerender
       - run: npm run test:seo
       - run: npm run test:dati
+      - run: npm run test:comuni
+      - run: npm run test:archivi
+      - run: npm run test:dati-fonti
 
   smoke:
     name: Smoke test Playwright
@@ -47,5 +50,8 @@ jobs:
       - run: npm run test:prerender
       - run: npm run test:seo
       - run: npm run test:dati
+      - run: npm run test:comuni
+      - run: npm run test:archivi
+      - run: npm run test:dati-fonti
       - name: Controlli privacy e smoke test Playwright
         run: npm run test:smoke
