@@ -42,7 +42,7 @@ export function coperturaTurni(turni) {
 }
 
 export function formattaData(iso, opzioni = {}) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ''
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso)) return ''
   const [y, m, d] = iso.split('-').map(Number)
   const data = new Date(y, m - 1, d)
   if (Number.isNaN(data.getTime())) return ''
@@ -74,7 +74,7 @@ const ACRONIMI = new Set(['SNC', 'SRL', 'SAS', 'SPA', 'DR', 'DR.SSA', 'DOTT', 'D
   'N', 'N.', 'AFAM', 'IASO', 'AITA', 'A.F.C.', 'SAS', 'S.N.C.', 'S.R.L.', 'S.A.S.', 'C'])
 
 export function titleCase(nome) {
-  return nome.toLowerCase().split(/(\s+)/).map((parola) => {
+  return nome.toLowerCase().split(/(\\s+)/).map((parola) => {
     if (!parola.trim()) return parola
     const upper = parola.toUpperCase().replace(/[.,]/g, '')
     if (ACRONIMI.has(upper) || ACRONIMI.has(parola.toUpperCase())) {
@@ -101,5 +101,5 @@ export function mapsUrl(farmacia, ambitoNome) {
 }
 
 export function telUrl(telefono) {
-  return 'tel:' + telefono.replace(/[^\d+]/g, '')
+  return 'tel:' + telefono.replace(/[^\\d+]/g, '')
 }
