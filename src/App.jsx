@@ -7,6 +7,7 @@ import AmbitoDetails from './components/AmbitoDetails.jsx'
 import RetryAlert from './components/RetryAlert.jsx'
 import Pagina from './components/Pagina.jsx'
 import ElencoZone from './components/ElencoZone.jsx'
+import ElencoComuni from './components/ElencoComuni.jsx'
 import { turniPerGiorno, oggiISO } from './turni.js'
 import { ambitoIniziale, statoDaUrl, titoloPagina, urlPerStato } from './percorsi.js'
 import { aggiornaJsonLdNelDocumento, aggiornaMetadataNelDocumento } from './seo.js'
@@ -191,8 +192,9 @@ export default function App({ datiIniziali = null }) {
         </div>
       )}
 
-      <AmbitoDetails ambito={ambito} turni={dataset ? dataset.turni : null} />
+      <AmbitoDetails ambito={ambito} turni={dataset ? dataset.turni : null} comuni={indice.comuni ?? []} />
       <ElencoZone indice={indice} />
+      {rotta?.tipo === 'home' && <ElencoComuni indice={indice} />}
     </Pagina>
   )
 }
