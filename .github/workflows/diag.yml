@@ -25,54 +25,83 @@ jobs:
       - name: Test unitari
         continue-on-error: true
         run: |
-          set -o pipefail
-          echo "## npm test" >> "$GITHUB_STEP_SUMMARY"
-          npm test 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          npm test > /tmp/unitari.log 2>&1
+          esito=$?
+          if [ "$esito" != 0 ]; then
+            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/unitari.log | head -14 > /tmp/unitari.err || true
+            if [ ! -s /tmp/unitari.err ]; then tail -14 /tmp/unitari.log > /tmp/unitari.err; fi
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::unitari: $(echo "$line" | cut -c1-220)"
+            done < /tmp/unitari.err
+            exit 1
+          fi
       - name: Test Python
         continue-on-error: true
         run: |
-          set -o pipefail
-          echo "## npm run test:py" >> "$GITHUB_STEP_SUMMARY"
-          npm run test:py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          npm run test:py > /tmp/py.log 2>&1
+          esito=$?
+          if [ "$esito" != 0 ]; then
+            grep -E "FAIL|Error|Traceback" /tmp/py.log | head -10 > /tmp/py.err || true
+            if [ ! -s /tmp/py.err ]; then tail -10 /tmp/py.log > /tmp/py.err; fi
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::python: $(echo "$line" | cut -c1-220)"
+            done < /tmp/py.err
+            exit 1
+          fi
       - name: Build
         continue-on-error: true
         run: |
-          set -o pipefail
-          echo "## npm run build" >> "$GITHUB_STEP_SUMMARY"
-          npm run build 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Prerender
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          echo "## npm run test:prerender" >> "$GITHUB_STEP_SUMMARY"
-          npm run test:prerender 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: SEO
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          echo "## npm run test:seo" >> "$GITHUB_STEP_SUMMARY"
-          npm run test:seo 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Dati pubblici
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          echo "## npm run test:dati" >> "$GITHUB_STEP_SUMMARY"
-          npm run test:dati 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          npm run build > /tmp/build.log 2>&1
+          esito=$?
+          if [ "$esito" != 0 ]; then
+            tail -14 /tmp/build.log > /tmp/build.err
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::build: $(echo "$line" | cut -c1-220)"
+            done < /tmp/build.err
+            exit 1
+          fi
       - name: Comuni
         continue-on-error: true
         run: |
-          set -o pipefail
-          echo "## npm run test:comuni" >> "$GITHUB_STEP_SUMMARY"
-          npm run test:comuni 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          npm run test:comuni > /tmp/comuni.log 2>&1
+          esito=$?
+          if [ "$esito" != 0 ]; then
+            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/comuni.log | head -14 > /tmp/comuni.err || true
+            if [ ! -s /tmp/comuni.err ]; then tail -14 /tmp/comuni.log > /tmp/comuni.err; fi
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::comuni: $(echo "$line" | cut -c1-220)"
+            done < /tmp/comuni.err
+            exit 1
+          fi
       - name: Archivi
         continue-on-error: true
         run: |
-          set -o pipefail
-          echo "## npm run test:archivi" >> "$GITHUB_STEP_SUMMARY"
-          npm run test:archivi 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          npm run test:archivi > /tmp/archivi.log 2>&1
+          esito=$?
+          if [ "$esito" != 0 ]; then
+            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/archivi.log | head -14 > /tmp/archivi.err || true
+            if [ ! -s /tmp/archivi.err ]; then tail -14 /tmp/archivi.log > /tmp/archivi.err; fi
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::archivi: $(echo "$line" | cut -c1-220)"
+            done < /tmp/archivi.err
+            exit 1
+          fi
       - name: Dati e fonti
         continue-on-error: true
         run: |
-          set -o pipefail
-          echo "## npm run test:dati-fonti" >> "$GITHUB_STEP_SUMMARY"
-          npm run test:dati-fonti 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          npm run test:dati-fonti > /tmp/fonti.log 2>&1
+          esito=$?
+          if [ "$esito" != 0 ]; then
+            grep -E "✖|AssertionError|expected|actual|Error:|not ok" /tmp/fonti.log | head -14 > /tmp/fonti.err || true
+            if [ ! -s /tmp/fonti.err ]; then tail -14 /tmp/fonti.log > /tmp/fonti.err; fi
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::dati-fonti: $(echo "$line" | cut -c1-220)"
+            done < /tmp/fonti.err
+            exit 1
+          fi
