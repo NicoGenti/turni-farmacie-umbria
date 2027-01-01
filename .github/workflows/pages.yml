@@ -57,3 +57,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    name: Ping IndexNow
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v44
+        with:
+          files: |
+            dist/**/*.html
+      - name: Ping IndexNow
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+            url="https://turnifarmacieumbria.it/${file#dist/}"
+            curl -X POST "https://api.indexnow.org/indexnow?url=${url}&key=INDEXNOW_KEY"
+          done
