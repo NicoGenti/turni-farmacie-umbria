@@ -20,7 +20,7 @@ export default function AmbitoDetails({ ambito, turni = null }) {
           <h2 id="copertura-titolo" className="text-base font-semibold">Copertura temporale</h2>
           {copertura ? (
             <p className="mt-2 text-sm text-content-subtle">
-              I dati strutturati di questa zona coprono il periodo dal {formattaData(copertura.dal, { weekday: undefined })}{' '}
+              I dati strutturati di questa zona coprono il periodo dal {formattaData(copertura.dal, { weekday: undefined })}
               al {formattaData(copertura.al, { weekday: undefined })}. Fuori da queste date fa sempre fede il PDF ufficiale.
             </p>
           ) : (
@@ -55,8 +55,7 @@ export default function AmbitoDetails({ ambito, turni = null }) {
                 <span className="text-content-muted"> · {f.comune}</span>
               </span>
               <span className="flex items-center gap-2">
-                <span className={`rounded-full px-2 py-0.5 text-sm font-semibold ${
-                  f.strutturato ? 'bg-action-muted text-action-emphasis' : 'bg-surface-strong text-content-subtle'}`}>
+                <span className={`rounded-full px-2 py-0.5 text-sm font-semibold ${f.strutturato ? 'bg-action-muted text-action-emphasis' : 'bg-surface-strong text-content-subtle'}`}>
                   {f.strutturato ? 'dati strutturati' : 'solo PDF'}
                 </span>
                 <a href={f.url} target="_blank" rel="noreferrer"
