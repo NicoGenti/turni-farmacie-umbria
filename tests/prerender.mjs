@@ -245,7 +245,7 @@ function raccogli(valore, chiave, trovati = []) {
   return trovati
 }
 
-const TIPI_VIETATI = new Set(['Event', 'Review', 'AggregateRating', 'Organization'])
+const TIPI_VIETATI = new Set(['Event', 'Review', 'AggregateRating', 'Organization', 'FAQPage'])
 const erroriJsonLd = []
 for (const { percorso } of percorsi) {
   const html = htmlDi(percorso)
