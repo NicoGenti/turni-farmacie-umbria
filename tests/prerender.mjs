@@ -8,7 +8,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
   INFORMATIVE, PROVINCE, TITOLO_HOME,
   percorsoAmbito, percorsoInformativa, percorsoProvincia, percorsoComune, percorsoArchivio, percorsoDatiFonti,
+  slugAmbito,
 } from '../src/percorsi.js'
+import { mesiArchivio } from '../src/turni.js'
 import indice from '../data/indice.json' with { type: 'json' }
 import comuniIstat from '../data/comuni-istat.json' with { type: 'json' }
 
@@ -62,32 +64,15 @@ function chunkDi(ambitoId) {
     JSON.parse(readFileSync(join(RADICE, 'data', 'ambiti', `${nome}.json`), 'utf8')))
 }
 
-function archiviMensili(ambitoId) {
-  const ambito = indice.ambiti.find(a => a.id === ambitoId)
-  if (!ambito) return []
-  const [inizioAnno, inizioMese] = ambito.copertura.inizio.split('-').map(Number)
-  const [fineAnno, fineMese] = ambito.copertura.fine.split('-').map(Number)
-  const archivi = []
-  for (let anno = inizioAnno; anno <= fineAnno; anno++) {
-    const meseInizio = anno === inizioAnno ? inizioMese : 1
-    const meseFine = anno === fineAnno ? fineMese : 12
-    for (let mese = meseInizio; mese <= meseFine; mese++) {
-      const yyyyMm = `${anno}-${String(mese).padStart(2, '0')}`
-      archivi.push({ ambitoId, yyyyMm })
-    }
-  }
-  return archivi
-}
-
 const percorsi = [
   { percorso: '/', rotta: { tipo: 'home' } },
   ...PROVINCE.map((p) => ({ percorso: percorsoProvincia(p.sigla), rotta: { tipo: 'provincia', provincia: p.sigla } })),
   ...indice.ambiti.map((a) => ({ percorso: percorsoAmbito(a.id), rotta: { tipo: 'ambito', ambitoId: a.id } })),
   ...comuniIstat.map((c) => ({ percorso: percorsoComune(c.slug), rotta: { tipo: 'comune', slug: c.slug, ambitoId: c.ambitoId } })),
-  ...indice.ambiti.flatMap(ambito =>
-    archiviMensili(ambito.id).map(({ yyyyMm }) => ({
-      percorso: percorsoArchivio(ambito.slug, yyyyMm),
-      rotta: { tipo: 'archivio', zoneSlug: ambito.slug, yyyyMm, ambitoId: ambito.id }
+  ...indice.ambiti.flatMap((ambito) =>
+    mesiArchivio(chunkDi(ambito.id)).map((yyyyMm) => ({
+      percorso: percorsoArchivio(slugAmbito(ambito.id), yyyyMm),
+      rotta: { tipo: 'archivio', zoneSlug: slugAmbito(ambito.id), yyyyMm, ambitoId: ambito.id }
     }))
   ),
   ...INFORMATIVE.map((i) => ({ percorso: percorsoInformativa(i.slug), rotta: { tipo: 'informativa', slug: i.slug } })),
@@ -114,10 +99,9 @@ for (const { percorso, rotta } of percorsi) {
   check(`${percorso}: dati iniziali leggibili per l'idratazione`,
     Boolean(dati) && JSON.stringify(dati.rotta) === JSON.stringify(rotta),
     dati ? JSON.stringify(dati.rotta) : 'assenti')
-  if (rotta.tipo === 'ambito' || rotta.tipo === 'home' || rotta.tipo === 'comune') {
+  if (rotta.ambitoId) {
     check(`${percorso}: turni iniziali e data di build presenti`,
-      Array.isArray(dati?.chunk) && /^\d{4}-\d{2}-\d{2}$/.test(dati?.dataISO ?? '')
-        && (rotta.tipo === 'home' || dati.chunk.length >= 0))
+      Array.isArray(dati?.chunk) && /^\d{4}-\d{2}-\d{2}$/.test(dati?.dataISO ?? ''))
   }
   check(`${percorso}: nessun link con il vecchio parametro zona`, !html.includes('?zona='))
 }
@@ -245,7 +229,7 @@ function raccogli(valore, chiave, trovati = []) {
   return trovati
 }
 
-const TIPI_VIETATI = new Set(['Event', 'Review', 'AggregateRating', 'Organization', 'FAQPage'])
+const TIPI_VIETATI = new Set(['Event', 'Review', 'AggregateRating', 'Organization'])
 const erroriJsonLd = []
 for (const { percorso } of percorsi) {
   const html = htmlDi(percorso)
@@ -265,6 +249,9 @@ for (const { percorso } of percorsi) {
   }
   for (const tipo of raccogli(grafo, '@type')) {
     if (TIPI_VIETATI.has(tipo)) erroriJsonLd.push(`${percorso}: tipo vietato ${tipo}`)
+    if (tipo === 'FAQPage' && !percorso.startsWith('/comune/')) {
+      erroriJsonLd.push(`${percorso}: FAQPage ammesso solo nelle pagine comune`)
+    }
   }
 }
 check('JSON-LD statico: un blocco valido per pagina, WebPage coerente con la canonical, URL assolute, nessun tipo vietato',
