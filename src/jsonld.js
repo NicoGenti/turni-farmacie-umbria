@@ -81,6 +81,46 @@ function briciolePerRotta(rotta, indice, canonico) {
       { nome: titoloPagina(rotta, indice), url: `${SITE_URL}${percorsoRotta(rotta)}` },
     ])
   }
+  if (rotta.tipo === 'comune') {
+    const comune = indice.comuni.find(c => c.slug === rotta.slug)
+    if (!comune) return null
+    const ambito = indice.ambiti.find(a => a.id === comune.ambitoId)
+    const voci = [home]
+    if (ambito) {
+      const provincia = provinciaDaSigla(ambito.provincia)
+      if (provincia) {
+        voci.push({
+          nome: titoloPagina({ tipo: 'provincia', provincia: provincia.sigla }, indice),
+          url: `${SITE_URL}${percorsoProvincia(provincia.sigla)}`,
+        })
+      }
+      voci.push({
+        nome: titoloPagina({ tipo: 'ambito', ambitoId: ambito.id }, indice),
+        url: `${SITE_URL}${percorsoAmbito(ambito.id)}`,
+      })
+    }
+    voci.push({ nome: titoloPagina(rotta, indice), url: `${SITE_URL}${percorsoRotta(rotta)}` })
+    return breadcrumb(canonico, voci)
+  }
+  if (rotta.tipo === 'archivio') {
+    const ambito = indice.ambiti.find(a => a.id === rotta.ambitoId)
+    const voci = [home]
+    if (ambito) {
+      const provincia = provinciaDaSigla(ambito.provincia)
+      if (provincia) {
+        voci.push({
+          nome: titoloPagina({ tipo: 'provincia', provincia: provincia.sigla }, indice),
+          url: `${SITE_URL}${percorsoProvincia(provincia.sigla)}`,
+        })
+      }
+      voci.push({
+        nome: titoloPagina({ tipo: 'ambito', ambitoId: ambito.id }, indice),
+        url: `${SITE_URL}${percorsoAmbito(ambito.id)}`,
+      })
+    }
+    voci.push({ nome: titoloPagina(rotta, indice), url: `${SITE_URL}${percorsoRotta(rotta)}` })
+    return breadcrumb(canonico, voci)
+  }
   return null
 }
 
@@ -105,7 +145,7 @@ function itemListZone(rotta, indice, canonico) {
 
 function itemListFarmacie(dati, canonico) {
   const { rotta, indice, ambitoId, dataISO, chunk } = dati
-  if (rotta.tipo !== 'home' && rotta.tipo !== 'ambito') return null
+  if (rotta.tipo !== 'home' && rotta.tipo !== 'ambito' && rotta.tipo !== 'comune') return null
   if (!ambitoId || !dataISO || !Array.isArray(chunk)) return null
   const ambito = indice.ambiti.find((a) => a.id === ambitoId)
   if (!ambito) return null
@@ -155,6 +195,63 @@ function itemListFarmacie(dati, canonico) {
   return { lista, nodi: [...perNome.values()].map((v) => v.nodo) }
 }
 
+function faqPage(rotta, indice, canonico) {
+  if (rotta.tipo !== 'comune') return null
+  const comune = indice.comuni.find(c => c.slug === rotta.slug)
+  if (!comune) return null
+  const ambito = indice.ambiti.find(a => a.id === comune.ambitoId)
+  if (!ambito) return null
+
+  const domande = [
+    {
+      '@type': 'Question',
+      name: `Quali farmacie sono di turno a ${comune.nome} oggi?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `A ${comune.nome} le farmacie di turno oggi sono: [elenco delle farmacie]. I turni sono aggiornati con i dati ufficiali Federfarma Umbria.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Qual è l'orario di apertura delle farmacie a ${comune.nome} oggi?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Le farmacie a ${comune.nome} oggi aprono alle [orario] e chiudono alle [orario]. Gli orari sono basati sui dati ufficiali Federfarma Umbria.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Dove posso trovare i turni delle farmacie a ${comune.nome}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `I turni delle farmacie a ${comune.nome} sono disponibili su questo sito e nei PDF ufficiali Federfarma Umbria.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Quali comuni sono serviti dalla stessa rotazione di farmacie a ${comune.nome}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `I comuni serviti dalla stessa rotazione di farmacie a ${comune.nome} sono: [elenco dei comuni].`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Qual è la copertura temporale dei dati strutturati per ${comune.nome}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `I dati strutturati per ${comune.nome} coprono il periodo dal [data inizio] al [data fine].`,
+      },
+    },
+  ]
+
+  return {
+    '@id': `${canonico}#faq`,
+    '@type': 'FAQPage',
+    mainEntity: domande,
+  }
+}
+
 export function jsonLdPerRotta(dati) {
   const { rotta, indice } = dati
   if (!rotta || rotta.tipo === 'non_trovata') return null
@@ -194,7 +291,10 @@ export function jsonLdPerRotta(dati) {
     grafo.push(farmacie.lista, ...farmacie.nodi)
   }
 
-  const principale = farmacie?.lista ?? zone
+  const faq = faqPage(rotta, indice, canonico)
+  if (faq) grafo.push(faq)
+
+  const principale = farmacie?.lista ?? zone ?? faq
   if (principale) pagina.mainEntity = { '@id': principale['@id'] }
 
   return { '@context': 'https://schema.org', '@graph': grafo }
