@@ -20,7 +20,10 @@ function datiPrerenderizzati() {
 const contenitore = document.getElementById('root')
 const dati = datiPrerenderizzati()
 
-if (dati) {
+if (dati && dati.rotta?.tipo === 'archivio') {
+  // Le pagine archivio sono pre-renderizzate senza dati di idratazione:
+  // restano HTML statico, già completo e coerente con i dati del build.
+} else if (dati) {
   hydrateRoot(contenitore, <StrictMode>{vistaPerRotta(dati)}</StrictMode>)
 } else {
   createRoot(contenitore).render(<StrictMode><App /></StrictMode>)
