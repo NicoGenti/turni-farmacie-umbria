@@ -100,9 +100,9 @@ test('statoDaUrl: i vecchi link ?zona= restano validi e vengono riconosciuti', (
   assert.deepEqual(statoDaUrl('/', '?zona=foligno&data=2026-12-27', indice), {
     rotta: { tipo: 'ambito', ambitoId: 'foligno' }, dataISO: '2026-12-27', ambitoLegacy: true,
   })
-  assert.deepEqual(statoDaUrl('/', '?zona=atlantide', indice).rotta, { tipo: 'home' })
-  assert.deepEqual(statoDaUrl('/', '?zona=<script>', indice).rotta, { tipo: 'home' })
-  assert.equal(statoDaUrl('/', '?zona=atlantide', indice).ambitoLegacy, false)
+  assert.deepEqual(statoDaPercorso('/', '?zona=atlantide', indice).rotta, { tipo: 'home' })
+  assert.deepEqual(statoDaPercorso('/', '?zona=<script>', indice).rotta, { tipo: 'home' })
+  assert.equal(statoDaPercorso('/', '?zona=atlantide', indice).ambitoLegacy, false)
 })
 
 test('urlPerStato: la data compare solo se diversa da oggi e il round-trip regge', () => {
@@ -111,7 +111,7 @@ test('urlPerStato: la data compare solo se diversa da oggi e il round-trip regge
   assert.equal(urlPerStato({ tipo: 'ambito', ambitoId: 'foligno' }, '2026-12-27', oggi),
     '/turni/foligno/?data=2026-12-27')
   assert.equal(urlPerStato({ tipo: 'provincia', provincia: 'PG' }, oggi, oggi), '/turni/perugia/')
-  assert.equal(urlPerStato({ tipo: 'home' }, '2026-12-27', oggi), '/?data=2026-12-27')
+  assert.equal(urlPerStato({ tipo: 'home' }, '2027-01-01', oggi), '/?data=2027-01-01')
 
   const rotte = [
     { tipo: 'home' },
