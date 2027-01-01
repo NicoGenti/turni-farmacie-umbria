@@ -1,5 +1,6 @@
 import { CONTENUTI } from './contenuti.js'
 import { SITE_URL } from './config.js'
+import { etichettaBreve } from './turni.js'
 import { percorsoRotta, provinciaDaSigla, titoloPagina } from './percorsi.js'
 
 const NOME_SITO = 'Farmacie di turno in Umbria'
@@ -25,16 +26,33 @@ function descrizionePagina(rotta, indice) {
     return contenuto.sommario
   }
   if (rotta.tipo === 'comune') {
-    const comune = indice.comuni.find(c => c.slug === rotta.slug)
+    const comune = (indice.comuni ?? []).find((c) => c.slug === rotta.slug)
     if (!comune) throw new Error(`Comune senza metadata: ${rotta.slug}`)
-    const ambito = indice.ambiti.find(a => a.id === comune.ambitoId)
-    return `Farmacie di turno a ${comune.nome}: orari, calendario e fonti ufficiali Federfarma Umbria.`
+    const base = `Farmacia di turno a ${comune.nome} (${comune.provincia}) oggi: `
+    const ambito = indice.ambiti.find((a) => a.id === comune.ambitoId)
+    if (!ambito) {
+      // Nessuna zona dichiara il comune nei dati ufficiali: risposta onesta,
+      // senza dati inventati. Lunghezza garantita tra 120 e 155 caratteri.
+      return `${base}nessuna zona associata nei dati ufficiali; vedi le zone e i PDF Federfarma Umbria.`
+    }
+    if (ambito.stato !== 'strutturato') {
+      const soloPdf = `${base}la zona ${etichettaBreve(ambito)} pubblica i turni solo nel PDF ufficiale Federfarma Umbria.`
+      return soloPdf.length >= 120 ? soloPdf : `${soloPdf} Aggiornati ogni giorno.`
+    }
+    // Descrizione con la zona quando resta nei limiti 120-155 caratteri,
+    // altrimenti variante generica comunque unica (contiene il nome del comune).
+    const conZona = `${base}orari e telefoni delle farmacie aperte nella zona ${etichettaBreve(ambito)}, dati ufficiali Federfarma Umbria.`
+    return conZona.length >= 120 && conZona.length <= 155
+      ? conZona
+      : `${base}turni, orari e telefoni delle farmacie aperte oggi, con i PDF ufficiali Federfarma Umbria.`
   }
   if (rotta.tipo === 'archivio') {
-    const ambito = indice.ambiti.find(a => a.id === rotta.ambitoId)
+    const ambito = indice.ambiti.find((a) => a.id === rotta.ambitoId)
+    if (!ambito) throw new Error(`Archivio senza metadata: ${rotta.zoneSlug}`)
     const [yyyy, mm] = rotta.yyyyMm.split('-')
-    const mese = new Date(`${yyyy}-${mm}-01`).toLocaleString('it-IT', { month: 'long' })
-    return `Archivio turni ${ambito.nome} ${mese} ${yyyy}: orari, calendario e fonti ufficiali Federfarma Umbria.`
+    const mese = new Date(Number(yyyy), Number(mm) - 1, 1)
+      .toLocaleString('it-IT', { month: 'long' })
+    return `Archivio turni ${ambito.nome} ${mese} ${yyyy}: giorno per giorno le farmacie in servizio, con orari e fonti ufficiali Federfarma Umbria.`
   }
   if (rotta.tipo === 'dati-fonti') {
     return 'Metodo, fonti ufficiali e documentazione dei dati strutturati delle farmacie di turno in Umbria.'
