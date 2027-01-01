@@ -22,7 +22,7 @@ jobs:
   build:
     name: Test e build del sito
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,15 +34,35 @@ jobs:
           python-version: '3.12'
       - uses: actions/configure-pages@v5
       - run: npm ci
+      - name: Monitoraggio fonti ufficiali (fail loud)
+        run: node scripts/controlla_fonti.mjs
       - run: npm test
       - run: npm run test:py
+      - name: Prepara il file chiave IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ -n "$INDEXNOW_KEY" ]; then
+            printf '%s' "$INDEXNOW_KEY" > "public/$INDEXNOW_KEY.txt"
+          else
+            echo "::warning::Segreto INDEXNOW_KEY non configurato: ping IndexNow saltato (registrazione della chiave fuori dallo scope)."
+          fi
       - run: npm run build
       - run: npm run test:prerender
       - run: npm run test:seo
       - run: npm run test:dati
+      - run: npm run test:comuni
+      - run: npm run test:archivi
+      - run: npm run test:dati-fonti
       - run: npx playwright install --with-deps chromium
       - name: Controlli privacy e smoke test prima della pubblicazione
         run: npm run test:smoke
+      - name: Carica il manifest degli hash delle pagine
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-hashes
+          path: dist/.page-hashes.json
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -59,21 +79,49 @@ jobs:
         uses: actions/deploy-pages@v4
 
   indexnow:
-    name: Ping IndexNow
+    name: Ping IndexNow per le URL cambiate
     needs: deploy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@v44
+      - name: Scarica il manifest degli hash di questo build
+        uses: actions/download-artifact@v4
         with:
-          files: |
-            dist/**/*.html
+          name: page-hashes
+          path: .indexnow/current
+      - name: Ripristina il manifest del build precedente
+        uses: actions/cache@v4
+        with:
+          path: .indexnow/previous.json
+          key: indexnow-hashes-${{ github.run_id }}
+          restore-keys: indexnow-hashes-
+      - name: Calcola le URL cambiate
+        run: node scripts/indexnow.mjs --current .indexnow/current/.page-hashes.json --previous .indexnow/previous.json --out .indexnow/changed.json
       - name: Ping IndexNow
-        if: steps.changed-files.outputs.any_changed == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: |
-          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
-            url="https://turnifarmacieumbria.it/${file#dist/}"
-            curl -X POST "https://api.indexnow.org/indexnow?url=${url}&key=INDEXNOW_KEY"
-          done
+          if [ -z "$INDEXNOW_KEY" ]; then
+            echo "::warning::Segreto INDEXNOW_KEY non configurato: ping saltato."
+            exit 0
+          fi
+          n=$(jq length .indexnow/changed.json)
+          if [ "$n" -eq 0 ]; then
+            echo "Nessuna URL cambiata: nessun ping."
+            exit 0
+          fi
+          echo "Ping IndexNow per $n URL cambiate."
+          jq -n --arg host "www.turnifarmacieumbria.it" --arg key "$INDEXNOW_KEY" \
+            --arg keyLoc "https://www.turnifarmacieumbria.it/$INDEXNOW_KEY.txt" \
+            --slurpfile urls .indexnow/changed.json \
+            '{host: $host, key: $key, keyLoc: $keyLoc, urlList: $urls[0]}' > .indexnow/payload.json
+          codice=$(curl -sS -o .indexnow/risposta.txt -w "%{http_code}" -X POST \
+            "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data @.indexnow/payload.json)
+          echo "IndexNow ha risposto: $codice"
+          if [ "$codice" != "200" ] && [ "$codice" != "202" ]; then
+            echo "::warning::IndexNow ha risposto $codice: le URL verranno comunque scoperte dalla sitemap."
+          fi
+      - name: Aggiorna il manifest per il prossimo build
+        run: cp .indexnow/current/.page-hashes.json .indexnow/previous.json
