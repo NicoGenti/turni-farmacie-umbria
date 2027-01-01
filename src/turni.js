@@ -41,6 +41,39 @@ export function coperturaTurni(turni) {
   return dal === null ? null : { dal, al }
 }
 
+// Mesi (AAAA-MM) in cui la zona ha almeno un turno con dati strutturati:
+// solo questi mesi hanno una pagina archivio, nessun mese è costruito da un modello.
+export function mesiArchivio(turni) {
+  const mesi = new Set()
+  for (const turno of turni) {
+    const ultimo = ultimoGiornoCoperto(turno)
+    if (ultimo < turno.inizio) continue
+    const [inizioAnno, inizioMese] = turno.inizio.split('-').map(Number)
+    const [fineAnno, fineMese] = ultimo.split('-').map(Number)
+    let anno = inizioAnno
+    let mese = inizioMese
+    while (anno < fineAnno || (anno === fineAnno && mese <= fineMese)) {
+      mesi.add(`${anno}-${String(mese).padStart(2, '0')}`)
+      mese += 1
+      if (mese > 12) {
+        mese = 1
+        anno += 1
+      }
+    }
+  }
+  return [...mesi].sort()
+}
+
+// Slug URL dal nome del comune: minuscole, senza accenti, parole separate da trattini.
+export function slugDaNome(nome) {
+  return nome
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
 export function formattaData(iso, opzioni = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ''
   const [y, m, d] = iso.split('-').map(Number)
