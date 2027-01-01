@@ -7,7 +7,7 @@ export const CONTENUTI = {
         titolo: 'Cercare per comune o per zona',
         paragrafi: [
           'I turni sono organizzati in zone: ogni zona raggruppa i comuni che condividono la stessa rotazione, quindi la farmacia di turno a Foligno vale per tutto il comune di Foligno mentre a Gubbio vale per Gubbio.',
-          'Puoi scrivere il nome del comune nel campo «Cerca per comune» oppure scegliere la zona dall’elenco diviso per provincia. Ogni zona ha una pagina con indirizzo fisso, per esempio /turni/foligno/, che puoi salvare tra i preferiti.',
+          'Puoi scrivere il nome del comune nel campo “Cerca per comune” oppure scegliere la zona dall’elenco diviso per provincia. Ogni zona ha una pagina con indirizzo fisso, per esempio /turni/foligno/, che puoi salvare tra i preferiti.',
         ],
         elenco: [
           'Scegli la zona del tuo comune: la pagina mostra i turni del giorno.',
@@ -18,7 +18,7 @@ export const CONTENUTI = {
       {
         titolo: 'Scegliere la data',
         paragrafi: [
-          'La data selezionata resta nell’indirizzo come parametro ?data=AAAA-MM-GG: il link che copi con «Condividi» riapre la stessa zona nello stesso giorno.',
+          'La data selezionata resta nell’indirizzo come parametro ?data=AAAA-MM-GG: il link che copi con “Condividi” riapre la stessa zona nello stesso giorno.',
           'Il calendario mostra accanto a ogni giorno il numero di turni disponibili nei dati strutturati; il trattino indica che per quel giorno non esiste un turno digitalizzato e che conviene controllare il PDF ufficiale.',
         ],
       },
@@ -54,7 +54,7 @@ export const CONTENUTI = {
       {
         titolo: 'La fonte ufficiale',
         paragrafi: [
-          'Tutti i dati provengono dai PDF ufficiali pubblicati da Federfarma Umbria nella pagina «Turni farmacie»: nessun turno viene inserito a mano e nessuna farmacia viene dedotta da fonti secondarie.',
+          'Tutti i dati provengono dai PDF ufficiali pubblicati da Federfarma Umbria nella pagina “Turni farmacie”: nessun turno viene inserito a mano e nessuna farmacia viene dedotta da fonti secondarie.',
           'Per ogni zona la pagina elenca i documenti usati, con etichetta del periodo, comune di riferimento e indicazione se il documento è stato letto come dati strutturati o solo come PDF.',
         ],
         collegamenti: [
@@ -72,14 +72,14 @@ export const CONTENUTI = {
         titolo: 'OCR assistito e limiti dichiarati',
         paragrafi: [
           'Una parte dei PDF è composta da scansioni prive di livello di testo: quei documenti vengono letti con OCR assistito e il dato viene pubblicato solo quando supera le validazioni automatiche, con ogni deviazione dalla rotazione confermata da più letture indipendenti.',
-          'Quando la lettura non è affidabile la zona resta contrassegnata «solo PDF» e la pagina rimanda al documento ufficiale invece di mostrare orari incerti.',
+          'Quando la lettura non è affidabile la zona resta contrassegnata “solo PDF” e la pagina rimanda al documento ufficiale invece di mostrare orari incerti.',
         ],
       },
       {
         titolo: 'Aggiornamento e copertura',
         paragrafi: [
           'I turni coprono il periodo pubblicato da Federfarma Umbria: la copertura non è uniforme tra le zone e dipende dai documenti disponibili, quindi una data senza turni può semplicemente essere fuori dal periodo digitalizzato.',
-          'La data di aggiornamento del dataset è riportata nel piè di pagina di ogni pagina del sito, insieme al collegamento alla fonte ufficiale.',
+          'La data di aggiornamento del dataset è riportata nel più di pagina di ogni pagina del sito, insieme al collegamento alla fonte ufficiale.',
         ],
       },
       {
@@ -96,7 +96,7 @@ export const CONTENUTI = {
         titolo: 'Privacy',
         paragrafi: [
           'Il sito non usa cookie di profilazione, analytics o pixel e non carica risorse da servizi terzi: la ricerca avviene interamente nel browser sui file statici del sito.',
-          'Le informative su privacy e cookie sono raggiungibili dal piè di pagina di ogni pagina.',
+          'Le informative su privacy e cookie sono raggiungibili dal più di pagina di ogni pagina.',
         ],
       },
     ],
