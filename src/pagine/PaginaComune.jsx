@@ -109,7 +109,7 @@ function PaginaComune({ indice }) {
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-2">Calendario dei turni</h2>
         {caricamento.stato === 'caricamento' && <p>Caricamento in corso...</p>}
-        {caricamento.stato === 'errore' && <p className="text-red-600">{caricamento.errore}</p>}
+        {caricamento.stato === 'errore' && <p className="text-danger-content">{caricamento.errore}</p>}
         {caricamento.stato === 'pronto' && (
           <>
             <div className="mb-4">
@@ -119,15 +119,15 @@ function PaginaComune({ indice }) {
                   {turniDelGiorno.map((turno) => (
                     <li key={turno.id} className="border p-4 rounded-lg">
                       <h4 className="font-medium">{etichettaBreve(turno)}</h4>
-                      <p className="text-sm text-gray-600">{etichettaCompleta(turno)}</p>
+                      <p className="text-sm text-content-muted">{etichettaCompleta(turno)}</p>
                       <div className="mt-2">
                         <h5 className="font-medium">Farmacie:</h5>
                         <ul className="list-disc pl-5">
                           {turno.farmacie.map((farmacia) => (
                             <li key={farmacia.nome}>
                               {farmacia.nome}
-                              {farmacia.telefono && <span className="ml-2 text-sm text-gray-500">Tel: {farmacia.telefono}</span>}
-                              {farmacia.indirizzo && <span className="ml-2 text-sm text-gray-500">Indirizzo: {farmacia.indirizzo}</span>}
+                              {farmacia.telefono && <span className="ml-2 text-sm text-content-subtle">Tel: {farmacia.telefono}</span>}
+                              {farmacia.indirizzo && <span className="ml-2 text-sm text-content-subtle">Indirizzo: {farmacia.indirizzo}</span>}
                             </li>
                           ))}
                         </ul>
@@ -147,15 +147,15 @@ function PaginaComune({ indice }) {
                   {turniDomani.map((turno) => (
                     <li key={turno.id} className="border p-4 rounded-lg">
                       <h4 className="font-medium">{etichettaBreve(turno)}</h4>
-                      <p className="text-sm text-gray-600">{etichettaCompleta(turno)}</p>
+                      <p className="text-sm text-content-muted">{etichettaCompleta(turno)}</p>
                       <div className="mt-2">
                         <h5 className="font-medium">Farmacie:</h5>
                         <ul className="list-disc pl-5">
                           {turno.farmacie.map((farmacia) => (
                             <li key={farmacia.nome}>
                               {farmacia.nome}
-                              {farmacia.telefono && <span className="ml-2 text-sm text-gray-500">Tel: {farmacia.telefono}</span>}
-                              {farmacia.indirizzo && <span className="ml-2 text-sm text-gray-500">Indirizzo: {farmacia.indirizzo}</span>}
+                              {farmacia.telefono && <span className="ml-2 text-sm text-content-subtle">Tel: {farmacia.telefono}</span>}
+                              {farmacia.indirizzo && <span className="ml-2 text-sm text-content-subtle">Indirizzo: {farmacia.indirizzo}</span>}
                             </li>
                           ))}
                         </ul>
