@@ -9,6 +9,23 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from dividi_dataset import dividi_dataset  # noqa: E402
 
+COMUNE_NARNI = {
+    'codice': '055045', 'nome': 'Narni', 'provincia': 'TR',
+    'slug': 'narni', 'ambitoId': 'narni',
+}
+COMUNE_SENZA_ZONA = {
+    'codice': '054039', 'nome': 'Polino', 'provincia': 'PG',
+    'slug': 'polino', 'ambitoId': None,
+}
+
+
+def dataset_minimale():
+    return {
+        'meta': {'generatoIl': '2026-12-28'},
+        'ambiti': [{'id': 'narni', 'nome': 'Narni'}],
+        'turni': [{'ambito': 'narni', 'id': 'turno-1', 'annoRiferimento': 2026}],
+    }
+
 
 class TestDividiDataset(unittest.TestCase):
     def test_genera_indice_e_un_chunk_per_ambito(self):
@@ -110,6 +127,42 @@ class TestDividiDataset(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
                 dividi_dataset(dataset, tmp)
+
+    def test_comuni_da_file_vengono_inclusi_nell_indice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / 'data'
+            data.mkdir()
+            comuni = [COMUNE_NARNI, COMUNE_SENZA_ZONA]
+            (data / 'comuni-istat.json').write_text(
+                json.dumps(comuni, ensure_ascii=False), encoding='utf-8')
+            dividi_dataset(dataset_minimale(), tmp)
+            indice = json.loads((data / 'indice.json').read_text(encoding='utf-8'))
+            self.assertEqual(indice['comuni'], comuni)
+
+    def test_senza_file_comuni_l_indice_ha_lista_vuota(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dividi_dataset(dataset_minimale(), tmp)
+            indice = json.loads(
+                (Path(tmp) / 'data' / 'indice.json').read_text(encoding='utf-8'))
+            self.assertEqual(indice['comuni'], [])
+
+    def test_rifiuta_un_comune_con_ambito_sconosciuto(self):
+        comune = {**COMUNE_NARNI, 'ambitoId': 'atlantide'}
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                dividi_dataset(dataset_minimale(), tmp, comuni=[comune])
+
+    def test_rifiuta_un_comune_con_provincia_incoerente(self):
+        comune = {**COMUNE_NARNI, 'provincia': 'PG'}
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                dividi_dataset(dataset_minimale(), tmp, comuni=[comune])
+
+    def test_rifiuta_slug_comune_duplicati(self):
+        duplicato = {**COMUNE_NARNI, 'codice': '055046', 'nome': 'Altro'}
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                dividi_dataset(dataset_minimale(), tmp, comuni=[COMUNE_NARNI, duplicato])
 
 
 if __name__ == '__main__':
