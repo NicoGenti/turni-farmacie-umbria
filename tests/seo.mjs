@@ -23,7 +23,7 @@ function check(nome, cond, dettaglio = '') {
 
 function decodifica(valore) {
   return valore
-    .replace(/&quot;/g, '\"')
+    .replace(/&quot;/g, '\\\"')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&#x27;|&#39;/g, "'")
@@ -192,7 +192,7 @@ for (const { percorso, rotta } of rotte) {
     continue
   }
   const canonical = tagCanonical(html)
-  const h1 = html.match(/<h1\b[^>]*>[^>]*<\/h1>/g) ?? []
+  const h1 = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g) ?? []
   const root = html.match(/<div id="root">([\s\S]*)<\/div>\s*<script id="dati-iniziali"/)?.[1] ?? ''
   const testoIniziale = decodifica(root.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
   const robotsPagina = tagMeta(html, 'name', 'robots').map(contenuto).join(' ')
