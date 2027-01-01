@@ -67,7 +67,7 @@ jobs:
         shell: bash
         continue-on-error: true
         run: npm run test:dati-fonti 2>&1 | tee /tmp/test-dati-fonti.log
-      - name: Diagnostica: output dei test nel riepilogo
+      - name: Diagnostica - output dei test nel riepilogo
         if: always()
         run: |
           {
@@ -75,17 +75,17 @@ jobs:
             for f in /tmp/test-*.log; do
               [ -f "$f" ] || continue
               nome="$(basename "$f" .log)"
-              if grep -qE "â|FAIL|AssertionError|Traceback" "$f"; then
+              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
                 echo "### $nome: errori"
                 echo '```'
-                grep -B1 -A 14 -E "â|FAIL |AssertionError|Traceback" "$f" | head -150
+                grep -B1 -A 14 -E "✖|FAIL |AssertionError|Traceback" "$f" | head -150
                 echo '```'
               fi
             done
             for f in /tmp/test-*.log; do
               [ -f "$f" ] || continue
               nome="$(basename "$f" .log)"
-              if grep -qE "â|FAIL|AssertionError|Traceback" "$f"; then
+              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
                 echo "### $nome: coda dell'output"
                 echo '```'
                 tail -c 3000 "$f"
@@ -121,7 +121,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+    - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Build
         id: build
@@ -147,7 +147,7 @@ jobs:
         id: comuni
         shell: bash
         continue-on-error: true
-        run: npm run test:comuni 2>&1 | tee /tmp/test-comuni.log
+        run: npm run test:comunid 2>&1 | tee /tmp/test-comuni.log
       - name: Test archivi
         id: archivi
         shell: bash
@@ -163,7 +163,7 @@ jobs:
         shell: bash
         continue-on-error: true
         run: npm run test:smoke 2>&1 | tee /tmp/test-smoke.log
-      - name: Diagnostica: output dei test nel riepilogo
+      - name: Diagnostica - output dei test nel riepilogo
         if: always()
         run: |
           {
@@ -171,18 +171,18 @@ jobs:
             for f in /tmp/test-*.log; do
               [ -f "$f" ] || continue
               nome="$(basename "$f" .log)"
-              if grep -qE "â|FAIL|AssertionError|Traceback" "$f"; then
+              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
                 echo "### $nome: errori"
                 echo '```'
-                grep -B1 -A 14 -E "â|FAIL |AssertionError|Traceback" "$f" | head -150
+                grep -B1 -A 14 -E "✖|FAIL |AssertionError|Traceback" "$f" | head -150
                 echo '```'
               fi
             done
             for f in /tmp/test-*.log; do
               [ -f "$f" ] || continue
               nome="$(basename "$f" .log)"
-              if grep -qE "â|FAIL|AssertionError|Traceback" "$f"; then
-                echo "### $nome: coda dell'output"
+              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
+                echo "### $nome: coda dell'doutput"
                 echo '```'
                 tail -c 3000 "$f"
                 echo '```'
