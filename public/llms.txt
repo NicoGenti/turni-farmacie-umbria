@@ -1,12 +1,4 @@
-# Farmacie di turno in Umbria
-
-## Descrizione
-Questo sito web fornisce informazioni sui turni delle farmacie in Umbria. I dati sono estratti dai PDF ufficiali del sito Federfarma Umbria e aggiornati periodicamente.
-
-## Fonti dei dati
-I dati sono estratti dai PDF ufficiali disponibili su: https://www.federfarmaumbria.it
-
-## Note
-- I dati sono aggiornati periodicamente e potrebbero non essere completi o aggiornati in tempo reale.
-- Per emergenze sanitarie, contattare il 118.
-- Per la guardia medica, contattare il servizio del proprio ambito.
+Nome sito: Farmacie di turno in Umbria
+URL: https://turnifarmacieumbria.it
+Descrizione: Servizio di pubblica utilità che mostra i turni delle farmacie aperte in Umbria, con i dati estratti dai PDF ufficiali del sito Federfarma Umbria.
+Fonti dati: https://turnifarmacieumbria.it/fonti-e-metodo/
