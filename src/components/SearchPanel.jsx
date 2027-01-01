@@ -162,11 +162,9 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO })
                     onMouseEnter={() => setIndiceAttivo(i)}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => selezionaAmbito(a.id)}
-                    className={`flex min-h-touch w-full cursor-pointer items-center rounded-lg border px-3 py-2 text-left text-sm ${
-                      i === indiceAttivo
-                        ? 'border-action bg-action-subtle text-action-emphasis'
-                        : 'border-line bg-surface'
-                    }`}
+                    className={`flex min-h-touch w-full cursor-pointer items-center rounded-lg border px-3 py-2 text-left text-sm ${i === indiceAttivo
+                      ? 'border-action bg-action-subtle text-action-emphasis'
+                      : 'border-line bg-surface'}`}
                   >
                     {a.nome}
                   </li>
