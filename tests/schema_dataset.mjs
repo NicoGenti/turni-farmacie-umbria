@@ -191,3 +191,23 @@ test('ambiti solo_pdf: nessun turno strutturato ma fonti PDF documentate', () =>
     assert.ok(ambito.fonti.every((f) => !f.strutturato), `ambito solo_pdf ${ambito.id}: fonti non strutturate`)
   }
 })
+
+test('indice: comuni umbri conformi, univoci e coerenti con le zone', () => {
+  assert.ok(Array.isArray(indice.comuni), 'indice.comuni mancante')
+  assert.equal(indice.comuni.length, 92)
+  const ids = new Set(indice.ambiti.map((a) => a.id))
+  const slugs = new Set()
+  const codici = new Set()
+  for (const comune of indice.comuni) {
+    assert.match(comune.codice, /^05[45]\d{3}$/, `codice non valido: ${comune.codice}`)
+    assert.ok(PROVINCE_AMMESSE.has(comune.provincia), `provincia non ammessa: ${comune.provincia}`)
+    assert.match(comune.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `slug non valido: ${comune.slug}`)
+    assert.ok(comune.nome.length > 1)
+    assert.ok(!slugs.has(comune.slug), `slug duplicato: ${comune.slug}`)
+    assert.ok(!codici.has(comune.codice), `codice duplicato: ${comune.codice}`)
+    slugs.add(comune.slug)
+    codici.add(comune.codice)
+    assert.ok(comune.ambitoId === null || ids.has(comune.ambitoId),
+      `${comune.nome}: ambito sconosciuto ${comune.ambitoId}`)
+  }
+})
