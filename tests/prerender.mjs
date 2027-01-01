@@ -99,7 +99,12 @@ for (const { percorso, rotta } of percorsi) {
   check(`${percorso}: dati iniziali leggibili per l'idratazione`,
     Boolean(dati) && JSON.stringify(dati.rotta) === JSON.stringify(rotta),
     dati ? JSON.stringify(dati.rotta) : 'assenti')
-  if (rotta.ambitoId) {
+  if (rotta.tipo === 'archivio') {
+    // Le pagine archivio sono HTML statico senza idratazione: i dati-iniziali
+    // restano minimi (rotta e mese, senza chunk né data di build).
+    check(`${percorso}: dati iniziali minimi per l'archivio statico`,
+      dati?.mese === rotta.yyyyMm && dati?.chunk === undefined && dati?.dataISO === undefined)
+  } else if (rotta.ambitoId) {
     check(`${percorso}: turni iniziali e data di build presenti`,
       Array.isArray(dati?.chunk) && /^\d{4}-\d{2}-\d{2}$/.test(dati?.dataISO ?? ''))
   }
