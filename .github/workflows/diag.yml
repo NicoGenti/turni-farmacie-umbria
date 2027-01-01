@@ -1,0 +1,78 @@
+name: Diagnostica
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  log:
+    name: Log dei test nel riepilogo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Test unitari
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm test" >> "$GITHUB_STEP_SUMMARY"
+          npm test 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Test Python
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run test:py" >> "$GITHUB_STEP_SUMMARY"
+          npm run test:py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run build" >> "$GITHUB_STEP_SUMMARY"
+          npm run build 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Prerender
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run test:prerender" >> "$GITHUB_STEP_SUMMARY"
+          npm run test:prerender 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: SEO
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run test:seo" >> "$GITHUB_STEP_SUMMARY"
+          npm run test:seo 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Dati pubblici
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run test:dati" >> "$GITHUB_STEP_SUMMARY"
+          npm run test:dati 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Comuni
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run test:comuni" >> "$GITHUB_STEP_SUMMARY"
+          npm run test:comuni 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Archivi
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run test:archivi" >> "$GITHUB_STEP_SUMMARY"
+          npm run test:archivi 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Dati e fonti
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## npm run test:dati-fonti" >> "$GITHUB_STEP_SUMMARY"
+          npm run test:dati-fonti 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
