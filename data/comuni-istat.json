@@ -1,0 +1,646 @@
+[
+  {
+    "codice": "054001",
+    "nome": "Assisi",
+    "provincia": "PG",
+    "slug": "assisi",
+    "ambitoId": "assisi-et-altri"
+  },
+  {
+    "codice": "054002",
+    "nome": "Bastia Umbra",
+    "provincia": "PG",
+    "slug": "bastia-umbra",
+    "ambitoId": "assisi-et-altri"
+  },
+  {
+    "codice": "054003",
+    "nome": "Bettona",
+    "provincia": "PG",
+    "slug": "bettona",
+    "ambitoId": "assisi-et-altri"
+  },
+  {
+    "codice": "054004",
+    "nome": "Bevagna",
+    "provincia": "PG",
+    "slug": "bevagna",
+    "ambitoId": "bevagna"
+  },
+  {
+    "codice": "054005",
+    "nome": "Campello sul Clitunno",
+    "provincia": "PG",
+    "slug": "campello-sul-clitunno",
+    "ambitoId": null
+  },
+  {
+    "codice": "054006",
+    "nome": "Cannara",
+    "provincia": "PG",
+    "slug": "cannara",
+    "ambitoId": "assisi-et-altri"
+  },
+  {
+    "codice": "054007",
+    "nome": "Cascia",
+    "provincia": "PG",
+    "slug": "cascia",
+    "ambitoId": "cascia-monteleone"
+  },
+  {
+    "codice": "054008",
+    "nome": "Castel Ritaldi",
+    "provincia": "PG",
+    "slug": "castel-ritaldi",
+    "ambitoId": null
+  },
+  {
+    "codice": "054009",
+    "nome": "Castiglione del Lago",
+    "provincia": "PG",
+    "slug": "castiglione-del-lago",
+    "ambitoId": "trasimeno"
+  },
+  {
+    "codice": "054010",
+    "nome": "Cerreto di Spoleto",
+    "provincia": "PG",
+    "slug": "cerreto-di-spoleto",
+    "ambitoId": "cerreto-scheggino-sellano"
+  },
+  {
+    "codice": "054011",
+    "nome": "Citerna",
+    "provincia": "PG",
+    "slug": "citerna",
+    "ambitoId": null
+  },
+  {
+    "codice": "054012",
+    "nome": "Città della Pieve",
+    "provincia": "PG",
+    "slug": "citta-della-pieve",
+    "ambitoId": null
+  },
+  {
+    "codice": "054013",
+    "nome": "Città di Castello",
+    "provincia": "PG",
+    "slug": "citta-di-castello",
+    "ambitoId": "citta-di-castello-urbane"
+  },
+  {
+    "codice": "054014",
+    "nome": "Collazzone",
+    "provincia": "PG",
+    "slug": "collazzone",
+    "ambitoId": "media-valle-del-tevere"
+  },
+  {
+    "codice": "054015",
+    "nome": "Corciano",
+    "provincia": "PG",
+    "slug": "corciano",
+    "ambitoId": "perugia-et-altri"
+  },
+  {
+    "codice": "054016",
+    "nome": "Costacciaro",
+    "provincia": "PG",
+    "slug": "costacciaro",
+    "ambitoId": "fascia-appenninica"
+  },
+  {
+    "codice": "054017",
+    "nome": "Deruta",
+    "provincia": "PG",
+    "slug": "deruta",
+    "ambitoId": "perugia-et-altri"
+  },
+  {
+    "codice": "054018",
+    "nome": "Foligno",
+    "provincia": "PG",
+    "slug": "foligno",
+    "ambitoId": "foligno"
+  },
+  {
+    "codice": "054019",
+    "nome": "Fossato di Vico",
+    "provincia": "PG",
+    "slug": "fossato-di-vico",
+    "ambitoId": "fascia-appenninica"
+  },
+  {
+    "codice": "054020",
+    "nome": "Fratta Todina",
+    "provincia": "PG",
+    "slug": "fratta-todina",
+    "ambitoId": "media-valle-del-tevere"
+  },
+  {
+    "codice": "054021",
+    "nome": "Giano dell'Umbria",
+    "provincia": "PG",
+    "slug": "giano-dell-umbria",
+    "ambitoId": "san-terenziano-et-altri"
+  },
+  {
+    "codice": "054022",
+    "nome": "Gualdo Cattaneo",
+    "provincia": "PG",
+    "slug": "gualdo-cattaneo",
+    "ambitoId": "san-terenziano-et-altri"
+  },
+  {
+    "codice": "054023",
+    "nome": "Gualdo Tadino",
+    "provincia": "PG",
+    "slug": "gualdo-tadino",
+    "ambitoId": "gualdo-tadino"
+  },
+  {
+    "codice": "054024",
+    "nome": "Gubbio",
+    "provincia": "PG",
+    "slug": "gubbio",
+    "ambitoId": "gubbio"
+  },
+  {
+    "codice": "054025",
+    "nome": "Lisciano Niccone",
+    "provincia": "PG",
+    "slug": "lisciano-niccone",
+    "ambitoId": null
+  },
+  {
+    "codice": "054026",
+    "nome": "Magione",
+    "provincia": "PG",
+    "slug": "magione",
+    "ambitoId": "trasimeno"
+  },
+  {
+    "codice": "054027",
+    "nome": "Marsciano",
+    "provincia": "PG",
+    "slug": "marsciano",
+    "ambitoId": "media-valle-del-tevere"
+  },
+  {
+    "codice": "054028",
+    "nome": "Massa Martana",
+    "provincia": "PG",
+    "slug": "massa-martana",
+    "ambitoId": "san-terenziano-et-altri"
+  },
+  {
+    "codice": "054029",
+    "nome": "Monte Castello di Vibio",
+    "provincia": "PG",
+    "slug": "monte-castello-di-vibio",
+    "ambitoId": "media-valle-del-tevere"
+  },
+  {
+    "codice": "054030",
+    "nome": "Montefalco",
+    "provincia": "PG",
+    "slug": "montefalco",
+    "ambitoId": "montefalco"
+  },
+  {
+    "codice": "054031",
+    "nome": "Monteleone di Spoleto",
+    "provincia": "PG",
+    "slug": "monteleone-di-spoleto",
+    "ambitoId": "cascia-monteleone"
+  },
+  {
+    "codice": "054032",
+    "nome": "Monte Santa Maria Tiberina",
+    "provincia": "PG",
+    "slug": "monte-santa-maria-tiberina",
+    "ambitoId": null
+  },
+  {
+    "codice": "054033",
+    "nome": "Montone",
+    "provincia": "PG",
+    "slug": "montone",
+    "ambitoId": null
+  },
+  {
+    "codice": "054034",
+    "nome": "Nocera Umbra",
+    "provincia": "PG",
+    "slug": "nocera-umbra",
+    "ambitoId": "nocera-valtopina"
+  },
+  {
+    "codice": "054035",
+    "nome": "Norcia",
+    "provincia": "PG",
+    "slug": "norcia",
+    "ambitoId": "norcia"
+  },
+  {
+    "codice": "054036",
+    "nome": "Paciano",
+    "provincia": "PG",
+    "slug": "paciano",
+    "ambitoId": null
+  },
+  {
+    "codice": "054037",
+    "nome": "Panicale",
+    "provincia": "PG",
+    "slug": "panicale",
+    "ambitoId": null
+  },
+  {
+    "codice": "054038",
+    "nome": "Passignano sul Trasimeno",
+    "provincia": "PG",
+    "slug": "passignano-sul-trasimeno",
+    "ambitoId": null
+  },
+  {
+    "codice": "054039",
+    "nome": "Perugia",
+    "provincia": "PG",
+    "slug": "perugia",
+    "ambitoId": "perugia-et-altri"
+  },
+  {
+    "codice": "054040",
+    "nome": "Piegaro",
+    "provincia": "PG",
+    "slug": "piegaro",
+    "ambitoId": null
+  },
+  {
+    "codice": "054041",
+    "nome": "Pietralunga",
+    "provincia": "PG",
+    "slug": "pietralunga",
+    "ambitoId": null
+  },
+  {
+    "codice": "054042",
+    "nome": "Poggiodomo",
+    "provincia": "PG",
+    "slug": "poggiodomo",
+    "ambitoId": null
+  },
+  {
+    "codice": "054043",
+    "nome": "Preci",
+    "provincia": "PG",
+    "slug": "preci",
+    "ambitoId": null
+  },
+  {
+    "codice": "054044",
+    "nome": "San Giustino",
+    "provincia": "PG",
+    "slug": "san-giustino",
+    "ambitoId": null
+  },
+  {
+    "codice": "054045",
+    "nome": "Sant'Anatolia di Narco",
+    "provincia": "PG",
+    "slug": "sant-anatolia-di-narco",
+    "ambitoId": null
+  },
+  {
+    "codice": "054046",
+    "nome": "Scheggia e Pascelupo",
+    "provincia": "PG",
+    "slug": "scheggia-e-pascelupo",
+    "ambitoId": "fascia-appenninica"
+  },
+  {
+    "codice": "054047",
+    "nome": "Scheggino",
+    "provincia": "PG",
+    "slug": "scheggino",
+    "ambitoId": "cerreto-scheggino-sellano"
+  },
+  {
+    "codice": "054048",
+    "nome": "Sellano",
+    "provincia": "PG",
+    "slug": "sellano",
+    "ambitoId": "cerreto-scheggino-sellano"
+  },
+  {
+    "codice": "054049",
+    "nome": "Sigillo",
+    "provincia": "PG",
+    "slug": "sigillo",
+    "ambitoId": "fascia-appenninica"
+  },
+  {
+    "codice": "054050",
+    "nome": "Spello",
+    "provincia": "PG",
+    "slug": "spello",
+    "ambitoId": "spello"
+  },
+  {
+    "codice": "054051",
+    "nome": "Spoleto",
+    "provincia": "PG",
+    "slug": "spoleto",
+    "ambitoId": "spoleto"
+  },
+  {
+    "codice": "054052",
+    "nome": "Todi",
+    "provincia": "PG",
+    "slug": "todi",
+    "ambitoId": "media-valle-del-tevere"
+  },
+  {
+    "codice": "054053",
+    "nome": "Torgiano",
+    "provincia": "PG",
+    "slug": "torgiano",
+    "ambitoId": "perugia-et-altri"
+  },
+  {
+    "codice": "054054",
+    "nome": "Trevi",
+    "provincia": "PG",
+    "slug": "trevi",
+    "ambitoId": "trevi"
+  },
+  {
+    "codice": "054055",
+    "nome": "Tuoro sul Trasimeno",
+    "provincia": "PG",
+    "slug": "tuoro-sul-trasimeno",
+    "ambitoId": null
+  },
+  {
+    "codice": "054056",
+    "nome": "Umbertide",
+    "provincia": "PG",
+    "slug": "umbertide",
+    "ambitoId": "umbertide"
+  },
+  {
+    "codice": "054057",
+    "nome": "Valfabbrica",
+    "provincia": "PG",
+    "slug": "valfabbrica",
+    "ambitoId": null
+  },
+  {
+    "codice": "054058",
+    "nome": "Vallo di Nera",
+    "provincia": "PG",
+    "slug": "vallo-di-nera",
+    "ambitoId": null
+  },
+  {
+    "codice": "054059",
+    "nome": "Valtopina",
+    "provincia": "PG",
+    "slug": "valtopina",
+    "ambitoId": "nocera-valtopina"
+  },
+  {
+    "codice": "055001",
+    "nome": "Acquasparta",
+    "provincia": "TR",
+    "slug": "acquasparta",
+    "ambitoId": "acquasparta-et-altri"
+  },
+  {
+    "codice": "055002",
+    "nome": "Allerona",
+    "provincia": "TR",
+    "slug": "allerona",
+    "ambitoId": "allerona-et-altri"
+  },
+  {
+    "codice": "055003",
+    "nome": "Alviano",
+    "provincia": "TR",
+    "slug": "alviano",
+    "ambitoId": "alviano-et-altri"
+  },
+  {
+    "codice": "055004",
+    "nome": "Amelia",
+    "provincia": "TR",
+    "slug": "amelia",
+    "ambitoId": "amelia"
+  },
+  {
+    "codice": "055005",
+    "nome": "Arrone",
+    "provincia": "TR",
+    "slug": "arrone",
+    "ambitoId": "arrone-et-altri"
+  },
+  {
+    "codice": "055006",
+    "nome": "Attigliano",
+    "provincia": "TR",
+    "slug": "attigliano",
+    "ambitoId": "alviano-et-altri"
+  },
+  {
+    "codice": "055007",
+    "nome": "Baschi",
+    "provincia": "TR",
+    "slug": "baschi",
+    "ambitoId": "baschi-et-altri"
+  },
+  {
+    "codice": "055008",
+    "nome": "Calvi dell'Umbria",
+    "provincia": "TR",
+    "slug": "calvi-dell-umbria",
+    "ambitoId": "calvi-otricoli"
+  },
+  {
+    "codice": "055009",
+    "nome": "Castel Giorgio",
+    "provincia": "TR",
+    "slug": "castel-giorgio",
+    "ambitoId": "allerona-et-altri"
+  },
+  {
+    "codice": "055010",
+    "nome": "Castel Viscardo",
+    "provincia": "TR",
+    "slug": "castel-viscardo",
+    "ambitoId": "allerona-et-altri"
+  },
+  {
+    "codice": "055011",
+    "nome": "Fabro",
+    "provincia": "TR",
+    "slug": "fabro",
+    "ambitoId": "fabro-et-altri"
+  },
+  {
+    "codice": "055012",
+    "nome": "Ferentillo",
+    "provincia": "TR",
+    "slug": "ferentillo",
+    "ambitoId": "arrone-et-altri"
+  },
+  {
+    "codice": "055013",
+    "nome": "Ficulle",
+    "provincia": "TR",
+    "slug": "ficulle",
+    "ambitoId": "fabro-et-altri"
+  },
+  {
+    "codice": "055014",
+    "nome": "Giove",
+    "provincia": "TR",
+    "slug": "giove",
+    "ambitoId": "alviano-et-altri"
+  },
+  {
+    "codice": "055015",
+    "nome": "Guardea",
+    "provincia": "TR",
+    "slug": "guardea",
+    "ambitoId": "baschi-et-altri"
+  },
+  {
+    "codice": "055016",
+    "nome": "Lugnano in Teverina",
+    "provincia": "TR",
+    "slug": "lugnano-in-teverina",
+    "ambitoId": "alviano-et-altri"
+  },
+  {
+    "codice": "055017",
+    "nome": "Montecastrilli",
+    "provincia": "TR",
+    "slug": "montecastrilli",
+    "ambitoId": "acquasparta-et-altri"
+  },
+  {
+    "codice": "055018",
+    "nome": "Montecchio",
+    "provincia": "TR",
+    "slug": "montecchio",
+    "ambitoId": "baschi-et-altri"
+  },
+  {
+    "codice": "055019",
+    "nome": "Montefranco",
+    "provincia": "TR",
+    "slug": "montefranco",
+    "ambitoId": "arrone-et-altri"
+  },
+  {
+    "codice": "055020",
+    "nome": "Montegabbione",
+    "provincia": "TR",
+    "slug": "montegabbione",
+    "ambitoId": "fabro-et-altri"
+  },
+  {
+    "codice": "055021",
+    "nome": "Monteleone d'Orvieto",
+    "provincia": "TR",
+    "slug": "monteleone-d-orvieto",
+    "ambitoId": "fabro-et-altri"
+  },
+  {
+    "codice": "055022",
+    "nome": "Narni",
+    "provincia": "TR",
+    "slug": "narni",
+    "ambitoId": "narni"
+  },
+  {
+    "codice": "055023",
+    "nome": "Orvieto",
+    "provincia": "TR",
+    "slug": "orvieto",
+    "ambitoId": "orvieto"
+  },
+  {
+    "codice": "055024",
+    "nome": "Otricoli",
+    "provincia": "TR",
+    "slug": "otricoli",
+    "ambitoId": "calvi-otricoli"
+  },
+  {
+    "codice": "055025",
+    "nome": "Parrano",
+    "provincia": "TR",
+    "slug": "parrano",
+    "ambitoId": "fabro-et-altri"
+  },
+  {
+    "codice": "055026",
+    "nome": "Penna in Teverina",
+    "provincia": "TR",
+    "slug": "penna-in-teverina",
+    "ambitoId": "alviano-et-altri"
+  },
+  {
+    "codice": "055027",
+    "nome": "Polino",
+    "provincia": "TR",
+    "slug": "polino",
+    "ambitoId": null
+  },
+  {
+    "codice": "055028",
+    "nome": "Porano",
+    "provincia": "TR",
+    "slug": "porano",
+    "ambitoId": "porano"
+  },
+  {
+    "codice": "055029",
+    "nome": "San Gemini",
+    "provincia": "TR",
+    "slug": "san-gemini",
+    "ambitoId": "acquasparta-et-altri"
+  },
+  {
+    "codice": "055030",
+    "nome": "San Venanzo",
+    "provincia": "TR",
+    "slug": "san-venanzo",
+    "ambitoId": "media-valle-del-tevere"
+  },
+  {
+    "codice": "055031",
+    "nome": "Stroncone",
+    "provincia": "TR",
+    "slug": "stroncone",
+    "ambitoId": "collescipoli-et-altri"
+  },
+  {
+    "codice": "055032",
+    "nome": "Terni",
+    "provincia": "TR",
+    "slug": "terni",
+    "ambitoId": "terni"
+  },
+  {
+    "codice": "055033",
+    "nome": "Avigliano Umbro",
+    "provincia": "TR",
+    "slug": "avigliano-umbro",
+    "ambitoId": "acquasparta-et-altri"
+  }
+]
