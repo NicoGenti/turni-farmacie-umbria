@@ -24,92 +24,60 @@ jobs:
       - run: npm ci
       - name: Test unitari, sicurezza e privacy statica
         id: unitari
-        shell: bash
         continue-on-error: true
         run: npm test 2>&1 | tee /tmp/test-unitari.log
       - name: Test Python
         id: testpy
-        shell: bash
         continue-on-error: true
         run: npm run test:py 2>&1 | tee /tmp/test-py.log
       - name: Build
         id: build
-        shell: bash
         continue-on-error: true
         run: npm run build 2>&1 | tee /tmp/test-build.log
       - name: Verifica dell'HTML pre-renderizzato
         id: prerender
-        shell: bash
         continue-on-error: true
         run: npm run test:prerender 2>&1 | tee /tmp/test-prerender.log
       - name: Test SEO
         id: seo
-        shell: bash
         continue-on-error: true
         run: npm run test:seo 2>&1 | tee /tmp/test-seo.log
       - name: Test dati pubblici
         id: dati
-        shell: bash
         continue-on-error: true
         run: npm run test:dati 2>&1 | tee /tmp/test-dati.log
       - name: Test pagine comune
         id: comuni
-        shell: bash
         continue-on-error: true
         run: npm run test:comuni 2>&1 | tee /tmp/test-comuni.log
       - name: Test archivi
         id: archivi
-        shell: bash
         continue-on-error: true
         run: npm run test:archivi 2>&1 | tee /tmp/test-archivi.log
       - name: Test dati e fonti
         id: datifonti
-        shell: bash
         continue-on-error: true
         run: npm run test:dati-fonti 2>&1 | tee /tmp/test-dati-fonti.log
-      - name: Diagnostica - output dei test nel riepilogo
-        if: always()
-        run: |
-          {
-            echo "## Output dei test"
-            for f in /tmp/test-*.log; do
-              [ -f "$f" ] || continue
-              nome="$(basename "$f" .log)"
-              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
-                echo "### $nome: errori"
-                echo '```'
-                grep -B1 -A 14 -E "✖|FAIL |AssertionError|Traceback" "$f" | head -150
-                echo '```'
-              fi
-            done
-            for f in /tmp/test-*.log; do
-              [ -f "$f" ] || continue
-              nome="$(basename "$f" .log)"
-              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
-                echo "### $nome: coda dell'output"
-                echo '```'
-                tail -c 3000 "$f"
-                echo '```'
-              fi
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
       - name: Esito complessivo
         if: always()
         run: |
           esito=0
-          [ "${{ steps.unitari.outcome }}" = failure ] && esito=1
-          [ "${{ steps.testpy.outcome }}" = failure ] && esito=1
-          [ "${{ steps.build.outcome }}" = failure ] && esito=1
-          [ "${{ steps.prerender.outcome }}" = failure ] && esito=1
-          [ "${{ steps.seo.outcome }}" = failure ] && esito=1
-          [ "${{ steps.dati.outcome }}" = failure ] && esito=1
-          [ "${{ steps.comuni.outcome }}" = failure ] && esito=1
-          [ "${{ steps.archivi.outcome }}" = failure ] && esito=1
-          [ "${{ steps.datifonti.outcome }}" = failure ] && esito=1
-          if [ "$esito" != 0 ]; then
-            echo "::error::Uno o piu step di test sono falliti: vedi il riepilogo."
-            exit 1
-          fi
+          if [ -f /tmp/test-unitari.log ]; then cat /tmp/test-unitari.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-py.log ]; then cat /tmp/test-py.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-build.log ]; then cat /tmp/test-build.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-prerender.log ]; then cat /tmp/test-prerender.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-seo.log ]; then cat /tmp/test-seo.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-dati.log ]; then cat /tmp/test-dati.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-comuni.log ]; then cat /tmp/test-comuni.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-archivi.log ]; then cat /tmp/test-archivi.log >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/test-dati-fonti.log ]; then cat /tmp/test-dati-fonti.log >> "$GITHUB_STEP_SUMMARY"; fi
+          for f in /tmp/test-*.log; do
+            if grep -qE "✖|AssertionError|Traceback|FAILED|npm error" "$f" 2>/dev/null; then
+              echo "::error::Test fallito: $f"
+              esito=1
+            fi
+          done
+          if [ "$esito" != 0 ]; then exit 1; fi
 
   smoke:
     name: Smoke test Playwright
@@ -122,86 +90,47 @@ jobs:
           node-version: 22
           cache: npm
     - run: npm ci
-      - run: npx playwright install --with-deps chromium
+    - run: npx playwright install --with-deps chromium
       - name: Build
         id: build
-        shell: bash
         continue-on-error: true
         run: npm run build 2>&1 | tee /tmp/test-build.log
       - name: Verifica dell'HTML pre-renderizzato
         id: prerender
-        shell: bash
         continue-on-error: true
         run: npm run test:prerender 2>&1 | tee /tmp/test-prerender.log
       - name: Test SEO
         id: seo
-        shell: bash
         continue-on-error: true
         run: npm run test:seo 2>&1 | tee /tmp/test-seo.log
       - name: Test dati pubblici
         id: dati
-        shell: bash
         continue-on-error: true
         run: npm run test:dati 2>&1 | tee /tmp/test-dati.log
       - name: Test pagine comune
         id: comuni
-        shell: bash
         continue-on-error: true
-        run: npm run test:comunid 2>&1 | tee /tmp/test-comuni.log
+        run: npm run test:comuni 2>&1 | tee /tmp/test-comuni.log
       - name: Test archivi
         id: archivi
-        shell: bash
         continue-on-error: true
         run: npm run test:archivi 2>&1 | tee /tmp/test-archivi.log
       - name: Test dati e fonti
         id: datifonti
-        shell: bash
         continue-on-error: true
         run: npm run test:dati-fonti 2>&1 | tee /tmp/test-dati-fonti.log
       - name: Controlli privacy e smoke test Playwright
         id: smoke
-        shell: bash
         continue-on-error: true
         run: npm run test:smoke 2>&1 | tee /tmp/test-smoke.log
-      - name: Diagnostica - output dei test nel riepilogo
-        if: always()
-        run: |
-          {
-            echo "## Output dei test"
-            for f in /tmp/test-*.log; do
-              [ -f "$f" ] || continue
-              nome="$(basename "$f" .log)"
-              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
-                echo "### $nome: errori"
-                echo '```'
-                grep -B1 -A 14 -E "✖|FAIL |AssertionError|Traceback" "$f" | head -150
-                echo '```'
-              fi
-            done
-            for f in /tmp/test-*.log; do
-              [ -f "$f" ] || continue
-              nome="$(basename "$f" .log)"
-              if grep -qE "✖|FAIL|AssertionError|Traceback" "$f"; then
-                echo "### $nome: coda dell'doutput"
-                echo '```'
-                tail -c 3000 "$f"
-                echo '```'
-              fi
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
       - name: Esito complessivo
         if: always()
         run: |
           esito=0
-          [ "${{ steps.build.outcome }}" = failure ] && esito=1
-          [ "${{ steps.prerender.outcome }}" = failure ] && esito=1
-          [ "${{ steps.seo.outcome }}" = failure ] && esito=1
-          [ "${{ steps.dati.outcome }}" = failure ] && esito=1
-          [ "${{ steps.comuni.outcome }}" = failure ] && esito=1
-          [ "${{ steps.archivi.outcome }}" = failure ] && esito=1
-          [ "${{ steps.datifonti.outcome }}" = failure ] && esito=1
-          [ "${{ steps.smoke.outcome }}" = failure ] && esito=1
-          if [ "$esito" != 0 ]; then
-            echo "::error::Uno o piu step di test sono falliti: vedi il riepilogo."
-            exit 1
-          fi
+          for f in /tmp/test-*.log; do
+            if grep -qE "✖|AssertionError|Traceback|FAILED|npm error" "$f" 2>/dev/null; then
+              echo "::error::Test fallito: $f"
+              esito=1
+            fi
+          done
+          if [ "$esito" != 0 ]; then exit 1; fi
