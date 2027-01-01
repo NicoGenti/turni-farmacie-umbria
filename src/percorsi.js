@@ -47,6 +47,18 @@ export function percorsoInformativa(slug) {
   return `/${slug}/`
 }
 
+export function percorsoComune(slug) {
+  return `/comune/${slug}/`;
+}
+
+export function percorsoArchivio(zoneSlug, yyyyMm) {
+  return `/archivio/${zoneSlug}/${yyyyMm}/`;
+}
+
+export function percorsoDatiFonti() {
+  return '/dati-e-fonti/';
+}
+
 export function percorsoRotta(rotta) {
   if (rotta?.tipo === 'ambito') return percorsoAmbito(rotta.ambitoId)
   if (rotta?.tipo === 'provincia') {
@@ -55,22 +67,39 @@ export function percorsoRotta(rotta) {
     return percorso
   }
   if (rotta?.tipo === 'informativa') return percorsoInformativa(rotta.slug)
+  if (rotta?.tipo === 'comune') return percorsoComune(rotta.slug)
+  if (rotta?.tipo === 'archivio') return percorsoArchivio(rotta.zoneSlug, rotta.yyyyMm)
+  if (rotta?.tipo === 'dati-fonti') return percorsoDatiFonti()
   return '/'
 }
 
 export function rottaDaPercorso(percorso, indice) {
-  const sentiero = (percorso.split('?')[0] || '/').replace(/\/{2,}/g, '/')
+  const sentiero = (percorso.split('?')[0] || '/').replace(/\\/{2,}/g, '/')
   const normalizzato = sentiero.endsWith('/') ? sentiero : `${sentiero}/`
   if (normalizzato === '/') return { tipo: 'home' }
   const provincia = PROVINCE.find((p) => percorsoProvincia(p.sigla) === normalizzato)
   if (provincia) return { tipo: 'provincia', provincia: provincia.sigla }
   const informativa = INFORMATIVE.find((i) => percorsoInformativa(i.slug) === normalizzato)
   if (informativa) return { tipo: 'informativa', slug: informativa.slug }
-  const trovato = normalizzato.match(/^\/turni\/([a-z0-9-]{1,60})\/$/)
+  const trovato = normalizzato.match(/^\\/turni\\/([a-z0-9-]{1,60})\\/$/)
   if (trovato) {
     const id = ID_DA_SLUG[trovato[1]] ?? trovato[1]
     if (indice.ambiti.some((a) => a.id === id)) return { tipo: 'ambito', ambitoId: id }
   }
+  const comuneMatch = normalizzato.match(/^\\/comune\\/([a-z0-9-]{1,60})\\/$/)
+  if (comuneMatch) {
+    const slug = comuneMatch[1]
+    const comune = indice.comuni.find(c => c.slug === slug)
+    if (comune) return { tipo: 'comune', slug, ambitoId: comune.ambitoId }
+  }
+  const archivioMatch = normalizzato.match(/^\\/archivio\\/([a-z0-9-]{1,60})\\/(\\d{4}-\\d{2})\\/$/)
+  if (archivioMatch) {
+    const zoneSlug = archivioMatch[1]
+    const yyyyMm = archivioMatch[2]
+    const ambito = indice.ambiti.find(a => slugAmbito(a.id) === zoneSlug)
+    if (ambito && yyyyMm <= oggiARoma()) return { tipo: 'archivio', zoneSlug, yyyyMm, ambitoId: ambito.id }
+  }
+  if (normalizzato === '/dati-e-fonti/') return { tipo: 'dati-fonti' }
   return { tipo: 'non_trovata' }
 }
 
@@ -120,7 +149,7 @@ function titoloAmbito(ambito) {
   const ridotto = nomeBreve ? `Farmacie di turno: ${nomeBreve}` : null
   return ridotto && ridotto.length <= LIMITE_TITOLO
     ? ridotto
-    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}…`
+    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}\u2026`
 }
 
 export function titoloPagina(rotta, indice) {
@@ -135,6 +164,25 @@ export function titoloPagina(rotta, indice) {
   if (rotta.tipo === 'informativa') {
     return INFORMATIVA_DA_SLUG.get(rotta.slug)?.titolo ?? TITOLO_HOME
   }
+  if (rotta.tipo === 'comune') {
+    const comune = indice.comuni.find(c => c.slug === rotta.slug)
+    return comune ? `Farmacie di turno a ${comune.nome}` : TITOLO_HOME
+  }
+  if (rotta.tipo === 'archivio') {
+    const ambito = indice.ambiti.find(a => slugAmbito(a.id) === rotta.zoneSlug)
+    const [yyyy, mm] = rotta.yyyyMm.split('-')
+    const mese = new Date(`${yyyy}-${mm}-01`).toLocaleString('it-IT', { month: 'long' })
+    return ambito ? `Archivio turni ${ambito.nome} ${mese} ${yyyy}` : TITOLO_HOME
+  }
+  if (rotta.tipo === 'dati-fonti') {
+    return 'Dati e fonti'
+  }
   if (rotta.tipo === 'non_trovata') return 'Pagina non trovata'
   return TITOLO_HOME
+}
+
+function oggiARoma() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date())
 }
