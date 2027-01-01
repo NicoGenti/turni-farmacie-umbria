@@ -37,7 +37,7 @@ function escapeHtml(testo) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/\"/g, '&quot;')
+    .replace(/"/g, '&quot;')
 }
 
 const MARCATORI_MODELLO = ['<div id="root"></div>', '</head>', '</body>']
@@ -218,11 +218,7 @@ writeFileSync(
 
 writeFileSync(
   join(DIST, 'llms.txt'),
-  `User-agent: *
-Allow: /
-
-Sitemap: ${SITE_URL}/sitemap.xml
-`
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
 )
 
 console.log(`Pre-rendering: ${scritti} pagine + 404.html (${Math.round(byteTotali / 1024)} KB) con dati al ${dataISO}`)
