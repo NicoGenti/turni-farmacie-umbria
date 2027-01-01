@@ -3,11 +3,14 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   INFORMATIVE, PROVINCE,
-  percorsoAmbito, percorsoInformativa, percorsoProvincia, titoloPagina,
+  percorsoAmbito, percorsoInformativa, percorsoProvincia, percorsoComune, percorsoArchivio,
+  percorsoDatiFonti, slugAmbito, titoloPagina,
 } from '../src/percorsi.js'
+import { mesiArchivio } from '../src/turni.js'
 import { CONTENUTI } from '../src/contenuti.js'
 import { SITE_URL } from '../src/config.js'
 import indice from '../data/indice.json' with { type: 'json' }
+import comuniIstat from '../data/comuni-istat.json' with { type: 'json' }
 
 const RADICE = fileURLToPath(new URL('..', import.meta.url))
 const DIST = join(RADICE, 'dist')
@@ -53,6 +56,12 @@ function href(tag) {
   return decodifica(tag.match(/\bhref="([^"]*)"/)?.[1] ?? '')
 }
 
+function chunkDi(ambitoId) {
+  const ambito = indice.ambiti.find((a) => a.id === ambitoId)
+  return ambito.chunk.flatMap((nome) =>
+    JSON.parse(readFileSync(join(RADICE, 'data', 'ambiti', `${nome}.json`), 'utf8')))
+}
+
 if (!existsSync(join(DIST, 'index.html'))) {
   console.error('Build assente: eseguire prima `npm run build`.')
   process.exit(1)
@@ -70,17 +79,31 @@ const rotte = [
     rotta: { tipo: 'ambito', ambitoId: ambito.id },
     entita: ambito.nome,
   })),
+  ...comuniIstat.map((comune) => ({
+    percorso: percorsoComune(comune.slug),
+    rotta: { tipo: 'comune', slug: comune.slug, ambitoId: comune.ambitoId },
+    entita: comune.nome,
+    comune,
+  })),
+  ...indice.ambiti.flatMap((ambito) =>
+    mesiArchivio(chunkDi(ambito.id)).map((yyyyMm) => ({
+      percorso: percorsoArchivio(slugAmbito(ambito.id), yyyyMm),
+      rotta: { tipo: 'archivio', zoneSlug: slugAmbito(ambito.id), yyyyMm, ambitoId: ambito.id },
+      entita: ambito.nome,
+    }))),
   ...INFORMATIVE.map((informativa) => ({
     percorso: percorsoInformativa(informativa.slug),
     rotta: { tipo: 'informativa', slug: informativa.slug },
     entita: CONTENUTI[informativa.slug].sommario,
   })),
+  { percorso: percorsoDatiFonti(), rotta: { tipo: 'dati-fonti' }, entita: 'fonti ufficiali' },
 ]
 
 const erroriDescription = []
+const erroriComuni = []
 const erroriSoloPdf = []
 const descrizioni = new Map()
-for (const { percorso, rotta, entita } of rotte) {
+for (const { percorso, rotta, entita, comune } of rotte) {
   const html = htmlDi(percorso)
   if (!html) {
     erroriDescription.push(`${percorso}: HTML assente`)
@@ -93,7 +116,16 @@ for (const { percorso, rotta, entita } of rotte) {
   }
   const descrizione = contenuto(tag[0])
   const attesa = rotta.tipo === 'informativa' ? entita : null
-  if (descrizione.length < 40 || descrizione.length > 320) {
+  if (rotta.tipo === 'comune') {
+    // requisito: 120-155 caratteri, con "oggi", nome del comune e provincia
+    if (descrizione.length < 120 || descrizione.length > 155) {
+      erroriComuni.push(`${percorso}: lunghezza ${descrizione.length}: ${descrizione}`)
+    }
+    if (!descrizione.includes('oggi') || !descrizione.includes(comune.nome)
+      || !descrizione.includes(`(${comune.provincia})`)) {
+      erroriComuni.push(`${percorso}: description non specifica: ${descrizione}`)
+    }
+  } else if (descrizione.length < 40 || descrizione.length > 320) {
     erroriDescription.push(`${percorso}: lunghezza ${descrizione.length}`)
   }
   if (attesa ? descrizione !== attesa : !descrizione.includes(entita)) {
@@ -111,8 +143,10 @@ for (const { percorso, rotta, entita } of rotte) {
   }
   descrizioni.set(descrizione, percorso)
 }
-check('meta description specifiche, univoche e leggibili per tutte le 42 pagine',
+check(`meta description specifiche, univoche e leggibili per tutte le ${rotte.length} pagine`,
   erroriDescription.length === 0, erroriDescription.slice(0, 12).join('\n     '))
+check('pagine comune: description 120-155 caratteri con oggi, nome e provincia',
+  erroriComuni.length === 0, erroriComuni.slice(0, 12).join('\n     '))
 check('ambiti solo_pdf: la description non promette orari o calendari non disponibili',
   erroriSoloPdf.length === 0, erroriSoloPdf.join('\n     '))
 
@@ -168,15 +202,19 @@ const sitemap = existsSync(fileSitemap) ? readFileSync(fileSitemap, 'utf8') : nu
 const urlSitemap = sitemap
   ? [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map((match) => decodifica(match[1]))
   : []
+const lastmod = sitemap
+  ? [...sitemap.matchAll(/<lastmod>([\s\S]*?)<\/lastmod>/g)].map((match) => match[1])
+  : []
 const urlAttese = rotte.map(({ percorso }) => `${SITE_URL}${percorso}`)
-check('sitemap XML con soltanto le 42 URL canoniche, senza query, duplicati o lastmod fittizi',
+check(`sitemap XML con tutte le ${urlAttese.length} URL canoniche, senza query o duplicati, e lastmod della build`,
   Boolean(sitemap?.startsWith('<?xml version="1.0" encoding="UTF-8"?>'))
     && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
     && urlSitemap.length === urlAttese.length
     && new Set(urlSitemap).size === urlAttese.length
     && urlAttese.every((url) => urlSitemap.includes(url))
     && urlSitemap.every((url) => new URL(url).origin === SITE_URL && new URL(url).search === '')
-    && !sitemap.includes('<lastmod>'),
+    && lastmod.length === urlSitemap.length
+    && lastmod.every((data) => /^\d{4}-\d{2}-\d{2}$/.test(data)),
   sitemap ?? 'file assente')
 
 const erroriDeepLink = []
@@ -196,12 +234,14 @@ for (const { percorso, rotta } of rotte) {
   const root = html.match(/<div id="root">([\s\S]*)<\/div>\s*<script id="dati-iniziali"/)?.[1] ?? ''
   const testoIniziale = decodifica(root.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
   const robotsPagina = tagMeta(html, 'name', 'robots').map(contenuto).join(' ')
+  // il title delle pagine comune può portare il suffisso del sito: l'H1 no
+  const titoloAtteso = titoloPagina(rotta, indice).replace(' | Turni Farmacie Umbria', '')
   if (canonical.length !== 1 || href(canonical[0]) !== url) {
     erroriDeepLink.push(`${percorso}: canonical assente o diverso dalla URL in sitemap`)
   }
   if (robotsPagina.includes('noindex')) erroriDeepLink.push(`${percorso}: noindex in sitemap`)
-  if (h1.length !== 1 || !testoIniziale.includes(titoloPagina(rotta, indice))) {
-    erroriDeepLink.push(`${percorso}: H1 o contenuto iniziale assente`)
+  if (h1.length !== 1 || !testoIniziale.includes(titoloAtteso)) {
+    erroriDeepLink.push(`${percorso}: H1 o contenuto iniziale assente (atteso «${titoloAtteso}»)`)
   }
 }
 check('deep link della sitemap: HTML pubblicato, canonical coerente, indicizzabile e contenuto senza JavaScript',
