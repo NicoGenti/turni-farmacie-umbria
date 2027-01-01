@@ -59,7 +59,7 @@ function PaginaInformativa({ indice }) {
           )}
 
           {sezione.note && (
-            <div className="bg-gray-100 p-4 rounded-lg">
+            <div className="bg-surface-muted p-4 rounded-lg">
               <h3 className="font-medium mb-2">Note:</h3>
               <ul className="list-disc pl-5">
                 {sezione.note.map((nota, nIndex) => (
