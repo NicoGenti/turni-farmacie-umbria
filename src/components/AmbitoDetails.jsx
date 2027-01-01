@@ -1,7 +1,17 @@
-import { coperturaTurni, formattaData } from '../turni.js'
+import { coperturaTurni, formattaData, slugDaNome } from '../turni.js'
+import { percorsoComune } from '../percorsi.js'
 
-export default function AmbitoDetails({ ambito, turni = null }) {
+export default function AmbitoDetails({ ambito, turni = null, comuni = [] }) {
   const copertura = turni ? coperturaTurni(turni) : null
+  const comuniDaSlug = new Map((comuni ?? []).map((c) => [c.slug, c]))
+  const voceComune = (nome) => {
+    const comune = comuniDaSlug.get(slugDaNome(nome))
+    return comune ? (
+      <a className="font-semibold text-action-strong underline" href={percorsoComune(comune.slug)}>{nome}</a>
+    ) : (
+      nome
+    )
+  }
 
   return (
     <div className="mt-6 space-y-4">
@@ -11,7 +21,7 @@ export default function AmbitoDetails({ ambito, turni = null }) {
           La rotazione dei turni di questa zona copre i comuni:
         </p>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-content-subtle">
-          {ambito.comuni.map((comune) => <li key={comune}>{comune}</li>)}
+          {ambito.comuni.map((comune) => <li key={comune}>{voceComune(comune)}</li>)}
         </ul>
       </section>
 
