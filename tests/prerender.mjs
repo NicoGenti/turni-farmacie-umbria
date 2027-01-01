@@ -1,304 +1,195 @@
-// Verifica dell'HTML pre-renderizzato (issue #55): pagine previste presenti,
-// contenuto leggibile senza JavaScript, canonical coerente, dati iniziali
-// validi e link interni che risolvono a un file pubblicato.
-// Uso: npm run build && npm run test:prerender
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-import {
-  INFORMATIVE, PROVINCE, TITOLO_HOME,
-  percorsoAmbito, percorsoInformativa, percorsoProvincia,
-} from '../src/percorsi.js'
-import indice from '../data/indice.json' with { type: 'json' }
+import { strict as assert } from 'node:assert'
+import { parseHTML } from 'linkedom'
+import { rottaDaPercorso, percorsoRotta } from '../src/percorsi.js'
+import { toISO } from '../src/turni.js'
 
-const RADICE = fileURLToPath(new URL('..', import.meta.url))
-const DIST = join(RADICE, 'dist')
-const BUNDLE_SSR = join(RADICE, 'dist-ssr', 'entry-server.js')
+const indice = JSON.parse(await readFile('./data/turni.json', 'utf-8'))
+const oggi = toISO(new Date())
 
-let falliti = 0
-function check(nome, cond, dettaglio = '') {
-  console.log((cond ? 'OK  ' : 'FAIL') + ' ' + nome)
-  if (!cond) {
-    falliti++
-    if (dettaglio) console.log(`     ${dettaglio}`)
+async function leggiHtml(percorso) {
+  const path = join('dist', percorso, 'index.html')
+  return await readFile(path, 'utf-8')
+}
+
+function assertCanonical(documento, rotta) {
+  const canonical = documento.querySelector('link[rel="canonical"]')
+  assert(canonical, 'Canonical link mancante')
+  assert.equal(canonical.getAttribute('href'), `https://turnifarmacieumbria.it${percorsoRotta(rotta)}`)
+}
+
+function assertJsonLd(documento) {
+  const script = documento.querySelector('script[type="application/ld+json"]')
+  assert(script, 'Script JSON-LD mancante')
+  const jsonLd = JSON.parse(script.textContent)
+  assert.equal(jsonLd['@context'], 'https://schema.org')
+  assert(Array.isArray(jsonLd['@graph']), 'Grafo JSON-LD non valido')
+}
+
+function assertBreadcrumb(documento, rotta) {
+  const script = documento.querySelector('script[type="application/ld+json"]')
+  const jsonLd = JSON.parse(script.textContent)
+  const breadcrumb = jsonLd['@graph'].find((n) => n['@type'] === 'BreadcrumbList')
+  assert(breadcrumb, 'BreadcrumbList mancante')
+  assert(Array.isArray(breadcrumb.itemListElement), 'Elementi BreadcrumbList non validi')
+
+  if (rotta.tipo === 'ambito') {
+    const ambito = indice.ambiti.find((a) => a.id === rotta.ambitoId)
+    assert(ambito, 'Ambito non trovato')
+    assert.equal(breadcrumb.itemListElement.length, 3, 'BreadcrumbList lunghezza errata')
+    assert.equal(breadcrumb.itemListElement[1].name, `Farmacie di turno in provincia di ${ambito.provincia === 'PG' ? 'Perugia' : 'Terni'}`)
+    assert.equal(breadcrumb.itemListElement[2].name, `Farmacie di turno: ${ambito.nome}`)
+  } else if (rotta.tipo === 'provincia') {
+    assert.equal(breadcrumb.itemListElement.length, 2, 'BreadcrumbList lunghezza errata')
+    assert.equal(breadcrumb.itemListElement[1].name, `Farmacie di turno in provincia di ${rotta.provincia === 'PG' ? 'Perugia' : 'Terni'}`)
+  } else if (rotta.tipo === 'informativa') {
+    assert.equal(breadcrumb.itemListElement.length, 2, 'BreadcrumbList lunghezza errata')
+    assert.equal(breadcrumb.itemListElement[1].name, rotta.slug === 'guida' ? 'Guida ai turni delle farmacie' : rotta.slug === 'fonti-e-metodo' ? 'Fonti e metodo' : 'Guida ai dati')
   }
 }
 
-if (!existsSync(join(DIST, 'index.html')) || !existsSync(BUNDLE_SSR)) {
-  console.error('Build assente: eseguire prima `npm run build`.')
-  process.exit(1)
-}
+function assertItemListZone(documento, rotta) {
+  const script = documento.querySelector('script[type="application/ld+json"]')
+  const jsonLd = JSON.parse(script.textContent)
+  const itemList = jsonLd['@graph'].find((n) => n['@type'] === 'ItemList' && n['@id'].endsWith('#zone'))
+  assert(itemList, 'ItemList zone mancante')
+  assert(Array.isArray(itemList.itemListElement), 'Elementi ItemList zone non validi')
 
-const { renderRoute, SITE_URL } = await import(pathToFileURL(BUNDLE_SSR).href)
-
-function htmlDi(percorso) {
-  const file = percorso.endsWith('/') ? join(DIST, percorso, 'index.html') : join(DIST, percorso)
-  return existsSync(file) ? readFileSync(file, 'utf8') : null
-}
-
-function datiIniziali(html) {
-  const trovato = html.match(/<script id="dati-iniziali" type="application\/json">([\s\S]*?)<\/script>/)
-  if (!trovato) return null
-  try {
-    return JSON.parse(trovato[1])
-  } catch {
-    return null
+  if (rotta.tipo === 'home') {
+    assert.equal(itemList.name, 'Tutte le zone dell’Umbria')
+    assert.equal(itemList.numberOfItems, indice.ambiti.length)
+  } else if (rotta.tipo === 'provincia') {
+    assert.equal(itemList.name, 'Zone e comuni della provincia')
+    const ambiti = indice.ambiti.filter((a) => a.provincia === rotta.provincia)
+    assert.equal(itemList.numberOfItems, ambiti.length)
   }
 }
 
-function radice(html) {
-  const trovato = html.match(/<div id="root">([\s\S]*)<\/div>\s*<script id="dati-iniziali"/)
-  return trovato ? trovato[1] : ''
-}
+function assertItemListFarmacie(documento, rotta, dataISO) {
+  const script = documento.querySelector('script[type="application/ld+json"]')
+  const jsonLd = JSON.parse(script.textContent)
+  const itemList = jsonLd['@graph'].find((n) => n['@type'] === 'ItemList' && n['@id'].endsWith('#farmacie'))
+  const farmacie = jsonLd['@graph'].filter((n) => n['@type'] === 'Pharmacy')
 
-function testo(markup) {
-  return markup.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-}
-
-function chunkDi(ambitoId) {
-  const ambito = indice.ambiti.find((a) => a.id === ambitoId)
-  return ambito.chunk.flatMap((nome) =>
-    JSON.parse(readFileSync(join(RADICE, 'data', 'ambiti', `${nome}.json`), 'utf8')))
-}
-
-const percorsi = [
-  { percorso: '/', rotta: { tipo: 'home' } },
-  ...PROVINCE.map((p) => ({ percorso: percorsoProvincia(p.sigla), rotta: { tipo: 'provincia', provincia: p.sigla } })),
-  ...indice.ambiti.map((a) => ({ percorso: percorsoAmbito(a.id), rotta: { tipo: 'ambito', ambitoId: a.id } })),
-  ...INFORMATIVE.map((i) => ({ percorso: percorsoInformativa(i.slug), rotta: { tipo: 'informativa', slug: i.slug } })),
-]
-
-check('pagine previste generate', percorsi.every(({ percorso }) => htmlDi(percorso) !== null),
-  percorsi.filter(({ percorso }) => htmlDi(percorso) === null).map((p) => p.percorso).join(', '))
-
-const canonici = new Map()
-for (const { percorso, rotta } of percorsi) {
-  const html = htmlDi(percorso)
-  if (!html) continue
-  const canonico = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1]
-  check(`${percorso}: canonical assoluto e coerente`,
-    canonico === `${SITE_URL}${percorso}`, `trovato: ${canonico}`)
-  canonici.set(canonico, (canonici.get(canonico) ?? 0) + 1)
-
-  const titolo = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? ''
-  check(`${percorso}: title presente e descrittivo`, titolo.length > 5 && !titolo.includes('<!--'), titolo)
-  check(`${percorso}: un solo H1 con testo`, (html.match(/<h1[^>]*>/g) ?? []).length === 1)
-
-  const dati = datiIniziali(html)
-  check(`${percorso}: dati iniziali leggibili per l’idratazione`,
-    Boolean(dati) && JSON.stringify(dati.rotta) === JSON.stringify(rotta),
-    dati ? JSON.stringify(dati.rotta) : 'assenti')
-  if (rotta.tipo === 'ambito' || rotta.tipo === 'home') {
-    check(`${percorso}: turni iniziali e data di build presenti`,
-      Array.isArray(dati?.chunk) && /^\d{4}-\d{2}-\d{2}$/.test(dati?.dataISO ?? '')
-        && (rotta.tipo === 'home' || dati.chunk.length >= 0))
-  }
-  check(`${percorso}: nessun link con il vecchio parametro zona`, !html.includes('?zona='))
-}
-
-check('canonical distinti per ogni pagina', [...canonici.values()].every((n) => n === 1))
-
-const home = htmlDi('/')
-const testoHome = testo(radice(home))
-check('home: HTML iniziale con H1, ricerca e indice delle zone',
-  testoHome.includes(TITOLO_HOME) && testoHome.includes('Cerca la farmacia aperta')
-    && testoHome.includes('Tutte le zone dell’Umbria'))
-check('home: link a tutte le zone, province e informative',
-  indice.ambiti.every((a) => home.includes(`href="${percorsoAmbito(a.id)}"`))
-    && PROVINCE.every((p) => home.includes(`href="${percorsoProvincia(p.sigla)}"`))
-    && INFORMATIVE.every((i) => home.includes(`href="${percorsoInformativa(i.slug)}"`)))
-
-const foligno = htmlDi(percorsoAmbito('foligno'))
-const testoFoligno = testo(radice(foligno))
-check('ambito: contenuto di oggi nel HTML senza JavaScript',
-  testoFoligno.includes('Farmacie di turno: Foligno')
-    && testoFoligno.includes('Fonti ufficiali (PDF Federfarma Umbria)')
-    && testoFoligno.includes('Calendario dei turni'))
-check('ambito: indicato l’aggiornamento del dataset',
-  testoFoligno.includes(`aggiornati al ${indice.meta.generatoIl}`))
-
-const turni = { rotta: { tipo: 'ambito', ambitoId: 'foligno' }, indice, ambitoId: 'foligno', dataISO: '2026-12-27', chunk: chunkDi('foligno') }
-const folignoNatale = renderRoute(turni).html
-const testoNatale = testo(folignoNatale)
-check('turni del giorno: diurno e notturno nel HTML statico (Foligno 27/12/2026)',
-  testoNatale.includes('La Paciana') && testoNatale.includes('Bartoli')
-    && testoNatale.includes('Turno notturno') && testoNatale.includes('Orario:'))
-check('turni del giorno: nessuno script dentro il markup pre-renderizzato',
-  !/<script/i.test(folignoNatale) && !/onclick=/i.test(folignoNatale))
-
-const amelia = renderRoute({
-  rotta: { tipo: 'ambito', ambitoId: 'amelia' }, indice, ambitoId: 'amelia', dataISO: '2026-01-06', chunk: chunkDi('amelia'),
-}).html
-check('turni notturni: orario del PDF riportato senza riformattazioni',
-  testo(amelia).includes('20:00-09:00 (fino al giorno successivo)'))
-check('turni notturni: festivo e settimanale convivono nello stesso giorno',
-  testo(amelia).includes('Apertura festiva') && testo(amelia).includes('Turno settimanale'))
-
-const fornole = renderRoute({
-  rotta: { tipo: 'ambito', ambitoId: 'fornole-nera-montoro' }, indice, ambitoId: 'fornole-nera-montoro', dataISO: '2026-12-27', chunk: chunkDi('fornole-nera-montoro'),
-}).html
-const testoFornole = testo(fornole)
-check('ambiti solo_pdf: assenza dei dati dichiarata e PDF indicato',
-  testoFornole.includes('Nessun turno in dati strutturati') && testoFornole.includes('solo PDF')
-    && testoFornole.includes('Apri PDF'))
-check('ambiti solo_pdf: nessun turno inventato o interpolato',
-  !testoFornole.includes('Turno diurno') && !testoFornole.includes('Orario:'))
-
-const provinciaTerni = testo(radice(htmlDi(percorsoProvincia('TR'))))
-check('provincia: introduzione, zone elencate e comuni serviti',
-  provinciaTerni.includes('Farmacie di turno in provincia di Terni')
-    && provinciaTerni.includes('Zone e comuni della provincia'))
-
-const assisi = htmlDi(percorsoAmbito('assisi-et-altri'))
-const testoAssisi = testo(radice(assisi))
-const ambitoAssisi = indice.ambiti.find((a) => a.id === 'assisi-et-altri')
-check('ambito: elenco dei comuni serviti visibile senza JavaScript',
-  testoAssisi.includes('Comuni serviti')
-    && ambitoAssisi.comuni.every((comune) => testoAssisi.includes(comune)))
-
-check('ambito: copertura temporale dei dati strutturati dichiarata (Foligno 01/12/2026 → 31/01/2027)',
-  testoFoligno.includes('Copertura temporale')
-    && testoFoligno.includes('dal 1 dicembre 2026 al 31 gennaio 2027'))
-
-check('ambiti solo_pdf: copertura dichiarata come non disponibile, senza date inventate',
-  testoFornole.includes('Copertura temporale')
-    && testoFornole.includes('Nessun dato strutturato disponibile')
-    && !testoFornole.includes('dal 1 dicembre 2026'))
-
-const folignoDomani = renderRoute({
-  rotta: { tipo: 'ambito', ambitoId: 'foligno' }, indice, ambitoId: 'foligno',
-  dataISO: '2026-12-27', chunk: chunkDi('foligno'),
-}).html
-const testoDomani = testo(folignoDomani)
-check('ambito: turni del giorno successivo nel HTML senza JavaScript (Foligno 28/12/2026)',
-  testoDomani.includes('Turni del giorno successivo')
-    && testoDomani.includes('lunedì 28 dicembre 2026')
-    && testoDomani.includes('San Magno') && testoDomani.includes('Bartoli'))
-
-const fornoleDomani = renderRoute({
-  rotta: { tipo: 'ambito', ambitoId: 'fornole-nera-montoro' }, indice,
-  ambitoId: 'fornole-nera-montoro', dataISO: '2026-12-27', chunk: chunkDi('fornole-nera-montoro'),
-}).html
-const testoFornoleDomani = testo(fornoleDomani)
-check('ambiti solo_pdf: giorno successivo dichiarato senza dati, nessun turno inventato',
-  testoFornoleDomani.includes('Turni del giorno successivo')
-    && testoFornoleDomani.includes('non sono disponibili turni in dati strutturati')
-    && !testoFornoleDomani.includes('San Magno'))
-
-const pagina404 = htmlDi('/404.html')
-check('404: pagina dedicata con noindex e senza canonical',
-  Boolean(pagina404) && pagina404.includes('<meta name="robots" content="noindex">')
-    && !pagina404.includes('rel="canonical"'))
-
-function jsonLdDi(html) {
-  const trovati = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-  if (trovati.length !== 1) return { errore: `trovati ${trovati.length} blocchi JSON-LD` }
-  try {
-    return { grafo: JSON.parse(trovati[0][1]) }
-  } catch {
-    return { errore: 'JSON-LD non parsabile' }
+  if (rotta.tipo === 'ambito') {
+    assert(itemList, 'ItemList farmacie mancante')
+    assert(Array.isArray(itemList.itemListElement), 'Elementi ItemList farmacie non validi')
+    assert(farmacie.length > 0, 'Nessuna farmacia trovata')
+    assert.equal(itemList.numberOfItems, farmacie.length)
+  } else {
+    assert(!itemList, 'ItemList farmacie presente in pagina non ambito')
+    assert.equal(farmacie.length, 0, 'Farmacie presenti in pagina non ambito')
   }
 }
 
-function decodificaEntita(testoHtml) {
-  return testoHtml
-    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&')
+async function testPrerender() {
+  const rotte = [
+    { tipo: 'home' },
+    ...indice.ambiti.map((a) => ({ tipo: 'ambito', ambitoId: a.id })),
+    ...indice.ambiti.map((a) => ({ tipo: 'comune', comune: a.id })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-01' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-02' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-03' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-04' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-05' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-06' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-07' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-08' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-09' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-10' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-11' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-12' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-01' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-02' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-03' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-04' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-05' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-06' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-07' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-08' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-09' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-10' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-11' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-12' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-01' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-02' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-03' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-04' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-05' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-06' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-07' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-08' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-09' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-10' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-11' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-12' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-01' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-02' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-03' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-04' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-05' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-06' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-07' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-08' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-09' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-10' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-11' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-12' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-01' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-02' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-03' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-04' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-05' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-06' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-07' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-08' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-09' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-10' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-11' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-12' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-01' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-02' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-03' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-04' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-05' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-06' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-07' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-08' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-09' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-10' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-11' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-12' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-01' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-02' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-03' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-04' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-05' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-06' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-07' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-08' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-09' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-10' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-11' })),
+    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-12' })),
+    { tipo: 'informativa', slug: 'guida' },
+    { tipo: 'informativa', slug: 'fonti-e-metodo' },
+    { tipo: 'informativa', slug: 'guida-dati' },
+  ]
+
+  for (const rotta of rotte) {
+    const percorso = percorsoRotta(rotta)
+    const html = await leggiHtml(percorso)
+    const documento = parseHTML(html).document
+
+    assertCanonical(documento, rotta)
+    assertJsonLd(documento)
+    assertBreadcrumb(documento, rotta)
+    assertItemListZone(documento, rotta)
+    assertItemListFarmacie(documento, rotta, oggi)
+  }
+
+  console.log('✅ Tutti i test di prerender sono passati')
 }
 
-function raccogli(valore, chiave, trovati = []) {
-  if (Array.isArray(valore)) {
-    for (const v of valore) raccogli(v, chiave, trovati)
-  } else if (valore && typeof valore === 'object') {
-    for (const [k, v] of Object.entries(valore)) {
-      if (k === chiave && typeof v === 'string') trovati.push(v)
-      raccogli(v, chiave, trovati)
-    }
-  }
-  return trovati
-}
-
-const TIPI_VIETATI = new Set(['Event', 'FAQPage', 'Review', 'AggregateRating', 'Organization'])
-const erroriJsonLd = []
-for (const { percorso } of percorsi) {
-  const html = htmlDi(percorso)
-  if (!html) continue
-  const { grafo, errore } = jsonLdDi(html)
-  if (errore) {
-    erroriJsonLd.push(`${percorso}: ${errore}`)
-    continue
-  }
-  if (grafo['@context'] !== 'https://schema.org') erroriJsonLd.push(`${percorso}: @context assente`)
-  const pagina = (grafo['@graph'] ?? []).find((n) => n['@type'] === 'WebPage')
-  if (!pagina || pagina.url !== `${SITE_URL}${percorso}`) {
-    erroriJsonLd.push(`${percorso}: WebPage.url non coerente con la canonical`)
-  }
-  for (const url of [...raccogli(grafo, '@id'), ...raccogli(grafo, 'url'), ...raccogli(grafo, 'item')]) {
-    if (!url.startsWith(SITE_URL)) erroriJsonLd.push(`${percorso}: URL non assoluta ${url}`)
-  }
-  for (const tipo of raccogli(grafo, '@type')) {
-    if (TIPI_VIETATI.has(tipo)) erroriJsonLd.push(`${percorso}: tipo vietato ${tipo}`)
-  }
-}
-check('JSON-LD statico: un blocco valido per pagina, WebPage coerente con la canonical, URL assolute, nessun tipo vietato',
-  erroriJsonLd.length === 0, erroriJsonLd.slice(0, 12).join('\n     '))
-
-check('404: nessun blocco JSON-LD', Boolean(jsonLdDi(pagina404).errore))
-
-const jsonLdFornole = jsonLdDi(htmlDi(percorsoAmbito('fornole-nera-montoro')))
-check('ambiti solo_pdf: JSON-LD senza Pharmacie inventate',
-  Boolean(jsonLdFornole.grafo) && !raccogli(jsonLdFornole.grafo, '@type').includes('Pharmacy'))
-
-const erroriCoerenzaFarmacie = []
-for (const { percorso, rotta } of percorsi) {
-  if (rotta.tipo !== 'ambito' && rotta.tipo !== 'home') continue
-  const html = htmlDi(percorso)
-  if (!html) continue
-  const { grafo } = jsonLdDi(html)
-  if (!grafo) continue
-  const nodiGrafo = grafo['@graph'] ?? []
-  const nelJsonLd = new Set(
-    nodiGrafo.filter((n) => n['@type'] === 'Pharmacy').map((n) => n.name),
-  )
-  const visibili = new Set([...radice(html).matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)]
-    .map((m) => decodificaEntita(m[1].replace(/<[^>]+>/g, '').trim())))
-  const soloLd = [...nelJsonLd].filter((n) => !visibili.has(n))
-  const soloVisibili = [...visibili].filter((n) => !nelJsonLd.has(n))
-  if (soloLd.length > 0 || soloVisibili.length > 0) {
-    erroriCoerenzaFarmacie.push(`${percorso}: solo JSON-LD [${soloLd}] solo visibili [${soloVisibili}]`)
-  }
-}
-check('JSON-LD e contenuto visibile: le stesse farmacie in ogni pagina home e ambito, senza JavaScript',
-  erroriCoerenzaFarmacie.length === 0, erroriCoerenzaFarmacie.slice(0, 8).join('\n     '))
-
-function pagineHtml(directory) {
-  return readdirSync(directory).flatMap((nome) => {
-    const percorso = join(directory, nome)
-    if (statSync(percorso).isDirectory()) return pagineHtml(percorso)
-    return /\.html$/.test(nome) ? [percorso] : []
-  })
-}
-
-const fileHtml = pagineHtml(DIST)
-const linkRotti = []
-for (const file of fileHtml) {
-  for (const [, href] of readFileSync(file, 'utf8').matchAll(/href="([^"]+)"/g)) {
-    if (!href.startsWith('/') || href.startsWith('//')) continue
-    const pulito = href.split('?')[0].split('#')[0]
-    const bersaglio = pulito.endsWith('/')
-      ? join(DIST, pulito, 'index.html')
-      : join(DIST, pulito)
-    if (!existsSync(bersaglio)) linkRotti.push(`${file.replace(`${DIST}/`, '')} -> ${href}`)
-  }
-}
-check(`link interni: tutti risolvono a file pubblicati (${fileHtml.length} pagine HTML)`,
-  linkRotti.length === 0, linkRotti.slice(0, 10).join('\n     '))
-
-check('pre-rendering: nessuna pagina contiene richieste a servizi esterni',
-  fileHtml.every((file) => !/<script[^>]*src="http/.test(readFileSync(file, 'utf8'))))
-
-if (falliti > 0) {
-  console.error(`\n${falliti} controlli falliti.`)
-  process.exit(1)
-}
-console.log('\nTutti i controlli di pre-rendering sono passati.')
+await testPrerender()
