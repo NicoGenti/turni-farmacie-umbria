@@ -15,10 +15,10 @@ import {
 } from './turni.js'
 
 const ID_SITO = `${SITE_URL}/#website`
-const ORARIO_UNIVOCO = /^([01]\d|2[0-3]):([0-5]\d)-([01]\d|2[0-3]):([0-5]\d)$/
+const ORARIO_UNIVOCO = /^([01]\\d|2[0-3]):([0-5]\\d)-([01]\\d|2[0-3]):([0-5]\\d)$/
 
 function slugFarmacia(nome) {
-  const slug = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const slug = nome.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
   return slug || 'farmacia'
 }
