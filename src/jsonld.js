@@ -3,7 +3,9 @@
 // WebSite (solo home), WebPage, BreadcrumbList delle zone (home e province)
 // e Pharmacy dei turni del giorno mostrato. OpeningHoursSpecification solo quando
 // data e orario sono univoci (singolo giorno coperto, orario HH:MM-HH:MM nello stesso
-// giorno); mai Event, FAQ, recensioni o Organization non verificata.
+// giorno). FAQPage solo sulle pagine comune, e solo con risposte derivate dai
+// dati mostrati nella pagina: nessun segnaposto, nessuna risposta inventata.
+// Mai Event, recensioni o Organization non verificata.
 import { SITE_URL } from './config.js'
 import { metadataPagina } from './seo.js'
 import {
@@ -11,7 +13,8 @@ import {
   provinciaDaSigla, titoloPagina,
 } from './percorsi.js'
 import {
-  etichettaBreve, formattaData, titleCase, turniPerGiorno, ultimoGiornoCoperto,
+  coperturaTurni, etichettaBreve, formattaData, titleCase, turniPerGiorno,
+  ultimoGiornoCoperto,
 } from './turni.js'
 
 const ID_SITO = `${SITE_URL}/#website`
@@ -195,60 +198,101 @@ function itemListFarmacie(dati, canonico) {
   return { lista, nodi: [...perNome.values()].map((v) => v.nodo) }
 }
 
-function faqPage(rotta, indice, canonico) {
+// FAQPage solo per le pagine comune e solo con risposte derivabili dai dati
+// della pagina (turni del giorno, telefoni, orari, comuni della zona, copertura).
+// Se non si raggiungono almeno 3 risposte reali, nessun FAQPage.
+function faqPage(dati, canonico) {
+  const { rotta, indice, dataISO, chunk } = dati
   if (rotta.tipo !== 'comune') return null
-  const comune = indice.comuni.find(c => c.slug === rotta.slug)
+  const comune = (indice.comuni ?? []).find((c) => c.slug === rotta.slug)
   if (!comune) return null
-  const ambito = indice.ambiti.find(a => a.id === comune.ambitoId)
-  if (!ambito) return null
+  const ambito = indice.ambiti.find((a) => a.id === comune.ambitoId)
+  if (!ambito || !dataISO || !Array.isArray(chunk)) return null
 
-  const domande = [
-    {
-      '@type': 'Question',
-      name: `Quali farmacie sono di turno a ${comune.nome} oggi?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `A ${comune.nome} le farmacie di turno oggi sono: [elenco delle farmacie]. I turni sono aggiornati con i dati ufficiali Federfarma Umbria.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `Qual è l'orario di apertura delle farmacie a ${comune.nome} oggi?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `Le farmacie a ${comune.nome} oggi aprono alle [orario] e chiudono alle [orario]. Gli orari sono basati sui dati ufficiali Federfarma Umbria.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `Dove posso trovare i turni delle farmacie a ${comune.nome}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `I turni delle farmacie a ${comune.nome} sono disponibili su questo sito e nei PDF ufficiali Federfarma Umbria.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `Quali comuni sono serviti dalla stessa rotazione di farmacie a ${comune.nome}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `I comuni serviti dalla stessa rotazione di farmacie a ${comune.nome} sono: [elenco dei comuni].`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `Qual è la copertura temporale dei dati strutturati per ${comune.nome}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `I dati strutturati per ${comune.nome} coprono il periodo dal [data inizio] al [data fine].`,
-      },
-    },
-  ]
+  const dataset = { ...indice, turni: chunk }
+  const turni = turniPerGiorno(dataset, comune.ambitoId, dataISO)
+  const domande = []
 
+  if (turni.length > 0) {
+    const nomi = [...new Set(turni.flatMap((t) => (t.farmacie ?? []).map((f) => titleCase(f.nome))))]
+    if (nomi.length > 0) {
+      domande.push({
+        '@type': 'Question',
+        name: `Quali farmacie sono di turno a ${comune.nome} oggi?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `A ${comune.nome} le farmacie di turno oggi, ${formattaData(dataISO)}, sono: ${nomi.join(', ')}. I turni sono quelli della zona ${ambito.nome}, dai dati ufficiali Federfarma Umbria.`,
+        },
+      })
+    }
+    const conTelefono = turni.flatMap((t) => t.farmacie ?? []).filter((f) => f.telefono)
+    if (conTelefono.length > 0) {
+      const elenco = [...new Map(conTelefono.map((f) => [titleCase(f.nome), f.telefono])).entries()]
+        .map(([nome, telefono]) => `${nome} (${telefono})`).join(', ')
+      domande.push({
+        '@type': 'Question',
+        name: `Chi devo chiamare per sapere quale farmacia è aperta a ${comune.nome}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Puoi chiamare direttamente le farmacie di turno a ${comune.nome}: ${elenco}.`,
+        },
+      })
+    }
+    const orari = [...new Set(turni.map((t) => t.orario).filter(Boolean))]
+    if (orari.length > 0) {
+      domande.push({
+        '@type': 'Question',
+        name: `A che ora sono aperte le farmacie di turno a ${comune.nome} oggi?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Gli orari di servizio dichiarati dai dati per ${formattaData(dataISO)} sono: ${orari.join('; ')}. Per gli orari di apertura ordinaria di ciascuna farmacia fa fede il PDF ufficiale Federfarma Umbria.`,
+        },
+      })
+    }
+    const notturni = turni.filter((t) => /notturn/i.test(t.tipo ?? ''))
+    if (notturni.length > 0) {
+      const nomiNotturno = [...new Set(notturni.flatMap((t) => (t.farmacie ?? []).map((f) => titleCase(f.nome))))]
+      const orariNotturno = [...new Set(notturni.map((t) => t.orario).filter(Boolean))]
+      domande.push({
+        '@type': 'Question',
+        name: `Quale farmacia è aperta stanotte a ${comune.nome}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Per la notte del ${formattaData(dataISO)} i dati della zona ${ambito.nome} indicano ${nomiNotturno.join(', ')}${orariNotturno.length > 0 ? ` con orario ${orariNotturno.join('; ')}` : ''}. Fa fede il PDF ufficiale Federfarma Umbria.`,
+        },
+      })
+    }
+  }
+
+  const comuniZona = (indice.comuni ?? []).filter((c) => c.ambitoId === ambito.id)
+  if (comuniZona.length > 0) {
+    domande.push({
+      '@type': 'Question',
+      name: `Quali comuni seguono la stessa rotazione delle farmacie di ${comune.nome}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `La zona ${ambito.nome} serve ${comuniZona.length} comuni: ${comuniZona.map((c) => c.nome).join(', ')}.`,
+      },
+    })
+  }
+
+  const copertura = coperturaTurni(chunk)
+  if (copertura) {
+    domande.push({
+      '@type': 'Question',
+      name: `Fino a quando sono pubblicati i turni di ${comune.nome}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `I dati strutturati della zona ${ambito.nome} coprono il periodo dal ${formattaData(copertura.dal)} al ${formattaData(copertura.al)}. Oltre questa data fa fede il PDF ufficiale Federfarma Umbria.`,
+      },
+    })
+  }
+
+  if (domande.length < 3) return null
   return {
     '@id': `${canonico}#faq`,
     '@type': 'FAQPage',
-    mainEntity: domande,
+    mainEntity: domande.slice(0, 5),
   }
 }
 
@@ -291,7 +335,7 @@ export function jsonLdPerRotta(dati) {
     grafo.push(farmacie.lista, ...farmacie.nodi)
   }
 
-  const faq = faqPage(rotta, indice, canonico)
+  const faq = faqPage(dati, canonico)
   if (faq) grafo.push(faq)
 
   const principale = farmacie?.lista ?? zone ?? faq
