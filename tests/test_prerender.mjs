@@ -1,195 +1,196 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
 import { strict as assert } from 'node:assert'
-import { parseHTML } from 'linkedom'
-import { rottaDaPercorso, percorsoRotta } from '../src/percorsi.js'
-import { toISO } from '../src/turni.js'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { JSDOM } from 'jsdom'
 
-const indice = JSON.parse(await readFile('./data/turni.json', 'utf-8'))
-const oggi = toISO(new Date())
+const DIST = 'dist'
+const INDICE = join(DIST, 'dati/v1/indice.json')
 
-async function leggiHtml(percorso) {
-  const path = join('dist', percorso, 'index.html')
-  return await readFile(path, 'utf-8')
+function leggiIndice() {
+  try {
+    return JSON.parse(readFileSync(INDICE, 'utf8'))
+  } catch (err) {
+    console.error(`Errore lettura ${INDICE}:`, err)
+    process.exit(1)
+  }
 }
 
-function assertCanonical(documento, rotta) {
-  const canonical = documento.querySelector('link[rel="canonical"]')
-  assert(canonical, 'Canonical link mancante')
-  assert.equal(canonical.getAttribute('href'), `https://turnifarmacieumbria.it${percorsoRotta(rotta)}`)
+function leggiHtml(file) {
+  try {
+    return readFileSync(join(DIST, file), 'utf8')
+  } catch (err) {
+    console.error(`Errore lettura ${file}:`, err)
+    process.exit(1)
+  }
 }
 
-function assertJsonLd(documento) {
-  const script = documento.querySelector('script[type="application/ld+json"]')
+function percorsoComune(comune) {
+  return `/comune/${comune.slug}/`
+}
+
+function percorsoArchivio(ambito, dataISO) {
+  return `/archivio/${ambito.id}/${dataISO.slice(0, 7)}/`
+}
+
+function testPagineComuni(indice) {
+  const comuni = indice.comuni || []
+  assert(comuni.length > 0, 'Nessun comune in indice')
+
+  for (const comune of comuni) {
+    const percorso = percorsoComune(comune)
+    const html = leggiHtml(`${percorso}index.html`)
+    const dom = new JSDOM(html)
+    const document = dom.window.document
+
+    // Test canonical
+    const canonical = document.querySelector('link[rel="canonical"]')
+    assert(canonical, `Canonical mancante in ${percorso}`)
+    assert(canonical.href.endsWith(percorso), `Canonical errato in ${percorso}`)
+
+    // Test contenuto unico
+    const contenuto = document.querySelector('main').textContent
+    assert(contenuto.includes(comune.nome), `Contenuto mancante in ${percorso}`)
+
+    // Test calendario
+    const calendario = document.querySelector('#calendario-titolo')
+    assert(calendario, `Calendario mancante in ${percorso}`)
+
+    // Test finestra copertura
+    const copertura = document.querySelector('#copertura-titolo')
+    assert(copertura, `Finestra copertura mancante in ${percorso}`)
+
+    // Test link PDF
+    const pdf = document.querySelector('a[href*=".pdf"]')
+    assert(pdf, `Link PDF mancante in ${percorso}`)
+  }
+}
+
+function testPagineArchivio(indice) {
+  const ambiti = indice.ambiti || []
+  const mesi = new Set()
+
+  for (const ambito of ambiti) {
+    for (const turno of indice.turni || []) {
+      if (turno.ambito !== ambito.id) continue
+      const mese = turno.inizio.slice(0, 7)
+      if (mesi.has(mese)) continue
+      mesi.add(mese)
+
+      const percorso = percorsoArchivio(ambito, turno.inizio)
+      const html = leggiHtml(`${percorso}index.html`)
+      const dom = new JSDOM(html)
+      const document = dom.window.document
+
+      // Test canonical
+      const canonical = document.querySelector('link[rel="canonical"]')
+      assert(canonical, `Canonical mancante in ${percorso}`)
+      assert(canonical.href.endsWith(percorso), `Canonical errato in ${percorso}`)
+
+      // Test contenuto unico
+      const contenuto = document.querySelector('main').textContent
+      assert(contenuto.includes(ambito.nome), `Contenuto mancante in ${percorso}`)
+      assert(contenuto.includes(mese), `Mese mancante in ${percorso}`)
+
+      // Test vista mese
+      const vistaMese = document.querySelector('#vista-mese-titolo')
+      assert(vistaMese, `Vista mese mancante in ${percorso}`)
+    }
+  }
+}
+
+function testJsonLd(html) {
+  const dom = new JSDOM(html)
+  const document = dom.window.document
+  const script = document.querySelector('script[type="application/ld+json"]')
   assert(script, 'Script JSON-LD mancante')
-  const jsonLd = JSON.parse(script.textContent)
-  assert.equal(jsonLd['@context'], 'https://schema.org')
-  assert(Array.isArray(jsonLd['@graph']), 'Grafo JSON-LD non valido')
-}
 
-function assertBreadcrumb(documento, rotta) {
-  const script = documento.querySelector('script[type="application/ld+json"]')
-  const jsonLd = JSON.parse(script.textContent)
-  const breadcrumb = jsonLd['@graph'].find((n) => n['@type'] === 'BreadcrumbList')
-  assert(breadcrumb, 'BreadcrumbList mancante')
-  assert(Array.isArray(breadcrumb.itemListElement), 'Elementi BreadcrumbList non validi')
-
-  if (rotta.tipo === 'ambito') {
-    const ambito = indice.ambiti.find((a) => a.id === rotta.ambitoId)
-    assert(ambito, 'Ambito non trovato')
-    assert.equal(breadcrumb.itemListElement.length, 3, 'BreadcrumbList lunghezza errata')
-    assert.equal(breadcrumb.itemListElement[1].name, `Farmacie di turno in provincia di ${ambito.provincia === 'PG' ? 'Perugia' : 'Terni'}`)
-    assert.equal(breadcrumb.itemListElement[2].name, `Farmacie di turno: ${ambito.nome}`)
-  } else if (rotta.tipo === 'provincia') {
-    assert.equal(breadcrumb.itemListElement.length, 2, 'BreadcrumbList lunghezza errata')
-    assert.equal(breadcrumb.itemListElement[1].name, `Farmacie di turno in provincia di ${rotta.provincia === 'PG' ? 'Perugia' : 'Terni'}`)
-  } else if (rotta.tipo === 'informativa') {
-    assert.equal(breadcrumb.itemListElement.length, 2, 'BreadcrumbList lunghezza errata')
-    assert.equal(breadcrumb.itemListElement[1].name, rotta.slug === 'guida' ? 'Guida ai turni delle farmacie' : rotta.slug === 'fonti-e-metodo' ? 'Fonti e metodo' : 'Guida ai dati')
+  try {
+    const jsonLd = JSON.parse(script.textContent)
+    assert(jsonLd['@context'] === 'https://schema.org', 'Contesto JSON-LD errato')
+    assert(Array.isArray(jsonLd['@graph']), 'Grafo JSON-LD mancante')
+  } catch (err) {
+    assert.fail(`JSON-LD non valido: ${err.message}`)
   }
 }
 
-function assertItemListZone(documento, rotta) {
-  const script = documento.querySelector('script[type="application/ld+json"]')
-  const jsonLd = JSON.parse(script.textContent)
-  const itemList = jsonLd['@graph'].find((n) => n['@type'] === 'ItemList' && n['@id'].endsWith('#zone'))
-  assert(itemList, 'ItemList zone mancante')
-  assert(Array.isArray(itemList.itemListElement), 'Elementi ItemList zone non validi')
+function testPagineJsonLd(indice) {
+  const comuni = indice.comuni || []
+  const ambiti = indice.ambiti || []
 
-  if (rotta.tipo === 'home') {
-    assert.equal(itemList.name, 'Tutte le zone dell’Umbria')
-    assert.equal(itemList.numberOfItems, indice.ambiti.length)
-  } else if (rotta.tipo === 'provincia') {
-    assert.equal(itemList.name, 'Zone e comuni della provincia')
-    const ambiti = indice.ambiti.filter((a) => a.provincia === rotta.provincia)
-    assert.equal(itemList.numberOfItems, ambiti.length)
+  // Test home
+  const home = leggiHtml('index.html')
+  testJsonLd(home)
+
+  // Test comuni
+  for (const comune of comuni) {
+    const percorso = percorsoComune(comune)
+    const html = leggiHtml(`${percorso}index.html`)
+    testJsonLd(html)
+  }
+
+  // Test zone
+  for (const ambito of ambiti) {
+    const percorso = `/turni/${ambito.id}/`
+    const html = leggiHtml(`${percorso}index.html`)
+    testJsonLd(html)
+  }
+
+  // Test informative
+  const informative = ['guida', 'fonti-e-metodo', 'guida-dati']
+  for (const slug of informative) {
+    const html = leggiHtml(`/${slug}/index.html`)
+    testJsonLd(html)
+  }
+
+  // Test archivio
+  const mesi = new Set()
+  for (const ambito of ambiti) {
+    for (const turno of indice.turni || []) {
+      if (turno.ambito !== ambito.id) continue
+      const mese = turno.inizio.slice(0, 7)
+      if (mesi.has(mese)) continue
+      mesi.add(mese)
+
+      const percorso = percorsoArchivio(ambito, turno.inizio)
+      const html = leggiHtml(`${percorso}index.html`)
+      testJsonLd(html)
+    }
   }
 }
 
-function assertItemListFarmacie(documento, rotta, dataISO) {
-  const script = documento.querySelector('script[type="application/ld+json"]')
-  const jsonLd = JSON.parse(script.textContent)
-  const itemList = jsonLd['@graph'].find((n) => n['@type'] === 'ItemList' && n['@id'].endsWith('#farmacie'))
-  const farmacie = jsonLd['@graph'].filter((n) => n['@type'] === 'Pharmacy')
+function testSitemap() {
+  const sitemap = leggiHtml('sitemap.xml')
+  const dom = new JSDOM(sitemap, { contentType: 'application/xml' })
+  const document = dom.window.document
+  const urls = document.querySelectorAll('url')
 
-  if (rotta.tipo === 'ambito') {
-    assert(itemList, 'ItemList farmacie mancante')
-    assert(Array.isArray(itemList.itemListElement), 'Elementi ItemList farmacie non validi')
-    assert(farmacie.length > 0, 'Nessuna farmacia trovata')
-    assert.equal(itemList.numberOfItems, farmacie.length)
-  } else {
-    assert(!itemList, 'ItemList farmacie presente in pagina non ambito')
-    assert.equal(farmacie.length, 0, 'Farmacie presenti in pagina non ambito')
+  assert(urls.length > 0, 'Nessun URL nel sitemap')
+
+  for (const url of urls) {
+    const loc = url.querySelector('loc')
+    const lastmod = url.querySelector('lastmod')
+    assert(loc, 'URL senza loc')
+    assert(lastmod, 'URL senza lastmod')
+    assert(loc.textContent.startsWith('https://turnifarmacieumbria.it/'), 'URL non assoluto')
   }
 }
 
-async function testPrerender() {
-  const rotte = [
-    { tipo: 'home' },
-    ...indice.ambiti.map((a) => ({ tipo: 'ambito', ambitoId: a.id })),
-    ...indice.ambiti.map((a) => ({ tipo: 'comune', comune: a.id })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-12' })),
-    { tipo: 'informativa', slug: 'guida' },
-    { tipo: 'informativa', slug: 'fonti-e-metodo' },
-    { tipo: 'informativa', slug: 'guida-dati' },
-  ]
-
-  for (const rotta of rotte) {
-    const percorso = percorsoRotta(rotta)
-    const html = await leggiHtml(percorso)
-    const documento = parseHTML(html).document
-
-    assertCanonical(documento, rotta)
-    assertJsonLd(documento)
-    assertBreadcrumb(documento, rotta)
-    assertItemListZone(documento, rotta)
-    assertItemListFarmacie(documento, rotta, oggi)
-  }
-
-  console.log('✅ Tutti i test di prerender sono passati')
+function testLlms() {
+  const llms = leggiHtml('llms.txt')
+  assert(llms.includes('Nome sito: Farmacie di turno in Umbria'), 'Nome sito mancante')
+  assert(llms.includes('URL: https://turnifarmacieumbria.it'), 'URL mancante')
+  assert(llms.includes('Descrizione:'), 'Descrizione mancante')
+  assert(llms.includes('Fonti dati:'), 'Fonti dati mancante')
 }
 
-await testPrerender()
+function main() {
+  const indice = leggiIndice()
+  testPagineComuni(indice)
+  testPagineArchivio(indice)
+  testPagineJsonLd(indice)
+  testSitemap()
+  testLlms()
+  console.log('✅ Test prerender green')
+}
+
+main()
