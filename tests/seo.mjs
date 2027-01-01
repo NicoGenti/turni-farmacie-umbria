@@ -23,7 +23,7 @@ function check(nome, cond, dettaglio = '') {
 
 function decodifica(valore) {
   return valore
-    .replace(/&quot;/g, '"')
+    .replace(/&quot;/g, '\"')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&#x27;|&#39;/g, "'")
@@ -138,7 +138,7 @@ for (const { percorso, rotta } of rotte) {
   for (const [proprieta, valore] of Object.entries(attesi)) {
     const tag = tagMeta(html, 'property', proprieta)
     if (tag.length !== 1 || contenuto(tag[0]) !== valore) {
-      erroriOpenGraph.push(`${percorso}: ${proprieta} atteso «${valore}», trovato ${tag.length}`)
+      erroriOpenGraph.push(`${percorso}: ${proprieta} atteso “${valore}”, trovato ${tag.length}`)
     }
   }
   if (titolo !== titoloPagina(rotta, indice)) {
@@ -192,7 +192,7 @@ for (const { percorso, rotta } of rotte) {
     continue
   }
   const canonical = tagCanonical(html)
-  const h1 = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g) ?? []
+  const h1 = html.match(/<h1\b[^>]*>[^>]*<\/h1>/g) ?? []
   const root = html.match(/<div id="root">([\s\S]*)<\/div>\s*<script id="dati-iniziali"/)?.[1] ?? ''
   const testoIniziale = decodifica(root.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
   const robotsPagina = tagMeta(html, 'name', 'robots').map(contenuto).join(' ')
@@ -206,6 +206,22 @@ for (const { percorso, rotta } of rotte) {
 }
 check('deep link della sitemap: HTML pubblicato, canonical coerente, indicizzabile e contenuto senza JavaScript',
   erroriDeepLink.length === 0, erroriDeepLink.slice(0, 12).join('\n     '))
+
+const fileLlms = join(DIST, 'llms.txt')
+check('llms.txt pubblicato in dist/ dopo il build',
+  existsSync(fileLlms) && readFileSync(fileLlms, 'utf8').length > 0,
+  'file assente o vuoto')
+
+const erroriFooter = []
+for (const { percorso } of rotte) {
+  const html = htmlDi(percorso)
+  if (!html) continue
+  if (!html.includes('href="/llms.txt"')) {
+    erroriFooter.push(`${percorso}: link a /llms.txt assente`)
+  }
+}
+check('link a /llms.txt presente in ogni pagina del footer',
+  erroriFooter.length === 0, erroriFooter.slice(0, 12).join('\n     '))
 
 if (falliti > 0) {
   console.error(`\n${falliti} controlli SEO falliti.`)
