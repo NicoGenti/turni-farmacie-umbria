@@ -173,7 +173,7 @@ export default function SearchPanel({ dataset, ambitoId, setAmbitoId, dataISO })
             )}
             {nessunRisultato && (
               <p role="status" className="mt-2 text-sm text-danger-content">
-                Nessun comune trovato. Prova con il nome della zona dall’elenco qui sotto.
+                Nessun comune trovato. Prova con il nome della zona dall’indice qui sotto.
               </p>
             )}
           </form>
