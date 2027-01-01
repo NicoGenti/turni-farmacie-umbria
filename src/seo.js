@@ -54,7 +54,7 @@ export function metadataPagina(rotta, indice) {
 }
 
 function impostaMeta(documento, attributo, nome, valore) {
-  const selettore = `meta[${attributo}=\"${nome}\"]`
+  const selettore = `meta[${attributo}="${nome}"]`
   let tag = documento.head.querySelector(selettore)
   if (valore === null) {
     tag?.remove()
@@ -72,7 +72,7 @@ export function aggiornaMetadataNelDocumento(documento, rotta, indice) {
   const metadata = metadataPagina(rotta, indice)
   documento.title = metadata.titolo
   impostaMeta(documento, 'name', 'description', metadata.descrizione)
-  let canonical = documento.head.querySelector('link[rel=\"canonical\"]')
+  let canonical = documento.head.querySelector('link[rel="canonical"]')
   if (metadata.canonico === null) {
     canonical?.remove()
   } else {
@@ -89,7 +89,7 @@ export function aggiornaMetadataNelDocumento(documento, rotta, indice) {
 }
 
 export function aggiornaJsonLdNelDocumento(documento, jsonLd) {
-  let script = documento.head.querySelector('script[type=\"application/ld+json\"]')
+  let script = documento.head.querySelector('script[type="application/ld+json"]')
   if (!jsonLd) {
     script?.remove()
     return
@@ -99,5 +99,5 @@ export function aggiornaJsonLdNelDocumento(documento, jsonLd) {
     script.setAttribute('type', 'application/ld+json')
     documento.head.appendChild(script)
   }
-  script.textContent = JSON.stringify(jsonLd).replace(/</g, '\\\\u003c')
+  script.textContent = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
 }
