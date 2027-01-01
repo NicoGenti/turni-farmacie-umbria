@@ -5,10 +5,12 @@ import assert from 'node:assert/strict'
 import {
   INFORMATIVE, PROVINCE, TITOLO_HOME,
   ambitiProvincia, ambitoIniziale, percorsoAmbito, percorsoInformativa, percorsoProvincia,
+  percorsoComune, percorsoArchivio, percorsoDatiFonti,
   percorsoRotta, rottaDaPercorso, slugAmbito, statoDaUrl, titoloPagina, urlPerStato,
 } from '../src/percorsi.js'
 import { CONTENUTI } from '../src/contenuti.js'
 import indice from '../data/indice.json' with { type: 'json' }
+import comuniIstat from '../data/comuni-istat.json' with { type: 'json' }
 
 test('percorsi: ogni ambito ha uno slug univoco e una rotta che lo rilegge', () => {
   const percorsi = indice.ambiti.map((a) => percorsoAmbito(a.id))
@@ -116,6 +118,13 @@ test('urlPerStato: la data compare solo se diversa da oggi e il round-trip regge
     ...PROVINCE.map((p) => ({ tipo: 'provincia', provincia: p.sigla })),
     ...indice.ambiti.map((a) => ({ tipo: 'ambito', ambitoId: a.id })),
     ...INFORMATIVE.map((i) => ({ tipo: 'informativa', slug: i.slug })),
+    ...comuniIstat.map((c) => ({ tipo: 'comune', slug: c.slug, ambitoId: c.ambitoId })),
+    ...indice.ambiti.flatMap(ambito =>
+      archiviMensili(ambito.id).map(({ yyyyMm }) => ({
+        tipo: 'archivio', zoneSlug: ambito.slug, yyyyMm, ambitoId: ambito.id
+      }))
+    ),
+    { tipo: 'dati-fonti' },
   ]
   for (const rotta of rotte) {
     for (const data of [oggi, '2027-01-01']) {
@@ -142,7 +151,14 @@ test('titoloPagina: un titolo descrittivo e distinto per ogni pagina', () => {
     titoloPagina({ tipo: 'home' }, indice),
     ...PROVINCE.map((p) => titoloPagina({ tipo: 'provincia', provincia: p.sigla }, indice)),
     ...indice.ambiti.map((a) => titoloPagina({ tipo: 'ambito', ambitoId: a.id }, indice)),
+    ...comuniIstat.map((c) => titoloPagina({ tipo: 'comune', slug: c.slug, ambitoId: c.ambitoId }, indice)),
+    ...indice.ambiti.flatMap(ambito =>
+      archiviMensili(ambito.id).map(({ yyyyMm }) =>
+        titoloPagina({ tipo: 'archivio', zoneSlug: ambito.slug, yyyyMm, ambitoId: ambito.id }, indice)
+      )
+    ),
     ...INFORMATIVE.map((i) => titoloPagina({ tipo: 'informativa', slug: i.slug }, indice)),
+    titoloPagina({ tipo: 'dati-fonti' }, indice),
     titoloPagina({ tipo: 'non_trovata' }, indice),
   ]
   assert.equal(titoloPagina({ tipo: 'home' }, indice), TITOLO_HOME)
@@ -152,3 +168,49 @@ test('titoloPagina: un titolo descrittivo e distinto per ogni pagina', () => {
     assert.ok(!titolo.includes('<'), titolo)
   }
 })
+
+test('percorsi: ogni comune ISTAT ha una rotta valida e univoca', () => {
+  const percorsi = comuniIstat.map((c) => percorsoComune(c.slug))
+  assert.equal(new Set(percorsi).size, comuniIstat.length)
+  for (const comune of comuniIstat) {
+    assert.match(percorsoComune(comune.slug), /^\/comune\/[a-z0-9-]+\/$/)
+    assert.deepEqual(rottaDaPercorso(percorsoComune(comune.slug), indice),
+      { tipo: 'comune', slug: comune.slug, ambitoId: comune.ambitoId })
+  }
+})
+
+test('percorsi: ogni archivio mensile ha una rotta valida e univoca', () => {
+  const archivi = indice.ambiti.flatMap(ambito =>
+    archiviMensili(ambito.id).map(({ yyyyMm }) => ({
+      percorso: percorsoArchivio(ambito.slug, yyyyMm),
+      rotta: { tipo: 'archivio', zoneSlug: ambito.slug, yyyyMm, ambitoId: ambito.id }
+    }))
+  )
+  assert.equal(new Set(archivi.map(a => a.percorso)).size, archivi.length)
+  for (const { percorso, rotta } of archivi) {
+    assert.match(percorso, /^\/archivio\/[a-z0-9-]+\/\d{4}-\d{2}\/$/)
+    assert.deepEqual(rottaDaPercorso(percorso, indice), rotta)
+  }
+})
+
+test('percorsi: rotta dati-e-fonti valida', () => {
+  assert.equal(percorsoDatiFonti(), '/dati-e-fonti/')
+  assert.deepEqual(rottaDaPercorso('/dati-e-fonti/', indice), { tipo: 'dati-fonti' })
+})
+
+function archiviMensili(ambitoId) {
+  const ambito = indice.ambiti.find(a => a.id === ambitoId)
+  if (!ambito) return []
+  const [inizioAnno, inizioMese] = ambito.copertura.inizio.split('-').map(Number)
+  const [fineAnno, fineMese] = ambito.copertura.fine.split('-').map(Number)
+  const archivi = []
+  for (let anno = inizioAnno; anno <= fineAnno; anno++) {
+    const meseInizio = anno === inizioAnno ? inizioMese : 1
+    const meseFine = anno === fineAnno ? fineMese : 12
+    for (let mese = meseInizio; mese <= meseFine; mese++) {
+      const yyyyMm = `${anno}-${String(mese).padStart(2, '0')}`
+      archivi.push({ ambitoId, yyyyMm })
+    }
+  }
+  return archivi
+}
