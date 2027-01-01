@@ -1,6 +1,6 @@
 // Builder JSON-LD condiviso tra pre-rendering e navigazione client (issue #55, ramo 3).
 // Un solo grafo per pagina, coerente con il contenuto visibile e con le URL canoniche:
-// WebSite (solo home), WebPage, BreadcrumbList, ItemList delle zone (home e province)
+// WebSite (solo home), WebPage, BreadcrumbList delle zone (home e province)
 // e Pharmacy dei turni del giorno mostrato. OpeningHoursSpecification solo quando
 // data e orario sono univoci (singolo giorno coperto, orario HH:MM-HH:MM nello stesso
 // giorno); mai Event, FAQ, recensioni o Organization non verificata.
