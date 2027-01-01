@@ -82,7 +82,7 @@ test('archivi: titolo, sezioni e canonical coerenti', () => {
       assert.equal(titolo.length <= 70, true, `title oltre 70 caratteri: ${titolo}`)
 
       const canonico = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1]
-      assert.ok(codonicoCheck(canonico, percorso), `canonical non coerente per ${percorso}`)
+      assert.ok(canonicoValido(canonico, percorso), `canonical non coerente per ${percorso}`)
 
       const testoHtml = testo(html)
       assert.ok(testoHtml.includes('Turni del mese'), `sezione turni mancante per ${percorso}`)
@@ -96,7 +96,7 @@ test('archivi: titolo, sezioni e canonical coerenti', () => {
   }
 })
 
-function codonicoCheck(canonico, percorso) {
+function canonicoValido(canonico, percorso) {
   return canonico?.startsWith('https://') && canonico.endsWith(percorso)
 }
 
