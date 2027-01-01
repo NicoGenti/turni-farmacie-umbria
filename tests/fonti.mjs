@@ -73,7 +73,9 @@ test('checksum corrispondente: exit 0', async () => {
 })
 
 test('checksum divergente: exit 1 con ::error', async () => {
-  const atteso = hashDi(Buffer.alloc(2048, 1))
+  // il server (caso 'diverso') serve byte a 1: la baseline pinata e' l'hash
+  // dei byte a 7, quindi il checksum deve risultare non corrispondente
+  const atteso = hashDi(Buffer.alloc(2048, 7))
   await conFixture('diverso', atteso, ({ code, stderr }) => {
     assert.equal(code, 1)
     assert.match(stderr, /::error::/)
