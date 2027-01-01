@@ -23,8 +23,7 @@ function FarmCard({ farmacia, turno, ambitoNome }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h4 className="text-base font-semibold leading-snug">{titleCase(farmacia.nome)}</h4>
         {farmacia.ruolo && (
-          <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${
-            farmacia.ruolo === 'appoggio' ? 'bg-warning-muted text-warning-content' : 'bg-action-muted text-action-emphasis'}`}>
+          <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${farmacia.ruolo === 'appoggio' ? 'bg-warning-muted text-warning-content' : 'bg-action-muted text-action-emphasis'}`}>
             {farmacia.ruolo === 'appoggio' ? 'In appoggio' : 'In turno'}
           </span>
         )}
