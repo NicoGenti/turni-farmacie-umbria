@@ -1,4 +1,29 @@
-User-agent: *
-Allow: /
+# Turni Farmacie Umbria
 
-Sitemap: https://turnifarmacieumbria.it/sitemap.xml
+> Sito statico con i turni delle farmacie dell'Umbria (Italia), ricostruiti ogni giorno dai PDF ufficiali di Federfarma Umbria. URL canonica: https://www.turnifarmacieumbria.it
+
+Il sito pubblica le farmacie di turno per 36 zone e 92 comuni umbri, con archivi mensili generati solo dai mesi con dati strutturati. Tutte le pagine sono HTML pre-renderizzato, leggibili senza JavaScript.
+
+## Dati
+
+- Fonte unica: PDF ufficiali Federfarma Umbria, pubblicati su https://www.umbria.federfarma.it/Home/Servizi-al-cittadino/Turni-farmacie.aspx. In caso di dubbio fa sempre fede il PDF ufficiale.
+- Indice pubblico di zone e comuni (JSON): https://www.turnifarmacieumbria.it/dati/v1/indice.json
+- Contratto dei dati (JSON Schema): https://www.turnifarmacieumbria.it/dati/v1/schema.json
+- Metodologia, attribuzione e precedenza della fonte: https://www.turnifarmacieumbria.it/dati-e-fonti/
+- I turni non sono pubblicati come file scaricabili: sono consultabili nelle pagine del sito e nei PDF ufficiali.
+
+## Pagine
+
+- / : home con ricerca per zona e data, indice delle zone e dei comuni
+- /turni/<zona>/ : pagina della zona (36 zone, es. /turni/foligno/)
+- /comune/<comune>/ : pagina del comune (92 comuni, es. /comune/perugia/) con i turni di oggi, di domani, il calendario del mese e i comuni della stessa rotazione
+- /archivio/<zona>/<aaaa-mm>/ : archivio mensile dei turni di una zona (es. /archivio/foligno/2026-12/)
+- /turni/perugia/ e /turni/terni/ : zone raggruppate per provincia
+- /guida/, /fonti-e-metodo/, /guida-dati/ : pagine informative
+- /dati-e-fonti/ : metodo, fonti e documentazione dei dati
+
+## Note
+
+- Aggiornamento: build giornaliera; ogni pagina dichiara la data dei dati ("aggiornati al ...") e la finestra di copertura della propria zona.
+- Se i dati non coprono la data odierna, le pagine mostrano un avviso esplicito e il link al PDF ufficiale, mai un turno non verificato presentato come attuale.
+- Lingua: italiano.
