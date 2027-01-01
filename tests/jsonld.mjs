@@ -52,7 +52,7 @@ function urlsNelGrafo(valore, trovati = []) {
   return trovati
 }
 
-function indiceCon(ambiti) {
+function indiceCon(ambiti, comuni = []) {
   return {
     meta: {
       generatoIl: '2026-12-28',
@@ -61,6 +61,7 @@ function indiceCon(ambiti) {
       disclaimer: 'Prova.',
     },
     ambiti,
+    comuni,
   }
 }
 
@@ -338,4 +339,117 @@ test('tutte le URL e gli @id nel grafo sono assoluti sull’origine canonica', (
       assert.ok(url.startsWith(SITE_URL), `URL non assoluta: ${url}`)
     }
   }
+})
+
+test('comune con zona: BreadcrumbList Home > Provincia > Zona > Comune e Pharmacie del giorno', () => {
+  const indiceProva = indiceCon(
+    [AMBITO_PROVA],
+    [{ codice: '054017', nome: 'Foligno', provincia: 'PG', slug: 'foligno', ambitoId: 'foligno' }],
+  )
+  const chunk = [turnoProva()]
+  const grafo = jsonLdPerRotta({
+    rotta: { tipo: 'comune', slug: 'foligno', ambitoId: 'foligno' },
+    indice: indiceProva,
+    ambitoId: 'foligno',
+    dataISO: '2026-12-01',
+    chunk,
+  })
+  const briciole = nodo(grafo, 'BreadcrumbList')
+  assert.deepEqual(
+    briciole.itemListElement.map((v) => v.item),
+    [
+      `${SITE_URL}/`,
+      `${SITE_URL}${percorsoProvincia('PG')}`,
+      `${SITE_URL}${percorsoAmbito('foligno')}`,
+      `${SITE_URL}/comune/foligno/`,
+    ],
+  )
+  const farmacie = nodi(grafo, 'Pharmacy')
+  assert.equal(farmacie.length, 1)
+  assert.equal(farmacie[0].name, 'Farmacia Rossi')
+  assert.equal(farmacie[0].telephone, '075 123456')
+})
+
+test('comune con zona: FAQPage con risposte derivate dai dati, senza segnaposto', () => {
+  const indiceProva = indiceCon(
+    [AMBITO_PROVA],
+    [{ codice: '054017', nome: 'Foligno', provincia: 'PG', slug: 'foligno', ambitoId: 'foligno' }],
+  )
+  const chunk = [turnoProva()]
+  const grafo = jsonLdPerRotta({
+    rotta: { tipo: 'comune', slug: 'foligno', ambitoId: 'foligno' },
+    indice: indiceProva,
+    ambitoId: 'foligno',
+    dataISO: '2026-12-01',
+    chunk,
+  })
+  const faq = nodo(grafo, 'FAQPage')
+  assert.ok(faq, 'FAQPage attesa: 5 risposte derivabili (farmacie, telefono, orario, comuni, copertura)')
+  const domande = faq.mainEntity
+  assert.equal(domande.length, 5)
+  for (const domanda of domande) {
+    assert.equal(domanda['@type'], 'Question')
+    const risposta = domanda.acceptedAnswer.text
+    assert.ok(risposta.length > 30)
+    assert.ok(!risposta.includes('['), `segnaposto nella risposta: ${risposta}`)
+  }
+  assert.ok(domande[0].acceptedAnswer.text.includes('Farmacia Rossi'),
+    'la prima risposta deve contenere le farmacie reali del giorno')
+  assert.ok(domande.some((d) => d.acceptedAnswer.text.includes('075 123456')),
+    'la risposta sui telefoni deve contenere il numero reale')
+})
+
+test('comune con zona ma senza risposte derivabili: nessun FAQPage', () => {
+  const indiceProva = indiceCon(
+    [AMBITO_PROVA],
+    [{ codice: '054017', nome: 'Foligno', provincia: 'PG', slug: 'foligno', ambitoId: 'foligno' }],
+  )
+  const grafo = jsonLdPerRotta({
+    rotta: { tipo: 'comune', slug: 'foligno', ambitoId: 'foligno' },
+    indice: indiceProva,
+    ambitoId: 'foligno',
+    dataISO: '2026-12-01',
+    chunk: [],
+  })
+  assert.equal(nodi(grafo, 'Pharmacy').length, 0)
+  assert.equal(nodo(grafo, 'FAQPage'), null, 'chunk vuoto: solo 1 risposta derivabile, FAQPage non dovuta')
+})
+
+test('comune senza zona: breadcrumb diretto, nessuna Pharmacy né FAQPage', () => {
+  const indiceProva = indiceCon(
+    [AMBITO_PROVA],
+    [{ codice: '054039', nome: 'Polino', provincia: 'PG', slug: 'polino', ambitoId: null }],
+  )
+  const grafo = jsonLdPerRotta({
+    rotta: { tipo: 'comune', slug: 'polino', ambitoId: null },
+    indice: indiceProva,
+  })
+  const briciole = nodo(grafo, 'BreadcrumbList')
+  assert.deepEqual(
+    briciole.itemListElement.map((v) => v.item),
+    [`${SITE_URL}/`, `${SITE_URL}/comune/polino/`],
+  )
+  assert.equal(nodi(grafo, 'Pharmacy').length, 0)
+  assert.equal(nodo(grafo, 'FAQPage'), null)
+})
+
+test('comune: nessun tipo inseguito oltre a FAQPage, e solo nelle pagine comune', () => {
+  const indiceProva = indiceCon(
+    [AMBITO_PROVA],
+    [{ codice: '054017', nome: 'Foligno', provincia: 'PG', slug: 'foligno', ambitoId: 'foligno' }],
+  )
+  const grafo = jsonLdPerRotta({
+    rotta: { tipo: 'comune', slug: 'foligno', ambitoId: 'foligno' },
+    indice: indiceProva,
+    ambitoId: 'foligno',
+    dataISO: '2026-12-01',
+    chunk: [turnoProva()],
+  })
+  const tipi = tipiTutti(grafo)
+  for (const vietato of ['Event', 'Review', 'AggregateRating', 'Organization']) {
+    assert.ok(!tipi.has(vietato), `tipo vietato ${vietato} nella pagina comune`)
+  }
+  assert.ok(tipi.has('FAQPage'))
+  assert.ok(tipi.has('Pharmacy'))
+  assert.ok(tipi.has('BreadcrumbList'))
 })
