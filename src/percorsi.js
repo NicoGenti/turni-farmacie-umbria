@@ -1,4 +1,4 @@
-import { formattaData } from './turni.js'
+import { etichettaBreve, formattaData } from './turni.js'
 
 export const PROVINCE = [
   { sigla: 'PG', slug: 'perugia', nome: 'Perugia' },
@@ -20,6 +20,7 @@ const ID_DA_SLUG = Object.fromEntries(
 )
 const PERCORSO_PROVINCIA = new Map(PROVINCE.map((p) => [p.sigla, `/turni/${p.slug}/`]))
 const INFORMATIVA_DA_SLUG = new Map(INFORMATIVE.map((i) => [i.slug, i]))
+const SUFFISSO_TITOLO = ' | Turni Farmacie Umbria'
 
 export const TITOLO_HOME = 'Farmacie di turno in Umbria'
 
@@ -48,15 +49,15 @@ export function percorsoInformativa(slug) {
 }
 
 export function percorsoComune(slug) {
-  return `/comune/${slug}/`;
+  return `/comune/${slug}/`
 }
 
 export function percorsoArchivio(zoneSlug, yyyyMm) {
-  return `/archivio/${zoneSlug}/${yyyyMm}/`;
+  return `/archivio/${zoneSlug}/${yyyyMm}/`
 }
 
 export function percorsoDatiFonti() {
-  return '/dati-e-fonti/';
+  return '/dati-e-fonti/'
 }
 
 export function percorsoRotta(rotta) {
@@ -89,15 +90,17 @@ export function rottaDaPercorso(percorso, indice) {
   const comuneMatch = normalizzato.match(/^\/comune\/([a-z0-9-]{1,60})\/$/)
   if (comuneMatch) {
     const slug = comuneMatch[1]
-    const comune = indice.comuni.find(c => c.slug === slug)
+    const comune = (indice.comuni ?? []).find((c) => c.slug === slug)
     if (comune) return { tipo: 'comune', slug, ambitoId: comune.ambitoId }
   }
   const archivioMatch = normalizzato.match(/^\/archivio\/([a-z0-9-]{1,60})\/(\d{4}-\d{2})\/$/)
   if (archivioMatch) {
     const zoneSlug = archivioMatch[1]
     const yyyyMm = archivioMatch[2]
-    const ambito = indice.ambiti.find(a => slugAmbito(a.id) === zoneSlug)
-    if (ambito && yyyyMm <= oggiARoma()) return { tipo: 'archivio', zoneSlug, yyyyMm, ambitoId: ambito.id }
+    const ambito = indice.ambiti.find((a) => slugAmbito(a.id) === zoneSlug)
+    // Ogni mese con dati strutturati ha una pagina archivio, anche futuro:
+    // la validità dei mesi è decisa dai dati, non dalla data odierna.
+    if (ambito) return { tipo: 'archivio', zoneSlug, yyyyMm, ambitoId: ambito.id }
   }
   if (normalizzato === '/dati-e-fonti/') return { tipo: 'dati-fonti' }
   return { tipo: 'non_trovata' }
@@ -149,7 +152,7 @@ function titoloAmbito(ambito) {
   const ridotto = nomeBreve ? `Farmacie di turno: ${nomeBreve}` : null
   return ridotto && ridotto.length <= LIMITE_TITOLO
     ? ridotto
-    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd}\u2026`
+    : `${titolo.slice(0, LIMITE_TITOLO - 1).trimEnd()}\u2026`
 }
 
 export function titoloPagina(rotta, indice) {
@@ -165,24 +168,27 @@ export function titoloPagina(rotta, indice) {
     return INFORMATIVA_DA_SLUG.get(rotta.slug)?.titolo ?? TITOLO_HOME
   }
   if (rotta.tipo === 'comune') {
-    const comune = indice.comuni.find(c => c.slug === rotta.slug)
-    return comune ? `Farmacie di turno a ${comune.nome}` : TITOLO_HOME
+    const comune = (indice.comuni ?? []).find((c) => c.slug === rotta.slug)
+    if (!comune) return TITOLO_HOME
+    // Pattern richiesto: "Farmacia di turno a [Comune] oggi | Turni Farmacie Umbria".
+    // Per i comuni con nome lungo si omette il suffisso per restare entro 70 caratteri.
+    const titolo = `Farmacia di turno a ${comune.nome} oggi${SUFFISSO_TITOLO}`
+    return titolo.length <= LIMITE_TITOLO ? titolo : `Farmacia di turno a ${comune.nome} oggi`
   }
   if (rotta.tipo === 'archivio') {
-    const ambito = indice.ambiti.find(a => slugAmbito(a.id) === rotta.zoneSlug)
+    const ambito = indice.ambiti.find((a) => slugAmbito(a.id) === rotta.zoneSlug)
+    if (!ambito) return TITOLO_HOME
     const [yyyy, mm] = rotta.yyyyMm.split('-')
-    const mese = new Date(`${yyyy}-${mm}-01`).toLocaleString('it-IT', { month: 'long' })
-    return ambito ? `Archivio turni ${ambito.nome} ${mese} ${yyyy}` : TITOLO_HOME
+    const mese = new Date(Number(yyyy), Number(mm) - 1, 1)
+      .toLocaleString('it-IT', { month: 'long' })
+    const completo = `Archivio turni ${etichettaBreve(ambito)} ${mese} ${yyyy}`
+    if (completo.length <= LIMITE_TITOLO) return completo
+    const daSlug = `Archivio turni ${slugAmbito(ambito.id)} ${mese} ${yyyy}`
+    return daSlug.length <= LIMITE_TITOLO ? daSlug : `${daSlug.slice(0, LIMITE_TITOLO - 1).trimEnd()}\u2026`
   }
   if (rotta.tipo === 'dati-fonti') {
     return 'Dati e fonti'
   }
   if (rotta.tipo === 'non_trovata') return 'Pagina non trovata'
   return TITOLO_HOME
-}
-
-function oggiARoma() {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(new Date())
 }
