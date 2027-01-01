@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
   INFORMATIVE, PROVINCE,
-  percorsoAmbito, percorsoInformativa, percorsoProvincia,
+  percorsoAmbito, percorsoInformativa, percorsoProvincia, percorsoComune, percorsoArchivio, percorsoDatiFonti,
 } from '../src/percorsi.js'
 
 const RADICE = fileURLToPath(new URL('..', import.meta.url))
@@ -37,7 +37,7 @@ function escapeHtml(testo) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/\"/g, '&quot;')
 }
 
 const MARCATORI_MODELLO = ['<div id="root"></div>', '</head>', '</body>']
@@ -90,6 +90,7 @@ function componiPagina(modello, { html, metadata, jsonLd, dati }) {
 }
 
 const indice = leggiJson('data/indice.json')
+const comuniIstat = leggiJson('data/comuni-istat.json')
 const dataISO = dataDiBuild()
 const modello = readFileSync(join(DIST, 'index.html'), 'utf8')
 verificaModello(modello)
@@ -108,6 +109,23 @@ function turniDi(ambitoId) {
   return chunkPerAmbito.get(ambitoId)
 }
 
+function archiviMensili(ambitoId) {
+  const ambito = indice.ambiti.find(a => a.id === ambitoId)
+  if (!ambito) return []
+  const [inizioAnno, inizioMese] = ambito.copertura.inizio.split('-').map(Number)
+  const [fineAnno, fineMese] = ambito.copertura.fine.split('-').map(Number)
+  const archivi = []
+  for (let anno = inizioAnno; anno <= fineAnno; anno++) {
+    const meseInizio = anno === inizioAnno ? inizioMese : 1
+    const meseFine = anno === fineAnno ? fineMese : 12
+    for (let mese = meseInizio; mese <= meseFine; mese++) {
+      const yyyyMm = `${anno}-${String(mese).padStart(2, '0')}`
+      archivi.push({ ambitoId, yyyyMm })
+    }
+  }
+  return archivi
+}
+
 const rotte = [
   { rotta: { tipo: 'home' }, percorso: '/', ambitoId: indice.ambiti[0].id },
   ...PROVINCE.map((provincia) => {
@@ -120,10 +138,23 @@ const rotte = [
     percorso: percorsoAmbito(ambito.id),
     ambitoId: ambito.id,
   })),
+  ...comuniIstat.map((comune) => ({
+    rotta: { tipo: 'comune', slug: comune.slug, ambitoId: comune.ambitoId },
+    percorso: percorsoComune(comune.slug),
+    ambitoId: comune.ambitoId,
+  })),
+  ...indice.ambiti.flatMap(ambito =>
+    archiviMensili(ambito.id).map(({ yyyyMm }) => ({
+      rotta: { tipo: 'archivio', zoneSlug: ambito.slug, yyyyMm, ambitoId: ambito.id },
+      percorso: percorsoArchivio(ambito.slug, yyyyMm),
+      ambitoId: ambito.id,
+    }))
+  ),
   ...INFORMATIVE.map((informativa) => ({
     rotta: { tipo: 'informativa', slug: informativa.slug },
     percorso: percorsoInformativa(informativa.slug),
   })),
+  { rotta: { tipo: 'dati-fonti' }, percorso: percorsoDatiFonti() },
 ]
 
 let scritti = 0
@@ -134,6 +165,14 @@ for (const { rotta, percorso, ambitoId } of rotte) {
     dati.ambitoId = ambitoId
     dati.dataISO = dataISO
     dati.chunk = turniDi(ambitoId)
+  }
+  if (rotta.tipo === 'comune') {
+    dati.comune = comuniIstat.find(c => c.slug === rotta.slug)
+    dati.ambito = indice.ambiti.find(a => a.id === rotta.ambitoId)
+  }
+  if (rotta.tipo === 'archivio') {
+    dati.zona = indice.ambiti.find(a => a.id === rotta.ambitoId)
+    dati.mese = rotta.yyyyMm
   }
   const { html, jsonLd, ...metadata } = renderRoute(dati)
   const contenuto = componiPagina(modello, { html, metadata, jsonLd, dati })
@@ -159,7 +198,7 @@ writeFileSync(
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...rotte.map(({ percorso }) => `  <url><loc>${escapeHtml(`${SITE_URL}${percorso}`)}</loc></url>`),
+  ...rotte.map(({ percorso }) => `  <url><loc>${escapeHtml(`${SITE_URL}${percorso}`)}</loc><lastmod>${dataISO}</lastmod></url>`),
   '</urlset>',
 ].join('\n')
 writeFileSync(join(DIST, 'sitemap.xml'), `${sitemap}\n`)
@@ -175,6 +214,15 @@ mkdirSync(dirDatiPubblici, { recursive: true })
 writeFileSync(
   join(dirDatiPubblici, 'indice.json'),
   `${JSON.stringify(indicePubblico, null, 2)}\n`,
+)
+
+writeFileSync(
+  join(DIST, 'llms.txt'),
+  `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`
 )
 
 console.log(`Pre-rendering: ${scritti} pagine + 404.html (${Math.round(byteTotali / 1024)} KB) con dati al ${dataISO}`)
