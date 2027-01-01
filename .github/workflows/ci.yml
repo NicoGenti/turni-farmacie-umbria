@@ -23,61 +23,16 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - name: Test unitari, sicurezza e privacy statica
-        id: unitari
-        continue-on-error: true
-        run: npm test 2>&1 | tee /tmp/test-unitari.log
-      - name: Test Python
-        id: testpy
-        continue-on-error: true
-        run: npm run test:py 2>&1 | tee /tmp/test-py.log
-      - name: Build
-        id: build
-        continue-on-error: true
-        run: npm run build 2>&1 | tee /tmp/test-build.log
+        run: npm test
+      - run: npm run test:py
+      - run: npm run build
       - name: Verifica dell'HTML pre-renderizzato
-        id: prerender
-        continue-on-error: true
-        run: npm run test:prerender 2>&1 | tee /tmp/test-prerender.log
-      - name: Test SEO
-        id: seo
-        continue-on-error: true
-        run: npm run test:seo 2>&1 | tee /tmp/test-seo.log
-      - name: Test dati pubblici
-        id: dati
-        continue-on-error: true
-        run: npm run test:dati 2>&1 | tee /tmp/test-dati.log
-      - name: Test pagine comune
-        id: comuni
-        continue-on-error: true
-        run: npm run test:comuni 2>&1 | tee /tmp/test-comuni.log
-      - name: Test archivi
-        id: archivi
-        continue-on-error: true
-        run: npm run test:archivi 2>&1 | tee /tmp/test-archivi.log
-      - name: Test dati e fonti
-        id: datifonti
-        continue-on-error: true
-        run: npm run test:dati-fonti 2>&1 | tee /tmp/test-dati-fonti.log
-      - name: Esito complessivo
-        if: always()
-        run: |
-          esito=0
-          if [ -f /tmp/test-unitari.log ]; then cat /tmp/test-unitari.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-py.log ]; then cat /tmp/test-py.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-build.log ]; then cat /tmp/test-build.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-prerender.log ]; then cat /tmp/test-prerender.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-seo.log ]; then cat /tmp/test-seo.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-dati.log ]; then cat /tmp/test-dati.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-comuni.log ]; then cat /tmp/test-comuni.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-archivi.log ]; then cat /tmp/test-archivi.log >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ -f /tmp/test-dati-fonti.log ]; then cat /tmp/test-dati-fonti.log >> "$GITHUB_STEP_SUMMARY"; fi
-          for f in /tmp/test-*.log; do
-            if grep -qE "✖|AssertionError|Traceback|FAILED|npm error" "$f" 2>/dev/null; then
-              echo "::error::Test fallito: $f"
-              esito=1
-            fi
-          done
-          if [ "$esito" != 0 ]; then exit 1; fi
+        run: npm run test:prerender
+      - run: npm run test:seo
+      - run: npm run test:dati
+      - run: npm run test:comuni
+      - run: npm run test:archivi
+      - run: npm run test:dati-fonti
 
   smoke:
     name: Smoke test Playwright
@@ -89,48 +44,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-    - run: npm ci
-    - run: npx playwright install --with-deps chromium
-      - name: Build
-        id: build
-        continue-on-error: true
-        run: npm run build 2>&1 | tee /tmp/test-build.log
-      - name: Verifica dell'HTML pre-renderizzato
-        id: prerender
-        continue-on-error: true
-        run: npm run test:prerender 2>&1 | tee /tmp/test-prerender.log
-      - name: Test SEO
-        id: seo
-        continue-on-error: true
-        run: npm run test:seo 2>&1 | tee /tmp/test-seo.log
-      - name: Test dati pubblici
-        id: dati
-        continue-on-error: true
-        run: npm run test:dati 2>&1 | tee /tmp/test-dati.log
-      - name: Test pagine comune
-        id: comuni
-        continue-on-error: true
-        run: npm run test:comuni 2>&1 | tee /tmp/test-comuni.log
-      - name: Test archivi
-        id: archivi
-        continue-on-error: true
-        run: npm run test:archivi 2>&1 | tee /tmp/test-archivi.log
-      - name: Test dati e fonti
-        id: datifonti
-        continue-on-error: true
-        run: npm run test:dati-fonti 2>&1 | tee /tmp/test-dati-fonti.log
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:prerender
+      - run: npm run test:seo
+      - run: npm run test:dati
+      - run: npm run test:comuni
+      - run: npm run test:archivi
+      - run: npm run test:dati-fonti
       - name: Controlli privacy e smoke test Playwright
-        id: smoke
-        continue-on-error: true
-        run: npm run test:smoke 2>&1 | tee /tmp/test-smoke.log
-      - name: Esito complessivo
-        if: always()
-        run: |
-          esito=0
-          for f in /tmp/test-*.log; do
-            if grep -qE "✖|AssertionError|Traceback|FAILED|npm error" "$f" 2>/dev/null; then
-              echo "::error::Test fallito: $f"
-              esito=1
-            fi
-          done
-          if [ "$esito" != 0 ]; then exit 1; fi
+        run: npm run test:smoke
