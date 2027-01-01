@@ -1,263 +1,161 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
-import { join, dirname } from 'node:path'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { renderRoute } from './dist-ssr/entry-server.js'
-import { SITE_URL, BASE_PATH } from './dist-ssr/config.js'
-import { rottaDaPercorso, percorsoRotta } from './dist-ssr/percorsi.js'
-import { toISO } from './dist-ssr/turni.js'
+import { SITE_URL, BASE_PATH } from './src/config.js'
+import { rottaDaPercorso, percorsoRotta, percorsoAmbito, percorsoProvincia, INFORMATIVE } from './src/percorsi.js'
+import { oggiISO } from './src/turni.js'
 
-const indice = JSON.parse(await readFile('./data/turni.json', 'utf-8'))
-const oggi = toISO(new Date())
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const DIST = path.join(__dirname, 'dist')
+const INDICE = path.join(DIST, 'dati/v1/indice.json')
+const SITEMAP = path.join(DIST, 'sitemap.xml')
+const ROBOTS = path.join(DIST, 'robots.txt')
+const LLMS = path.join(DIST, 'llms.txt')
 
-async function scriviFile(path, contenuto) {
-  await mkdir(dirname(path), { recursive: true })
-  await writeFile(path, contenuto)
+function oggiARoma() {
+  const ora = new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' })
+  return oggiISO(new Date(ora))
 }
 
-function urlCanonico(rotta) {
-  return `${SITE_URL}${percorsoRotta(rotta)}`
+function leggiIndice() {
+  try {
+    return JSON.parse(fs.readFileSync(INDICE, 'utf8'))
+  } catch (err) {
+    console.error(`Errore lettura ${INDICE}:`, err)
+    process.exit(1)
+  }
 }
 
-function sitemapEntry(rotta, lastmod) {
-  return `<url><loc>${urlCanonico(rotta)}</loc><lastmod>${lastmod}</lastmod></url>`
+function scriviFile(file, contenuto) {
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, contenuto)
+  } catch (err) {
+    console.error(`Errore scrittura ${file}:`, err)
+    process.exit(1)
+  }
 }
 
-function sitemap(indice, lastmod) {
-  const rotte = [
-    { tipo: 'home' },
-    ...indice.ambiti.map((a) => ({ tipo: 'ambito', ambitoId: a.id })),
-    ...indice.ambiti.map((a) => ({ tipo: 'comune', comune: a.id })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-12' })),
-    { tipo: 'informativa', slug: 'guida' },
-    { tipo: 'informativa', slug: 'fonti-e-metodo' },
-    { tipo: 'informativa', slug: 'guida-dati' },
-  ]
+function scriviHtml(file, html, jsonLd) {
+  const script = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''
+  scriviFile(file, html.replace('</head>', `${script}</head>`))
+}
 
-  const entries = rotte.map((rotta) => sitemapEntry(rotta, lastmod))
-  return `<?xml version="1.0" encoding="UTF-8"?>
+function scriviSitemap(urls) {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries.join('\n')}
+${urls.map((url) => `  <url><loc>${url.loc}</loc><lastmod>${url.lastmod}</lastmod></url>`).join('\n')}
 </urlset>`
+  scriviFile(SITEMAP, xml)
 }
 
-function robots() {
-  return `User-agent: *
+function scriviRobots() {
+  scriviFile(ROBOTS, `User-agent: *
 Allow: /
-Disallow: /dati/
-Disallow: /comune/
-Disallow: /archivio/
-Sitemap: ${SITE_URL}/sitemap.xml`
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`)
 }
 
-function html({ html, titolo, descrizione, jsonLd }) {
-  return `<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="${descrizione}" />
-  <link rel="canonical" href="${SITE_URL}${BASE_PATH}" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <title>${titolo}</title>
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-</head>
-<body>
-  <div id="root">${html}</div>
-  <script type="module" src="/assets/index.js"></script>
-</body>
-</html>`
+function scriviLlms() {
+  scriviFile(LLMS, `Nome sito: Farmacie di turno in Umbria
+URL: ${SITE_URL}
+Descrizione: Servizio di pubblica utilità che mostra i turni delle farmacie aperte in Umbria, con i dati estratti dai PDF ufficiali del sito Federfarma Umbria.
+Fonti dati: ${SITE_URL}/fonti-e-metodo/
+`)
 }
 
-async function prerender() {
+function percorsoComune(comune) {
+  return `/comune/${comune.slug}/`
+}
+
+function percorsoArchivio(ambito, dataISO) {
+  return `/archivio/${ambito.id}/${dataISO.slice(0, 7)}/`
+}
+
+function generaPagine(indice) {
+  const oggi = oggiARoma()
+  const urls = []
+  const comuni = indice.comuni || []
+  const ambiti = indice.ambiti || []
   const lastmod = oggi
-  const rotte = [
-    { tipo: 'home' },
-    ...indice.ambiti.map((a) => ({ tipo: 'ambito', ambitoId: a.id })),
-    ...indice.ambiti.map((a) => ({ tipo: 'comune', comune: a.id })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2024-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2025-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2026-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2027-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2028-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2029-12' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-01' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-02' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-03' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-04' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-05' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-06' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-07' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-08' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-09' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-10' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-11' })),
-    ...indice.ambiti.map((a) => ({ tipo: 'archivio', ambitoId: a.id, mese: '2030-12' })),
-    { tipo: 'informativa', slug: 'guida' },
-    { tipo: 'informativa', slug: 'fonti-e-metodo' },
-    { tipo: 'informativa', slug: 'guida-dati' },
-  ]
 
-  for (const rotta of rotte) {
-    const dati = { rotta, indice, oggi }
-    const { html, titolo, descrizione, jsonLd } = renderRoute(dati)
-    const percorso = percorsoRotta(rotta)
-    const path = join('dist', percorso, 'index.html')
-    await scriviFile(path, html({ html, titolo, descrizione, jsonLd }))
+  // Home
+  const home = renderRoute({ rotta: { tipo: 'home' }, indice, dataISO: oggi })
+  scriviHtml(path.join(DIST, 'index.html'), home.html, home.jsonLd)
+  urls.push({ loc: `${SITE_URL}/`, lastmod })
+
+  // Comuni
+  for (const comune of comuni) {
+    const rotta = { tipo: 'comune', comuneId: comune.id }
+    const percorso = percorsoComune(comune)
+    const dati = { rotta, indice, comuneId: comune.id, dataISO: oggi }
+    const { html, jsonLd } = renderRoute(dati)
+    scriviHtml(path.join(DIST, percorso, 'index.html'), html, jsonLd)
+    urls.push({ loc: `${SITE_URL}${percorso}`, lastmod })
   }
 
-  await scriviFile('dist/sitemap.xml', sitemap(indice, lastmod))
-  await scriviFile('dist/robots.txt', robots())
-  await scriviFile('dist/dati/v1/indice.json', JSON.stringify(indice, null, 2))
+  // Province
+  for (const provincia of indice.province || []) {
+    const rotta = { tipo: 'provincia', provincia: provincia.sigla }
+    const percorso = percorsoProvincia(provincia.sigla)
+    const dati = { rotta, indice }
+    const { html, jsonLd } = renderRoute(dati)
+    scriviHtml(path.join(DIST, percorso, 'index.html'), html, jsonLd)
+    urls.push({ loc: `${SITE_URL}${percorso}`, lastmod })
+  }
+
+  // Zone
+  for (const ambito of ambiti) {
+    const rotta = { tipo: 'ambito', ambitoId: ambito.id }
+    const percorso = percorsoAmbito(ambito.id)
+    const dati = { rotta, indice, ambitoId: ambito.id, dataISO: oggi }
+    const { html, jsonLd } = renderRoute(dati)
+    scriviHtml(path.join(DIST, percorso, 'index.html'), html, jsonLd)
+    urls.push({ loc: `${SITE_URL}${percorso}`, lastmod })
+  }
+
+  // Informative
+  for (const informativa of INFORMATIVE) {
+    const rotta = { tipo: 'informativa', slug: informativa.slug }
+    const percorso = percorsoRotta(rotta)
+    const dati = { rotta, indice }
+    const { html, jsonLd } = renderRoute(dati)
+    scriviHtml(path.join(DIST, percorso, 'index.html'), html, jsonLd)
+    urls.push({ loc: `${SITE_URL}${percorso}`, lastmod })
+  }
+
+  // Archivio
+  const mesi = new Set()
+  for (const ambito of ambiti) {
+    for (const turno of indice.turni || []) {
+      if (turno.ambito !== ambito.id) continue
+      const mese = turno.inizio.slice(0, 7)
+      if (mesi.has(mese)) continue
+      mesi.add(mese)
+      const rotta = { tipo: 'archivio', ambitoId: ambito.id, mese }
+      const percorso = percorsoArchivio(ambito, turno.inizio)
+      const dati = { rotta, indice, ambitoId: ambito.id, mese }
+      const { html, jsonLd } = renderRoute(dati)
+      scriviHtml(path.join(DIST, percorso, 'index.html'), html, jsonLd)
+      urls.push({ loc: `${SITE_URL}${percorso}`, lastmod })
+    }
+  }
+
+  // Pagina non trovata
+  const nonTrovata = renderRoute({ rotta: { tipo: 'non_trovata' }, indice })
+  scriviHtml(path.join(DIST, '404.html'), nonTrovata.html, nonTrovata.jsonLd)
+  urls.push({ loc: `${SITE_URL}/404.html`, lastmod })
+
+  scriviSitemap(urls)
+  scriviRobots()
+  scriviLlms()
 }
 
-await prerender()
+function main() {
+  const indice = leggiIndice()
+  generaPagine(indice)
+}
+
+main()
